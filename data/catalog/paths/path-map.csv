@@ -1,0 +1,870 @@
+﻿track,grades,step,shape,topic_code,topic,topic_en,term,strand,comes_after,needs,needs_basis,confidence
+american.math,2,1,staircase,2.OA.A,Represent and solve problems involving addition and subtraction,,,Operations and Algebraic Thinking,,,,high
+american.math,2,2,staircase,2.OA.B,Add and subtract within 20,,,Operations and Algebraic Thinking,2.OA.A,,,high
+american.math,2,3,staircase,2.OA.C,Work with equal groups of objects to gain foundations for multiplication,,,Operations and Algebraic Thinking,2.OA.B,2.OA.A@2,draft_math_map,high
+american.math,2,4,staircase,2.NBT.A,Understand place value,,,Number and Operations in Base Ten,2.OA.C,,,high
+american.math,2,5,staircase,2.NBT.B,Use place value understanding and properties of operations to add and subtract,,,Number and Operations in Base Ten,2.NBT.A,2.NBT.A@2; 2.OA.B@2,draft_math_map,high
+american.math,2,6,staircase,2.MD.A,Measure and estimate lengths in standard units,,,Measurement and Data,2.NBT.B,,,high
+american.math,2,7,staircase,2.MD.B,Relate addition and subtraction to length,,,Measurement and Data,2.MD.A,2.MD.A@2; 2.OA.A@2,draft_math_map,high
+american.math,2,8,staircase,2.MD.C,Work with time and money,,,Measurement and Data,2.MD.B,2.OA.B@2,draft_math_map,high
+american.math,2,9,staircase,2.MD.D,Represent and interpret data,,,Measurement and Data,2.MD.C,2.MD.A@2,draft_math_map,high
+american.math,2,10,staircase,2.G.A,Reason with shapes and their attributes,,,Geometry,2.MD.D,,,high
+american.math,3,1,staircase,3.OA.A,Represent and solve problems involving multiplication and division,,,Operations and Algebraic Thinking,,2.OA.C@2,draft_math_map,high
+american.math,3,2,staircase,3.OA.B,Understand properties of multiplication and the relationship between multiplication and division,,,Operations and Algebraic Thinking,3.OA.A,3.OA.A@3,draft_math_map,high
+american.math,3,3,staircase,3.OA.C,Multiply and divide within 100,,,Operations and Algebraic Thinking,3.OA.B,3.OA.B@3,draft_math_map,high
+american.math,3,4,staircase,3.OA.D,"Solve problems involving the four operations, and identify and explain patterns in arithmetic",,,Operations and Algebraic Thinking,3.OA.C,3.OA.A@3; 2.NBT.B@2,draft_math_map,high
+american.math,3,5,staircase,3.NBT.A,Use place value understanding and properties of operations to perform multi-digit arithmetic,,,Number and Operations in Base Ten,3.OA.D,2.NBT.B@2,draft_math_map,high
+american.math,3,6,staircase,3.NF.A,Develop understanding of fractions as numbers,,,Number and Operations: Fractions,3.NBT.A,2.G.A@2,draft_math_map,high
+american.math,3,7,staircase,3.MD.A,"Solve problems involving measurement and estimation of intervals of time, liquid volumes, and masses of objects",,,Measurement and Data,3.NF.A,2.MD.C@2,draft_math_map,high
+american.math,3,8,staircase,3.MD.B,Represent and interpret data,,,Measurement and Data,3.MD.A,2.MD.D@2,draft_math_map,high
+american.math,3,9,staircase,3.MD.C,Geometric measurement: understand concepts of area and relate area to multiplication and to addition,,,Measurement and Data,3.MD.B,3.OA.A@3; 2.G.A@2,draft_math_map,high
+american.math,3,10,staircase,3.MD.D,Geometric measurement: recognize perimeter as an attribute of plane figures and distinguish between linear and area measures,,,Measurement and Data,3.MD.C,2.MD.B@2,draft_math_map,high
+american.math,3,11,staircase,3.G.A,Reason with shapes and their attributes,,,Geometry,3.MD.D,2.G.A@2,draft_math_map,high
+american.math,4,1,staircase,4.OA.A,Use the four operations with whole numbers to solve problems,,,Operations and Algebraic Thinking,,3.OA.C@3; 3.OA.D@3,draft_math_map,high
+american.math,4,2,staircase,4.OA.B,Gain familiarity with factors and multiples,,,Operations and Algebraic Thinking,4.OA.A,3.OA.C@3,draft_math_map,high
+american.math,4,3,staircase,4.OA.C,Generate and analyze patterns,,,Operations and Algebraic Thinking,4.OA.B,3.OA.D@3,draft_math_map,high
+american.math,4,4,staircase,4.NBT.A,Generalize place value understanding for multi-digit whole numbers,,,Number and Operations in Base Ten,4.OA.C,2.NBT.A@2; 3.NBT.A@3,draft_math_map,high
+american.math,4,5,staircase,4.NBT.B,Use place value understanding and properties of operations to perform multi-digit arithmetic,,,Number and Operations in Base Ten,4.NBT.A,4.NBT.A@4; 3.OA.C@3,draft_math_map,high
+american.math,4,6,staircase,4.NF.A,Extend understanding of fraction equivalence and ordering,,,Number and Operations: Fractions,4.NBT.B,3.NF.A@3,draft_math_map,high
+american.math,4,7,staircase,4.NF.B,Build fractions from unit fractions by applying and extending previous understandings of operations on whole numbers,,,Number and Operations: Fractions,4.NF.A,4.NF.A@4,draft_math_map,high
+american.math,4,8,staircase,4.NF.C,"Understand decimal notation for fractions, and compare decimal fractions",,,Number and Operations: Fractions,4.NF.B,4.NF.A@4,draft_math_map,high
+american.math,4,9,staircase,4.MD.A,Solve problems involving measurement and conversion of measurements from a larger unit to a smaller unit,,,Measurement and Data,4.NF.C,3.MD.A@3; 4.OA.A@4,draft_math_map,high
+american.math,4,10,staircase,4.MD.B,Represent and interpret data,,,Measurement and Data,4.MD.A,3.MD.B@3; 4.NF.B@4,draft_math_map,high
+american.math,4,11,staircase,4.MD.C,Geometric measurement: understand concepts of angle and measure angles,,,Measurement and Data,4.MD.B,3.G.A@3,draft_math_map,high
+american.math,4,12,staircase,4.G.A,"Draw and identify lines and angles, and classify shapes by properties of their lines and angles",,,Geometry,4.MD.C,3.G.A@3,draft_math_map,high
+american.math,5,1,staircase,5.OA.A,Write and interpret numerical expressions,,,Operations and Algebraic Thinking,,4.OA.A@4,draft_math_map,high
+american.math,5,2,staircase,5.NBT.A,Understand the place value system,,,Number and Operations in Base Ten,5.OA.A,4.NBT.A@4; 4.NF.C@4,draft_math_map,high
+american.math,5,3,staircase,5.NBT.B,Perform operations with multi-digit whole numbers and with decimals to hundredths,,,Number and Operations in Base Ten,5.NBT.A,4.NBT.B@4; 5.NBT.A@5,draft_math_map,high
+american.math,5,4,staircase,5.NF.A,Use equivalent fractions as a strategy to add and subtract fractions,,,Number and Operations: Fractions,5.NBT.B,4.NF.A@4; 4.NF.B@4,draft_math_map,high
+american.math,5,5,staircase,5.NF.B,Apply and extend previous understandings of multiplication and division to multiply and divide fractions,,,Number and Operations: Fractions,5.NF.A,4.NF.B@4; 3.OA.B@3,draft_math_map,high
+american.math,5,6,staircase,5.MD.A,Convert like measurement units within a given measurement system,,,Measurement and Data,5.NF.B,4.MD.A@4; 5.NBT.A@5,draft_math_map,high
+american.math,5,7,staircase,5.MD.B,Represent and interpret data,,,Measurement and Data,5.MD.A,4.MD.B@4; 5.NF.A@5,draft_math_map,high
+american.math,5,8,staircase,5.MD.C,Geometric measurement: understand concepts of volume and relate volume to multiplication and to addition,,,Measurement and Data,5.MD.B,3.MD.C@3,draft_math_map,high
+american.math,5,9,staircase,5.G.A,Graph points on the coordinate plane to solve real-world and mathematical problems,,,Geometry,5.MD.C,3.NF.A@3,draft_math_map,high
+american.math,5,10,staircase,5.OA.B,Analyze patterns and relationships,,,Operations and Algebraic Thinking,5.G.A,4.OA.C@4; 5.G.A@5,draft_math_map,high
+american.math,5,11,staircase,5.G.B,Classify two-dimensional figures into categories based on their properties,,,Geometry,5.OA.B,4.G.A@4,draft_math_map,high
+american.math,6,1,staircase,6.RP.A,Understand ratio concepts and use ratio reasoning to solve problems,,,Ratios and Proportional Relationships,,4.OA.A@4; 5.NF.B@5,draft_math_map,high
+american.math,6,2,staircase,6.NS.A,Apply and extend previous understandings of multiplication and division to divide fractions by fractions,,,The Number System,6.RP.A,5.NF.B@5,draft_math_map,high
+american.math,6,3,staircase,6.NS.B,Compute fluently with multi-digit numbers and find common factors and multiples,,,The Number System,6.NS.A,5.NBT.B@5; 4.OA.B@4,draft_math_map,high
+american.math,6,4,staircase,6.NS.C,Apply and extend previous understandings of numbers to the system of rational numbers,,,The Number System,6.NS.B,5.G.A@5,draft_math_map,high
+american.math,6,5,staircase,6.EE.A,Apply and extend previous understandings of arithmetic to algebraic expressions,,,Expressions and Equations,6.NS.C,5.OA.A@5,draft_math_map,high
+american.math,6,6,staircase,6.EE.B,Reason about and solve one-variable equations and inequalities,,,Expressions and Equations,6.EE.A,6.EE.A@6,draft_math_map,high
+american.math,6,7,staircase,6.EE.C,Represent and analyze quantitative relationships between dependent and independent variables,,,Expressions and Equations,6.EE.B,6.EE.B@6; 5.OA.B@5,draft_math_map,high
+american.math,6,8,staircase,6.G.A,"Solve real-world and mathematical problems involving area, surface area, and volume",,,Geometry,6.EE.C,3.MD.C@3; 5.MD.C@5,draft_math_map,high
+american.math,6,9,staircase,6.SP.A,Develop understanding of statistical variability,,,Statistics and Probability,6.G.A,5.MD.B@5,draft_math_map,high
+american.math,6,10,staircase,6.SP.B,Summarize and describe distributions,,,Statistics and Probability,6.SP.A,6.SP.A@6,draft_math_map,high
+american.math,7,1,staircase,7.RP.A,Analyze proportional relationships and use them to solve real-world and mathematical problems,,,Ratios and Proportional Relationships,,6.RP.A@6,draft_math_map,high
+american.math,7,2,staircase,7.NS.A,"Apply and extend previous understandings of operations with fractions to add, subtract, multiply, and divide rational numbers",,,The Number System,7.RP.A,6.NS.C@6; 6.NS.A@6; 5.NF.A@5,draft_math_map,high
+american.math,7,3,staircase,7.EE.A,Use properties of operations to generate equivalent expressions,,,Expressions and Equations,7.NS.A,6.EE.A@6; 7.NS.A@7,draft_math_map,high
+american.math,7,4,staircase,7.EE.B,Solve real-life and mathematical problems using numerical and algebraic expressions and equations,,,Expressions and Equations,7.EE.A,6.EE.B@6; 7.NS.A@7,draft_math_map,high
+american.math,7,5,staircase,7.G.A,"Draw, construct, and describe geometrical figures and describe the relationships between them",,,Geometry,7.EE.B,7.RP.A@7; 4.G.A@4,draft_math_map,high
+american.math,7,6,staircase,7.G.B,"Solve real-life and mathematical problems involving angle measure, area, surface area, and volume",,,Geometry,7.G.A,6.G.A@6; 4.MD.C@4,draft_math_map,high
+american.math,7,7,staircase,7.SP.A,Use random sampling to draw inferences about a population,,,Statistics and Probability,7.G.B,7.RP.A@7; 6.SP.B@6,draft_math_map,high
+american.math,7,8,staircase,7.SP.B,Draw informal comparative inferences about two populations,,,Statistics and Probability,7.SP.A,6.SP.B@6,draft_math_map,high
+american.math,7,9,staircase,7.SP.C,"Investigate chance processes and develop, use, and evaluate probability models",,,Statistics and Probability,7.SP.B,7.RP.A@7,draft_math_map,high
+american.math,8,1,staircase,8.NS.A,"Know that there are numbers that are not rational, and approximate them by rational numbers",,,The Number System,,7.NS.A@7,draft_math_map,high
+american.math,8,2,staircase,8.EE.A,Work with radicals and integer exponents,,,Expressions and Equations,8.NS.A,6.EE.A@6,draft_math_map,high
+american.math,8,3,staircase,8.EE.B,"Understand the connections between proportional relationships, lines, and linear equations",,,Expressions and Equations,8.EE.A,7.RP.A@7,draft_math_map,high
+american.math,8,4,staircase,8.EE.C,Analyze and solve linear equations and pairs of simultaneous linear equations,,,Expressions and Equations,8.EE.B,7.EE.B@7; 8.EE.B@8,draft_math_map,high
+american.math,8,5,staircase,8.F.A,"Define, evaluate, and compare functions",,,Functions,8.EE.C,6.EE.C@6; 8.EE.B@8,draft_math_map,high
+american.math,8,6,staircase,8.F.B,Use functions to model relationships between quantities,,,Functions,8.F.A,8.F.A@8,draft_math_map,high
+american.math,8,7,staircase,8.G.A,"Understand congruence and similarity using physical models, transparencies, or geometry software",,,Geometry,8.F.B,7.G.A@7,draft_math_map,high
+american.math,8,8,staircase,8.G.B,Understand and apply the Pythagorean Theorem,,,Geometry,8.G.A,8.NS.A@8; 8.EE.A@8,draft_math_map,high
+american.math,8,9,staircase,8.G.C,"Solve real-world and mathematical problems involving volume of cylinders, cones, and spheres",,,Geometry,8.G.B,7.G.B@7; 5.MD.C@5,draft_math_map,high
+american.math,8,10,staircase,8.SP.A,Investigate patterns of association in bivariate data,,,Statistics and Probability,8.G.C,5.G.A@5; 8.F.B@8,draft_math_map,high
+american.science,2,1,explore,2-PS1,Structure and Properties of Matter,,,Physical Science,,,,high
+american.science,2,2,explore,"2-LS2, 2-LS4",Interdependent Relationships in Ecosystems,,,Life Science,2-PS1,,,high
+american.science,2,3,explore,"2-ESS1, 2-ESS2",Earth's Systems: Processes that Shape the Earth,,,Earth and Space Science,"2-LS2, 2-LS4",,,high
+american.science,2,4,explore,K-2-ETS1,Engineering Design,,,Engineering Design,"2-ESS1, 2-ESS2",,,high
+american.science,3,1,explore,3-PS2,Forces and Interactions,,,Physical Science,,,,high
+american.science,3,2,explore,"3-LS2, 3-LS4",Interdependent Relationships in Ecosystems: Environmental Impacts on Organisms,,,Life Science,3-PS2,,,high
+american.science,3,3,explore,"3-LS1, 3-LS3, 3-LS4",Inheritance and Variation of Traits: Life Cycles and Traits,,,Life Science,"3-LS2, 3-LS4",,,high
+american.science,3,4,explore,"3-ESS2, 3-ESS3",Weather and Climate,,,Earth and Space Science,"3-LS1, 3-LS3, 3-LS4",,,high
+american.science,3,5,explore,3-5-ETS1,Engineering Design,,,Engineering Design,"3-ESS2, 3-ESS3",K-2-ETS1@2,same_topic_earlier_grade,high
+american.science,4,1,explore,"4-ESS3, 4-PS3",Energy,,,Physical Science,,,,high
+american.science,4,2,explore,4-PS4,Waves,,,Physical Science,"4-ESS3, 4-PS3",,,high
+american.science,4,3,explore,"4-LS1, 4-PS4","Structure, Function, and Information Processing",,,Life Science,4-PS4,,,high
+american.science,4,4,explore,"4-ESS1, 4-ESS2, 4-ESS3",Earth's Systems: Processes that Shape the Earth,,,Earth and Space Science,"4-LS1, 4-PS4","2-ESS1, 2-ESS2@2",same_topic_earlier_grade,high
+american.science,4,5,explore,3-5-ETS1,Engineering Design,,,Engineering Design,"4-ESS1, 4-ESS2, 4-ESS3",3-5-ETS1@3,same_topic_earlier_grade,high
+american.science,5,1,explore,5-PS1,Structure and Properties of Matter,,,Physical Science,,2-PS1@2,same_topic_earlier_grade,high
+american.science,5,2,explore,"5-PS3, 5-LS1, 5-LS2",Matter and Energy in Organisms and Ecosystems,,,Life Science,5-PS1,,,high
+american.science,5,3,explore,"5-ESS2, 5-ESS3",Earth's Systems,,,Earth and Space Science,"5-PS3, 5-LS1, 5-LS2",,,high
+american.science,5,4,explore,"5-PS2, 5-ESS1",Space Systems: Stars and the Solar System,,,Earth and Space Science,"5-ESS2, 5-ESS3",,,high
+american.science,5,5,explore,3-5-ETS1,Engineering Design,,,Engineering Design,"5-PS2, 5-ESS1",3-5-ETS1@4,same_topic_earlier_grade,high
+american.science,6-8,1,explore,MS-PS1,Structure and Properties of Matter,,,Physical Science,,5-PS1@5,same_topic_earlier_grade,high
+american.science,6-8,2,explore,MS-PS1,Chemical Reactions,,,Physical Science,MS-PS1,,,high
+american.science,6-8,3,explore,MS-PS2,Forces and Interactions,,,Physical Science,MS-PS1,3-PS2@3,same_topic_earlier_grade,high
+american.science,6-8,4,explore,MS-PS3,Energy,,,Physical Science,MS-PS2,"4-ESS3, 4-PS3@4",same_topic_earlier_grade,high
+american.science,6-8,5,explore,MS-PS4,Waves and Electromagnetic Radiation,,,Physical Science,MS-PS3,,,high
+american.science,6-8,6,explore,MS-LS1,"Structure, Function, and Information Processing",,,Life Science,MS-PS4,"4-LS1, 4-PS4@4",same_topic_earlier_grade,high
+american.science,6-8,7,explore,"MS-LS1, MS-LS2",Matter and Energy in Organisms and Ecosystems,,,Life Science,MS-LS1,"5-PS3, 5-LS1, 5-LS2@5",same_topic_earlier_grade,high
+american.science,6-8,8,explore,MS-LS2,Interdependent Relationships in Ecosystems,,,Life Science,"MS-LS1, MS-LS2","2-LS2, 2-LS4@2",same_topic_earlier_grade,high
+american.science,6-8,9,explore,"MS-LS1, MS-LS3, MS-LS4","Growth, Development, and Reproduction of Organisms",,,Life Science,MS-LS2,,,high
+american.science,6-8,10,explore,MS-LS4,Natural Selection and Adaptations,,,Life Science,"MS-LS1, MS-LS3, MS-LS4",,,high
+american.science,6-8,11,explore,MS-ESS1,Space Systems,,,Earth and Space Science,MS-LS4,,,high
+american.science,6-8,12,explore,"MS-ESS1, MS-ESS2",History of Earth,,,Earth and Space Science,MS-ESS1,,,high
+american.science,6-8,13,explore,"MS-ESS2, MS-ESS3",Earth's Systems,,,Earth and Space Science,"MS-ESS1, MS-ESS2","5-ESS2, 5-ESS3@5",same_topic_earlier_grade,high
+american.science,6-8,14,explore,"MS-ESS2, MS-ESS3",Weather and Climate,,,Earth and Space Science,"MS-ESS2, MS-ESS3","3-ESS2, 3-ESS3@3",same_topic_earlier_grade,high
+american.science,6-8,15,explore,MS-ESS3,Human Impacts,,,Earth and Space Science,"MS-ESS2, MS-ESS3",,,high
+american.science,6-8,16,explore,MS-ETS1,Engineering Design,,,Engineering Design,MS-ESS3,3-5-ETS1@5,same_topic_earlier_grade,high
+french.math,2,1,staircase,FR-MA-CE1-1,Les nombres entiers,Whole numbers,,"Nombres, calcul et résolution de problèmes",,,,high
+french.math,2,2,staircase,FR-MA-CE1-2,Les fractions,Fractions,,"Nombres, calcul et résolution de problèmes",FR-MA-CE1-1,,,high
+french.math,2,3,staircase,FR-MA-CE1-3,Les quatre opérations,The four operations,,"Nombres, calcul et résolution de problèmes",FR-MA-CE1-2,,,high
+french.math,2,4,staircase,FR-MA-CE1-4,Le calcul mental,Mental calculation,,"Nombres, calcul et résolution de problèmes",FR-MA-CE1-3,,,high
+french.math,2,5,staircase,FR-MA-CE1-5,La résolution de problèmes,Problem solving,,"Nombres, calcul et résolution de problèmes",FR-MA-CE1-4,,,high
+french.math,2,6,staircase,FR-MA-CE1-6,Les longueurs et les masses,Lengths and masses,,Grandeurs et mesures,FR-MA-CE1-5,,,high
+french.math,2,7,staircase,FR-MA-CE1-7,La monnaie,Money,,Grandeurs et mesures,FR-MA-CE1-6,,,high
+french.math,2,8,staircase,FR-MA-CE1-8,Le repérage dans le temps et les durées,Locating in time and durations,,Grandeurs et mesures,FR-MA-CE1-7,,,high
+french.math,2,9,staircase,FR-MA-CE1-9,Les solides,Solids,,Espace et géométrie,FR-MA-CE1-8,,,high
+french.math,2,10,staircase,FR-MA-CE1-10,La géométrie plane,Plane geometry,,Espace et géométrie,FR-MA-CE1-9,,,high
+french.math,2,11,staircase,FR-MA-CE1-11,Le repérage dans l’espace,Locating in space,,Espace et géométrie,FR-MA-CE1-10,,,high
+french.math,2,12,staircase,FR-MA-CE1-12,Organisation et gestion de données,Organising and handling data,,Organisation et gestion de données,FR-MA-CE1-11,,,high
+french.math,3,1,staircase,FR-MA-CE2-1,Les nombres entiers,Whole numbers,,"Nombres, calcul et résolution de problèmes",,FR-MA-CE1-1@2,same_topic_earlier_grade,high
+french.math,3,2,staircase,FR-MA-CE2-2,Les fractions,Fractions,,"Nombres, calcul et résolution de problèmes",FR-MA-CE2-1,FR-MA-CE1-2@2,same_topic_earlier_grade,high
+french.math,3,3,staircase,FR-MA-CE2-3,Les quatre opérations,The four operations,,"Nombres, calcul et résolution de problèmes",FR-MA-CE2-2,FR-MA-CE1-3@2,same_topic_earlier_grade,high
+french.math,3,4,staircase,FR-MA-CE2-4,Le calcul mental,Mental calculation,,"Nombres, calcul et résolution de problèmes",FR-MA-CE2-3,FR-MA-CE1-4@2,same_topic_earlier_grade,high
+french.math,3,5,staircase,FR-MA-CE2-5,La résolution de problèmes,Problem solving,,"Nombres, calcul et résolution de problèmes",FR-MA-CE2-4,FR-MA-CE1-5@2,same_topic_earlier_grade,high
+french.math,3,6,staircase,FR-MA-CE2-6,"Les longueurs, les masses et les contenances","Lengths, masses and capacities",,Grandeurs et mesures,FR-MA-CE2-5,,,high
+french.math,3,7,staircase,FR-MA-CE2-7,La monnaie,Money,,Grandeurs et mesures,FR-MA-CE2-6,FR-MA-CE1-7@2,same_topic_earlier_grade,high
+french.math,3,8,staircase,FR-MA-CE2-8,Le repérage dans le temps et les durées,Locating in time and durations,,Grandeurs et mesures,FR-MA-CE2-7,FR-MA-CE1-8@2,same_topic_earlier_grade,high
+french.math,3,9,staircase,FR-MA-CE2-9,Les solides,Solids,,Espace et géométrie,FR-MA-CE2-8,FR-MA-CE1-9@2,same_topic_earlier_grade,high
+french.math,3,10,staircase,FR-MA-CE2-10,La géométrie plane,Plane geometry,,Espace et géométrie,FR-MA-CE2-9,FR-MA-CE1-10@2,same_topic_earlier_grade,high
+french.math,3,11,staircase,FR-MA-CE2-11,Organisation et gestion de données,Organising and handling data,,Organisation et gestion de données,FR-MA-CE2-10,FR-MA-CE1-12@2,same_topic_earlier_grade,high
+french.math,4,1,staircase,FR-MA-CM1-1,Les nombres entiers,Whole numbers,,"Nombres, calcul et résolution de problèmes",,FR-MA-CE2-1@3,same_topic_earlier_grade,high
+french.math,4,2,staircase,FR-MA-CM1-2,Les fractions,Fractions,,"Nombres, calcul et résolution de problèmes",FR-MA-CM1-1,FR-MA-CE2-2@3,same_topic_earlier_grade,high
+french.math,4,3,staircase,FR-MA-CM1-3,Les nombres décimaux,Decimal numbers,,"Nombres, calcul et résolution de problèmes",FR-MA-CM1-2,,,high
+french.math,4,4,staircase,FR-MA-CM1-4,Le calcul mental,Mental calculation,,"Nombres, calcul et résolution de problèmes",FR-MA-CM1-3,FR-MA-CE2-4@3,same_topic_earlier_grade,high
+french.math,4,5,staircase,FR-MA-CM1-5,Les quatre opérations,The four operations,,"Nombres, calcul et résolution de problèmes",FR-MA-CM1-4,FR-MA-CE2-3@3,same_topic_earlier_grade,high
+french.math,4,6,staircase,FR-MA-CM1-6,La résolution de problèmes,Problem solving,,"Nombres, calcul et résolution de problèmes",FR-MA-CM1-5,FR-MA-CE2-5@3,same_topic_earlier_grade,high
+french.math,4,7,staircase,FR-MA-CM1-7,Algèbre,Algebra,,"Nombres, calcul et résolution de problèmes",FR-MA-CM1-6,,,high
+french.math,4,8,staircase,FR-MA-CM1-8,Les longueurs,Lengths,,Grandeurs et mesures,FR-MA-CM1-7,,,high
+french.math,4,9,staircase,FR-MA-CM1-9,Les masses,Masses,,Grandeurs et mesures,FR-MA-CM1-8,,,high
+french.math,4,10,staircase,FR-MA-CM1-10,Les contenances,Capacities,,Grandeurs et mesures,FR-MA-CM1-9,,,high
+french.math,4,11,staircase,FR-MA-CM1-11,Les aires,Areas,,Grandeurs et mesures,FR-MA-CM1-10,,,high
+french.math,4,12,staircase,FR-MA-CM1-12,Les angles,Angles,,Grandeurs et mesures,FR-MA-CM1-11,,,high
+french.math,4,13,staircase,FR-MA-CM1-13,Le repérage dans le temps et les durées,Locating in time and durations,,Grandeurs et mesures,FR-MA-CM1-12,FR-MA-CE2-8@3,same_topic_earlier_grade,high
+french.math,4,14,staircase,FR-MA-CM1-14,La géométrie plane,Plane geometry,,Espace et géométrie,FR-MA-CM1-13,FR-MA-CE2-10@3,same_topic_earlier_grade,high
+french.math,4,15,staircase,FR-MA-CM1-15,Les solides,Solids,,Espace et géométrie,FR-MA-CM1-14,FR-MA-CE2-9@3,same_topic_earlier_grade,high
+french.math,4,16,staircase,FR-MA-CM1-16,Le repérage dans l’espace,Locating in space,,Espace et géométrie,FR-MA-CM1-15,FR-MA-CE1-11@2,same_topic_earlier_grade,high
+french.math,4,17,staircase,FR-MA-CM1-17,Organisation et gestion de données,Organising and handling data,,Organisation et gestion de données et probabilités,FR-MA-CM1-16,FR-MA-CE2-11@3,same_topic_earlier_grade,high
+french.math,4,18,staircase,FR-MA-CM1-18,Les probabilités,Probability,,Organisation et gestion de données et probabilités,FR-MA-CM1-17,,,high
+french.math,4,19,staircase,FR-MA-CM1-19,La proportionnalité,Proportionality,,La proportionnalité,FR-MA-CM1-18,,,high
+french.math,4,20,staircase,FR-MA-CM1-20,Initiation à la pensée informatique,Introduction to computational thinking,,Initiation à la pensée informatique,FR-MA-CM1-19,,,high
+french.math,5,1,staircase,FR-MA-CM2-1,Les nombres entiers,Whole numbers,,"Nombres, calcul et résolution de problèmes",,FR-MA-CM1-1@4,same_topic_earlier_grade,high
+french.math,5,2,staircase,FR-MA-CM2-2,Les fractions,Fractions,,"Nombres, calcul et résolution de problèmes",FR-MA-CM2-1,FR-MA-CM1-2@4,same_topic_earlier_grade,high
+french.math,5,3,staircase,FR-MA-CM2-3,Les nombres décimaux,Decimal numbers,,"Nombres, calcul et résolution de problèmes",FR-MA-CM2-2,FR-MA-CM1-3@4,same_topic_earlier_grade,high
+french.math,5,4,staircase,FR-MA-CM2-4,Le calcul mental,Mental calculation,,"Nombres, calcul et résolution de problèmes",FR-MA-CM2-3,FR-MA-CM1-4@4,same_topic_earlier_grade,high
+french.math,5,5,staircase,FR-MA-CM2-5,Les quatre opérations,The four operations,,"Nombres, calcul et résolution de problèmes",FR-MA-CM2-4,FR-MA-CM1-5@4,same_topic_earlier_grade,high
+french.math,5,6,staircase,FR-MA-CM2-6,La résolution de problèmes,Problem solving,,"Nombres, calcul et résolution de problèmes",FR-MA-CM2-5,FR-MA-CM1-6@4,same_topic_earlier_grade,high
+french.math,5,7,staircase,FR-MA-CM2-7,Algèbre,Algebra,,"Nombres, calcul et résolution de problèmes",FR-MA-CM2-6,FR-MA-CM1-7@4,same_topic_earlier_grade,high
+french.math,5,8,staircase,FR-MA-CM2-8,Les aires,Areas,,Grandeurs et mesures,FR-MA-CM2-7,FR-MA-CM1-11@4,same_topic_earlier_grade,high
+french.math,5,9,staircase,FR-MA-CM2-9,Les angles,Angles,,Grandeurs et mesures,FR-MA-CM2-8,FR-MA-CM1-12@4,same_topic_earlier_grade,high
+french.math,5,10,staircase,FR-MA-CM2-10,Le repérage dans le temps et les durées,Locating in time and durations,,Grandeurs et mesures,FR-MA-CM2-9,FR-MA-CM1-13@4,same_topic_earlier_grade,high
+french.math,5,11,staircase,FR-MA-CM2-11,La géométrie plane,Plane geometry,,Espace et géométrie,FR-MA-CM2-10,FR-MA-CM1-14@4,same_topic_earlier_grade,high
+french.math,5,12,staircase,FR-MA-CM2-12,Les solides,Solids,,Espace et géométrie,FR-MA-CM2-11,FR-MA-CM1-15@4,same_topic_earlier_grade,high
+french.math,5,13,staircase,FR-MA-CM2-13,Déplacements dans l’espace,Movement in space,,Espace et géométrie,FR-MA-CM2-12,,,high
+french.math,5,14,staircase,FR-MA-CM2-14,Organisation et gestion de données,Organising and handling data,,Organisation et gestion de données et probabilités,FR-MA-CM2-13,FR-MA-CM1-17@4,same_topic_earlier_grade,high
+french.math,5,15,staircase,FR-MA-CM2-15,Les probabilités,Probability,,Organisation et gestion de données et probabilités,FR-MA-CM2-14,FR-MA-CM1-18@4,same_topic_earlier_grade,high
+french.math,5,16,staircase,FR-MA-CM2-16,La proportionnalité,Proportionality,,La proportionnalité,FR-MA-CM2-15,FR-MA-CM1-19@4,same_topic_earlier_grade,high
+french.math,5,17,staircase,FR-MA-CM2-17,Initiation à la pensée informatique,Introduction to computational thinking,,Initiation à la pensée informatique,FR-MA-CM2-16,FR-MA-CM1-20@4,same_topic_earlier_grade,high
+french.math,6,1,staircase,FR-MA-6E-1,Les nombres entiers et décimaux,Whole and decimal numbers,,"Nombres, calcul et résolution de problèmes",,,,high
+french.math,6,2,staircase,FR-MA-6E-2,Les fractions,Fractions,,"Nombres, calcul et résolution de problèmes",FR-MA-6E-1,FR-MA-CM2-2@5,same_topic_earlier_grade,high
+french.math,6,3,staircase,FR-MA-6E-3,Algèbre,Algebra,,"Nombres, calcul et résolution de problèmes",FR-MA-6E-2,FR-MA-CM2-7@5,same_topic_earlier_grade,high
+french.math,6,4,staircase,FR-MA-6E-4,Les longueurs,Lengths,,Grandeurs et mesures,FR-MA-6E-3,FR-MA-CM1-8@4,same_topic_earlier_grade,high
+french.math,6,5,staircase,FR-MA-6E-5,Les aires,Areas,,Grandeurs et mesures,FR-MA-6E-4,FR-MA-CM2-8@5,same_topic_earlier_grade,high
+french.math,6,6,staircase,FR-MA-6E-6,Les volumes,Volumes,,Grandeurs et mesures,FR-MA-6E-5,,,high
+french.math,6,7,staircase,FR-MA-6E-7,Le repérage dans le temps et les durées,Locating in time and durations,,Grandeurs et mesures,FR-MA-6E-6,FR-MA-CM2-10@5,same_topic_earlier_grade,high
+french.math,6,8,staircase,FR-MA-6E-8,Étude de configurations planes,Study of plane figures,,Espace et géométrie,FR-MA-6E-7,,,high
+french.math,6,9,staircase,FR-MA-6E-9,La vision dans l’espace,Seeing in space,,Espace et géométrie,FR-MA-6E-8,,,high
+french.math,6,10,staircase,FR-MA-6E-10,Organisation et gestion de données,Organising and handling data,,Organisation et gestion de données et probabilités,FR-MA-6E-9,FR-MA-CM2-14@5,same_topic_earlier_grade,high
+french.math,6,11,staircase,FR-MA-6E-11,Les probabilités,Probability,,Organisation et gestion de données et probabilités,FR-MA-6E-10,FR-MA-CM2-15@5,same_topic_earlier_grade,high
+french.math,6,12,staircase,FR-MA-6E-12,La proportionnalité,Proportionality,,La proportionnalité,FR-MA-6E-11,FR-MA-CM2-16@5,same_topic_earlier_grade,high
+french.math,6,13,staircase,FR-MA-6E-13,Initiation à la pensée informatique,Introduction to computational thinking,,Initiation à la pensée informatique,FR-MA-6E-12,FR-MA-CM2-17@5,same_topic_earlier_grade,high
+french.math,7,1,staircase,FR-MA-5E-1,Opérations,Operations,,Nombres et calculs,,,,high
+french.math,7,2,staircase,FR-MA-5E-2,Nombres relatifs,Signed (relative) numbers,,Nombres et calculs,FR-MA-5E-1,,,high
+french.math,7,3,staircase,FR-MA-5E-3,Nombres rationnels,Rational numbers,,Nombres et calculs,FR-MA-5E-2,,,high
+french.math,7,4,staircase,FR-MA-5E-4,Puissances,Powers,,Nombres et calculs,FR-MA-5E-3,,,high
+french.math,7,5,staircase,FR-MA-5E-5,Calcul littéral et algébrique,Literal and algebraic calculation,,Nombres et calculs,FR-MA-5E-4,,,high
+french.math,7,6,staircase,FR-MA-5E-6,Repérage sur une droite et dans le plan,Locating on a line and in the plane,,Espace et géométrie,FR-MA-5E-5,,,high
+french.math,7,7,staircase,FR-MA-5E-7,Représentation de l’espace,Representing space,,Espace et géométrie,FR-MA-5E-6,,,high
+french.math,7,8,staircase,FR-MA-5E-8,Transformations,Transformations,,Espace et géométrie,FR-MA-5E-7,,,high
+french.math,7,9,staircase,FR-MA-5E-9,Angles,Angles,,Espace et géométrie,FR-MA-5E-8,,,high
+french.math,7,10,staircase,FR-MA-5E-10,Triangles,Triangles,,Espace et géométrie,FR-MA-5E-9,,,high
+french.math,7,11,staircase,FR-MA-5E-11,Parallélogrammes,Parallelograms,,Espace et géométrie,FR-MA-5E-10,,,high
+french.math,7,12,staircase,FR-MA-5E-12,Statistiques,Statistics,,Organisation et gestion de données et probabilités,FR-MA-5E-11,,,high
+french.math,7,13,staircase,FR-MA-5E-13,Probabilités,Probability,,Organisation et gestion de données et probabilités,FR-MA-5E-12,,,high
+french.math,7,14,staircase,FR-MA-5E-14,Proportionnalité,Proportionality,,"Proportionnalité, fonctions",FR-MA-5E-13,,,high
+french.math,7,15,staircase,FR-MA-5E-15,Fonctions,Functions,,"Proportionnalité, fonctions",FR-MA-5E-14,,,high
+french.math,7,16,staircase,FR-MA-5E-16,La pensée informatique,Computational thinking,,La pensée informatique,FR-MA-5E-15,,,high
+french.math,8,1,staircase,FR-MA-4E-1,Thème A – Nombres et calculs,Numbers and calculation,,Mathématiques,,,,high
+french.math,8,2,staircase,FR-MA-4E-2,"Thème B – Organisation et gestion de données, fonctions",Data handling and functions,,Mathématiques,FR-MA-4E-1,,,high
+french.math,8,3,staircase,FR-MA-4E-3,Thème C – Grandeurs et mesures,Quantities and measurement,,Mathématiques,FR-MA-4E-2,,,high
+french.math,8,4,staircase,FR-MA-4E-4,Thème D – Espace et géométrie,Space and geometry,,Mathématiques,FR-MA-4E-3,,,high
+french.math,8,5,staircase,FR-MA-4E-5,Thème E – Algorithmique et programmation,Algorithms and programming,,Mathématiques,FR-MA-4E-4,,,high
+french.science,2,1,explore,FR-SC-C2-1,Qu’est-ce que la matière ?,What is matter?,,"Questionner le monde du vivant, de la matière et des objets",,,,medium
+french.science,2,2,explore,FR-SC-C2-2,Comment reconnaître le monde vivant ?,How do we recognise the living world?,,"Questionner le monde du vivant, de la matière et des objets",FR-SC-C2-1,,,medium
+french.science,2,3,explore,FR-SC-C2-3,Les objets techniques. Qu’est-ce que c’est ? À quels besoins répondent-ils ? Comment fonctionnent-ils ?,"Technical objects: what they are, what needs they meet, how they work",,"Questionner le monde du vivant, de la matière et des objets",FR-SC-C2-2,,,medium
+french.science,3,1,explore,FR-SC-C2-1,Qu’est-ce que la matière ?,What is matter?,,"Questionner le monde du vivant, de la matière et des objets",,,,medium
+french.science,3,2,explore,FR-SC-C2-2,Comment reconnaître le monde vivant ?,How do we recognise the living world?,,"Questionner le monde du vivant, de la matière et des objets",FR-SC-C2-1,,,medium
+french.science,3,3,explore,FR-SC-C2-3,Les objets techniques. Qu’est-ce que c’est ? À quels besoins répondent-ils ? Comment fonctionnent-ils ?,"Technical objects: what they are, what needs they meet, how they work",,"Questionner le monde du vivant, de la matière et des objets",FR-SC-C2-2,,,medium
+french.science,4,1,explore,FR-SC-CM1-1,États et constitution de la matière à l’échelle macroscopique,States and make-up of matter at the macroscopic scale,,"La matière, les mouvements et les signaux",,,,medium
+french.science,4,2,explore,FR-SC-CM1-2,Différents types de mouvement,Different types of motion,,"La matière, les mouvements et les signaux",FR-SC-CM1-1,,,medium
+french.science,4,3,explore,FR-SC-CM1-3,Signaux,Signals,,"La matière, les mouvements et les signaux",FR-SC-CM1-2,,,medium
+french.science,4,4,explore,FR-SC-CM1-4,Unité et diversité du vivant,Unity and diversity of living things,,Les êtres vivants dans leur environnement,FR-SC-CM1-3,,,medium
+french.science,4,5,explore,FR-SC-CM1-5,"Reproduction, croissance et développement","Reproduction, growth and development",,Les êtres vivants dans leur environnement,FR-SC-CM1-4,,,medium
+french.science,4,6,explore,FR-SC-CM1-6,Les écosystèmes,Ecosystems,,Les êtres vivants dans leur environnement,FR-SC-CM1-5,,,medium
+french.science,4,7,explore,FR-SC-CM1-7,"La Terre, une planète active","Earth, an active planet",,Les êtres vivants dans leur environnement,FR-SC-CM1-6,,,medium
+french.science,4,8,explore,FR-SC-CM1-8,Le cerveau : introduction à quelques grandes fonctions,The brain: introduction to some major functions,,Le corps humain et la santé,FR-SC-CM1-7,,,medium
+french.science,4,9,explore,FR-SC-CM1-9,Puberté et reproduction humaine,Puberty and human reproduction,,Le corps humain et la santé,FR-SC-CM1-8,,,medium
+french.science,4,10,explore,FR-SC-CM1-10,Les objets techniques en réponse aux besoins des individus et de la société,Technical objects that meet the needs of people and society,,Les objets techniques au cœur de la société,FR-SC-CM1-9,,,medium
+french.science,4,11,explore,FR-SC-CM1-11,Description du fonctionnement et de la constitution d’objets techniques,Describing how technical objects work and are made,,Les objets techniques au cœur de la société,FR-SC-CM1-10,,,medium
+french.science,4,12,explore,FR-SC-CM1-12,Programmation d’objets techniques,Programming technical objects,,Les objets techniques au cœur de la société,FR-SC-CM1-11,,,medium
+french.science,5,1,explore,FR-SC-C3-1,"Matière, mouvement, énergie, information","Matter, motion, energy, information",,Sciences et technologie,,,,medium
+french.science,5,2,explore,FR-SC-C3-2,"Le vivant, sa diversité et les fonctions qui le caractérisent","Living things, their diversity and the functions that define them",,Sciences et technologie,FR-SC-C3-1,,,medium
+french.science,5,3,explore,FR-SC-C3-3,Les objets techniques au cœur de la société,Technical objects at the heart of society,,Sciences et technologie,FR-SC-C3-2,,,medium
+french.science,5,4,explore,FR-SC-C3-4,"La Terre, une planète peuplée par des êtres vivants","Earth, a planet inhabited by living things",,Sciences et technologie,FR-SC-C3-3,,,medium
+french.science,6,1,explore,FR-SC-C3-1,"Matière, mouvement, énergie, information","Matter, motion, energy, information",,Sciences et technologie,,,,medium
+french.science,6,2,explore,FR-SC-C3-2,"Le vivant, sa diversité et les fonctions qui le caractérisent","Living things, their diversity and the functions that define them",,Sciences et technologie,FR-SC-C3-1,,,medium
+french.science,6,3,explore,FR-SC-C3-3,Les objets techniques au cœur de la société,Technical objects at the heart of society,,Sciences et technologie,FR-SC-C3-2,,,medium
+french.science,6,4,explore,FR-SC-C3-4,"La Terre, une planète peuplée par des êtres vivants","Earth, a planet inhabited by living things",,Sciences et technologie,FR-SC-C3-3,,,medium
+french.science,7,1,explore,FR-SC-C4-1,Organisation et transformations de la matière,Organisation and transformations of matter,,Physique-chimie,,,,medium
+french.science,7,2,explore,FR-SC-C4-2,Mouvement et interactions,Motion and interactions,,Physique-chimie,FR-SC-C4-1,,,medium
+french.science,7,3,explore,FR-SC-C4-3,"L’énergie, ses transferts et ses conversions","Energy, its transfers and conversions",,Physique-chimie,FR-SC-C4-2,,,medium
+french.science,7,4,explore,FR-SC-C4-4,Des signaux pour observer et communiquer,Signals for observing and communicating,,Physique-chimie,FR-SC-C4-3,,,medium
+french.science,7,5,explore,FR-SC-C4-5,"La planète Terre, l’environnement et l’action humaine","Planet Earth, the environment and human action",,Sciences de la vie et de la Terre,FR-SC-C4-4,,,medium
+french.science,7,6,explore,FR-SC-C4-6,Le vivant et son évolution,Living things and evolution,,Sciences de la vie et de la Terre,FR-SC-C4-5,,,medium
+french.science,7,7,explore,FR-SC-C4-7,Le corps humain et la santé,The human body and health,,Sciences de la vie et de la Terre,FR-SC-C4-6,,,medium
+french.science,7,8,explore,FR-SC-TE-1,Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser,Technical objects and systems: discovering and analysing their uses and interactions,,Technologie,FR-SC-C4-7,,,medium
+french.science,7,9,explore,FR-SC-TE-2,"Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre","Structure, operation, behaviour: understanding technical objects and systems",,Technologie,FR-SC-TE-1,,,medium
+french.science,7,10,explore,FR-SC-TE-3,"Création, conception, réalisation, innovations : des objets à concevoir et à réaliser","Creation, design, making, innovation: objects to design and build",,Technologie,FR-SC-TE-2,,,medium
+french.science,8,1,explore,FR-SC-C4-1,Organisation et transformations de la matière,Organisation and transformations of matter,,Physique-chimie,,,,medium
+french.science,8,2,explore,FR-SC-C4-2,Mouvement et interactions,Motion and interactions,,Physique-chimie,FR-SC-C4-1,,,medium
+french.science,8,3,explore,FR-SC-C4-3,"L’énergie, ses transferts et ses conversions","Energy, its transfers and conversions",,Physique-chimie,FR-SC-C4-2,,,medium
+french.science,8,4,explore,FR-SC-C4-4,Des signaux pour observer et communiquer,Signals for observing and communicating,,Physique-chimie,FR-SC-C4-3,,,medium
+french.science,8,5,explore,FR-SC-C4-5,"La planète Terre, l’environnement et l’action humaine","Planet Earth, the environment and human action",,Sciences de la vie et de la Terre,FR-SC-C4-4,,,medium
+french.science,8,6,explore,FR-SC-C4-6,Le vivant et son évolution,Living things and evolution,,Sciences de la vie et de la Terre,FR-SC-C4-5,,,medium
+french.science,8,7,explore,FR-SC-C4-7,Le corps humain et la santé,The human body and health,,Sciences de la vie et de la Terre,FR-SC-C4-6,,,medium
+french.science,8,8,explore,FR-SC-TE-1,Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser,Technical objects and systems: discovering and analysing their uses and interactions,,Technologie,FR-SC-C4-7,,,medium
+french.science,8,9,explore,FR-SC-TE-2,"Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre","Structure, operation, behaviour: understanding technical objects and systems",,Technologie,FR-SC-TE-1,,,medium
+french.science,8,10,explore,FR-SC-TE-3,"Création, conception, réalisation, innovations : des objets à concevoir et à réaliser","Creation, design, making, innovation: objects to design and build",,Technologie,FR-SC-TE-2,,,medium
+ib.math,2,1,staircase,PYP-MA-DH,Data handling,,,Strand,,,,medium
+ib.math,2,2,staircase,PYP-MA-ME,Measurement,,,Strand,PYP-MA-DH,,,medium
+ib.math,2,3,staircase,PYP-MA-SS,Shape and space,,,Strand,PYP-MA-ME,,,medium
+ib.math,2,4,staircase,PYP-MA-PF,Pattern and function,,,Strand,PYP-MA-SS,,,medium
+ib.math,2,5,staircase,PYP-MA-NU,Number,,,Strand,PYP-MA-PF,,,medium
+ib.math,3,1,staircase,PYP-MA-DH,Data handling,,,Strand,,PYP-MA-DH@2,same_topic_earlier_grade,medium
+ib.math,3,2,staircase,PYP-MA-ME,Measurement,,,Strand,PYP-MA-DH,PYP-MA-ME@2,same_topic_earlier_grade,medium
+ib.math,3,3,staircase,PYP-MA-SS,Shape and space,,,Strand,PYP-MA-ME,PYP-MA-SS@2,same_topic_earlier_grade,medium
+ib.math,3,4,staircase,PYP-MA-PF,Pattern and function,,,Strand,PYP-MA-SS,PYP-MA-PF@2,same_topic_earlier_grade,medium
+ib.math,3,5,staircase,PYP-MA-NU,Number,,,Strand,PYP-MA-PF,PYP-MA-NU@2,same_topic_earlier_grade,medium
+ib.math,4,1,staircase,PYP-MA-DH,Data handling,,,Strand,,PYP-MA-DH@3,same_topic_earlier_grade,medium
+ib.math,4,2,staircase,PYP-MA-ME,Measurement,,,Strand,PYP-MA-DH,PYP-MA-ME@3,same_topic_earlier_grade,medium
+ib.math,4,3,staircase,PYP-MA-SS,Shape and space,,,Strand,PYP-MA-ME,PYP-MA-SS@3,same_topic_earlier_grade,medium
+ib.math,4,4,staircase,PYP-MA-PF,Pattern and function,,,Strand,PYP-MA-SS,PYP-MA-PF@3,same_topic_earlier_grade,medium
+ib.math,4,5,staircase,PYP-MA-NU,Number,,,Strand,PYP-MA-PF,PYP-MA-NU@3,same_topic_earlier_grade,medium
+ib.math,5,1,staircase,PYP-MA-DH,Data handling,,,Strand,,PYP-MA-DH@4,same_topic_earlier_grade,medium
+ib.math,5,2,staircase,PYP-MA-ME,Measurement,,,Strand,PYP-MA-DH,PYP-MA-ME@4,same_topic_earlier_grade,medium
+ib.math,5,3,staircase,PYP-MA-SS,Shape and space,,,Strand,PYP-MA-ME,PYP-MA-SS@4,same_topic_earlier_grade,medium
+ib.math,5,4,staircase,PYP-MA-PF,Pattern and function,,,Strand,PYP-MA-SS,PYP-MA-PF@4,same_topic_earlier_grade,medium
+ib.math,5,5,staircase,PYP-MA-NU,Number,,,Strand,PYP-MA-PF,PYP-MA-NU@4,same_topic_earlier_grade,medium
+ib.math,6,1,staircase,MYP-MA-NU,Number,,,Branch,,PYP-MA-NU@5,same_topic_earlier_grade,medium
+ib.math,6,2,staircase,MYP-MA-AL,Algebra,,,Branch,MYP-MA-NU,,,medium
+ib.math,6,3,staircase,MYP-MA-GT,Geometry and trigonometry,,,Branch,MYP-MA-AL,,,medium
+ib.math,6,4,staircase,MYP-MA-SP,Statistics and probability,,,Branch,MYP-MA-GT,,,medium
+ib.math,7,1,staircase,MYP-MA-NU,Number,,,Branch,,MYP-MA-NU@6,same_topic_earlier_grade,medium
+ib.math,7,2,staircase,MYP-MA-AL,Algebra,,,Branch,MYP-MA-NU,MYP-MA-AL@6,same_topic_earlier_grade,medium
+ib.math,7,3,staircase,MYP-MA-GT,Geometry and trigonometry,,,Branch,MYP-MA-AL,MYP-MA-GT@6,same_topic_earlier_grade,medium
+ib.math,7,4,staircase,MYP-MA-SP,Statistics and probability,,,Branch,MYP-MA-GT,MYP-MA-SP@6,same_topic_earlier_grade,medium
+ib.math,8,1,staircase,MYP-MA-NU,Number,,,Branch,,MYP-MA-NU@7,same_topic_earlier_grade,medium
+ib.math,8,2,staircase,MYP-MA-AL,Algebra,,,Branch,MYP-MA-NU,MYP-MA-AL@7,same_topic_earlier_grade,medium
+ib.math,8,3,staircase,MYP-MA-GT,Geometry and trigonometry,,,Branch,MYP-MA-AL,MYP-MA-GT@7,same_topic_earlier_grade,medium
+ib.math,8,4,staircase,MYP-MA-SP,Statistics and probability,,,Branch,MYP-MA-GT,MYP-MA-SP@7,same_topic_earlier_grade,medium
+ib.science,2,1,explore,PYP-SC-LT,Living things,,,Strand,,,,medium
+ib.science,2,2,explore,PYP-SC-ES,Earth and space,,,Strand,PYP-SC-LT,,,medium
+ib.science,2,3,explore,PYP-SC-MM,Materials and matter,,,Strand,PYP-SC-ES,,,medium
+ib.science,2,4,explore,PYP-SC-FE,Forces and energy,,,Strand,PYP-SC-MM,,,medium
+ib.science,3,1,explore,PYP-SC-LT,Living things,,,Strand,,PYP-SC-LT@2,same_topic_earlier_grade,medium
+ib.science,3,2,explore,PYP-SC-ES,Earth and space,,,Strand,PYP-SC-LT,PYP-SC-ES@2,same_topic_earlier_grade,medium
+ib.science,3,3,explore,PYP-SC-MM,Materials and matter,,,Strand,PYP-SC-ES,PYP-SC-MM@2,same_topic_earlier_grade,medium
+ib.science,3,4,explore,PYP-SC-FE,Forces and energy,,,Strand,PYP-SC-MM,PYP-SC-FE@2,same_topic_earlier_grade,medium
+ib.science,4,1,explore,PYP-SC-LT,Living things,,,Strand,,PYP-SC-LT@3,same_topic_earlier_grade,medium
+ib.science,4,2,explore,PYP-SC-ES,Earth and space,,,Strand,PYP-SC-LT,PYP-SC-ES@3,same_topic_earlier_grade,medium
+ib.science,4,3,explore,PYP-SC-MM,Materials and matter,,,Strand,PYP-SC-ES,PYP-SC-MM@3,same_topic_earlier_grade,medium
+ib.science,4,4,explore,PYP-SC-FE,Forces and energy,,,Strand,PYP-SC-MM,PYP-SC-FE@3,same_topic_earlier_grade,medium
+ib.science,5,1,explore,PYP-SC-LT,Living things,,,Strand,,PYP-SC-LT@4,same_topic_earlier_grade,medium
+ib.science,5,2,explore,PYP-SC-ES,Earth and space,,,Strand,PYP-SC-LT,PYP-SC-ES@4,same_topic_earlier_grade,medium
+ib.science,5,3,explore,PYP-SC-MM,Materials and matter,,,Strand,PYP-SC-ES,PYP-SC-MM@4,same_topic_earlier_grade,medium
+ib.science,5,4,explore,PYP-SC-FE,Forces and energy,,,Strand,PYP-SC-MM,PYP-SC-FE@4,same_topic_earlier_grade,medium
+ib.science,6,,not_a_topic,MYP-SC-A,Knowing and understanding,,,Assessment objective,,,,medium
+ib.science,6,,not_a_topic,MYP-SC-B,Inquiring and designing,,,Assessment objective,,,,medium
+ib.science,6,,not_a_topic,MYP-SC-C,Processing and evaluating,,,Assessment objective,,,,medium
+ib.science,6,,not_a_topic,MYP-SC-D,Reflecting on the impacts of science,,,Assessment objective,,,,medium
+ib.science,7,,not_a_topic,MYP-SC-A,Knowing and understanding,,,Assessment objective,,,,medium
+ib.science,7,,not_a_topic,MYP-SC-B,Inquiring and designing,,,Assessment objective,,,,medium
+ib.science,7,,not_a_topic,MYP-SC-C,Processing and evaluating,,,Assessment objective,,,,medium
+ib.science,7,,not_a_topic,MYP-SC-D,Reflecting on the impacts of science,,,Assessment objective,,,,medium
+ib.science,8,,not_a_topic,MYP-SC-A,Knowing and understanding,,,Assessment objective,,,,medium
+ib.science,8,,not_a_topic,MYP-SC-B,Inquiring and designing,,,Assessment objective,,,,medium
+ib.science,8,,not_a_topic,MYP-SC-C,Processing and evaluating,,,Assessment objective,,,,medium
+ib.science,8,,not_a_topic,MYP-SC-D,Reflecting on the impacts of science,,,Assessment objective,,,,medium
+ib.transdisciplinary,2,,not_a_topic,PYP-TT-1,Who we are,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,2,,not_a_topic,PYP-TT-2,Where we are in place and time,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,2,,not_a_topic,PYP-TT-3,How we express ourselves,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,2,,not_a_topic,PYP-TT-4,How the world works,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,2,,not_a_topic,PYP-TT-5,How we organize ourselves,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,2,,not_a_topic,PYP-TT-6,Sharing the planet,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,3,,not_a_topic,PYP-TT-1,Who we are,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,3,,not_a_topic,PYP-TT-2,Where we are in place and time,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,3,,not_a_topic,PYP-TT-3,How we express ourselves,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,3,,not_a_topic,PYP-TT-4,How the world works,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,3,,not_a_topic,PYP-TT-5,How we organize ourselves,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,3,,not_a_topic,PYP-TT-6,Sharing the planet,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,4,,not_a_topic,PYP-TT-1,Who we are,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,4,,not_a_topic,PYP-TT-2,Where we are in place and time,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,4,,not_a_topic,PYP-TT-3,How we express ourselves,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,4,,not_a_topic,PYP-TT-4,How the world works,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,4,,not_a_topic,PYP-TT-5,How we organize ourselves,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,4,,not_a_topic,PYP-TT-6,Sharing the planet,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,5,,not_a_topic,PYP-TT-1,Who we are,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,5,,not_a_topic,PYP-TT-2,Where we are in place and time,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,5,,not_a_topic,PYP-TT-3,How we express ourselves,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,5,,not_a_topic,PYP-TT-4,How the world works,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,5,,not_a_topic,PYP-TT-5,How we organize ourselves,,,Transdisciplinary theme,,,,medium
+ib.transdisciplinary,5,,not_a_topic,PYP-TT-6,Sharing the planet,,,Transdisciplinary theme,,,,medium
+national.arabic,2,1,spiral,AR2-T2-U1-L1,لوحتي,My Painting (listening),2,الوحدة الأولى: أحب من حولي,,,,high
+national.arabic,2,2,spiral,AR2-T2-U1-L2-R,زارتني فراشة,A Butterfly Visited Me (reading),2,الوحدة الأولى: أحب من حولي,AR2-T2-U1-L1,,,high
+national.arabic,2,3,staircase,AR2-T2-U1-L2-G,ضمائر الغائب,Third-person pronouns (styles and structures),2,الوحدة الأولى: أحب من حولي,AR2-T2-U1-L2-R,,,high
+national.arabic,2,4,staircase,AR2-T2-U1-L2-S,التاء المربوطة والتاء المفتوحة,Tied ta' (ta marbuta) and open ta' (spelling),2,الوحدة الأولى: أحب من حولي,AR2-T2-U1-L2-G,,,high
+national.arabic,2,5,spiral,AR2-T2-U1-L2-W,كتابة لافتة,Writing a sign,2,الوحدة الأولى: أحب من حولي,AR2-T2-U1-L2-S,,,high
+national.arabic,2,6,spiral,AR2-T2-U1-L3-R,القطة والمطر,The Cat and the Rain (reading),2,الوحدة الأولى: أحب من حولي,AR2-T2-U1-L2-W,,,high
+national.arabic,2,7,staircase,AR2-T2-U1-L3-G,أسلوب النداء,The vocative style,2,الوحدة الأولى: أحب من حولي,AR2-T2-U1-L3-R,,,high
+national.arabic,2,8,spiral,AR2-T2-U1-L4,بالفرشاة والألوان,With the Brush and Colours (song/poem),2,الوحدة الأولى: أحب من حولي,AR2-T2-U1-L3-G,,,high
+national.arabic,2,9,spiral,AR2-T2-U2-L1,الماء نعمة,Water Is a Blessing (listening),2,الوحدة الثانية: في مدرستي,AR2-T2-U1-L4,,,high
+national.arabic,2,10,spiral,AR2-T2-U2-L2-R,ابحثوا معي,Search with Me (reading),2,الوحدة الثانية: في مدرستي,AR2-T2-U2-L1,,,high
+national.arabic,2,11,staircase,AR2-T2-U2-L2-G,أسلوب التعجب,The exclamation style,2,الوحدة الثانية: في مدرستي,AR2-T2-U2-L2-R,,,high
+national.arabic,2,12,staircase,AR2-T2-U2-L2-S,الشدة مع التنوين,Shadda with tanween (spelling),2,الوحدة الثانية: في مدرستي,AR2-T2-U2-L2-G,,,high
+national.arabic,2,13,spiral,AR2-T2-U2-L2-W,كتابة وصف سلوك,Writing a description of a behaviour,2,الوحدة الثانية: في مدرستي,AR2-T2-U2-L2-S,,,high
+national.arabic,2,14,spiral,AR2-T2-U2-L3-R,السادس من أكتوبر,The Sixth of October (reading),2,الوحدة الثانية: في مدرستي,AR2-T2-U2-L2-W,,,high
+national.arabic,2,15,staircase,AR2-T2-U2-L3-G,أسلوب الاستفهام (أين - متى - كيف - لماذا),"The interrogative style (where, when, how, why)",2,الوحدة الثانية: في مدرستي,AR2-T2-U2-L3-R,,,high
+national.arabic,2,16,spiral,AR2-T2-U2-L4,جيشي بطل,My Army Is a Hero (song/poem),2,الوحدة الثانية: في مدرستي,AR2-T2-U2-L3-G,,,high
+national.arabic,2,17,spiral,AR2-T2-U3-L1,في الحديقة,In the Garden (listening),2,الوحدة الثالثة: أماكن جميلة,AR2-T2-U2-L4,,,high
+national.arabic,2,18,spiral,AR2-T2-U3-L2-R,رحلة لحديقة الحيوان,A Trip to the Zoo (reading),2,الوحدة الثالثة: أماكن جميلة,AR2-T2-U3-L1,,,high
+national.arabic,2,19,staircase,AR2-T2-U3-L2-G,حروف الجر (من - إلى - في),"Prepositions (from, to, in)",2,الوحدة الثالثة: أماكن جميلة,AR2-T2-U3-L2-R,,,high
+national.arabic,2,20,spiral,AR2-T2-U3-L3-R,عش جميل,A Beautiful Nest (reading),2,الوحدة الثالثة: أماكن جميلة,AR2-T2-U3-L2-G,,,high
+national.arabic,2,21,staircase,AR2-T2-U3-L3-G,حروف العطف (و - أو),"Conjunctions (and, or)",2,الوحدة الثالثة: أماكن جميلة,AR2-T2-U3-L3-R,,,high
+national.arabic,2,22,spiral,AR2-T2-U3-L4,رأيت في الحديقة,I Saw in the Garden (song/poem),2,الوحدة الثالثة: أماكن جميلة,AR2-T2-U3-L3-G,,,high
+national.arabic,3,1,spiral,AR3-T2-U1-L1,قرية الجمال,The Village of Beauty (listening),2,الوحدة الأولى: قصص من بلادي,,,,high
+national.arabic,3,2,spiral,AR3-T2-U1-L2-R,للمساعدة قواعد,Helping Has Rules (reading),2,الوحدة الأولى: قصص من بلادي,AR3-T2-U1-L1,,,high
+national.arabic,3,3,staircase,AR3-T2-U1-L2-G,أنواع الجمع,Types of plural,2,الوحدة الأولى: قصص من بلادي,AR3-T2-U1-L2-R,,,high
+national.arabic,3,4,staircase,AR3-T2-U1-L2-S,من علامات الترقيم (النقطة - علامة التعجب - علامة الاستفهام),"Some punctuation marks (full stop, exclamation mark, question mark)",2,الوحدة الأولى: قصص من بلادي,AR3-T2-U1-L2-G,,,high
+national.arabic,3,5,spiral,AR3-T2-U1-L2-W,كتابة قصة قصيرة,Writing a short story,2,الوحدة الأولى: قصص من بلادي,AR3-T2-U1-L2-S,,,high
+national.arabic,3,6,spiral,AR3-T2-U1-L3-R,حكاية صورة,The Story of a Picture (reading),2,الوحدة الأولى: قصص من بلادي,AR3-T2-U1-L2-W,,,high
+national.arabic,3,7,staircase,AR3-T2-U1-L3-G,أنواع الكلمة (اسم - فعل - حرف),"Types of word (noun, verb, particle)",2,الوحدة الأولى: قصص من بلادي,AR3-T2-U1-L3-R,,,high
+national.arabic,3,8,spiral,AR3-T2-U1-L4,أنا أساعد,I Help (song/poem),2,الوحدة الأولى: قصص من بلادي,AR3-T2-U1-L3-G,,,high
+national.arabic,3,9,spiral,AR3-T2-U2-L1,نظارة مختار الجديدة,Mukhtar's New Glasses (listening),2,الوحدة الثانية: أخلاق جميلة,AR3-T2-U1-L4,,,high
+national.arabic,3,10,spiral,AR3-T2-U2-L2-R,يوم أصدقاء البيئة,Friends of the Environment Day (reading),2,الوحدة الثانية: أخلاق جميلة,AR3-T2-U2-L1,,,high
+national.arabic,3,11,staircase,AR3-T2-U2-L2-G,أنواع الفعل,Types of verb,2,الوحدة الثانية: أخلاق جميلة,AR3-T2-U2-L2-R,,,high
+national.arabic,3,12,staircase,AR3-T2-U2-L2-S,الهمزة المتطرفة بعد المد,Final hamza after a long vowel (spelling),2,الوحدة الثانية: أخلاق جميلة,AR3-T2-U2-L2-G,,,high
+national.arabic,3,13,spiral,AR3-T2-U2-L2-W,كتابة فقرة,Writing a paragraph,2,الوحدة الثانية: أخلاق جميلة,AR3-T2-U2-L2-S,,,high
+national.arabic,3,14,spiral,AR3-T2-U2-L3-R,مع جدي وجدتي,With My Grandfather and Grandmother (reading),2,الوحدة الثانية: أخلاق جميلة,AR3-T2-U2-L2-W,,,high
+national.arabic,3,15,staircase,AR3-T2-U2-L3-G,الماضي والمضارع والأمر مع المذكر والمؤنث,"Past, present and imperative verbs with masculine and feminine",2,الوحدة الثانية: أخلاق جميلة,AR3-T2-U2-L3-R,,,high
+national.arabic,3,16,spiral,AR3-T2-U2-L4,أجمل الصفات,The Finest Qualities (song/poem),2,الوحدة الثانية: أخلاق جميلة,AR3-T2-U2-L3-G,,,high
+national.arabic,3,17,spiral,AR3-T2-U3-L1,مشروعي مع أصدقائي,My Project with My Friends (listening),2,الوحدة الثالثة: كل منا له دور,AR3-T2-U2-L4,,,high
+national.arabic,3,18,spiral,AR3-T2-U3-L2-R,أنا مسئولة,I Am Responsible (reading),2,الوحدة الثالثة: كل منا له دور,AR3-T2-U3-L1,,,high
+national.arabic,3,19,staircase,AR3-T2-U3-L2-G,الجملة الاسمية والجملة الفعلية,The nominal sentence and the verbal sentence,2,الوحدة الثالثة: كل منا له دور,AR3-T2-U3-L2-R,,,high
+national.arabic,3,20,staircase,AR3-T2-U3-L2-S,المقاطع الصوتية,Syllables (spelling),2,الوحدة الثالثة: كل منا له دور,AR3-T2-U3-L2-G,,,high
+national.arabic,3,21,spiral,AR3-T2-U3-L3-R,شكرًا معلمي.. شكرًا معلمتي,"Thank You, My Teacher (reading)",2,الوحدة الثالثة: كل منا له دور,AR3-T2-U3-L2-S,,,high
+national.arabic,3,22,staircase,AR3-T2-U3-L3-G,الأسماء الموصولة,Relative pronouns,2,الوحدة الثالثة: كل منا له دور,AR3-T2-U3-L3-R,,,high
+national.arabic,3,23,spiral,AR3-T2-U3-L4,أبني وطني,I Build My Homeland (song/poem),2,الوحدة الثالثة: كل منا له دور,AR3-T2-U3-L3-G,,,high
+national.arabic,4,1,spiral,AR4-T2-U1-L1,نافذة الصداقة,The Window of Friendship (listening),2,الوحدة الأولى: أخلاقي تصنع عالمي,,,,high
+national.arabic,4,2,spiral,AR4-T2-U1-L2-R,هل فكرت قبل أن تنشر؟,Did You Think Before You Posted? (reading),2,الوحدة الأولى: أخلاقي تصنع عالمي,AR4-T2-U1-L1,,,high
+national.arabic,4,3,staircase,AR4-T2-U1-L2-S,الألف اللينة في الحروف,Soft alif (alif layyina) in particles (spelling),2,الوحدة الأولى: أخلاقي تصنع عالمي,AR4-T2-U1-L2-R,,,high
+national.arabic,4,4,spiral,AR4-T2-U1-L2-W,كتابة وصف حدث,Writing a description of an event,2,الوحدة الأولى: أخلاقي تصنع عالمي,AR4-T2-U1-L2-S,,,high
+national.arabic,4,5,spiral,AR4-T2-U1-L3-R,كلمات تبني وكلمات تهدم,Words That Build and Words That Destroy (reading),2,الوحدة الأولى: أخلاقي تصنع عالمي,AR4-T2-U1-L2-W,,,high
+national.arabic,4,6,staircase,AR4-T2-U1-L3-G,الجملة الفعلية (الفعل - الفاعل),"The verbal sentence (verb, subject)",2,الوحدة الأولى: أخلاقي تصنع عالمي,AR4-T2-U1-L3-R,,,high
+national.arabic,4,7,spiral,AR4-T2-U1-L4,مصر لنا منذ القدم,Egypt Has Been Ours Since Ancient Times (poetic text),2,الوحدة الأولى: أخلاقي تصنع عالمي,AR4-T2-U1-L3-G,,,high
+national.arabic,4,8,spiral,AR4-T2-U2-L1,مصنع الأحلام,The Dream Factory (listening),2,الوحدة الثانية: أحلم وأخطط,AR4-T2-U1-L4,,,high
+national.arabic,4,9,spiral,AR4-T2-U2-L2-R,مدينة تُبنَى بالحلم,A City Built by a Dream (reading),2,الوحدة الثانية: أحلم وأخطط,AR4-T2-U2-L1,,,high
+national.arabic,4,10,staircase,AR4-T2-U2-L2-G,الفاعل (المفرد - جمع التكسير - جمع المؤنث السالم),"The subject (singular, broken plural, sound feminine plural)",2,الوحدة الثانية: أحلم وأخطط,AR4-T2-U2-L2-R,,,high
+national.arabic,4,11,staircase,AR4-T2-U2-L2-S,الألف اللينة في الأسماء,Soft alif in nouns (spelling),2,الوحدة الثانية: أحلم وأخطط,AR4-T2-U2-L2-G,,,high
+national.arabic,4,12,spiral,AR4-T2-U2-L2-W,كتابة وصف مكان,Writing a description of a place,2,الوحدة الثانية: أحلم وأخطط,AR4-T2-U2-L2-S,,,high
+national.arabic,4,13,spiral,AR4-T2-U2-L3-R,المحيطات تتحدث إلينا,The Oceans Speak to Us (reading),2,الوحدة الثانية: أحلم وأخطط,AR4-T2-U2-L2-W,,,high
+national.arabic,4,14,staircase,AR4-T2-U2-L3-G,الفاعل (المثنى - جمع المذكر السالم),"The subject (dual, sound masculine plural)",2,الوحدة الثانية: أحلم وأخطط,AR4-T2-U2-L3-R,,,high
+national.arabic,4,15,spiral,AR4-T2-U2-L4,العلم طريق النجاح,Knowledge Is the Path to Success (poetic text),2,الوحدة الثانية: أحلم وأخطط,AR4-T2-U2-L3-G,,,high
+national.arabic,4,16,spiral,AR4-T2-U3-L1,مساحتي الشخصية,My Personal Space (listening),2,الوحدة الثالثة: نعيش في سلام,AR4-T2-U2-L4,,,high
+national.arabic,4,17,spiral,AR4-T2-U3-L2-R,مملكة اللون الواحد,The Kingdom of One Colour (reading),2,الوحدة الثالثة: نعيش في سلام,AR4-T2-U3-L1,,,high
+national.arabic,4,18,staircase,AR4-T2-U3-L2-G,إفراد الفعل مع فاعله (المفرد - المثنى - الجمع),"Keeping the verb singular with its subject (singular, dual, plural)",2,الوحدة الثالثة: نعيش في سلام,AR4-T2-U3-L2-R,,,high
+national.arabic,4,19,staircase,AR4-T2-U3-L2-S,الألف اللينة في الأفعال,Soft alif in verbs (spelling),2,الوحدة الثالثة: نعيش في سلام,AR4-T2-U3-L2-G,,,high
+national.arabic,4,20,spiral,AR4-T2-U3-L3-R,هل وزعت السعادة على الآخرين اليوم؟,Did You Share Happiness with Others Today? (reading),2,الوحدة الثالثة: نعيش في سلام,AR4-T2-U3-L2-S,,,high
+national.arabic,4,21,staircase,AR4-T2-U3-L3-G,الضمائر,Pronouns,2,الوحدة الثالثة: نعيش في سلام,AR4-T2-U3-L3-R,,,high
+national.arabic,4,22,spiral,AR4-T2-U3-L3-G2,الفاعل الضمير,The pronoun as subject,2,الوحدة الثالثة: نعيش في سلام,AR4-T2-U3-L3-G,,,high
+national.arabic,4,23,spiral,AR4-T2-U3-L4,للجميع,For Everyone (poetic text),2,الوحدة الثالثة: نعيش في سلام,AR4-T2-U3-L3-G2,,,high
+national.arabic,5,1,spiral,AR5-T1-U1-L1,الاستماع: سر الحياة,Listening: The secret of life,1,الوحدة الأولى: نيلنا أمانة,,,,high
+national.arabic,5,2,spiral,AR5-T1-U1-L2-R,القراءة: لم ألوث ماء النهر,Reading: I did not pollute the river's water,1,الوحدة الأولى: نيلنا أمانة,AR5-T1-U1-L1,,,high
+national.arabic,5,3,staircase,AR5-T1-U1-L2-G,القواعد النحوية: المفعول به,Grammar: the direct object,1,الوحدة الأولى: نيلنا أمانة,AR5-T1-U1-L2-R,,,high
+national.arabic,5,4,staircase,AR5-T1-U1-L2-S,القواعد الإملائية: همزة القطع وألف الوصل,Spelling: hamzat al-qat' and alif al-wasl,1,الوحدة الأولى: نيلنا أمانة,AR5-T1-U1-L2-G,,,high
+national.arabic,5,5,spiral,AR5-T1-U1-L2-W,الكتابة: رسالة رسمية,Writing: a formal letter,1,الوحدة الأولى: نيلنا أمانة,AR5-T1-U1-L2-S,,,high
+national.arabic,5,6,spiral,AR5-T1-U1-L3-R,القراءة: بطل حل المشكلات,Reading: The problem-solving hero,1,الوحدة الأولى: نيلنا أمانة,AR5-T1-U1-L2-W,,,high
+national.arabic,5,7,staircase,AR5-T1-U1-L3-G,القواعد النحوية: المفعول به (المفرد وجمع التكسير),Grammar: the direct object (singular and broken plural),1,الوحدة الأولى: نيلنا أمانة,AR5-T1-U1-L3-R,,,high
+national.arabic,5,8,spiral,AR5-T1-U1-L4,النص الشعري: حكاية عطاء,Poem: A tale of giving,1,الوحدة الأولى: نيلنا أمانة,AR5-T1-U1-L3-G,,,high
+national.arabic,5,9,spiral,AR5-T1-U2-L1,الاستماع: جسر التواصل,Listening: A bridge of communication,1,الوحدة الثانية: فن التواصل,AR5-T1-U1-L4,,,high
+national.arabic,5,10,spiral,AR5-T1-U2-L2-R,القراءة: لغة النصر,Reading: The language of victory,1,الوحدة الثانية: فن التواصل,AR5-T1-U2-L1,,,high
+national.arabic,5,11,staircase,AR5-T1-U2-L2-G,القواعد النحوية: إعراب المفعول به (جمع المؤنث السالم),Grammar: parsing the direct object (sound feminine plural),1,الوحدة الثانية: فن التواصل,AR5-T1-U2-L2-R,,,high
+national.arabic,5,12,staircase,AR5-T1-U2-L2-S,القواعد الإملائية: الهمزة المتطرفة على السطر,Spelling: final hamza on the line,1,الوحدة الثانية: فن التواصل,AR5-T1-U2-L2-G,,,high
+national.arabic,5,13,spiral,AR5-T1-U2-L2-W,الكتابة: اكتب يومياتك,Writing: keep a diary,1,الوحدة الثانية: فن التواصل,AR5-T1-U2-L2-S,,,high
+national.arabic,5,14,spiral,AR5-T1-U2-L3-R,القراءة: الرسالة عبر الزمن,Reading: Messages through time,1,الوحدة الثانية: فن التواصل,AR5-T1-U2-L2-W,,,high
+national.arabic,5,15,staircase,AR5-T1-U2-L3-G,القواعد النحوية: المفعول به (المثنى وجمع المذكر السالم),Grammar: the direct object (dual and sound masculine plural),1,الوحدة الثانية: فن التواصل,AR5-T1-U2-L3-R,,,high
+national.arabic,5,16,spiral,AR5-T1-U2-L4,النص الشعري: أخي الإنسان,Poem: My fellow human,1,الوحدة الثانية: فن التواصل,AR5-T1-U2-L3-G,,,high
+national.arabic,5,17,spiral,AR5-T1-U3-L1,الاستماع: التنوع حياة,Listening: Diversity is life,1,الوحدة الثالثة: جمال الاختلاف,AR5-T1-U2-L4,,,high
+national.arabic,5,18,spiral,AR5-T1-U3-L2-R,القراءة: كيف يصبح العالم أجمل؟,Reading: How does the world become more beautiful?,1,الوحدة الثالثة: جمال الاختلاف,AR5-T1-U3-L1,,,high
+national.arabic,5,19,staircase,AR5-T1-U3-L2-G,القواعد النحوية: المفعول لأجله,Grammar: the object of purpose,1,الوحدة الثالثة: جمال الاختلاف,AR5-T1-U3-L2-R,,,high
+national.arabic,5,20,staircase,AR5-T1-U3-L2-S,القواعد الإملائية: الهمزة المتطرفة على الألف,Spelling: final hamza on alif,1,الوحدة الثالثة: جمال الاختلاف,AR5-T1-U3-L2-G,,,high
+national.arabic,5,21,spiral,AR5-T1-U3-L3-R,القراءة: حائر أمام بائع الزهور,Reading: Puzzled at the flower seller,1,الوحدة الثالثة: جمال الاختلاف,AR5-T1-U3-L2-S,,,high
+national.arabic,5,22,staircase,AR5-T1-U3-L3-G,القواعد النحوية: إعراب ظرفي الزمان والمكان,Grammar: parsing adverbs of time and place,1,الوحدة الثالثة: جمال الاختلاف,AR5-T1-U3-L3-R,,,high
+national.arabic,5,23,spiral,AR5-T1-U3-L4,النص الشعري: جمال التنوع,Poem: The beauty of diversity,1,الوحدة الثالثة: جمال الاختلاف,AR5-T1-U3-L3-G,,,high
+national.arabic,5,24,spiral,AR5-T2-U1-L1,سطح ينير الحي,A Rooftop That Lights Up the Neighbourhood (listening),2,الوحدة الأولى: الاختيار والمسئولية,AR5-T1-U3-L4,,,high
+national.arabic,5,25,spiral,AR5-T2-U1-L2-R,أخلاقيات استخدام الإنترنت,Ethics of Internet Use (reading),2,الوحدة الأولى: الاختيار والمسئولية,AR5-T2-U1-L1,,,high
+national.arabic,5,26,staircase,AR5-T2-U1-L2-G,المفعول المطلق,The absolute object (maf'ul mutlaq),2,الوحدة الأولى: الاختيار والمسئولية,AR5-T2-U1-L2-R,,,high
+national.arabic,5,27,staircase,AR5-T2-U1-L2-S,الهمزة المتطرفة على الواو,Final hamza on waw (spelling),2,الوحدة الأولى: الاختيار والمسئولية,AR5-T2-U1-L2-G,,,high
+national.arabic,5,28,spiral,AR5-T2-U1-L2-W,كتابة لوحة إرشادية,Writing a guidance sign,2,الوحدة الأولى: الاختيار والمسئولية,AR5-T2-U1-L2-S,,,high
+national.arabic,5,29,spiral,AR5-T2-U1-L3-R,أي الأنواع تُفضِّل؟,Which Kind Do You Prefer? (reading),2,الوحدة الأولى: الاختيار والمسئولية,AR5-T2-U1-L2-W,,,high
+national.arabic,5,30,staircase,AR5-T2-U1-L3-G,الاسم المجرور (المفرد - جمع التكسير - جمع المؤنث السالم),"The genitive noun (singular, broken plural, sound feminine plural)",2,الوحدة الأولى: الاختيار والمسئولية,AR5-T2-U1-L3-R,,,high
+national.arabic,5,31,spiral,AR5-T2-U1-L4,الصحة عنوان الحياة,Health Is the Title of Life (poetic text),2,الوحدة الأولى: الاختيار والمسئولية,AR5-T2-U1-L3-G,,,high
+national.arabic,5,32,spiral,AR5-T2-U2-L1,مفاجأة لأختي,A Surprise for My Sister (listening),2,الوحدة الثانية: أخلاقيات التواصل,AR5-T2-U1-L4,,,high
+national.arabic,5,33,spiral,AR5-T2-U2-L2-R,هل أنت مستمع جيد؟,Are You a Good Listener? (reading),2,الوحدة الثانية: أخلاقيات التواصل,AR5-T2-U2-L1,,,high
+national.arabic,5,34,staircase,AR5-T2-U2-L2-G,الاسم المجرور (المثنى - جمع المذكر السالم),"The genitive noun (dual, sound masculine plural)",2,الوحدة الثانية: أخلاقيات التواصل,AR5-T2-U2-L2-R,,,high
+national.arabic,5,35,staircase,AR5-T2-U2-L2-S,الهمزة المتطرفة على الياء,Final hamza on ya' (spelling),2,الوحدة الثانية: أخلاقيات التواصل,AR5-T2-U2-L2-G,,,high
+national.arabic,5,36,spiral,AR5-T2-U2-L2-W,كتابة إعلان,Writing an advertisement/announcement,2,الوحدة الثانية: أخلاقيات التواصل,AR5-T2-U2-L2-S,,,high
+national.arabic,5,37,spiral,AR5-T2-U2-L3-R,في مدرستنا ضيف جديد,A New Guest at Our School (reading),2,الوحدة الثانية: أخلاقيات التواصل,AR5-T2-U2-L2-W,,,high
+national.arabic,5,38,staircase,AR5-T2-U2-L3-G,المضاف والمضاف إليه,The governing noun and the genitive construct (idafa),2,الوحدة الثانية: أخلاقيات التواصل,AR5-T2-U2-L3-R,,,high
+national.arabic,5,39,spiral,AR5-T2-U2-L4,هيا نغني,Let's Sing (poetic text),2,الوحدة الثانية: أخلاقيات التواصل,AR5-T2-U2-L3-G,,,high
+national.arabic,5,40,spiral,AR5-T2-U3-L1,الشجاعة تبدأ بخطوة,Courage Begins with a Step (listening),2,الوحدة الثالثة: أنا وصورتي في أعين الآخرين,AR5-T2-U2-L4,,,high
+national.arabic,5,41,spiral,AR5-T2-U3-L2-R,شيء يخصُّنا ولا نستطيع رؤيته,Something That Belongs to Us but We Cannot See (reading),2,الوحدة الثالثة: أنا وصورتي في أعين الآخرين,AR5-T2-U3-L1,,,high
+national.arabic,5,42,staircase,AR5-T2-U3-L2-G,المضاف إليه (المفرد - جمع التكسير - جمع المؤنث السالم),"The genitive in idafa (singular, broken plural, sound feminine plural)",2,الوحدة الثالثة: أنا وصورتي في أعين الآخرين,AR5-T2-U3-L2-R,,,high
+national.arabic,5,43,staircase,AR5-T2-U3-L2-S,تنوين الهمزة المتطرفة,Tanween on final hamza (spelling),2,الوحدة الثالثة: أنا وصورتي في أعين الآخرين,AR5-T2-U3-L2-G,,,high
+national.arabic,5,44,spiral,AR5-T2-U3-L3-R,هل أضفت شيئًا جيدًا لنفسك وللآخرين اليوم؟,Did You Add Something Good for Yourself and Others Today? (reading),2,الوحدة الثالثة: أنا وصورتي في أعين الآخرين,AR5-T2-U3-L2-S,,,high
+national.arabic,5,45,staircase,AR5-T2-U3-L3-G,المضاف إليه (المثنى - جمع المذكر السالم),"The genitive in idafa (dual, sound masculine plural)",2,الوحدة الثالثة: أنا وصورتي في أعين الآخرين,AR5-T2-U3-L3-R,,,high
+national.arabic,5,46,spiral,AR5-T2-U3-L4,مسئوليتي أمانة,My Responsibility Is a Trust (poetic text),2,الوحدة الثالثة: أنا وصورتي في أعين الآخرين,AR5-T2-U3-L3-G,,,high
+national.arabic,6,1,spiral,AR6-T2-U1-L1,صوتي من واحة سيوة,My Voice from Siwa Oasis (listening),2,الوحدة الأولى: أنا ومصر.. قصة حضارة وهوية,,,,high
+national.arabic,6,2,spiral,AR6-T2-U1-L2-R,رحلة إلى المتحف المصري الكبير,A Trip to the Grand Egyptian Museum (reading),2,الوحدة الأولى: أنا ومصر.. قصة حضارة وهوية,AR6-T2-U1-L1,,,high
+national.arabic,6,3,staircase,AR6-T2-U1-L2-G,النعت المفرد,The single-word adjective (na't mufrad),2,الوحدة الأولى: أنا ومصر.. قصة حضارة وهوية,AR6-T2-U1-L2-R,,,high
+national.arabic,6,4,staircase,AR6-T2-U1-L2-S,الهمزة المتوسطة على السطر,Medial hamza on the line (spelling),2,الوحدة الأولى: أنا ومصر.. قصة حضارة وهوية,AR6-T2-U1-L2-G,,,high
+national.arabic,6,5,spiral,AR6-T2-U1-L2-W,تغيير حدث في قصة,Changing an event in a story,2,الوحدة الأولى: أنا ومصر.. قصة حضارة وهوية,AR6-T2-U1-L2-S,,,high
+national.arabic,6,6,spiral,AR6-T2-U1-L3-R,أنا مصر,I Am Egypt (reading),2,الوحدة الأولى: أنا ومصر.. قصة حضارة وهوية,AR6-T2-U1-L2-W,,,high
+national.arabic,6,7,staircase,AR6-T2-U1-L3-G,الحال المفردة,The single-word circumstantial accusative (hal mufrada),2,الوحدة الأولى: أنا ومصر.. قصة حضارة وهوية,AR6-T2-U1-L3-R,,,high
+national.arabic,6,8,spiral,AR6-T2-U1-L4,مصر هي الدنيا,Egypt Is the World (poetic text),2,الوحدة الأولى: أنا ومصر.. قصة حضارة وهوية,AR6-T2-U1-L3-G,,,high
+national.arabic,6,9,spiral,AR6-T2-U2-L1,يقظة الضمير,The Awakening of Conscience (listening),2,الوحدة الثانية: قيم تبني الإنسان,AR6-T2-U1-L4,,,high
+national.arabic,6,10,spiral,AR6-T2-U2-L2-R,الاستمرارية قوة,Persistence Is Strength (reading),2,الوحدة الثانية: قيم تبني الإنسان,AR6-T2-U2-L1,,,high
+national.arabic,6,11,staircase,AR6-T2-U2-L2-G,الفعل الصحيح الآخر والفعل المعتل الآخر,Verbs with a sound final letter and verbs with a weak final letter,2,الوحدة الثانية: قيم تبني الإنسان,AR6-T2-U2-L2-R,,,high
+national.arabic,6,12,spiral,AR6-T2-U2-L2-G2,نصب الفعل المضارع,The subjunctive (nasb) of the present-tense verb,2,الوحدة الثانية: قيم تبني الإنسان,AR6-T2-U2-L2-G,,,high
+national.arabic,6,13,spiral,AR6-T2-U2-L2-W,كتابة منشور,Writing a post/leaflet,2,الوحدة الثانية: قيم تبني الإنسان,AR6-T2-U2-L2-G2,,,high
+national.arabic,6,14,spiral,AR6-T2-U2-L3-R,قصة نجاح: د. مجدي يعقوب,A Success Story: Dr. Magdi Yacoub (reading),2,الوحدة الثانية: قيم تبني الإنسان,AR6-T2-U2-L2-W,,,high
+national.arabic,6,15,staircase,AR6-T2-U2-L3-G,جزم الفعل المضارع,The jussive (jazm) of the present-tense verb,2,الوحدة الثانية: قيم تبني الإنسان,AR6-T2-U2-L3-R,,,high
+national.arabic,6,16,spiral,AR6-T2-U2-L4,مجد الوطن,The Glory of the Homeland (poetic text),2,الوحدة الثانية: قيم تبني الإنسان,AR6-T2-U2-L3-G,,,high
+national.arabic,6,17,spiral,AR6-T2-U3-L1,حلم صغير .. بجهاز ذكي,A Small Dream .. with a Smart Device (listening),2,الوحدة الثالثة: العلم يصنع المستقبل,AR6-T2-U2-L4,,,high
+national.arabic,6,18,spiral,AR6-T2-U3-L2-R,هنا تعلمت,Here I Learned (reading),2,الوحدة الثالثة: العلم يصنع المستقبل,AR6-T2-U3-L1,,,high
+national.arabic,6,19,staircase,AR6-T2-U3-L2-G,رفع الفعل المضارع,The indicative (raf') of the present-tense verb,2,الوحدة الثالثة: العلم يصنع المستقبل,AR6-T2-U3-L2-R,,,high
+national.arabic,6,20,spiral,AR6-T2-U3-L3-R,مستقبلي يبدأ من اليوم,My Future Starts Today (reading),2,الوحدة الثالثة: العلم يصنع المستقبل,AR6-T2-U3-L2-G,,,high
+national.arabic,6,21,staircase,AR6-T2-U3-L3-G,الأفعال الخمسة,The five verbs (al-af'al al-khamsa),2,الوحدة الثالثة: العلم يصنع المستقبل,AR6-T2-U3-L3-R,,,high
+national.arabic,6,22,spiral,AR6-T2-U3-L4,عليك بالعلم,Hold Fast to Knowledge (poetic text),2,الوحدة الثالثة: العلم يصنع المستقبل,AR6-T2-U3-L3-G,,,high
+national.arabic,7,1,spiral,AR7-T2-U1-L1,الوعي حماية,Awareness Is Protection (listening text),2,الوحدة الأولى: حماية الوطن,,,,high
+national.arabic,7,2,spiral,AR7-T2-U1-L2-R,الجوهرة المصرية... الشهيد محمد أبو شقرة,The Egyptian Jewel... the Martyr Mohamed Abu Shaqra (reading),2,الوحدة الأولى: حماية الوطن,AR7-T2-U1-L1,,,high
+national.arabic,7,3,staircase,AR7-T2-U1-L2-G,الأفعال المتعدية لمفعولين ليس أصلهما المبتدأ والخبر,Verbs taking two objects that are not originally subject and predicate,2,الوحدة الأولى: حماية الوطن,AR7-T2-U1-L2-R,,,high
+national.arabic,7,4,staircase,AR7-T2-U1-L2-S,كتابة الهمزة على السطر,Writing hamza on the line (spelling),2,الوحدة الأولى: حماية الوطن,AR7-T2-U1-L2-G,,,high
+national.arabic,7,5,spiral,AR7-T2-U1-L2-W,كتابة تلخيص قصة,Writing a story summary,2,الوحدة الأولى: حماية الوطن,AR7-T2-U1-L2-S,,,high
+national.arabic,7,6,spiral,AR7-T2-U1-L3-R,حصن مصر المائي : السد العالي,Egypt's Water Fortress: the High Dam (reading),2,الوحدة الأولى: حماية الوطن,AR7-T2-U1-L2-W,,,high
+national.arabic,7,7,staircase,AR7-T2-U1-L3-G,الفعل المبني للمعلوم، والفعل المبني للمجهول,The active verb and the passive verb,2,الوحدة الأولى: حماية الوطن,AR7-T2-U1-L3-R,,,high
+national.arabic,7,8,spiral,AR7-T2-U1-L4,مصر يا جنة الدنيا,"Egypt, O Paradise of the World (poetic text, by Mahmoud Hassan Ismail)",2,الوحدة الأولى: حماية الوطن,AR7-T2-U1-L3-G,,,high
+national.arabic,7,9,spiral,AR7-T2-U2-L1,ريادة الأعمال,Entrepreneurship (listening text),2,الوحدة الثانية: مفاتيح النجاح,AR7-T2-U1-L4,,,high
+national.arabic,7,10,spiral,AR7-T2-U2-L2-R,جابر بن حيان وثقافة النجاح,Jabir ibn Hayyan and the Culture of Success (reading),2,الوحدة الثانية: مفاتيح النجاح,AR7-T2-U2-L1,,,high
+national.arabic,7,11,staircase,AR7-T2-U2-L2-G,الفاعل ونائب الفاعل,The subject and the deputy subject (of passive verbs),2,الوحدة الثانية: مفاتيح النجاح,AR7-T2-U2-L2-R,,,high
+national.arabic,7,12,staircase,AR7-T2-U2-L2-S,علامات الترقيم,Punctuation marks (spelling/orthography),2,الوحدة الثانية: مفاتيح النجاح,AR7-T2-U2-L2-G,,,high
+national.arabic,7,13,spiral,AR7-T2-U2-L2-W,كتابة رسالة بالبريد الإلكتروني,Writing an email message,2,الوحدة الثانية: مفاتيح النجاح,AR7-T2-U2-L2-S,,,high
+national.arabic,7,14,spiral,AR7-T2-U2-L3-R,طريق النجاح,The Road to Success (reading),2,الوحدة الثانية: مفاتيح النجاح,AR7-T2-U2-L2-W,,,high
+national.arabic,7,15,staircase,AR7-T2-U2-L3-G,الحال الجملة,The circumstantial clause (hal as a sentence),2,الوحدة الثانية: مفاتيح النجاح,AR7-T2-U2-L3-R,,,high
+national.arabic,7,16,spiral,AR7-T2-U2-L4,الشباب,"Youth (poetic text, by Hafez Ibrahim)",2,الوحدة الثانية: مفاتيح النجاح,AR7-T2-U2-L3-G,,,high
+national.arabic,7,17,spiral,AR7-T2-U3-L1,الألعاب الإلكترونية بين المتعة والضوابط,Electronic Games Between Fun and Rules (listening text),2,الوحدة الثالثة: عالمي الرقمي,AR7-T2-U2-L4,,,high
+national.arabic,7,18,spiral,AR7-T2-U3-L2-R,الذكاء الاصطناعي ... أخلاقياته واستخداماته,Artificial Intelligence ... Its Ethics and Uses (reading),2,الوحدة الثالثة: عالمي الرقمي,AR7-T2-U3-L1,,,high
+national.arabic,7,19,staircase,AR7-T2-U3-L2-G,الحال شبه الجملة,The circumstantial phrase (hal as a semi-sentence),2,الوحدة الثالثة: عالمي الرقمي,AR7-T2-U3-L2-R,,,high
+national.arabic,7,20,spiral,AR7-T2-U3-L3-R,تعلمت من وقت الفراغ,"I Learned from Free Time (reading, by al-Aqqad)",2,الوحدة الثالثة: عالمي الرقمي,AR7-T2-U3-L2-G,,,high
+national.arabic,7,21,spiral,AR7-T2-U3-L4,العلم في الظلمات نور,"Knowledge Is Light in the Darkness (poetic text, by Maruf al-Rusafi)",2,الوحدة الثالثة: عالمي الرقمي,AR7-T2-U3-L3-R,,,high
+national.arabic,8,1,spiral,AR8-T1-U1-L1,نص استماع: سيدة المقاومة المصرية «أمنة دهشان»,"Listening text: Lady of the Egyptian resistance, Amna Dahshan",1,الوحدة الأولى: انتمائي قوتي,,,,high
+national.arabic,8,2,spiral,AR8-T1-U1-L2-R,نص قراءة: العبور إلى المستقبل «حرب أكتوبر»,Reading text: Crossing to the future (the October War),1,الوحدة الأولى: انتمائي قوتي,AR8-T1-U1-L1,,,high
+national.arabic,8,3,staircase,AR8-T1-U1-L2-G,القواعد النحوية: المعرب والمبني من الأسماء والحروف,Grammar: declinable and indeclinable nouns and particles,1,الوحدة الأولى: انتمائي قوتي,AR8-T1-U1-L2-R,,,high
+national.arabic,8,4,staircase,AR8-T1-U1-L2-S,القواعد الإملائية: الألف اللينة في الأسماء,Spelling: alif layyina in nouns,1,الوحدة الأولى: انتمائي قوتي,AR8-T1-U1-L2-G,,,high
+national.arabic,8,5,spiral,AR8-T1-U1-L2-W,التعبير الكتابي: كتابة مقال وصف مكان,Writing: an essay describing a place,1,الوحدة الأولى: انتمائي قوتي,AR8-T1-U1-L2-S,,,high
+national.arabic,8,6,spiral,AR8-T1-U1-L3-R,نص قراءة: من صقور الوطنية «محمد مبروك»,"Reading text: A patriotic hero, Mohamed Mabrouk",1,الوحدة الأولى: انتمائي قوتي,AR8-T1-U1-L2-W,,,high
+national.arabic,8,7,staircase,AR8-T1-U1-L3-G,القواعد النحوية: المعرب والمبني من الأفعال,Grammar: declinable and indeclinable verbs,1,الوحدة الأولى: انتمائي قوتي,AR8-T1-U1-L3-R,,,high
+national.arabic,8,8,staircase,AR8-T1-U1-L3-S,القواعد الإملائية: الألف اللينة في الأفعال,Spelling: alif layyina in verbs,1,الوحدة الأولى: انتمائي قوتي,AR8-T1-U1-L3-G,,,high
+national.arabic,8,9,spiral,AR8-T1-U1-L4,نص شعري: مصر التي في خاطري (أحمد رامي),Poem: Egypt in my heart (Ahmed Rami),1,الوحدة الأولى: انتمائي قوتي,AR8-T1-U1-L3-S,,,high
+national.arabic,8,10,spiral,AR8-T1-U2-L1,نص استماع: أقدم وديعة في يد المصري,Listening text: The oldest trust in the Egyptian's hands,1,الوحدة الثانية: بيئتي مسؤوليتي,AR8-T1-U1-L4,,,high
+national.arabic,8,11,spiral,AR8-T1-U2-L2-R,نص قراءة: من أجل غد,Reading text: For the sake of tomorrow,1,الوحدة الثانية: بيئتي مسؤوليتي,AR8-T1-U2-L1,,,high
+national.arabic,8,12,staircase,AR8-T1-U2-L2-G,القواعد النحوية: الضمائر البارزة والمستترة,Grammar: explicit and implicit pronouns,1,الوحدة الثانية: بيئتي مسؤوليتي,AR8-T1-U2-L2-R,,,high
+national.arabic,8,13,staircase,AR8-T1-U2-L2-S,القواعد الإملائية: الألف اللينة في الحروف,Spelling: alif layyina in particles,1,الوحدة الثانية: بيئتي مسؤوليتي,AR8-T1-U2-L2-G,,,high
+national.arabic,8,14,spiral,AR8-T1-U2-L2-W,التعبير الكتابي: كتابة الخطبة الإقناعية,Writing: a persuasive speech,1,الوحدة الثانية: بيئتي مسؤوليتي,AR8-T1-U2-L2-S,,,high
+national.arabic,8,15,spiral,AR8-T1-U2-L3-R,نص قراءة: واحة مصرية صديقة للبيئة: مدينة الخارجة,"Reading text: An eco-friendly Egyptian oasis, Kharga",1,الوحدة الثانية: بيئتي مسؤوليتي,AR8-T1-U2-L2-W,,,high
+national.arabic,8,16,staircase,AR8-T1-U2-L3-G,القواعد النحوية: أسلوب الشرط «أدوات الشرط الجازمة»,Grammar: conditional sentences with jussive particles,1,الوحدة الثانية: بيئتي مسؤوليتي,AR8-T1-U2-L3-R,,,high
+national.arabic,8,17,spiral,AR8-T1-U2-L4,نص شعري: ريفنا المصري (محمود غنيم),Poem: Our Egyptian countryside (Mahmoud Ghoneim),1,الوحدة الثانية: بيئتي مسؤوليتي,AR8-T1-U2-L3-G,,,high
+national.arabic,8,18,spiral,AR8-T1-U3-L1,نص استماع: إنسان أم ظل إنسان؟,Listening text: A human or the shadow of a human?,1,الوحدة الثالثة: علم وقيم,AR8-T1-U2-L4,,,high
+national.arabic,8,19,spiral,AR8-T1-U3-L2-R,نص قراءة: عندما يصبح العلم رسالة «الخوارزمي»,Reading text: When science becomes a mission (al-Khwarizmi),1,الوحدة الثالثة: علم وقيم,AR8-T1-U3-L1,,,high
+national.arabic,8,20,staircase,AR8-T1-U3-L2-G,القواعد النحوية: أسلوب الشرط «أدوات الشرط غير الجازمة»,Grammar: conditional sentences with non-jussive particles,1,الوحدة الثالثة: علم وقيم,AR8-T1-U3-L2-R,,,high
+national.arabic,8,21,staircase,AR8-T1-U3-L2-S,القواعد الإملائية: التاء المربوطة والتاء المفتوحة والهاء,"Spelling: taa marbuta, open taa, and haa",1,الوحدة الثالثة: علم وقيم,AR8-T1-U3-L2-G,,,high
+national.arabic,8,22,spiral,AR8-T1-U3-L3-R,نص قراءة: القراءة حياة (أحمد أمين),Reading text: Reading is life (Ahmed Amin),1,الوحدة الثالثة: علم وقيم,AR8-T1-U3-L2-S,,,high
+national.arabic,8,23,staircase,AR8-T1-U3-L3-G,القواعد النحوية: مراجعة على دروس النحو المقررة,Grammar: review of the term's grammar lessons,1,الوحدة الثالثة: علم وقيم,AR8-T1-U3-L3-R,,,high
+national.arabic,8,24,spiral,AR8-T1-U3-L4,نص شعري: الكد سبيل المعالي (الإمام الشافعي),Poem: Toil is the path to glory (Imam al-Shafi'i),1,الوحدة الثالثة: علم وقيم,AR8-T1-U3-L3-G,,,high
+national.arabic,8,25,spiral,AR8-T2-U1-L1,الهوية والعالمية,Identity and Globalism (listening text),2,الوحدة الأولى: هويتي في عالم متغير,AR8-T1-U3-L4,,,high
+national.arabic,8,26,spiral,AR8-T2-U1-L2-R,البطل الإنسان الشهيد .. إبراهيم الرفاعي,"The Hero, the Human, the Martyr .. Ibrahim El-Refaey (reading)",2,الوحدة الأولى: هويتي في عالم متغير,AR8-T2-U1-L1,,,high
+national.arabic,8,27,staircase,AR8-T2-U1-L2-G,أسلوب النداء,The vocative style,2,الوحدة الأولى: هويتي في عالم متغير,AR8-T2-U1-L2-R,,,high
+national.arabic,8,28,staircase,AR8-T2-U1-L2-S,همزة القطع، وألف الوصل,Hamzat al-qat' (disjunctive hamza) and alif al-wasl (connective alif),2,الوحدة الأولى: هويتي في عالم متغير,AR8-T2-U1-L2-G,,,high
+national.arabic,8,29,spiral,AR8-T2-U1-L2-W,كتابة مقابلة شخصية,Writing a personal interview,2,الوحدة الأولى: هويتي في عالم متغير,AR8-T2-U1-L2-S,,,high
+national.arabic,8,30,spiral,AR8-T2-U1-L3-R,شريان العالم : قناة السويس,The Artery of the World: the Suez Canal (reading),2,الوحدة الأولى: هويتي في عالم متغير,AR8-T2-U1-L2-W,,,high
+national.arabic,8,31,staircase,AR8-T2-U1-L3-G,التمييز وأنواعه,The specification (tamyiz) and its types,2,الوحدة الأولى: هويتي في عالم متغير,AR8-T2-U1-L3-R,,,high
+national.arabic,8,32,spiral,AR8-T2-U1-L4,صناع المجد,"Makers of Glory (poetic text, by Ibrahim Nagi)",2,الوحدة الأولى: هويتي في عالم متغير,AR8-T2-U1-L3-G,,,high
+national.arabic,8,33,spiral,AR8-T2-U2-L1,اللغة والهوية,Language and Identity (listening text),2,الوحدة الثانية: لغتنا العربية وهويتنا المصرية,AR8-T2-U1-L4,,,high
+national.arabic,8,34,spiral,AR8-T2-U2-L2-R,عالمية اللغة العربية,The Universality of the Arabic Language (reading),2,الوحدة الثانية: لغتنا العربية وهويتنا المصرية,AR8-T2-U2-L1,,,high
+national.arabic,8,35,staircase,AR8-T2-U2-L2-G,تمييز العدد,The specification of numbers (tamyiz al-'adad),2,الوحدة الثانية: لغتنا العربية وهويتنا المصرية,AR8-T2-U2-L2-R,,,high
+national.arabic,8,36,staircase,AR8-T2-U2-L2-S,حروف تنطق ولا تكتب,Letters that are pronounced but not written,2,الوحدة الثانية: لغتنا العربية وهويتنا المصرية,AR8-T2-U2-L2-G,,,high
+national.arabic,8,37,spiral,AR8-T2-U2-L2-W,كتابة تلخيص مقال,Writing an article summary,2,الوحدة الثانية: لغتنا العربية وهويتنا المصرية,AR8-T2-U2-L2-S,,,high
+national.arabic,8,38,spiral,AR8-T2-U2-L3-R,من كنوز لغتي: البحر,"From the Treasures of My Language: The Sea (reading, by Tawfiq al-Hakim)",2,الوحدة الثانية: لغتنا العربية وهويتنا المصرية,AR8-T2-U2-L2-W,,,high
+national.arabic,8,39,spiral,AR8-T2-U2-L4,لا تلمني في هواها,"Do Not Blame Me for Loving Her (poetic text, by Halim Dammous)",2,الوحدة الثانية: لغتنا العربية وهويتنا المصرية,AR8-T2-U2-L3-R,,,high
+national.arabic,8,40,spiral,AR8-T2-U3-L1,البيروني ... عطاء بلا حدود,Al-Biruni ... Giving Without Limits (listening text),2,الوحدة الثالثة: حقوقي وواجباتي,AR8-T2-U2-L4,,,high
+national.arabic,8,41,spiral,AR8-T2-U3-L2-R,الحقوق والواجبات,Rights and Duties (reading),2,الوحدة الثالثة: حقوقي وواجباتي,AR8-T2-U3-L1,,,high
+national.arabic,8,42,staircase,AR8-T2-U3-L2-G,كم الاستفهامية وكم الخبرية,Interrogative kam and declarative kam,2,الوحدة الثالثة: حقوقي وواجباتي,AR8-T2-U3-L2-R,,,high
+national.arabic,8,43,staircase,AR8-T2-U3-L2-S,حروف تكتب ولا تنطق,Letters that are written but not pronounced,2,الوحدة الثالثة: حقوقي وواجباتي,AR8-T2-U3-L2-G,,,high
+national.arabic,8,44,spiral,AR8-T2-U3-L3-R,قيم الرياضة: ممارسة وتشجيعا,The Values of Sport: Practice and Support (reading),2,الوحدة الثالثة: حقوقي وواجباتي,AR8-T2-U3-L2-S,,,high
+national.arabic,8,45,spiral,AR8-T2-U3-L4,أخي,"My Brother (poetic text, by Ali Mahmoud Taha)",2,الوحدة الثالثة: حقوقي وواجباتي,AR8-T2-U3-L3-R,,,high
+national.discover,2,1,explore,D2-A1-C1,يوم في حياتي,A Day in My Life,,المحور الأول: من أكون؟ | Term 1,,,,high
+national.discover,2,2,explore,D2-A1-C2,أعتني بنفسي,I Take Care of Myself,,المحور الأول: من أكون؟ | Term 1,D2-A1-C1,,,high
+national.discover,2,3,explore,D2-A1-C3,عندما أكبر,When I Grow Up,,المحور الأول: من أكون؟ | Term 1,D2-A1-C2,,,high
+national.discover,2,4,explore,D2-A2-C1,ماذا ترى في السماء ليلاً,What Do You See in the Sky at Night,,المحور الثاني: العالم من حولي | Term 1,D2-A1-C3,,,high
+national.discover,2,5,explore,D2-A2-C2,أساعد بيئتي الطبيعية,I Help My Natural Environment,,المحور الثاني: العالم من حولي | Term 1,D2-A2-C1,,,high
+national.discover,2,6,explore,D2-A2-C3,تصميمات تذكارية,Commemorative Designs,,المحور الثاني: العالم من حولي | Term 1,D2-A2-C2,,,high
+national.discover,2,7,explore,D2-A3-C1,النيل الذي أعرفه,The Nile I Know,,المحور الثالث: كيف يعمل العالم؟ | Term 2,D2-A2-C3,,,high
+national.discover,2,8,explore,D2-A3-C2,المُدن والسُّكان على ضفاف النيل,Cities and Population on the Banks of the Nile,,المحور الثالث: كيف يعمل العالم؟ | Term 2,D2-A3-C1,,,high
+national.discover,2,9,explore,D2-A3-C3,الحياة على ضفاف النيل,Life on the Banks of the Nile,,المحور الثالث: كيف يعمل العالم؟ | Term 2,D2-A3-C2,,,high
+national.discover,2,10,explore,D2-A4-C1,التواصل في مجتمعنا,Communication in Our Community,,المحور الرابع: التواصل | Term 2,D2-A3-C3,,,high
+national.discover,2,11,explore,D2-A4-C2,التعبير عن الثقافات,Expressing Cultures,,المحور الرابع: التواصل | Term 2,D2-A4-C1,,,high
+national.discover,2,12,explore,D2-A4-C3,أدوات التواصل,Communication Tools,,المحور الرابع: التواصل | Term 2,D2-A4-C2,,,high
+national.discover,3,1,explore,D3-A1-C1,تنمية مهاراتي,Developing my skills,,المحور الأول: من أكون؟ (حياة صحية) | Term 1,,,,high
+national.discover,3,2,explore,D3-A1-C2,الحفاظ على صحة الجسم,Keeping the body healthy,,المحور الأول: من أكون؟ (حياة صحية) | Term 1,D3-A1-C1,,,high
+national.discover,3,3,explore,D3-A1-C3,الجسم السليم والطعام الصحي,A healthy body and healthy food,,المحور الأول: من أكون؟ (حياة صحية) | Term 1,D3-A1-C2,,,high
+national.discover,3,4,explore,D3-A2-C1,التغيرات البيئية,Environmental changes,,المحور الثاني: العالم من حولي (الاهتمام بعالمنا) | Term 1,D3-A1-C3,,,high
+national.discover,3,5,explore,D3-A2-C2,المياه على كوكبنا,Water on our planet,,المحور الثاني: العالم من حولي (الاهتمام بعالمنا) | Term 1,D3-A2-C1,,,high
+national.discover,3,6,explore,D3-A2-C3,مساهمتي نحو بيئتي,My contribution to my environment,,المحور الثاني: العالم من حولي (الاهتمام بعالمنا) | Term 1,D3-A2-C2,,,high
+national.discover,3,7,explore,D3-A3-C1,أنماط التغير,Patterns of change,,المحور الثالث: كيف يعمل العالم؟ (أصل الأشياء) | Term 2,D3-A2-C3,,,high
+national.discover,3,8,explore,D3-A3-C2,نظرة على الفنون القديمة,A look at ancient arts,,المحور الثالث: كيف يعمل العالم؟ (أصل الأشياء) | Term 2,D3-A3-C1,,,high
+national.discover,3,9,explore,D3-A3-C3,أصول علم الطب,Origins of medicine,,المحور الثالث: كيف يعمل العالم؟ (أصل الأشياء) | Term 2,D3-A3-C2,,,high
+national.discover,3,10,explore,D3-A4-C1,الربط بين القوى,Connecting forces,,المحور الرابع: التواصل (الروابط) | Term 2,D3-A3-C3,,,high
+national.discover,3,11,explore,D3-A4-C2,التواصل بين البشر,Communication between people,,المحور الرابع: التواصل (الروابط) | Term 2,D3-A4-C1,,,high
+national.discover,3,12,explore,D3-A4-C3,التواصل الاجتماعي,Social communication,,المحور الرابع: التواصل (الروابط) | Term 2,D3-A4-C2,,,high
+national.religion-christian,2,1,book_order,RC2-T2-U1-L1,العقيدة: قوَّة كلمة الله,Doctrine: The power of the word of God,2,الوحدة الأولى: الرب راعي,,,,high
+national.religion-christian,2,2,book_order,RC2-T2-U1-L2,المحفوظات: (صلاة الشكر جزء ٤) - (بعض الآيات الذهبية),"Memorisation: (Prayer of Thanksgiving, part 4) - (Some golden verses)",2,الوحدة الأولى: الرب راعي,RC2-T2-U1-L1,,,high
+national.religion-christian,2,3,book_order,RC2-T2-U1-L3,العبادة: مَلاكي الحارِس,Worship: My guardian angel,2,الوحدة الأولى: الرب راعي,RC2-T2-U1-L2,,,high
+national.religion-christian,2,4,book_order,RC2-T2-U1-L4,شخصيات كتابية: أبينا يعقوب – التَّوأمان,Biblical figures: Our father Jacob - The twins,2,الوحدة الأولى: الرب راعي,RC2-T2-U1-L3,,,high
+national.religion-christian,2,5,book_order,RC2-T2-U1-L5,شخصيات تاريخية: القديسة بربارة والقديسة يوليانا,Historical figures: Saint Barbara and Saint Juliana,2,الوحدة الأولى: الرب راعي,RC2-T2-U1-L4,,,high
+national.religion-christian,2,6,book_order,RC2-T2-U1-L6,القيم والأخلاق: آدابُ الكَنيسَة – الأَصدِقاءُ الثَّلاثَة,Values and ethics: Church etiquette - The three friends,2,الوحدة الأولى: الرب راعي,RC2-T2-U1-L5,,,high
+national.religion-christian,2,7,book_order,RC2-T2-U2-L1,العقيدة: مَعْجِزَةُ صيد السمك,Doctrine: The miracle of the catch of fish,2,الوحدة الثانية: الرب قريب,RC2-T2-U1-L6,,,high
+national.religion-christian,2,8,book_order,RC2-T2-U2-L2,المحفوظات: (مرقس ١٠ : ١٣-١٦) - صلاة - (بعض الآيات الذهبية),Memorisation: (Mark 10:13-16) - A prayer - (Some golden verses),2,الوحدة الثانية: الرب قريب,RC2-T2-U2-L1,,,high
+national.religion-christian,2,9,book_order,RC2-T2-U2-L3,العبادة: الكنيسة تصلي من أجل بطرس الرسول,Worship: The Church prays for Peter the Apostle,2,الوحدة الثانية: الرب قريب,RC2-T2-U2-L2,,,high
+national.religion-christian,2,10,book_order,RC2-T2-U2-L4,شخصيات كتابية: أَبينا يَعقوب - صِراعٌ مَعَ الله,Biblical figures: Our father Jacob - Wrestling with God,2,الوحدة الثانية: الرب قريب,RC2-T2-U2-L3,,,high
+national.religion-christian,2,11,book_order,RC2-T2-U2-L5,شخصيات تاريخية: القديس مارمينا,Historical figures: Saint Mina (Mar Mina),2,الوحدة الثانية: الرب قريب,RC2-T2-U2-L4,,,high
+national.religion-christian,2,12,book_order,RC2-T2-U2-L6,القيم والأخلاق: الصَّبْر - الأنبا أَنْطونيوس فِي البَرِّيَّة,Values and ethics: Patience - Anba Antony in the wilderness,2,الوحدة الثانية: الرب قريب,RC2-T2-U2-L5,,,high
+national.religion-christian,2,13,book_order,RC2-T2-U3-L1,العقيدة: انتهار الريح,Doctrine: Rebuking the wind,2,الوحدة الثالثة: الرب يسمعنا,RC2-T2-U2-L6,,,high
+national.religion-christian,2,14,book_order,RC2-T2-U3-L2,المحفوظات: (صلاة قبل وبعد تناول الطعام) - (بعض الآيات الذهبية),Memorisation: (Prayer before and after eating) - (Some golden verses),2,الوحدة الثالثة: الرب يسمعنا,RC2-T2-U3-L1,,,high
+national.religion-christian,2,15,book_order,RC2-T2-U3-L3,العبادة: تيموثاوس يكرز بالانجيل,Worship: Timothy preaches the Gospel,2,الوحدة الثالثة: الرب يسمعنا,RC2-T2-U3-L2,,,high
+national.religion-christian,2,16,book_order,RC2-T2-U3-L4,شخصيات كتابية: يعقوب : العودة إلى أبيه,Biblical figures: Jacob: The return to his father,2,الوحدة الثالثة: الرب يسمعنا,RC2-T2-U3-L3,,,high
+national.religion-christian,2,17,book_order,RC2-T2-U3-L5,شخصيات تاريخية: طابيثا,Historical figures: Tabitha,2,الوحدة الثالثة: الرب يسمعنا,RC2-T2-U3-L4,,,high
+national.religion-christian,2,18,book_order,RC2-T2-U3-L6,القيم والأخلاق: الصلاة من اجل الأخرين - بولس وسيلا في السجن,Values and ethics: Praying for others - Paul and Silas in prison,2,الوحدة الثالثة: الرب يسمعنا,RC2-T2-U3-L5,,,high
+national.religion-christian,3,1,book_order,RC3-T1-U1-L1,العقيدة: آدم وحواء,Doctrine: Adam and Eve,1,الوحدة الأولى: تدبير الله لنا,,,,high
+national.religion-christian,3,2,book_order,RC3-T1-U1-L2,المحفوظات: بعض الآيات الذهبية,Memorisation: some golden verses,1,الوحدة الأولى: تدبير الله لنا,RC3-T1-U1-L1,,,high
+national.religion-christian,3,3,book_order,RC3-T1-U1-L3,العبادة: التناول - خميس العهد,"Worship: Communion, Maundy Thursday",1,الوحدة الأولى: تدبير الله لنا,RC3-T1-U1-L2,,,high
+national.religion-christian,3,4,book_order,RC3-T1-U1-L4,شخصيات كتابية: حياة يوسف الصديق (١) - (الطفولة),"Biblical figures: the life of Joseph the Righteous (1), childhood",1,الوحدة الأولى: تدبير الله لنا,RC3-T1-U1-L3,,,high
+national.religion-christian,3,5,book_order,RC3-T1-U1-L5,شخصيات تاريخية: الرعاة والمجوس,Historical figures: the shepherds and the Magi,1,الوحدة الأولى: تدبير الله لنا,RC3-T1-U1-L4,,,high
+national.religion-christian,3,6,book_order,RC3-T1-U1-L6,القيم والأخلاق: الثقة بالله - دانيال في جب الأسود,"Values and morals: trust in God, Daniel in the lions' den",1,الوحدة الأولى: تدبير الله لنا,RC3-T1-U1-L5,,,high
+national.religion-christian,3,7,book_order,RC3-T1-U2-L1,العقيدة: سلطان الرب يسوع على الأمراض - شفاء مريض بيت حسدا,"Doctrine: the Lord Jesus's authority over illness, healing the sick man at Bethesda",1,الوحدة الثانية: الرب يسوع على أرضنا,RC3-T1-U1-L6,,,high
+national.religion-christian,3,8,book_order,RC3-T1-U2-L2,المحفوظات: بعض الآيات الذهبية,Memorisation: some golden verses,1,الوحدة الثانية: الرب يسوع على أرضنا,RC3-T1-U2-L1,,,high
+national.religion-christian,3,9,book_order,RC3-T1-U2-L3,العبادة: الصوم - دانيال والفتية الثلاثة,"Worship: fasting, Daniel and the three young men",1,الوحدة الثانية: الرب يسوع على أرضنا,RC3-T1-U2-L2,,,high
+national.religion-christian,3,10,book_order,RC3-T1-U2-L4,شخصيات كتابية: حياة يوسف الصديق (٢) - (في السجن),"Biblical figures: the life of Joseph the Righteous (2), in prison",1,الوحدة الثانية: الرب يسوع على أرضنا,RC3-T1-U2-L3,,,high
+national.religion-christian,3,11,book_order,RC3-T1-U2-L5,شخصيات تاريخية: العائلة المقدسة في مصر,Historical figures: the Holy Family in Egypt,1,الوحدة الثانية: الرب يسوع على أرضنا,RC3-T1-U2-L4,,,high
+national.religion-christian,3,12,book_order,RC3-T1-U2-L6,القيم والأخلاق: المحبة - عنقود العنب,"Values and morals: love, the bunch of grapes",1,الوحدة الثانية: الرب يسوع على أرضنا,RC3-T1-U2-L5,,,high
+national.religion-christian,3,13,book_order,RC3-T1-U3-L1,العقيدة: سلطان الرب يسوع على الموت,Doctrine: the Lord Jesus's authority over death,1,الوحدة الثالثة: المحبة والعطاء,RC3-T1-U2-L6,,,high
+national.religion-christian,3,14,book_order,RC3-T1-U3-L2,المحفوظات: بعض الآيات الذهبية,Memorisation: some golden verses,1,الوحدة الثالثة: المحبة والعطاء,RC3-T1-U3-L1,,,high
+national.religion-christian,3,15,book_order,RC3-T1-U3-L3,العبادة: محبة الله والقريب - السامري الصالح,"Worship: love of God and neighbour, the Good Samaritan",1,الوحدة الثالثة: المحبة والعطاء,RC3-T1-U3-L2,,,high
+national.religion-christian,3,16,book_order,RC3-T1-U3-L4,شخصيات كتابية: حياة يوسف الصديق (٣) - (في قصر فرعون),"Biblical figures: the life of Joseph the Righteous (3), in Pharaoh's palace",1,الوحدة الثالثة: المحبة والعطاء,RC3-T1-U3-L3,,,high
+national.religion-christian,3,17,book_order,RC3-T1-U3-L5,شخصيات تاريخية: القديس باخوميوس - الجندي الذي أحب المسيح,"Historical figures: Saint Pachomius, the soldier who loved Christ",1,الوحدة الثالثة: المحبة والعطاء,RC3-T1-U3-L4,,,high
+national.religion-christian,3,18,book_order,RC3-T1-U3-L6,القيم والأخلاق: الصداقة - داود ويوناثان,"Values and morals: friendship, David and Jonathan",1,الوحدة الثالثة: المحبة والعطاء,RC3-T1-U3-L5,,,high
+national.religion-christian,4,1,book_order,RC4-T2-U1-L1,العقيدة: اسحق رمز للسيد المسيح,"Doctrine: Isaac, a symbol of the Lord Christ",2,الوحدة الأولى: الطاعة والشكر,,,,high
+national.religion-christian,4,2,book_order,RC4-T2-U1-L2,المحفوظات: ( يوحنا ١٤ : ٢٦ - ٣١ ) - بعض الآيات الذهبية,Memorisation: (John 14:26-31) - Some golden verses,2,الوحدة الأولى: الطاعة والشكر,RC4-T2-U1-L1,,,high
+national.religion-christian,4,3,book_order,RC4-T2-U1-L3,العبادة: المنّ والصخرة,Worship: The manna and the rock,2,الوحدة الأولى: الطاعة والشكر,RC4-T2-U1-L2,,,high
+national.religion-christian,4,4,book_order,RC4-T2-U1-L4,شخصيات كتابية: راعوث,Biblical figures: Ruth,2,الوحدة الأولى: الطاعة والشكر,RC4-T2-U1-L3,,,high
+national.religion-christian,4,5,book_order,RC4-T2-U1-L5,شخصيات تاريخية: البابا كيرلس الرابع – أبو الإصلاح,Historical figures: Pope Cyril IV - Father of Reform,2,الوحدة الأولى: الطاعة والشكر,RC4-T2-U1-L4,,,high
+national.religion-christian,4,6,book_order,RC4-T2-U1-L6,القيم والأخلاق: الحيَّة النُّحاسيَّة – الشُّكر وعدم التَّذمُّر,Values and ethics: The bronze serpent - Thankfulness and not grumbling,2,الوحدة الأولى: الطاعة والشكر,RC4-T2-U1-L5,,,high
+national.religion-christian,4,7,book_order,RC4-T2-U2-L1,العقيدة: رموز الفداء في العهد القديم – خروف الفصح,Doctrine: Symbols of redemption in the Old Testament - The Passover lamb,2,الوحدة الثانية: الإيمان والقدوة,RC4-T2-U1-L6,,,high
+national.religion-christian,4,8,book_order,RC4-T2-U2-L2,المحفوظات: ( لوقا ٩ : ١٠ - ١٧ ) - بعض الآيات الذهبية,Memorisation: (Luke 9:10-17) - Some golden verses,2,الوحدة الثانية: الإيمان والقدوة,RC4-T2-U2-L1,,,high
+national.religion-christian,4,9,book_order,RC4-T2-U2-L3,العبادة: التناول - خميس العهد,Worship: Communion - Covenant Thursday (Maundy Thursday),2,الوحدة الثانية: الإيمان والقدوة,RC4-T2-U2-L2,,,high
+national.religion-christian,4,10,book_order,RC4-T2-U2-L4,شخصيات كتابية: صموئيل النّبيّ,Biblical figures: Samuel the prophet,2,الوحدة الثانية: الإيمان والقدوة,RC4-T2-U2-L3,,,high
+national.religion-christian,4,11,book_order,RC4-T2-U2-L5,شخصيات تاريخية: الأنبا شَنُودَة رَئِيسُ المُتَوَحِّدِينَ,"Historical figures: Anba Shenouda, head of the solitaries (the Archimandrite)",2,الوحدة الثانية: الإيمان والقدوة,RC4-T2-U2-L4,,,high
+national.religion-christian,4,12,book_order,RC4-T2-U2-L6,القيم والأخلاق: الاستعانةُ بالله – بطرسُ يَمشي على الماءِ,Values and ethics: Seeking God's help - Peter walks on water,2,الوحدة الثانية: الإيمان والقدوة,RC4-T2-U2-L5,,,high
+national.religion-christian,4,13,book_order,RC4-T2-U3-L1,العقيدة: صَلْبُ الرَّبِّ يَسُوع,Doctrine: The crucifixion of the Lord Jesus,2,الوحدة الثالثة: التضحية والعطاء,RC4-T2-U2-L6,,,high
+national.religion-christian,4,14,book_order,RC4-T2-U3-L2,المحفوظات: ( متى ٢٧ : ٥٠ - ٥٤ ) - كلمات السيد المسيح على الصليب - بعض الآيات الذهبية,Memorisation: (Matthew 27:50-54) - The words of the Lord Christ on the cross - Some golden verses,2,الوحدة الثالثة: التضحية والعطاء,RC4-T2-U3-L1,,,high
+national.religion-christian,4,15,book_order,RC4-T2-U3-L3,العبادة: الصلاة – حَرْبُ عَمَالِيقَ,Worship: Prayer - The battle with Amalek,2,الوحدة الثالثة: التضحية والعطاء,RC4-T2-U3-L2,,,high
+national.religion-christian,4,16,book_order,RC4-T2-U3-L4,شخصيات كتابية: شاولُ المَلِكُ,Biblical figures: King Saul,2,الوحدة الثالثة: التضحية والعطاء,RC4-T2-U3-L3,,,high
+national.religion-christian,4,17,book_order,RC4-T2-U3-L5,شخصيات تاريخية: القديسة دميانة,Historical figures: Saint Demiana,2,الوحدة الثالثة: التضحية والعطاء,RC4-T2-U3-L4,,,high
+national.religion-christian,4,18,book_order,RC4-T2-U3-L6,القيم والأخلاق: حب الوطن - أقباط في حب الوطن,Values and ethics: Love of the homeland - Copts in love of the homeland,2,الوحدة الثالثة: التضحية والعطاء,RC4-T2-U3-L5,,,high
+national.religion-christian,5,1,book_order,RC5-T2-U1-L1,العقيدة: رِحلةُ الآلام: المَلِكُ المُنتصِر - أحدُ الشَّعانين,Doctrine: The journey of the Passion: The victorious King - Palm Sunday,2,الوحدة الأولى: الطاعة والبركة,,,,high
+national.religion-christian,5,2,book_order,RC5-T2-U1-L2,المحفوظات: المحفوظات: يوحنا (١ : ١- ١٧ ) - بعض الآيات الذهبية,Memorisation: (John 1:1-17) - Some golden verses,2,الوحدة الأولى: الطاعة والبركة,RC5-T2-U1-L1,,,high
+national.religion-christian,5,3,book_order,RC5-T2-U1-L3,العبادة: رِحلةُ الآلام: يومُ الإثنين – بيتُ الصَّلاةِ والتِّينةُ اليابِسَةُ,Worship: The journey of the Passion: Monday - The house of prayer and the withered fig tree,2,الوحدة الأولى: الطاعة والبركة,RC5-T2-U1-L2,,,high
+national.religion-christian,5,4,book_order,RC5-T2-U1-L4,شخصيات كتابية: سليمان الحكيم: وِلادَتُهُ وحِكْمَتُهُ,Biblical figures: Solomon the Wise: His birth and his wisdom,2,الوحدة الأولى: الطاعة والبركة,RC5-T2-U1-L3,,,high
+national.religion-christian,5,5,book_order,RC5-T2-U1-L5,شخصيات تاريخية: ليديا بائعة الارجوان,"Historical figures: Lydia, the seller of purple",2,الوحدة الأولى: الطاعة والبركة,RC5-T2-U1-L4,,,high
+national.religion-christian,5,6,book_order,RC5-T2-U1-L6,القيم والأخلاق: الشَّجَاعَة – بُطْرُس وَالْمُقْعَد,Values and ethics: Courage - Peter and the lame man,2,الوحدة الأولى: الطاعة والبركة,RC5-T2-U1-L5,,,high
+national.religion-christian,5,7,book_order,RC5-T2-U2-L1,العقيدة: رحلة الآلام: يوم الثلاثاء – السيد المسيح المعلّم الصالح,"Doctrine: The journey of the Passion: Tuesday - The Lord Christ, the Good Teacher",2,الوحدة الثانية: المحبة والتسامح,RC5-T2-U1-L6,,,high
+national.religion-christian,5,8,book_order,RC5-T2-U2-L2,المحفوظات: (متى ٢٥ : ١ – ١٣) – بعض الآيات الذهبية,Memorisation: (Matthew 25:1-13) - Some golden verses,2,الوحدة الثانية: المحبة والتسامح,RC5-T2-U2-L1,,,high
+national.religion-christian,5,9,book_order,RC5-T2-U2-L3,العبادة: رحلة الآلام: يومُ الأربعاء – ساكبةُ الطِّيب,Worship: The journey of the Passion: Wednesday - The woman who poured the perfume,2,الوحدة الثانية: المحبة والتسامح,RC5-T2-U2-L2,,,high
+national.religion-christian,5,10,book_order,RC5-T2-U2-L4,شخصيات كتابية: سليمانُ الحكيمُ: من ملكِه لوفاتِه,Biblical figures: Solomon the Wise: From his reign to his death,2,الوحدة الثانية: المحبة والتسامح,RC5-T2-U2-L3,,,high
+national.religion-christian,5,11,book_order,RC5-T2-U2-L5,شخصيات تاريخية: القدِّيسُ فِيلُوبَاتِير مَرقوريوس (أبو سيفين),Historical figures: Saint Philopateer Mercurius (Abu Sefein),2,الوحدة الثانية: المحبة والتسامح,RC5-T2-U2-L4,,,high
+national.religion-christian,5,12,book_order,RC5-T2-U2-L6,القيم والأخلاق: الإخلاص - رحلة الآلام : خيانة يهوذا,Values and ethics: Faithfulness - The journey of the Passion: The betrayal of Judas,2,الوحدة الثانية: المحبة والتسامح,RC5-T2-U2-L5,,,high
+national.religion-christian,5,13,book_order,RC5-T2-U3-L1,العقيدة: رِحْلَةُ الآلَامِ – الْمُحَاكَمَات – لَيْلَةُ الْجُمُعَةِ,Doctrine: The journey of the Passion - The trials - The night before Friday,2,الوحدة الثالثة: الصليب والفرح,RC5-T2-U2-L6,,,high
+national.religion-christian,5,14,book_order,RC5-T2-U3-L2,المحفوظات: آيات مختارة عن الصليب - بعض الآيات الذهبية,Memorisation: Selected verses about the cross - Some golden verses,2,الوحدة الثالثة: الصليب والفرح,RC5-T2-U3-L1,,,high
+national.religion-christian,5,15,book_order,RC5-T2-U3-L3,العبادة: رحلة الآلام: جمعةُ الصَّلبوت,Worship: The journey of the Passion: Good Friday (Friday of the Crucifixion),2,الوحدة الثالثة: الصليب والفرح,RC5-T2-U3-L2,,,high
+national.religion-christian,5,16,book_order,RC5-T2-U3-L4,شخصيات كتابية: رحبعام بن سليمان,Biblical figures: Rehoboam son of Solomon,2,الوحدة الثالثة: الصليب والفرح,RC5-T2-U3-L3,,,high
+national.religion-christian,5,17,book_order,RC5-T2-U3-L5,شخصيات تاريخية: سِرُّ الْمَلِكَةِ هِيلَانَة,Historical figures: The secret of Queen Helena,2,الوحدة الثالثة: الصليب والفرح,RC5-T2-U3-L4,,,high
+national.religion-christian,5,18,book_order,RC5-T2-U3-L6,القيم والأخلاق: الصَّبْرُ: القِدِّيسَة مَارِينَا – قَاهِرَة الشَّيْطَان,Values and ethics: Patience: Saint Marina - Conqueror of the devil,2,الوحدة الثالثة: الصليب والفرح,RC5-T2-U3-L5,,,high
+national.religion-christian,6,1,book_order,RC6-T2-U1-L1,العقيدة: رِحْلَةُ الخَلَاصِ - الوَعْدُ بِالخَلَاص,Doctrine: The journey of salvation - The promise of salvation,2,الوحدة الأولى: الإيمان وخدمة المجتمع,,,,high
+national.religion-christian,6,2,book_order,RC6-T2-U1-L2,المحفوظات: المزمور الأول - بعض الآيات الذهبية,Memorisation: Psalm 1 - Some golden verses,2,الوحدة الأولى: الإيمان وخدمة المجتمع,RC6-T2-U1-L1,,,high
+national.religion-christian,6,3,book_order,RC6-T2-U1-L3,العبادة: التَّوْبَة - شاوُلُ الطَّرسُوسيُّ,Worship: Repentance - Saul of Tarsus,2,الوحدة الأولى: الإيمان وخدمة المجتمع,RC6-T2-U1-L2,,,high
+national.religion-christian,6,4,book_order,RC6-T2-U1-L4,شخصيات كتابية: دانيالُ النَّبيُّ – الكِتابةُ على الحائِط,Biblical figures: Daniel the prophet - The writing on the wall,2,الوحدة الأولى: الإيمان وخدمة المجتمع,RC6-T2-U1-L3,,,high
+national.religion-christian,6,5,book_order,RC6-T2-U1-L5,شخصيات تاريخية: يوحنا المعمدان,Historical figures: John the Baptist,2,الوحدة الأولى: الإيمان وخدمة المجتمع,RC6-T2-U1-L4,,,high
+national.religion-christian,6,6,book_order,RC6-T2-U1-L6,القيم والأخلاق: المسيحية وَخِدْمَة المُجتَمَع,Values and ethics: Christianity and service to society,2,الوحدة الأولى: الإيمان وخدمة المجتمع,RC6-T2-U1-L5,,,high
+national.religion-christian,6,7,book_order,RC6-T2-U2-L1,العقيدة: رحلة الخلاص - طريق وإتمام الخلاص,Doctrine: The journey of salvation - The way and fulfilment of salvation,2,الوحدة الثانية: المحبة والخلاص,RC6-T2-U1-L6,,,high
+national.religion-christian,6,8,book_order,RC6-T2-U2-L2,المحفوظات: مزمور ٢٣ - بعض الآيات الذهبية,Memorisation: Psalm 23 - Some golden verses,2,الوحدة الثانية: المحبة والخلاص,RC6-T2-U2-L1,,,high
+national.religion-christian,6,9,book_order,RC6-T2-U2-L3,العبادة: الصوم - السفينة المكسورة,Worship: Fasting - The broken ship,2,الوحدة الثانية: المحبة والخلاص,RC6-T2-U2-L2,,,high
+national.religion-christian,6,10,book_order,RC6-T2-U2-L4,شخصيات كتابية: يُونانُ النَّبيُّ,Biblical figures: Jonah the prophet,2,الوحدة الثانية: المحبة والخلاص,RC6-T2-U2-L3,,,high
+national.religion-christian,6,11,book_order,RC6-T2-U2-L5,شخصيات تاريخية: رحلة عبر الهولوغرام - القمص بيشوي كامل,Historical figures: A journey through the hologram - Hegumen Bishoy Kamel,2,الوحدة الثانية: المحبة والخلاص,RC6-T2-U2-L4,,,high
+national.religion-christian,6,12,book_order,RC6-T2-U2-L6,القيم والأخلاق: حَيَاةُ الرِّضَا - الْبَابَا كِيرِلُّسَ السَّادِس,Values and ethics: A life of contentment - Pope Cyril VI,2,الوحدة الثانية: المحبة والخلاص,RC6-T2-U2-L5,,,high
+national.religion-christian,6,13,book_order,RC6-T2-U3-L1,العقيدة: رِحْلَةُ الْخَلَاصِ - فَرَحُ الْخَلَاصِ,Doctrine: The journey of salvation - The joy of salvation,2,الوحدة الثالثة: القيامة والعطاء,RC6-T2-U2-L6,,,high
+national.religion-christian,6,14,book_order,RC6-T2-U3-L2,المحفوظات: بعض الآيات الذهبية,Memorisation: Some golden verses,2,الوحدة الثالثة: القيامة والعطاء,RC6-T2-U3-L1,,,high
+national.religion-christian,6,15,book_order,RC6-T2-U3-L3,العبادة: الصلاة والصوم - سلطان السيد المسيح على الشياطين,Worship: Prayer and fasting - The authority of the Lord Christ over demons,2,الوحدة الثالثة: القيامة والعطاء,RC6-T2-U3-L2,,,high
+national.religion-christian,6,16,book_order,RC6-T2-U3-L4,شخصيات كتابية: نحميا,Biblical figures: Nehemiah,2,الوحدة الثالثة: القيامة والعطاء,RC6-T2-U3-L3,,,high
+national.religion-christian,6,17,book_order,RC6-T2-U3-L5,شخصيات تاريخية: نيقوديموس,Historical figures: Nicodemus,2,الوحدة الثالثة: القيامة والعطاء,RC6-T2-U3-L4,,,high
+national.religion-christian,6,18,book_order,RC6-T2-U3-L6,القيم والأخلاق: التنافس في الخير - عملاق العطاء إبراهيم الجوهري,"Values and ethics: Competing in doing good - The giant of giving, Ibrahim El-Gohary",2,الوحدة الثالثة: القيامة والعطاء,RC6-T2-U3-L5,,,high
+national.religion-christian,7,1,book_order,RC7-T2-U1-L1,العقيدة: نُبُوَّاتٌ عن السَّيِّدِ المَسِيحِ في العَهْدِ القَدِيمِ,Doctrine: Prophecies about the Lord Christ in the Old Testament,2,الوحدة الأولى: نبوات وشخصيات,,,,high
+national.religion-christian,7,2,book_order,RC7-T2-U1-L2,المحفوظات: بعض النبوات - بعض الآيات الذهبية,Memorisation: Some prophecies - Some golden verses,2,الوحدة الأولى: نبوات وشخصيات,RC7-T2-U1-L1,,,high
+national.religion-christian,7,3,book_order,RC7-T2-U1-L3,العبادة: رموز السيد المسيح في العهد القديم : (١) الشخصيات,Worship: Symbols of the Lord Christ in the Old Testament: (1) Persons,2,الوحدة الأولى: نبوات وشخصيات,RC7-T2-U1-L2,,,high
+national.religion-christian,7,4,book_order,RC7-T2-U1-L4,شخصيات كتابية: الآباء إبراهيم و إسحاق,Biblical figures: The patriarchs Abraham and Isaac,2,الوحدة الأولى: نبوات وشخصيات,RC7-T2-U1-L3,,,high
+national.religion-christian,7,5,book_order,RC7-T2-U1-L5,شخصيات تاريخية: بُطْرُسُ الرَّسُول,Historical figures: Peter the Apostle,2,الوحدة الأولى: نبوات وشخصيات,RC7-T2-U1-L4,,,high
+national.religion-christian,7,6,book_order,RC7-T2-U1-L6,القيم والأخلاق: الحلم وتجنب الغضب في حياة وتعاليم السيد المسيح,Values and ethics: Forbearance and avoiding anger in the life and teachings of the Lord Christ,2,الوحدة الأولى: نبوات وشخصيات,RC7-T2-U1-L5,,,high
+national.religion-christian,7,7,book_order,RC7-T2-U2-L1,العقيدة: مِنَ المِيلادِ إلَى البِشَارَةِ,Doctrine: From the Nativity to the preaching,2,الوحدة الثانية: أسس الإيمان: النبوة والقدوة,RC7-T2-U1-L6,,,high
+national.religion-christian,7,8,book_order,RC7-T2-U2-L2,المحفوظات: بعض الآيات الذهبية,Memorisation: Some golden verses,2,الوحدة الثانية: أسس الإيمان: النبوة والقدوة,RC7-T2-U2-L1,,,high
+national.religion-christian,7,9,book_order,RC7-T2-U2-L3,العبادة: رموز السيد المسيح في العهد القديم,Worship: Symbols of the Lord Christ in the Old Testament,2,الوحدة الثانية: أسس الإيمان: النبوة والقدوة,RC7-T2-U2-L2,,,high
+national.religion-christian,7,10,book_order,RC7-T2-U2-L4,شخصيات كتابية: أبينا يَعقوب,Biblical figures: Our father Jacob,2,الوحدة الثانية: أسس الإيمان: النبوة والقدوة,RC7-T2-U2-L3,,,high
+national.religion-christian,7,11,book_order,RC7-T2-U2-L5,شخصيات تاريخية: بولس الرسول,Historical figures: Paul the Apostle,2,الوحدة الثانية: أسس الإيمان: النبوة والقدوة,RC7-T2-U2-L4,,,high
+national.religion-christian,7,12,book_order,RC7-T2-U2-L6,القيم والأخلاق: التوكل والتواكل : حياةُ القِدِّيسِ أَرسانِيُوس,Values and ethics: Trust (in God) versus passive dependence: The life of Saint Arsenius,2,الوحدة الثانية: أسس الإيمان: النبوة والقدوة,RC7-T2-U2-L5,,,high
+national.religion-christian,7,13,book_order,RC7-T2-U3-L1,العقيدة: الميلاد والتجسّد,Doctrine: The Nativity and the Incarnation,2,الوحدة الثالثة: التوبة وخوف الله,RC7-T2-U2-L6,,,high
+national.religion-christian,7,14,book_order,RC7-T2-U3-L2,المحفوظات: ( أمثال ٣ – ٣ : ١٠ ) - بعض الآيات الذهبية,"Memorisation: (Proverbs 3:3-10, as printed '٣ – ٣ : ١٠') - Some golden verses",2,الوحدة الثالثة: التوبة وخوف الله,RC7-T2-U3-L1,,,high
+national.religion-christian,7,15,book_order,RC7-T2-U3-L3,العبادة: التوبة في تعاليم السيد المسيح,Worship: Repentance in the teachings of the Lord Christ,2,الوحدة الثالثة: التوبة وخوف الله,RC7-T2-U3-L2,,,high
+national.religion-christian,7,16,book_order,RC7-T2-U3-L4,شخصيات كتابية: يُوسُفَ ابْنُ يَعْقُوبَ,Biblical figures: Joseph son of Jacob,2,الوحدة الثالثة: التوبة وخوف الله,RC7-T2-U3-L3,,,high
+national.religion-christian,7,17,book_order,RC7-T2-U3-L5,شخصيات تاريخية: مار مرقس ومدرسة الإسكندريّة,Historical figures: Saint Mark and the School of Alexandria,2,الوحدة الثالثة: التوبة وخوف الله,RC7-T2-U3-L4,,,high
+national.religion-christian,7,18,book_order,RC7-T2-U3-L6,القيم والأخلاق: مُرَاقَبَةُ اللهِ لِلسُّلُوك – القِدِّيسُ مَكَارِيُوسُ الكَبِير,Values and ethics: God watching over our conduct - Saint Macarius the Great,2,الوحدة الثالثة: التوبة وخوف الله,RC7-T2-U3-L5,,,high
+national.religion-islamic,2,1,book_order,RI2-T1-U1-L1,الله تعالى (السميع),"[Doctrine] God Almighty, the All-Hearing (al-Sami')",1,الوحدة الأولى: التوكل على الله (تعالى),,,,high
+national.religion-islamic,2,2,book_order,RI2-T1-U1-L2,سورة القدر (تلاوة وحفظ وتفسير),"[Quran and tafsir] Surat Al-Qadr (recitation, memorisation and explanation)",1,الوحدة الأولى: التوكل على الله (تعالى),RI2-T1-U1-L1,,,high
+national.religion-islamic,2,3,book_order,RI2-T1-U1-L3,من سور التلاوة والحفظ (سورة البينة),[Quran and tafsir] Recitation and memorisation: Surat Al-Bayyinah,1,الوحدة الأولى: التوكل على الله (تعالى),RI2-T1-U1-L2,,,high
+national.religion-islamic,2,4,book_order,RI2-T1-U1-L4,الأذان,[Acts of worship] The call to prayer (adhan),1,الوحدة الأولى: التوكل على الله (تعالى),RI2-T1-U1-L3,,,high
+national.religion-islamic,2,5,book_order,RI2-T1-U1-L5,نزول الوحي على النبي ﷺ,[Seerah and figures] The revelation coming down to the Prophet (peace be upon him),1,الوحدة الأولى: التوكل على الله (تعالى),RI2-T1-U1-L4,,,high
+national.religion-islamic,2,6,book_order,RI2-T1-U1-L6,نبي الله شعيب عليه السلام,[Seerah and figures] The Prophet Shu'ayb (peace be upon him),1,الوحدة الأولى: التوكل على الله (تعالى),RI2-T1-U1-L5,,,high
+national.religion-islamic,2,7,book_order,RI2-T1-U1-L7,التوكل على الله (تعالى),[Values and morals] Trusting in God Almighty,1,الوحدة الأولى: التوكل على الله (تعالى),RI2-T1-U1-L6,,,high
+national.religion-islamic,2,8,book_order,RI2-T1-U2-L1,الله تعالى (البصير),"[Doctrine] God Almighty, the All-Seeing (al-Basir)",1,الوحدة الثانية: من نعم الله (تعالى),RI2-T1-U1-L7,,,high
+national.religion-islamic,2,9,book_order,RI2-T1-U2-L2,سورة التين (تلاوة وحفظ وتفسير),"[Quran and tafsir] Surat At-Tin (recitation, memorisation and explanation)",1,الوحدة الثانية: من نعم الله (تعالى),RI2-T1-U2-L1,,,high
+national.religion-islamic,2,10,book_order,RI2-T1-U2-L3,من سور التلاوة والحفظ (سورة العلق),[Quran and tafsir] Recitation and memorisation: Surat Al-'Alaq,1,الوحدة الثانية: من نعم الله (تعالى),RI2-T1-U2-L2,,,high
+national.religion-islamic,2,11,book_order,RI2-T1-U2-L4,الإقامة,[Acts of worship] The call to begin prayer (iqamah),1,الوحدة الثانية: من نعم الله (تعالى),RI2-T1-U2-L3,,,high
+national.religion-islamic,2,12,book_order,RI2-T1-U2-L5,بداية الدعوة (الدعوة السرية),[Seerah and figures] The beginning of the call (the secret call),1,الوحدة الثانية: من نعم الله (تعالى),RI2-T1-U2-L4,,,high
+national.religion-islamic,2,13,book_order,RI2-T1-U2-L6,نبي الله موسى عليه السلام,[Seerah and figures] The Prophet Musa (peace be upon him),1,الوحدة الثانية: من نعم الله (تعالى),RI2-T1-U2-L5,,,high
+national.religion-islamic,2,14,book_order,RI2-T1-U2-L7,قصة (الأمانة في الحفاظ على الجسم والعقل),[Values and morals] Story: trustworthiness in caring for body and mind,1,الوحدة الثانية: من نعم الله (تعالى),RI2-T1-U2-L6,,,high
+national.religion-islamic,2,15,book_order,RI2-T1-U3-L1,الله تعالى (الشكور),"[Doctrine] God Almighty, the Most Appreciative (ash-Shakur)",1,الوحدة الثالثة: الشكر لله (تعالى),RI2-T1-U2-L7,,,high
+national.religion-islamic,2,16,book_order,RI2-T1-U3-L2,سورة الشرح (تلاوة وحفظ وتفسير),"[Quran and tafsir] Surat Ash-Sharh (recitation, memorisation and explanation)",1,الوحدة الثالثة: الشكر لله (تعالى),RI2-T1-U3-L1,,,high
+national.religion-islamic,2,17,book_order,RI2-T1-U3-L3,من سور التلاوة والحفظ (سورة الضحى),[Quran and tafsir] Recitation and memorisation: Surat Ad-Duha,1,الوحدة الثالثة: الشكر لله (تعالى),RI2-T1-U3-L2,,,high
+national.religion-islamic,2,18,book_order,RI2-T1-U3-L4,صلاة الجماعة,[Acts of worship] Congregational prayer,1,الوحدة الثالثة: الشكر لله (تعالى),RI2-T1-U3-L3,,,high
+national.religion-islamic,2,19,book_order,RI2-T1-U3-L5,الدعوة الجهرية,[Seerah and figures] The public call,1,الوحدة الثالثة: الشكر لله (تعالى),RI2-T1-U3-L4,,,high
+national.religion-islamic,2,20,book_order,RI2-T1-U3-L6,نبي الله داود عليه السلام,[Seerah and figures] The Prophet Dawud (peace be upon him),1,الوحدة الثالثة: الشكر لله (تعالى),RI2-T1-U3-L5,,,high
+national.religion-islamic,2,21,book_order,RI2-T1-U3-L7,قصة (في السراء والضراء),[Values and morals] Story: in good times and bad,1,الوحدة الثالثة: الشكر لله (تعالى),RI2-T1-U3-L6,,,high
+national.religion-islamic,2,22,book_order,RI2-T2-U1-L1,اللَّه تعالى (العليم),"[Doctrine] God the Exalted (Al-Alim, the All-Knowing)",2,الوحدة الأولى: الصلاة عماد الدين,RI2-T1-U3-L7,,,high
+national.religion-islamic,2,23,book_order,RI2-T2-U1-L2,سورة الليل (تلاوة وحفظ وتفسير),"[Quran and tafsir] Surat Al-Layl (recitation, memorisation and explanation)",2,الوحدة الأولى: الصلاة عماد الدين,RI2-T2-U1-L1,,,high
+national.religion-islamic,2,24,book_order,RI2-T2-U1-L3,من سور التلاوة والحفظ (سورة الشمس),[Quran and tafsir] From the surahs for recitation and memorisation (Surat Ash-Shams),2,الوحدة الأولى: الصلاة عماد الدين,RI2-T2-U1-L2,,,high
+national.religion-islamic,2,25,book_order,RI2-T2-U1-L4,كيف أصلي؟,[Acts of worship] How do I pray?,2,الوحدة الأولى: الصلاة عماد الدين,RI2-T2-U1-L3,,,high
+national.religion-islamic,2,26,book_order,RI2-T2-U1-L5,أساليب قريش في محاربة الدعوة,[Seerah and figures] The methods of Quraysh in opposing the call (to Islam),2,الوحدة الأولى: الصلاة عماد الدين,RI2-T2-U1-L4,,,high
+national.religion-islamic,2,27,book_order,RI2-T2-U1-L6,نبيٌّ وملِكٌ ومعجزات عظيمة,"[Seerah and figures] A prophet, a king, and great miracles",2,الوحدة الأولى: الصلاة عماد الدين,RI2-T2-U1-L5,,,high
+national.religion-islamic,2,28,book_order,RI2-T2-U1-L7,آداب المسجد,[Values and morals] Etiquette of the mosque,2,الوحدة الأولى: الصلاة عماد الدين,RI2-T2-U1-L6,,,high
+national.religion-islamic,2,29,book_order,RI2-T2-U2-L1,اللَّه تعالى (العظيم),"[Doctrine] God the Exalted (Al-Azim, the Magnificent)",2,الوحدة الثانية: الصبر خُلُق الأنبياء والصالحين,RI2-T2-U1-L7,,,high
+national.religion-islamic,2,30,book_order,RI2-T2-U2-L2,سورة (البلد) تلاوة وحفظ وتفسير أول (٥) آيات,"[Quran and tafsir] Surat Al-Balad: recitation, memorisation and explanation of the first 5 verses",2,الوحدة الثانية: الصبر خُلُق الأنبياء والصالحين,RI2-T2-U2-L1,,,high
+national.religion-islamic,2,31,book_order,RI2-T2-U2-L3,سورة (البلد) تلاوة وحفظ الآيات (٦ - ٢٠),[Quran and tafsir] Surat Al-Balad: recitation and memorisation of verses 6-20,2,الوحدة الثانية: الصبر خُلُق الأنبياء والصالحين,RI2-T2-U2-L2,,,high
+national.religion-islamic,2,32,book_order,RI2-T2-U2-L4,صلاة الجماعة,[Acts of worship] Congregational prayer,2,الوحدة الثانية: الصبر خُلُق الأنبياء والصالحين,RI2-T2-U2-L3,,,high
+national.religion-islamic,2,33,book_order,RI2-T2-U2-L5,الهجرة إلى الحبشة,[Seerah and figures] The migration to Abyssinia,2,الوحدة الثانية: الصبر خُلُق الأنبياء والصالحين,RI2-T2-U2-L4,,,high
+national.religion-islamic,2,34,book_order,RI2-T2-U2-L6,سيدنا أيوب عليه السلام,"[Seerah and figures] Prophet Ayyub (Job), peace be upon him",2,الوحدة الثانية: الصبر خُلُق الأنبياء والصالحين,RI2-T2-U2-L5,,,high
+national.religion-islamic,2,35,book_order,RI2-T2-U2-L7,الصبر,[Values and morals] Patience,2,الوحدة الثانية: الصبر خُلُق الأنبياء والصالحين,RI2-T2-U2-L6,,,high
+national.religion-islamic,2,36,book_order,RI2-T2-U3-L1,اللَّه تعالى (الغفَّار),"[Doctrine] God the Exalted (Al-Ghaffar, the Ever-Forgiving)",2,الوحدة الثالثة: الدعاء عبادة,RI2-T2-U2-L7,,,high
+national.religion-islamic,2,37,book_order,RI2-T2-U3-L2,سورة (الفجر) تلاوة وحفظ وتفسير أول ٥ آيات,"[Quran and tafsir] Surat Al-Fajr: recitation, memorisation and explanation of the first 5 verses",2,الوحدة الثالثة: الدعاء عبادة,RI2-T2-U3-L1,,,high
+national.religion-islamic,2,38,book_order,RI2-T2-U3-L3,سورة (الفجر) تلاوة وحفظ الآيات (٦ - ٣٠),[Quran and tafsir] Surat Al-Fajr: recitation and memorisation of verses 6-30,2,الوحدة الثالثة: الدعاء عبادة,RI2-T2-U3-L2,,,high
+national.religion-islamic,2,39,book_order,RI2-T2-U3-L4,صلاة السنن الرواتب,[Acts of worship] The regular Sunnah prayers (as-sunan ar-rawatib),2,الوحدة الثالثة: الدعاء عبادة,RI2-T2-U3-L3,,,high
+national.religion-islamic,2,40,book_order,RI2-T2-U3-L5,المقاطعة ورحلة الرسول ﷺ إلى الطائف,[Seerah and figures] The boycott and the Messenger's (peace be upon him) journey to Ta'if,2,الوحدة الثالثة: الدعاء عبادة,RI2-T2-U3-L4,,,high
+national.religion-islamic,2,41,book_order,RI2-T2-U3-L6,سيدنا يونس عليه السلام,"[Seerah and figures] Prophet Yunus (Jonah), peace be upon him",2,الوحدة الثالثة: الدعاء عبادة,RI2-T2-U3-L5,,,high
+national.religion-islamic,2,42,book_order,RI2-T2-U3-L7,الدعاء,[Values and morals] Supplication (du'a),2,الوحدة الثالثة: الدعاء عبادة,RI2-T2-U3-L6,,,high
+national.religion-islamic,3,1,book_order,RI3-T2-U1-L1,أثر الإيمان باللَّه (تعالى),[Doctrine] The effect of faith in God (the Exalted),2,الوحدة الأولى: العدل خُلُق المؤمن,,,,high
+national.religion-islamic,3,2,book_order,RI3-T2-U1-L2,سورة البروج (تلاوة وحفظ وتفسير),"[Quran and tafsir] Surat Al-Buruj (recitation, memorisation and explanation)",2,الوحدة الأولى: العدل خُلُق المؤمن,RI3-T2-U1-L1,,,high
+national.religion-islamic,3,3,book_order,RI3-T2-U1-L3,آية الكرسي ( تلاوة وحفظ وتفسير),"[Quran and tafsir] Ayat Al-Kursi, the Throne Verse (recitation, memorisation and explanation)",2,الوحدة الأولى: العدل خُلُق المؤمن,RI3-T2-U1-L2,,,high
+national.religion-islamic,3,4,book_order,RI3-T2-U1-L4,صلاة الاستخارة,[Acts of worship] The prayer of seeking guidance (Salat al-Istikhara),2,الوحدة الأولى: العدل خُلُق المؤمن,RI3-T2-U1-L3,,,high
+national.religion-islamic,3,5,book_order,RI3-T2-U1-L5,بيعة العقبة الأولى,[Seerah and figures] The First Pledge of Al-Aqabah,2,الوحدة الأولى: العدل خُلُق المؤمن,RI3-T2-U1-L4,,,high
+national.religion-islamic,3,6,book_order,RI3-T2-U1-L6,عمر بن الخطاب رضي الله عنه,"[Seerah and figures] Umar ibn Al-Khattab, may God be pleased with him",2,الوحدة الأولى: العدل خُلُق المؤمن,RI3-T2-U1-L5,,,high
+national.religion-islamic,3,7,book_order,RI3-T2-U1-L7,العدل,[Values and morals] Justice,2,الوحدة الأولى: العدل خُلُق المؤمن,RI3-T2-U1-L6,,,high
+national.religion-islamic,3,8,book_order,RI3-T2-U2-L1,الإيمان بالملائكة,[Doctrine] Belief in the angels,2,الوحدة الثانية: نعمة الماء,RI3-T2-U1-L7,,,high
+national.religion-islamic,3,9,book_order,RI3-T2-U2-L2,سورة الانشقاق (تلاوة وحفظ وتفسير),"[Quran and tafsir] Surat Al-Inshiqaq (recitation, memorisation and explanation)",2,الوحدة الثانية: نعمة الماء,RI3-T2-U2-L1,,,high
+national.religion-islamic,3,10,book_order,RI3-T2-U2-L3,خواتيم سورة البقرة (تلاوة وحفظ وتفسير),"[Quran and tafsir] The closing verses of Surat Al-Baqarah (recitation, memorisation and explanation)",2,الوحدة الثانية: نعمة الماء,RI3-T2-U2-L2,,,high
+national.religion-islamic,3,11,book_order,RI3-T2-U2-L4,صلاة الاستسقاء,[Acts of worship] The prayer for rain (Salat al-Istisqa),2,الوحدة الثانية: نعمة الماء,RI3-T2-U2-L3,,,high
+national.religion-islamic,3,12,book_order,RI3-T2-U2-L5,بيعة العقبة الثانية,[Seerah and figures] The Second Pledge of Al-Aqabah,2,الوحدة الثانية: نعمة الماء,RI3-T2-U2-L4,,,high
+national.religion-islamic,3,13,book_order,RI3-T2-U2-L6,سعد بن عبادة رضي الله عنه,"[Seerah and figures] Sa'd ibn Ubadah, may God be pleased with him",2,الوحدة الثانية: نعمة الماء,RI3-T2-U2-L5,,,high
+national.religion-islamic,3,14,book_order,RI3-T2-U2-L7,تقدير قطرة الماء,[Values and morals] Valuing every drop of water,2,الوحدة الثانية: نعمة الماء,RI3-T2-U2-L6,,,high
+national.religion-islamic,3,15,book_order,RI3-T2-U3-L1,وظيفة الملائكة,[Doctrine] The role of the angels,2,الوحدة الثالثة: إيمان وتضحية,RI3-T2-U2-L7,,,high
+national.religion-islamic,3,16,book_order,RI3-T2-U3-L2,سورة المطففين (تلاوة وحفظ، وتفسير الآيات ١ : ٦),"[Quran and tafsir] Surat Al-Mutaffifin (recitation and memorisation, and explanation of verses 1-6)",2,الوحدة الثالثة: إيمان وتضحية,RI3-T2-U3-L1,,,high
+national.religion-islamic,3,17,book_order,RI3-T2-U3-L3,الذِّكْر,[Acts of worship] Remembrance of God (dhikr),2,الوحدة الثالثة: إيمان وتضحية,RI3-T2-U3-L2,,,high
+national.religion-islamic,3,18,book_order,RI3-T2-U3-L4,هجرة النبي ﷺ إلى المدينة المنورة,[Seerah and figures] The Prophet's (peace be upon him) migration to Al-Madinah Al-Munawwarah,2,الوحدة الثالثة: إيمان وتضحية,RI3-T2-U3-L3,,,high
+national.religion-islamic,3,19,book_order,RI3-T2-U3-L5,أسماء بنت أبي بكر رضي الله عنهما,"[Seerah and figures] Asma bint Abi Bakr, may God be pleased with them both",2,الوحدة الثالثة: إيمان وتضحية,RI3-T2-U3-L4,,,high
+national.religion-islamic,3,20,book_order,RI3-T2-U3-L6,المساواة وعدم التمييز,[Values and morals] Equality and non-discrimination,2,الوحدة الثالثة: إيمان وتضحية,RI3-T2-U3-L5,,,high
+national.religion-islamic,4,1,book_order,RI4-T2-U1-L1,من معجزات الرسل,[Doctrine] Some of the miracles of the messengers,2,الوحدة الأولى: الشُّكرُ للَّهِ عَلَى نِعَمِهِ,,,,high
+national.religion-islamic,4,2,book_order,RI4-T2-U1-L2,سورة النازعات (تلاوة وحفظ وتفسير),"[Quran and tafsir] Surat An-Nazi'at (recitation, memorisation and explanation)",2,الوحدة الأولى: الشُّكرُ للَّهِ عَلَى نِعَمِهِ,RI4-T2-U1-L1,,,high
+national.religion-islamic,4,3,book_order,RI4-T2-U1-L3,من أحكام النون الساكنة والتنوين: الإدغام,[Quran and tafsir] From the rules of the silent nun and tanween: Idgham (merging),2,الوحدة الأولى: الشُّكرُ للَّهِ عَلَى نِعَمِهِ,RI4-T2-U1-L2,,,high
+national.religion-islamic,4,4,book_order,RI4-T2-U1-L4,الصدقة,[Acts of worship] Voluntary charity (sadaqah),2,الوحدة الأولى: الشُّكرُ للَّهِ عَلَى نِعَمِهِ,RI4-T2-U1-L3,,,high
+national.religion-islamic,4,5,book_order,RI4-T2-U1-L5,غزوة بدر الكبرى,[Seerah and figures] The Great Battle of Badr,2,الوحدة الأولى: الشُّكرُ للَّهِ عَلَى نِعَمِهِ,RI4-T2-U1-L4,,,high
+national.religion-islamic,4,6,book_order,RI4-T2-U1-L6,علي بن أبي طالب رضي الله عنه,"[Seerah and figures] Ali ibn Abi Talib, may God be pleased with him",2,الوحدة الأولى: الشُّكرُ للَّهِ عَلَى نِعَمِهِ,RI4-T2-U1-L5,,,high
+national.religion-islamic,4,7,book_order,RI4-T2-U1-L7,الشكر,[Values and morals] Gratitude,2,الوحدة الأولى: الشُّكرُ للَّهِ عَلَى نِعَمِهِ,RI4-T2-U1-L6,,,high
+national.religion-islamic,4,8,book_order,RI4-T2-U2-L1,الرسول ﷺ خاتم الأنبياء والمرسلين,"[Doctrine] The Messenger (peace be upon him), the Seal of the Prophets and Messengers",2,الوحدة الثانية: الاستعانةُ باللَّهِ (تعالى),RI4-T2-U1-L7,,,high
+national.religion-islamic,4,9,book_order,RI4-T2-U2-L2,سورة النبأ (تلاوة وحفظ وتفسير),"[Quran and tafsir] Surat An-Naba (recitation, memorisation and explanation)",2,الوحدة الثانية: الاستعانةُ باللَّهِ (تعالى),RI4-T2-U2-L1,,,high
+national.religion-islamic,4,10,book_order,RI4-T2-U2-L3,من أحكام النون الساكنة والتنوين: الإقلاب,[Quran and tafsir] From the rules of the silent nun and tanween: Iqlab (conversion),2,الوحدة الثانية: الاستعانةُ باللَّهِ (تعالى),RI4-T2-U2-L2,,,high
+national.religion-islamic,4,11,book_order,RI4-T2-U2-L4,آداب الصدقة,[Acts of worship] The etiquette of charity,2,الوحدة الثانية: الاستعانةُ باللَّهِ (تعالى),RI4-T2-U2-L3,,,high
+national.religion-islamic,4,12,book_order,RI4-T2-U2-L5,غزوة أحد,[Seerah and figures] The Battle of Uhud,2,الوحدة الثانية: الاستعانةُ باللَّهِ (تعالى),RI4-T2-U2-L4,,,high
+national.religion-islamic,4,13,book_order,RI4-T2-U2-L6,حمزة بن عبد المطلب رضي الله عنه,"[Seerah and figures] Hamzah ibn Abd Al-Muttalib, may God be pleased with him",2,الوحدة الثانية: الاستعانةُ باللَّهِ (تعالى),RI4-T2-U2-L5,,,high
+national.religion-islamic,4,14,book_order,RI4-T2-U2-L7,الاستعانة بالله,[Values and morals] Seeking God's help,2,الوحدة الثانية: الاستعانةُ باللَّهِ (تعالى),RI4-T2-U2-L6,,,high
+national.religion-islamic,4,15,book_order,RI4-T2-U3-L1,القرآن الكريم معجزة النبي ﷺ الخالدة,"[Doctrine] The Noble Quran, the everlasting miracle of the Prophet (peace be upon him)",2,الوحدة الثالثة: حُبُّ الوطنِ في حياةِ المُسلمِ,RI4-T2-U2-L7,,,high
+national.religion-islamic,4,16,book_order,RI4-T2-U3-L2,سورة المرسلات (تلاوة وحفظ وتفسير),"[Quran and tafsir] Surat Al-Mursalat (recitation, memorisation and explanation)",2,الوحدة الثالثة: حُبُّ الوطنِ في حياةِ المُسلمِ,RI4-T2-U3-L1,,,high
+national.religion-islamic,4,17,book_order,RI4-T2-U3-L3,من أحكام النون الساكنة والتنوين: الإخفاء,[Quran and tafsir] From the rules of the silent nun and tanween: Ikhfa (concealment),2,الوحدة الثالثة: حُبُّ الوطنِ في حياةِ المُسلمِ,RI4-T2-U3-L2,,,high
+national.religion-islamic,4,18,book_order,RI4-T2-U3-L4,الفرق بين الزكاة والصدقة,[Acts of worship] The difference between zakat and sadaqah,2,الوحدة الثالثة: حُبُّ الوطنِ في حياةِ المُسلمِ,RI4-T2-U3-L3,,,high
+national.religion-islamic,4,19,book_order,RI4-T2-U3-L5,غزوة الخندق (الأحزاب),"[Seerah and figures] The Battle of the Trench (Al-Ahzab, the Confederates)",2,الوحدة الثالثة: حُبُّ الوطنِ في حياةِ المُسلمِ,RI4-T2-U3-L4,,,high
+national.religion-islamic,4,20,book_order,RI4-T2-U3-L6,سلمان الفارسي رضي الله عنه,"[Seerah and figures] Salman Al-Farisi, may God be pleased with him",2,الوحدة الثالثة: حُبُّ الوطنِ في حياةِ المُسلمِ,RI4-T2-U3-L5,,,high
+national.religion-islamic,4,21,book_order,RI4-T2-U3-L7,حب الوطن,[Values and morals] Love of the homeland,2,الوحدة الثالثة: حُبُّ الوطنِ في حياةِ المُسلمِ,RI4-T2-U3-L6,,,high
+national.religion-islamic,5,1,book_order,RI5-T2-U1-L1,القرآن والإيمان باللَّه,[Doctrine] The Quran and faith in God,2,الوحدة الأولى: القرآن والإيمان بالله (تعالى),,,,high
+national.religion-islamic,5,2,book_order,RI5-T2-U1-L2,سورة (المزمل): تلاوة وحفظ وتفسير,"[Quran and tafsir] Surat Al-Muzzammil: recitation, memorisation and explanation",2,الوحدة الأولى: القرآن والإيمان بالله (تعالى),RI5-T2-U1-L1,,,high
+national.religion-islamic,5,3,book_order,RI5-T2-U1-L3,﴿وَرَتِّلِ ٱلْقُرْءَانَ تَرْتِيلًا﴾: أحرف القلقلة,[Quran and tafsir] 'And recite the Quran with measured recitation': The letters of qalqalah,2,الوحدة الأولى: القرآن والإيمان بالله (تعالى),RI5-T2-U1-L2,,,high
+national.religion-islamic,5,4,book_order,RI5-T2-U1-L4,فضل الصوم,[Acts of worship] The virtue of fasting,2,الوحدة الأولى: القرآن والإيمان بالله (تعالى),RI5-T2-U1-L3,,,high
+national.religion-islamic,5,5,book_order,RI5-T2-U1-L5,غزوة مؤتة,[Seerah and figures] The Battle of Mu'tah,2,الوحدة الأولى: القرآن والإيمان بالله (تعالى),RI5-T2-U1-L4,,,high
+national.religion-islamic,5,6,book_order,RI5-T2-U1-L6,خالد بن الوليد رضي الله عنه,"[Seerah and figures] Khalid ibn Al-Walid, may God be pleased with him",2,الوحدة الأولى: القرآن والإيمان بالله (تعالى),RI5-T2-U1-L5,,,high
+national.religion-islamic,5,7,book_order,RI5-T2-U1-L7,الشجاعة,[Values and morals] Courage,2,الوحدة الأولى: القرآن والإيمان بالله (تعالى),RI5-T2-U1-L6,,,high
+national.religion-islamic,5,8,book_order,RI5-T2-U2-L1,القرآن وعقيدة المؤمن,[Doctrine] The Quran and the believer's creed,2,الوحدة الثانية: القرآن يبني العقيدة,RI5-T2-U1-L7,,,high
+national.religion-islamic,5,9,book_order,RI5-T2-U2-L2,(سورة الجن): تلاوة وحفظ وتفسير,"[Quran and tafsir] (Surat Al-Jinn): recitation, memorisation and explanation",2,الوحدة الثانية: القرآن يبني العقيدة,RI5-T2-U2-L1,,,high
+national.religion-islamic,5,10,book_order,RI5-T2-U2-L3,﴿وَرَتِّلِ ٱلْقُرْءَانَ تَرْتِيلًا﴾: أحكام الميم والنون المشددتين,[Quran and tafsir] 'And recite the Quran with measured recitation': Rules of the doubled meem and nun,2,الوحدة الثانية: القرآن يبني العقيدة,RI5-T2-U2-L2,,,high
+national.religion-islamic,5,11,book_order,RI5-T2-U2-L4,أثر الصوم على سلوك المسلم,[Acts of worship] The effect of fasting on a Muslim's conduct,2,الوحدة الثانية: القرآن يبني العقيدة,RI5-T2-U2-L3,,,high
+national.religion-islamic,5,12,book_order,RI5-T2-U2-L5,نقض قريش لصلح الحديبية,[Seerah and figures] Quraysh's breaking of the Treaty of Hudaybiyyah,2,الوحدة الثانية: القرآن يبني العقيدة,RI5-T2-U2-L4,,,high
+national.religion-islamic,5,13,book_order,RI5-T2-U2-L6,عبد الله بن مسعود رضي الله عنه,"[Seerah and figures] Abdullah ibn Mas'ud, may God be pleased with him",2,الوحدة الثانية: القرآن يبني العقيدة,RI5-T2-U2-L5,,,high
+national.religion-islamic,5,14,book_order,RI5-T2-U2-L7,الإخلاص,[Values and morals] Sincerity,2,الوحدة الثانية: القرآن يبني العقيدة,RI5-T2-U2-L6,,,high
+national.religion-islamic,5,15,book_order,RI5-T2-U3-L1,أثر الإيمان بالله ( تعالى ),[Doctrine] The effect of faith in God (the Exalted),2,الوحدة الثالثة: أثر الإيمان على سلوك المسلم,RI5-T2-U2-L7,,,high
+national.religion-islamic,5,16,book_order,RI5-T2-U3-L2,(سورة نوح): تلاوة وحفظ وتفسير,"[Quran and tafsir] (Surat Nuh): recitation, memorisation and explanation",2,الوحدة الثالثة: أثر الإيمان على سلوك المسلم,RI5-T2-U3-L1,,,high
+national.religion-islamic,5,17,book_order,RI5-T2-U3-L3,زكاة الفطر,[Acts of worship] Zakat al-Fitr,2,الوحدة الثالثة: أثر الإيمان على سلوك المسلم,RI5-T2-U3-L2,,,high
+national.religion-islamic,5,18,book_order,RI5-T2-U3-L4,فتح مكة,[Seerah and figures] The conquest of Makkah,2,الوحدة الثالثة: أثر الإيمان على سلوك المسلم,RI5-T2-U3-L3,,,high
+national.religion-islamic,5,19,book_order,RI5-T2-U3-L5,بلال بن رباح رضي الله عنه,"[Seerah and figures] Bilal ibn Rabah, may God be pleased with him",2,الوحدة الثالثة: أثر الإيمان على سلوك المسلم,RI5-T2-U3-L4,,,high
+national.religion-islamic,5,20,book_order,RI5-T2-U3-L6,الصبر,[Values and morals] Patience,2,الوحدة الثالثة: أثر الإيمان على سلوك المسلم,RI5-T2-U3-L5,,,high
+national.religion-islamic,6,1,book_order,RI6-T2-U1-L1,أثر الإيمان باليوم الآخر,[Doctrine] The effect of belief in the Last Day,2,الوحدة الأولى: الإسلامُ وخدمةُ المجتمعِ,,,,high
+national.religion-islamic,6,2,book_order,RI6-T2-U1-L2,سورة الملك: الآيات من (١ - ١١) (تلاوة وحفظ وتفسير),"[Quran and tafsir] Surat Al-Mulk: verses 1-11 (recitation, memorisation and explanation)",2,الوحدة الأولى: الإسلامُ وخدمةُ المجتمعِ,RI6-T2-U1-L1,,,high
+national.religion-islamic,6,3,book_order,RI6-T2-U1-L3,ورتل القرآن ترتيلًا: أنواع المدود (المد الأصلي),[Quran and tafsir] 'And recite the Quran with measured recitation': Types of madd (the original madd),2,الوحدة الأولى: الإسلامُ وخدمةُ المجتمعِ,RI6-T2-U1-L2,,,high
+national.religion-islamic,6,4,book_order,RI6-T2-U1-L4,العمرة,[Acts of worship] Umrah,2,الوحدة الأولى: الإسلامُ وخدمةُ المجتمعِ,RI6-T2-U1-L3,,,high
+national.religion-islamic,6,5,book_order,RI6-T2-U1-L5,حجة الوداع,[Seerah and figures] The Farewell Pilgrimage,2,الوحدة الأولى: الإسلامُ وخدمةُ المجتمعِ,RI6-T2-U1-L4,,,high
+national.religion-islamic,6,6,book_order,RI6-T2-U1-L6,الإمام الليث بن سعد رحمه الله,"[Seerah and figures] Imam Al-Layth ibn Sa'd, may God have mercy on him",2,الوحدة الأولى: الإسلامُ وخدمةُ المجتمعِ,RI6-T2-U1-L5,,,high
+national.religion-islamic,6,7,book_order,RI6-T2-U1-L7,خدمة المجتمع,[Values and morals] Serving the community,2,الوحدة الأولى: الإسلامُ وخدمةُ المجتمعِ,RI6-T2-U1-L6,,,high
+national.religion-islamic,6,8,book_order,RI6-T2-U2-L1,الإيمان بالقضاء والقدر,[Doctrine] Belief in divine decree and destiny,2,الوحدة الثانية: الرِّضا في حياةِ المسلمِ,RI6-T2-U1-L7,,,high
+national.religion-islamic,6,9,book_order,RI6-T2-U2-L2,سورة الملك: الآيات من (١٢ - ٢٢) (تلاوة وحفظ وتفسير),"[Quran and tafsir] Surat Al-Mulk: verses 12-22 (recitation, memorisation and explanation)",2,الوحدة الثانية: الرِّضا في حياةِ المسلمِ,RI6-T2-U2-L1,,,high
+national.religion-islamic,6,10,book_order,RI6-T2-U2-L3,ورتل القرآن ترتيلًا: أنواع المدود (المد الفرعي),[Quran and tafsir] 'And recite the Quran with measured recitation': Types of madd (the secondary madd),2,الوحدة الثانية: الرِّضا في حياةِ المسلمِ,RI6-T2-U2-L2,,,high
+national.religion-islamic,6,11,book_order,RI6-T2-U2-L4,فضل الحج,[Acts of worship] The virtue of Hajj,2,الوحدة الثانية: الرِّضا في حياةِ المسلمِ,RI6-T2-U2-L3,,,high
+national.religion-islamic,6,12,book_order,RI6-T2-U2-L5,وفاة النبي ﷺ,[Seerah and figures] The passing of the Prophet (peace be upon him),2,الوحدة الثانية: الرِّضا في حياةِ المسلمِ,RI6-T2-U2-L4,,,high
+national.religion-islamic,6,13,book_order,RI6-T2-U2-L6,الإمام محمد بن إدريس الشافعي رحمه الله,"[Seerah and figures] Imam Muhammad ibn Idris Al-Shafi'i, may God have mercy on him",2,الوحدة الثانية: الرِّضا في حياةِ المسلمِ,RI6-T2-U2-L5,,,high
+national.religion-islamic,6,14,book_order,RI6-T2-U2-L7,الرضا,[Values and morals] Contentment,2,الوحدة الثانية: الرِّضا في حياةِ المسلمِ,RI6-T2-U2-L6,,,high
+national.religion-islamic,6,15,book_order,RI6-T2-U3-L1,أثر الإيمان بالقضاء والقدر,[Doctrine] The effect of belief in divine decree and destiny,2,الوحدة الثالثة: أثرُ العبادةِ في سلوكِ المسلمِ,RI6-T2-U2-L7,,,high
+national.religion-islamic,6,16,book_order,RI6-T2-U3-L2,سورة الملك: الآيات من (٢٣ - ٣٠) (تلاوة وحفظ وتفسير),"[Quran and tafsir] Surat Al-Mulk: verses 23-30 (recitation, memorisation and explanation)",2,الوحدة الثالثة: أثرُ العبادةِ في سلوكِ المسلمِ,RI6-T2-U3-L1,,,high
+national.religion-islamic,6,17,book_order,RI6-T2-U3-L3,أثر الحج في الفرد والمجتمع,[Acts of worship] The effect of Hajj on the individual and society,2,الوحدة الثالثة: أثرُ العبادةِ في سلوكِ المسلمِ,RI6-T2-U3-L2,,,high
+national.religion-islamic,6,18,book_order,RI6-T2-U3-L4,النبي ﷺ القدوة الحسنة,"[Seerah and figures] The Prophet (peace be upon him), the good example",2,الوحدة الثالثة: أثرُ العبادةِ في سلوكِ المسلمِ,RI6-T2-U3-L3,,,high
+national.religion-islamic,6,19,book_order,RI6-T2-U3-L5,الإمام أحمد بن حنبل رحمه الله,"[Seerah and figures] Imam Ahmad ibn Hanbal, may God have mercy on him",2,الوحدة الثالثة: أثرُ العبادةِ في سلوكِ المسلمِ,RI6-T2-U3-L4,,,high
+national.religion-islamic,6,20,book_order,RI6-T2-U3-L6,التنافس في الخيرات,[Values and morals] Competing in good deeds,2,الوحدة الثالثة: أثرُ العبادةِ في سلوكِ المسلمِ,RI6-T2-U3-L5,,,high
+national.religion-islamic,7,1,book_order,RI7-T2-U1-L1,العقيدة: من أسماء الله الحسنى (الحليم),"Doctrine: From the Beautiful Names of God (Al-Halim, the Forbearing)",2,الوحدة الأولى: الحِلمُ والرحمةُ,,,,high
+national.religion-islamic,7,2,book_order,RI7-T2-U1-L2,القرآن والتفسير: سورة الطلاق (٨- ١٢) تلاوة وحفظ وتفسير,"Quran and tafsir: Surat At-Talaq (verses 8-12): recitation, memorisation and explanation",2,الوحدة الأولى: الحِلمُ والرحمةُ,RI7-T2-U1-L1,,,high
+national.religion-islamic,7,3,book_order,RI7-T2-U1-L3,من أحكام التجويد: مخارج الحروف من اللسان,From the rules of tajweed: Points of articulation of letters from the tongue,2,الوحدة الأولى: الحِلمُ والرحمةُ,RI7-T2-U1-L2,,,high
+national.religion-islamic,7,4,book_order,RI7-T2-U1-L4,العبادات: من مسائل الزكاة,Acts of worship: Some issues of zakat,2,الوحدة الأولى: الحِلمُ والرحمةُ,RI7-T2-U1-L3,,,high
+national.religion-islamic,7,5,book_order,RI7-T2-U1-L5,السير والشخصيات: رحمة النبي ﷺ بالأسرى في غزوة بدر,Seerah and figures: The Prophet's (peace be upon him) mercy towards the captives at the Battle of Badr,2,الوحدة الأولى: الحِلمُ والرحمةُ,RI7-T2-U1-L4,,,high
+national.religion-islamic,7,6,book_order,RI7-T2-U1-L6,أسس اختيار الخلفاء الراشدين رضي الله عنهم,"[Seerah and figures] The bases for choosing the Rightly Guided Caliphs, may God be pleased with them",2,الوحدة الأولى: الحِلمُ والرحمةُ,RI7-T2-U1-L5,,,high
+national.religion-islamic,7,7,book_order,RI7-T2-U1-L7,القيم والأخلاق: الحلم,Values and morals: Forbearance,2,الوحدة الأولى: الحِلمُ والرحمةُ,RI7-T2-U1-L6,,,high
+national.religion-islamic,7,8,book_order,RI7-T2-U2-L1,العقيدة: تكريم الله (تعالى) للإنسان,Doctrine: God's (the Exalted) honouring of the human being,2,الوحدة الثانية: تكريمُ اللَّهِ (تعالَى) للإنسانِ,RI7-T2-U1-L7,,,high
+national.religion-islamic,7,9,book_order,RI7-T2-U2-L2,القرآن والتفسير: سورة التغابن (١- ١٠) تلاوة وحفظ وتفسير,"Quran and tafsir: Surat At-Taghabun (verses 1-10): recitation, memorisation and explanation",2,الوحدة الثانية: تكريمُ اللَّهِ (تعالَى) للإنسانِ,RI7-T2-U2-L1,,,high
+national.religion-islamic,7,10,book_order,RI7-T2-U2-L3,من أحكام التجويد مخارج الحروف من الشفتين والخيشوم,From the rules of tajweed: Points of articulation of letters from the lips and the nasal cavity,2,الوحدة الثانية: تكريمُ اللَّهِ (تعالَى) للإنسانِ,RI7-T2-U2-L2,,,high
+national.religion-islamic,7,11,book_order,RI7-T2-U2-L4,العبادات: من مسائل الصيام,Acts of worship: Some issues of fasting,2,الوحدة الثانية: تكريمُ اللَّهِ (تعالَى) للإنسانِ,RI7-T2-U2-L3,,,high
+national.religion-islamic,7,12,book_order,RI7-T2-U2-L5,السير والشخصيات: حرص الرسول ﷺ على السلام,Seerah and figures: The Messenger's (peace be upon him) keenness on peace,2,الوحدة الثانية: تكريمُ اللَّهِ (تعالَى) للإنسانِ,RI7-T2-U2-L4,,,high
+national.religion-islamic,7,13,book_order,RI7-T2-U2-L6,الخلفاء الراشدون رضي الله عنهم والفتوحات الإسلامية,"[Seerah and figures] The Rightly Guided Caliphs, may God be pleased with them, and the Islamic conquests",2,الوحدة الثانية: تكريمُ اللَّهِ (تعالَى) للإنسانِ,RI7-T2-U2-L5,,,high
+national.religion-islamic,7,14,book_order,RI7-T2-U2-L7,القيم والأخلاق: التوكل على الله (تعالى),Values and morals: Reliance on God (the Exalted),2,الوحدة الثانية: تكريمُ اللَّهِ (تعالَى) للإنسانِ,RI7-T2-U2-L6,,,high
+national.religion-islamic,7,15,book_order,RI7-T2-U3-L1,العقيدة: الإيمان باليوم الآخر,Doctrine: Belief in the Last Day,2,الوحدة الثالثة: الإيمانُ ومراقبةُ اللَّهِ (تعالَى),RI7-T2-U2-L7,,,high
+national.religion-islamic,7,16,book_order,RI7-T2-U3-L2,القرآن والتفسير: سورة التغابن (١١- ١٨) تلاوة وحفظ وتفسير,"Quran and tafsir: Surat At-Taghabun (verses 11-18): recitation, memorisation and explanation",2,الوحدة الثالثة: الإيمانُ ومراقبةُ اللَّهِ (تعالَى),RI7-T2-U3-L1,,,high
+national.religion-islamic,7,17,book_order,RI7-T2-U3-L3,من أحكام التجويد: من صفات الحروف الأساسية: الهمس، والجهر,From the rules of tajweed: Some basic characteristics of letters: whispering (hams) and voicing (jahr),2,الوحدة الثالثة: الإيمانُ ومراقبةُ اللَّهِ (تعالَى),RI7-T2-U3-L2,,,high
+national.religion-islamic,7,18,book_order,RI7-T2-U3-L4,العبادات: من مسائل الحج,Acts of worship: Some issues of Hajj,2,الوحدة الثالثة: الإيمانُ ومراقبةُ اللَّهِ (تعالَى),RI7-T2-U3-L3,,,high
+national.religion-islamic,7,19,book_order,RI7-T2-U3-L5,السير والشخصيات: مواقف من سيرة الرسول ﷺ,Seerah and figures: Episodes from the life of the Messenger (peace be upon him),2,الوحدة الثالثة: الإيمانُ ومراقبةُ اللَّهِ (تعالَى),RI7-T2-U3-L4,,,high
+national.religion-islamic,7,20,book_order,RI7-T2-U3-L6,قادة الفتح العظام من الصحابة,[Seerah and figures] The great leaders of the conquests among the Companions,2,الوحدة الثالثة: الإيمانُ ومراقبةُ اللَّهِ (تعالَى),RI7-T2-U3-L5,,,high
+national.religion-islamic,7,21,book_order,RI7-T2-U3-L7,القيم والأخلاق: مراقبة الله (تعالى),Values and morals: Being mindful that God (the Exalted) is watching,2,الوحدة الثالثة: الإيمانُ ومراقبةُ اللَّهِ (تعالَى),RI7-T2-U3-L6,,,high
+national.social-studies,4,1,story,SS4-T1-U1-L1,الأماكن والاتجاهات من حولنا,Places and directions around us,1,الوحدة الأولى: اتجاهاتنا ترسم خطواتنا,,,,high
+national.social-studies,4,2,story,SS4-T1-U1-L2,الخريطة في حياتنا,Maps in our lives,1,الوحدة الأولى: اتجاهاتنا ترسم خطواتنا,SS4-T1-U1-L1,,,high
+national.social-studies,4,3,story,SS4-T1-U1-L3,تطور الخريطة,How maps developed,1,الوحدة الأولى: اتجاهاتنا ترسم خطواتنا,SS4-T1-U1-L2,,,high
+national.social-studies,4,4,story,SS4-T1-U1-L4,مصادر جمع المعلومات,Sources for gathering information,1,الوحدة الأولى: اتجاهاتنا ترسم خطواتنا,SS4-T1-U1-L3,,,high
+national.social-studies,4,5,story,SS4-T1-U2-L1,كيف تبدو مدينتنا؟,What does our city look like?,1,الوحدة الثانية: مدينتنا وحياتنا اليومية,SS4-T1-U1-L4,,,high
+national.social-studies,4,6,story,SS4-T1-U2-L2,تطور مدينتنا,How our city developed,1,الوحدة الثانية: مدينتنا وحياتنا اليومية,SS4-T1-U2-L1,,,high
+national.social-studies,4,7,story,SS4-T1-U2-L3,الأماكن الخدمية في مدينتنا,Service places in our city,1,الوحدة الثانية: مدينتنا وحياتنا اليومية,SS4-T1-U2-L2,,,high
+national.social-studies,4,8,story,SS4-T1-U2-L4,مدينتنا في المستقبل,Our city in the future,1,الوحدة الثانية: مدينتنا وحياتنا اليومية,SS4-T1-U2-L3,,,high
+national.social-studies,4,9,story,SS4-T1-U2-L5,أين تقع محافظتي؟,Where is my governorate?,1,الوحدة الثانية: مدينتنا وحياتنا اليومية,SS4-T1-U2-L4,,,high
+national.social-studies,4,10,story,SS4-T1-U3-L1,علم وطننا مصر,"The flag of our homeland, Egypt",1,الوحدة الثالثة: مصر وطننا,SS4-T1-U2-L5,,,high
+national.social-studies,4,11,story,SS4-T1-U3-L2,مصر على خريطة العالم,Egypt on the world map,1,الوحدة الثالثة: مصر وطننا,SS4-T1-U3-L1,,,high
+national.social-studies,4,12,story,SS4-T1-U3-L3,تضاريس أرضنا الجميلة,The landforms of our beautiful land,1,الوحدة الثالثة: مصر وطننا,SS4-T1-U3-L2,,,high
+national.social-studies,4,13,story,SS4-T1-U3-L4,ثروات مصر الطبيعية والبشرية,Egypt's natural and human resources,1,الوحدة الثالثة: مصر وطننا,SS4-T1-U3-L3,,,high
+national.social-studies,4,14,story,SS4-T1-U3-L5,المعالم التاريخية في مصر,Historical landmarks in Egypt,1,الوحدة الثالثة: مصر وطننا,SS4-T1-U3-L4,,,high
+national.social-studies,5,1,story,SS5-T1-U1-L1,موقع مصر الفلكي,Egypt's astronomical location (latitude and longitude),1,الوحدة الأولى: مصر موقع متميز وطبيعة متنوعة,,,,high
+national.social-studies,5,2,story,SS5-T1-U1-L2,مظاهر سطح مصر,Egypt's landforms,1,الوحدة الأولى: مصر موقع متميز وطبيعة متنوعة,SS5-T1-U1-L1,,,high
+national.social-studies,5,3,story,SS5-T1-U1-L3,مناخ مصر,Egypt's climate,1,الوحدة الأولى: مصر موقع متميز وطبيعة متنوعة,SS5-T1-U1-L2,,,high
+national.social-studies,5,4,story,SS5-T1-U1-L4,النباتات الطبيعية والحيوانات البرية,Natural vegetation and wildlife,1,الوحدة الأولى: مصر موقع متميز وطبيعة متنوعة,SS5-T1-U1-L3,,,high
+national.social-studies,5,5,story,SS5-T1-U2-L1,عوامل قيام الحضارة المصرية القديمة,Factors behind the rise of ancient Egyptian civilization,1,الوحدة الثانية: الحضارة المصرية القديمة,SS5-T1-U1-L4,,,high
+national.social-studies,5,6,story,SS5-T1-U2-L2,حياة المصري القديم «عصور ما قبل التاريخ»,Life of the ancient Egyptian: prehistoric eras,1,الوحدة الثانية: الحضارة المصرية القديمة,SS5-T1-U2-L1,,,high
+national.social-studies,5,7,story,SS5-T1-U2-L3,حياة المصري القديم «العصور التاريخية»,Life of the ancient Egyptian: historical eras,1,الوحدة الثانية: الحضارة المصرية القديمة,SS5-T1-U2-L2,,,high
+national.social-studies,5,8,story,SS5-T1-U2-L4,مصر في عصري البطالمة والرومان,Egypt under the Ptolemies and the Romans,1,الوحدة الثانية: الحضارة المصرية القديمة,SS5-T1-U2-L3,,,high
+national.social-studies,5,9,story,SS5-T1-U3-L1,الثروة المعدنية ومصادر الطاقة,Mineral wealth and energy sources,1,الوحدة الثالثة: كنوز مصر,SS5-T1-U2-L4,,,high
+national.social-studies,5,10,story,SS5-T1-U3-L2,موارد المياه,Water resources,1,الوحدة الثالثة: كنوز مصر,SS5-T1-U3-L1,,,high
+national.social-studies,5,11,story,SS5-T1-U3-L3,المشروعات القومية (رؤية مصر للمستقبل),National projects (Egypt's vision for the future),1,الوحدة الثالثة: كنوز مصر,SS5-T1-U3-L2,,,high
+national.social-studies,6,1,story,SS6-T1-U1-L1,وطننا العربي (الموقع - الأهمية),Our Arab homeland (location and importance),1,الوحدة الأولى: وطننا العربي (خصائص وتحديات),,,,high
+national.social-studies,6,2,story,SS6-T1-U1-L2,تضاريس وطننا العربي,The landforms of our Arab homeland,1,الوحدة الأولى: وطننا العربي (خصائص وتحديات),SS6-T1-U1-L1,,,high
+national.social-studies,6,3,story,SS6-T1-U1-L3,وطننا العربي (المناخ - النبات الطبيعي),Our Arab homeland (climate and natural vegetation),1,الوحدة الأولى: وطننا العربي (خصائص وتحديات),SS6-T1-U1-L2,,,high
+national.social-studies,6,4,story,SS6-T1-U1-L4,التحديات البيئية في وطننا العربي,Environmental challenges in our Arab homeland,1,الوحدة الأولى: وطننا العربي (خصائص وتحديات),SS6-T1-U1-L3,,,high
+national.social-studies,6,5,story,SS6-T1-U2-L1,شبه الجزيرة العربية (قبل وبعد ظهور الإسلام),The Arabian Peninsula (before and after the rise of Islam),1,الوحدة الثانية: الدولة الإسلامية من النشأة إلى العالمية,SS6-T1-U1-L4,,,high
+national.social-studies,6,6,story,SS6-T1-U2-L2,الهجرة وعالمية الدعوة,The Hijra and the spread of the call worldwide,1,الوحدة الثانية: الدولة الإسلامية من النشأة إلى العالمية,SS6-T1-U2-L1,,,high
+national.social-studies,6,7,story,SS6-T1-U2-L3,إنجازات الخلفاء الراشدين (رضي الله عنهم),Achievements of the Rightly Guided Caliphs (may God be pleased with them),1,الوحدة الثانية: الدولة الإسلامية من النشأة إلى العالمية,SS6-T1-U2-L2,,,high
+national.social-studies,6,8,story,SS6-T1-U2-L4,الدولة الإسلامية (الأمويون - العباسيون),The Islamic state (Umayyads and Abbasids),1,الوحدة الثانية: الدولة الإسلامية من النشأة إلى العالمية,SS6-T1-U2-L3,,,high
+national.social-studies,6,9,story,SS6-T1-U3-L1,النشاط الزراعي في وطننا العربي,Agriculture in our Arab homeland,1,الوحدة الثالثة: وطننا العربي والتنمية الاقتصادية,SS6-T1-U2-L4,,,high
+national.social-studies,6,10,story,SS6-T1-U3-L2,الثروة الحيوانية والسمكية في وطننا العربي,Livestock and fisheries in our Arab homeland,1,الوحدة الثالثة: وطننا العربي والتنمية الاقتصادية,SS6-T1-U3-L1,,,high
+national.social-studies,6,11,story,SS6-T1-U3-L3,المعادن ومصادر الطاقة في وطننا العربي,Minerals and energy sources in our Arab homeland,1,الوحدة الثالثة: وطننا العربي والتنمية الاقتصادية,SS6-T1-U3-L2,,,high
+national.social-studies,6,12,story,SS6-T1-U3-L4,النشاط السياحي في وطننا العربي,Tourism in our Arab homeland,1,الوحدة الثالثة: وطننا العربي والتنمية الاقتصادية,SS6-T1-U3-L3,,,high
+national.social-studies,7,1,story,SS7-T2-U1-L1,نمو وتوزيع سكان قارة إفريقيا,Growth and Distribution of the Population of the African Continent,2,الوحدة الأولى: سكان قارة إفريقيا,,,,high
+national.social-studies,7,2,story,SS7-T2-U1-L2,خصائص سكان قارة إفريقيا,Characteristics of the Population of the African Continent,2,الوحدة الأولى: سكان قارة إفريقيا,SS7-T2-U1-L1,,,high
+national.social-studies,7,3,story,SS7-T2-U2-L1,الدور الحضاري لمصر في قارة إفريقيا في عهد محمد علي,Egypt's Civilizational Role in the African Continent in the Era of Muhammad Ali,2,الوحدة الثانية: علاقة مصر بإفريقيا في عهد محمد علي وخلفائه,SS7-T2-U1-L2,,,high
+national.social-studies,7,4,story,SS7-T2-U2-L2,الدور الحضاري لمصر في قارة إفريقيا في عهد خلفاء محمد علي,Egypt's Civilizational Role in the African Continent in the Era of Muhammad Ali's Successors,2,الوحدة الثانية: علاقة مصر بإفريقيا في عهد محمد علي وخلفائه,SS7-T2-U2-L1,,,high
+national.social-studies,7,5,story,SS7-T2-U3-L1,الزراعة والثروة الحيوانية والسمكية في إفريقيا,"Agriculture, Livestock and Fisheries in Africa",2,الوحدة الثالثة: الأنشطة الاقتصادية ودورها في التنمية المستدامة بإفريقيا,SS7-T2-U2-L2,,,high
+national.social-studies,7,6,story,SS7-T2-U3-L2,التعدين والطاقة والصناعة في إفريقيا,"Mining, Energy and Industry in Africa",2,الوحدة الثالثة: الأنشطة الاقتصادية ودورها في التنمية المستدامة بإفريقيا,SS7-T2-U3-L1,,,high
+national.social-studies,7,7,story,SS7-T2-U3-L3,السياحة ومواقع التراث العالمي في إفريقيا,Tourism and World Heritage Sites in Africa,2,الوحدة الثالثة: الأنشطة الاقتصادية ودورها في التنمية المستدامة بإفريقيا,SS7-T2-U3-L2,,,high
+national.social-studies,7,8,story,SS7-T2-U3-L4,النقل والتجارة في إفريقيا,Transport and Trade in Africa,2,الوحدة الثالثة: الأنشطة الاقتصادية ودورها في التنمية المستدامة بإفريقيا,SS7-T2-U3-L3,,,high
+national.social-studies,7,9,story,SS7-T2-U4-L1,التوسع الاستعماري الأوروبي في إفريقيا,European Colonial Expansion in Africa,2,الوحدة الرابعة: استعمار إفريقيا ودور مصر الداعم لحركات التحرر,SS7-T2-U3-L4,,,high
+national.social-studies,7,10,story,SS7-T2-U4-L2,إفريقيا من الاستعمار إلى التحرر,Africa from Colonialism to Liberation,2,الوحدة الرابعة: استعمار إفريقيا ودور مصر الداعم لحركات التحرر,SS7-T2-U4-L1,,,high
+national.social-studies,7,11,story,SS7-T2-U4-L3,مصر والمنظمات الإقليمية في إفريقيا,Egypt and Regional Organizations in Africa,2,الوحدة الرابعة: استعمار إفريقيا ودور مصر الداعم لحركات التحرر,SS7-T2-U4-L2,,,high
+national.social-studies,8,1,story,SS8-T2-U1-L1,نمو وتوزيع سكان قارتي آسيا وأوروبا,Growth and Distribution of the Population of the Continents of Asia and Europe,2,الوحدة الأولى: سكان قارتي آسيا وأوروبا,,,,high
+national.social-studies,8,2,story,SS8-T2-U1-L2,خصائص سكان قارتي آسيا وأوروبا,Characteristics of the Population of the Continents of Asia and Europe,2,الوحدة الأولى: سكان قارتي آسيا وأوروبا,SS8-T2-U1-L1,,,high
+national.social-studies,8,3,story,SS8-T2-U2-L1,أحوال مصر بعد الفتح الإسلامي,Conditions in Egypt after the Islamic Conquest,2,الوحدة الثانية: مصر من الفتح الإسلامي حتى عصر الدول المستقلة,SS8-T2-U1-L2,,,high
+national.social-studies,8,4,story,SS8-T2-U2-L2,الملامح الحضارية لبعض الدول المستقلة في مصر (الطولونية والإخشيدية والفاطمية),"Civilizational Features of Some Independent States in Egypt (Tulunid, Ikhshidid and Fatimid)",2,الوحدة الثانية: مصر من الفتح الإسلامي حتى عصر الدول المستقلة,SS8-T2-U2-L1,,,high
+national.social-studies,8,5,story,SS8-T2-U2-L3,الملامح الحضارية لبعض الدول المستقلة في مصر (الأيوبية والمملوكية),Civilizational Features of Some Independent States in Egypt (Ayyubid and Mamluk),2,الوحدة الثانية: مصر من الفتح الإسلامي حتى عصر الدول المستقلة,SS8-T2-U2-L2,,,high
+national.social-studies,8,6,story,SS8-T2-U3-L1,النشاط الزراعي في قارتي آسيا وأوروبا,Agricultural Activity in the Continents of Asia and Europe,2,الوحدة الثالثة: الأنشطة الاقتصادية في قارتي آسيا وأوروبا,SS8-T2-U2-L3,,,high
+national.social-studies,8,7,story,SS8-T2-U3-L2,النشاط الصناعي والتجاري في قارتي آسيا وأوروبا,Industrial and Commercial Activity in the Continents of Asia and Europe,2,الوحدة الثالثة: الأنشطة الاقتصادية في قارتي آسيا وأوروبا,SS8-T2-U3-L1,,,high
+national.social-studies,8,8,story,SS8-T2-U3-L3,النشاط السياحي في قارتي آسيا وأوروبا,Tourism Activity in the Continents of Asia and Europe,2,الوحدة الثالثة: الأنشطة الاقتصادية في قارتي آسيا وأوروبا,SS8-T2-U3-L2,,,high
+national.social-studies,8,9,story,SS8-T2-U3-L4,بعض المنظمات الإقليمية في قارتي آسيا وأوروبا,Some Regional Organizations in the Continents of Asia and Europe,2,الوحدة الثالثة: الأنشطة الاقتصادية في قارتي آسيا وأوروبا,SS8-T2-U3-L3,,,high
+national.social-studies,8,10,story,SS8-T2-U4-L1,مصر تحت الحكم العثماني,Egypt under Ottoman Rule,2,الوحدة الرابعة: مصر من الحكم العثماني حتى الحملة الفرنسية,SS8-T2-U3-L4,,,high
+national.social-studies,8,11,story,SS8-T2-U4-L2,الحملة الفرنسية على مصر,The French Campaign on Egypt,2,الوحدة الرابعة: مصر من الحكم العثماني حتى الحملة الفرنسية,SS8-T2-U4-L1,,,high

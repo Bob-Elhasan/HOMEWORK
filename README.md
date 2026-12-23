@@ -54,6 +54,8 @@ npm run build:catalog   # validate data, regenerate seed SQL and CSVs
 npm run test:catalog    # load migration + seed into PGlite and check it
 ```
 
+`npm run build:catalog` also sorts those topics into learning-path order in `data/catalog/paths/`. How paths adapt to a child is a draft design: [`docs/design/learning-paths.md`](docs/design/learning-paths.md).
+
 Each curriculum has a `confidence` value. American (CCSS, NGSS) is high. IB and French are medium. IB defines strands, not topics, and the French programmes were revised from 2025. Egyptian National is low, entered at strand level until the MOE textbook units are filled in.
 
 ## Curricula
