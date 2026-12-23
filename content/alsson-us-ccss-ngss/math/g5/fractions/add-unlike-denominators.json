@@ -13,8 +13,13 @@
     }
   ],
   "skills": [
+    "ma.g5.fractions.add-unlike",
     "ma.g5.fractions.common-denominator",
-    "ma.g5.fractions.equivalent"
+    "ma.g4.fractions.equivalent"
+  ],
+  "needs": [
+    "ma.g4.fractions.add-like",
+    "ma.g4.fractions.equivalent"
   ],
   "explain": "Fractions can only be combined when they name the same size of piece. Before adding, ask: what is one piece of each fraction, and can both be cut into the same size pieces? Use a number line or a bar model to show the two pieces, then find a size both denominators divide into.",
   "scenes": [],
@@ -53,7 +58,7 @@
   "guided": {
     "topic": "Adding fractions",
     "opening": {
-      "say": "Hi, I'm Eko, your computer helper. Quick guess first: did Ana eat more than half the pizza, or less than half?",
+      "say": "Quick guess first: did Ana eat more than half the pizza, or less than half?",
       "bars": [
         {
           "label": "2/3",
@@ -146,6 +151,7 @@
       },
       {
         "id": "trap",
+        "skill": "ma.g5.fractions.add-unlike",
         "figured_out": "You can't add the tops and the bottoms",
         "practise": "why adding the tops and the bottoms doesn't work",
         "say": "A friend adds the tops and the bottoms and gets 3/7. That's less than half a pizza. Could that be right?",
@@ -203,6 +209,7 @@
       },
       {
         "id": "common",
+        "skill": "ma.g5.fractions.common-denominator",
         "figured_out": "How to find a piece size that fits both",
         "practise": "finding a number both bottoms divide into",
         "say": "So we need pieces the same size. What number can both 3 and 4 divide into?",
@@ -274,6 +281,7 @@
       },
       {
         "id": "thirds",
+        "skill": "ma.g4.fractions.equivalent",
         "figured_out": "2/3 is the same amount as 8/12",
         "practise": "rewriting a fraction with smaller pieces",
         "say": "Count on the orange bar. 2/3 is the same as how many twelfths?",
@@ -327,6 +335,7 @@
       },
       {
         "id": "fourths",
+        "skill": "ma.g4.fractions.equivalent",
         "figured_out": "1/4 is the same amount as 3/12",
         "practise": "rewriting a fraction with smaller pieces",
         "say": "And the teal bar. 1/4 is how many twelfths?",
@@ -380,6 +389,7 @@
       },
       {
         "id": "final",
+        "skill": "ma.g5.fractions.add-unlike",
         "figured_out": "The homework answer",
         "practise": "adding once the pieces match",
         "say": "All the pieces match now. So what fraction of the pizza did Ana eat altogether?",
@@ -427,6 +437,7 @@
       },
       {
         "id": "why",
+        "skill": "ma.g5.fractions.add-unlike",
         "figured_out": "Why the pieces have to match first",
         "practise": "explaining why the pieces must match",
         "say": "Last one, and it's the big one. Why couldn't we just add the tops and the bottoms at the start?",
@@ -476,6 +487,130 @@
           "We had to cut the bars again before we could count. What did that fix?"
         ],
         "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g5.fractions.add-unlike",
+        "figured_out": "Adding fractions",
+        "practise": "adding fractions with different pieces",
+        "say": "This one is about \"Adding fractions\". What do you get?",
+        "bars": [
+          {
+            "label": "1/2",
+            "parts": 2,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "1/5",
+            "parts": 5,
+            "fills": [
+              0,
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "fraction",
+          "question_id": "q2",
+          "replies": {
+            "2/7": "That's the tops and the bottoms added. Laila read half on Friday alone. Is 2/7 even that much?"
+          }
+        },
+        "hints": [
+          "What number can both 2 and 5 divide into?",
+          "Cut both into tenths. 1/2 is 5 tenths. How many tenths is 1/5?",
+          "You have 5 tenths and 2 tenths. Count them together, and keep calling them tenths."
+        ],
+        "win": "Yes, 7/10 of the book.",
+        "win_bars": [
+          {
+            "label": "Total",
+            "parts": 10,
+            "fills": [
+              5,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g5.fractions.add-unlike",
+        "figured_out": "Adding fractions",
+        "practise": "adding fractions with different pieces",
+        "say": "This one is about \"Adding fractions\". What do you get?",
+        "bars": [
+          {
+            "label": "1/3",
+            "parts": 3,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "1/2",
+            "parts": 2,
+            "fills": [
+              0,
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "fraction",
+          "question_id": "q3",
+          "replies": {
+            "2/5": "That's the tops and the bottoms added. The second pour alone was half. Is 2/5 even that much?"
+          }
+        },
+        "hints": [
+          "What number can both 3 and 2 divide into?",
+          "Cut both into sixths. 1/3 is 2 sixths. How many sixths is 1/2?",
+          "You have 2 sixths and 3 sixths. Count them together, and keep calling them sixths."
+        ],
+        "win": "Yes, 5/6 of a bucket.",
+        "win_bars": [
+          {
+            "label": "Total",
+            "parts": 6,
+            "fills": [
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Laila reads 1/2 of a book on Friday and 1/5 of it on Saturday. What fraction of the book is that altogether?",
+        "rubric": [
+          "Rewrites both as tenths and adds."
+        ],
+        "answer_key": "7/10",
+        "hints": [
+          "What number can both 2 and 5 divide into?",
+          "Cut both into tenths. 1/2 is 5 tenths. How many tenths is 1/5?",
+          "You have 5 tenths and 2 tenths. Count them together, and keep calling them tenths."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Salma fills 1/3 of a bucket, then pours in another 1/2 of a bucket. How full is the bucket?",
+        "rubric": [
+          "Rewrites both as sixths and adds."
+        ],
+        "answer_key": "5/6",
+        "hints": [
+          "What number can both 3 and 2 divide into?",
+          "Cut both into sixths. 1/3 is 2 sixths. How many sixths is 1/2?",
+          "You have 2 sixths and 3 sixths. Count them together, and keep calling them sixths."
+        ]
       }
     ]
   }

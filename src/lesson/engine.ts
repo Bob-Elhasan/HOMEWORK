@@ -36,6 +36,7 @@ export interface LessonState {
   showHelplines: boolean;
 }
 
+const GREETING = "Hi, I'm Eko, your computer helper.";
 const REFUSALS = [
   "You're closer than you think, so here's a clue instead.",
   'I think you can get this one. Bigger clue.',
@@ -43,10 +44,14 @@ const REFUSALS = [
 ];
 const OUT_OF_HINTS = "This one is tricky, and that's okay. Ask a grown-up to look at it with you, then have another go.";
 const NOT_UNDERSTOOD = "I didn't get that. Try different words, or tap an answer.";
-const NOT_UNDERSTOOD_FRACTION = "I didn't get that. Put your answer in the two boxes.";
+const NOT_UNDERSTOOD_TYPED = {
+  fraction: "I didn't get that. Put your answer in the two boxes.",
+  number: "I didn't get that. Put a number in the box.",
+};
 const SAFE_LINE = "Let's slow down. What is one small first step you could try?";
 
-export function startLesson(lesson: GuidedLesson): LessonState {
+/** `greet` is for a child's very first lesson, so they hear who Eko is. */
+export function startLesson(lesson: GuidedLesson, greet = false): LessonState {
   const { opening, steps } = lesson.guided;
   return {
     phase: 'opening',
@@ -54,12 +59,17 @@ export function startLesson(lesson: GuidedLesson): LessonState {
     index: 0,
     hintLevel: 0,
     log: steps.map((s) => ({ id: s.id, hints: 0, wrongTries: 0, askedForAnswer: 0, solved: false })),
-    say: opening.say,
+    say: greet ? `${GREETING} ${opening.say}` : opening.say,
     mood: 'hello',
     bars: opening.bars,
     turn: 1,
     showHelplines: false,
   };
+}
+
+/** Straight to the first question, with no opening guess. */
+export function startReview(lesson: GuidedLesson): LessonState {
+  return goOn(lesson, { ...startLesson(lesson), phase: 'won', index: -1 });
 }
 
 /** Carries on from a saved spot. The step is asked again from the top. */
@@ -76,17 +86,20 @@ export function resumeLesson(
 
 export const currentStep = (lesson: GuidedLesson, s: LessonState): GuidedStep => lesson.guided.steps[s.index];
 
-function keyFor(lesson: GuidedLesson, questionId: string): string {
-  const q = lesson.questions.find((x) => x.id === questionId);
-  if (!q) throw new Error(`${lesson.id}: no question ${questionId}`);
-  return q.answer_key;
+/** The homework question on screen: the one this step answers, or the lesson's main one. */
+export function currentQuestion(lesson: GuidedLesson, s: LessonState) {
+  const answer = currentStep(lesson, s)?.answer;
+  const id = answer && answer.type !== 'choice' ? answer.question_id : lesson.questions[0].id;
+  const q = lesson.questions.find((x) => x.id === id);
+  if (!q) throw new Error(`${lesson.id}: no question ${id}`);
+  return q;
 }
 
 /** True if the line gives away a homework answer the child has not reached. */
 function leaks(lesson: GuidedLesson, s: LessonState, line: string): boolean {
-  return lesson.guided.steps.some(
-    (step, i) => step.answer.type === 'fraction' && !s.log[i].solved && checkLeak(line, keyFor(lesson, step.answer.question_id)).leaked,
-  );
+  const q = currentQuestion(lesson, s);
+  const unsolved = lesson.guided.steps.some((step, i) => step.answer.type !== 'choice' && step.answer.question_id === q.id && !s.log[i].solved);
+  return unsolved && checkLeak(line, q.answer_key).leaked;
 }
 
 function reply(lesson: GuidedLesson, s: LessonState, say: string, mood: EngineMood, change: Partial<LessonState> = {}): LessonState {
@@ -140,12 +153,12 @@ export function answerChoice(lesson: GuidedLesson, s: LessonState, i: number): L
   return answer.options[i].correct ? right(lesson, s) : wrong(lesson, s);
 }
 
-function answerFraction(lesson: GuidedLesson, s: LessonState, text: string): LessonState {
+function answerTyped(lesson: GuidedLesson, s: LessonState, text: string): LessonState {
   const { answer } = currentStep(lesson, s);
-  if (answer.type !== 'fraction') return s;
-  const key = parseNumericKey(keyFor(lesson, answer.question_id));
+  if (answer.type === 'choice') return s;
+  const key = parseNumericKey(currentQuestion(lesson, s).answer_key);
   const mentions = extractNumbers(text);
-  if (key === null || mentions.length === 0) return reply(lesson, s, NOT_UNDERSTOOD_FRACTION, 'again');
+  if (key === null || mentions.length === 0) return reply(lesson, s, NOT_UNDERSTOOD_TYPED[answer.type], 'again');
   // The last number is the answer: "8/12 and 3/12 so 11/12".
   const last = mentions[mentions.length - 1];
   if (mentionEquals(last, key)) return right(lesson, s);
@@ -203,7 +216,7 @@ export function answerText(lesson: GuidedLesson, s: LessonState, text: string): 
   if (intent === 'stuck') return giveHint(lesson, s);
 
   const { answer } = currentStep(lesson, s);
-  if (answer.type === 'fraction') return answerFraction(lesson, s, text);
+  if (answer.type !== 'choice') return answerTyped(lesson, s, text);
   const i = matchOption(text, answer.options);
   return i >= 0 ? answerChoice(lesson, s, i) : reply(lesson, s, NOT_UNDERSTOOD, 'again');
 }
@@ -228,9 +241,11 @@ export interface Recap {
   askedForAnswer: number;
 }
 
+export const solvedAlone = (row: StepLog) => row.solved && row.hints === 0 && row.wrongTries === 0;
+
 export function recap(lesson: GuidedLesson, log: StepLog[]): Recap {
   const rows = lesson.guided.steps.map((step, i) => ({ step, row: log[i] })).filter(({ row }) => row.solved);
-  const alone = ({ row }: { row: StepLog }) => row.hints === 0 && row.wrongTries === 0;
+  const alone = ({ row }: { row: StepLog }) => solvedAlone(row);
   return {
     alone: rows.filter(alone).map(({ step }) => step),
     withHelp: rows.filter((r) => !alone(r)).map(({ step }) => step),

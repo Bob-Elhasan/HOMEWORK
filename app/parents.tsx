@@ -69,6 +69,7 @@ function LessonRow({ row }: { row: LessonSummary }) {
   return (
     <View style={styles.lesson}>
       <Text style={styles.heading} accessibilityRole="header">{row.lesson.guided.topic}</Text>
+      <Text style={styles.note}>{t('parents.grade', { grade: row.lesson.grade, subject: t(`parents.${row.lesson.subject}`) })}</Text>
       <Text style={styles.line}>
         {row.finished ? t('parents.lessonFinished', { date }) : t('parents.lessonOpen', { count: solved, total })}
         {row.again && ` ${t('parents.lessonAgain')}`}
@@ -79,6 +80,7 @@ function LessonRow({ row }: { row: LessonSummary }) {
         </Text>
       )}
       {recap.askedForAnswer > 0 && <Text style={styles.line}>{t('recap.parentAsked', { count: recap.askedForAnswer })}</Text>}
+      {row.reviews.total > 0 && <Text style={styles.line}>{t('parents.review', { count: row.reviews.total, alone: row.reviews.alone })}</Text>}
       {row.firstAlone !== undefined && <Text style={styles.line}>{t('parents.firstTime', { count: row.firstAlone, total })}</Text>}
     </View>
   );

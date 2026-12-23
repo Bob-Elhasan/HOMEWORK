@@ -1,0 +1,545 @@
+{
+  "id": "ma.g5.fractions.as-division",
+  "curriculum": "alsson-us-ccss-ngss",
+  "subject": "math",
+  "grade": 5,
+  "status": "draft",
+  "learning_objectives": [
+    {
+      "text": "Read a fraction as a division: a things shared by b people is a/b each.",
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NF.B.3"
+      ]
+    }
+  ],
+  "skills": [
+    "ma.g5.fractions.fraction-as-division"
+  ],
+  "needs": [
+    "ma.g4.fractions.multiply-whole"
+  ],
+  "explain": "When there are fewer things than people, everyone gets less than 1. Cut each thing into as many pieces as there are people, and everyone takes one piece from each.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "4 friends share 3 pizzas equally. How much pizza does each friend get?",
+      "rubric": [
+        "Sees that everyone gets less than 1.",
+        "Cuts each pizza into fourths and counts one piece from each."
+      ],
+      "answer_key": "3/4",
+      "hints": [
+        "How many pizzas do you take a piece from?",
+        "Every piece you take is a fourth. So count your fourths.",
+        "You have 1 fourth, and 1 fourth, and 1 fourth. Count them, and keep calling them fourths."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "The bigger number always goes on top, so each friend gets 4/3.",
+      "exposing_question": "Is 4/3 more or less than a whole pizza? Are there enough pizzas for that?"
+    }
+  ],
+  "explain_back": "In your own words, explain why 3 pizzas shared by 4 friends gives 3/4 each.",
+  "guided": {
+    "topic": "Sharing things equally",
+    "opening": {
+      "say": "Quick guess first: does each friend get more than 1 whole pizza, or less than 1?",
+      "bars": [
+        {
+          "label": "Pizza 1",
+          "parts": 1,
+          "fills": [
+            1
+          ]
+        },
+        {
+          "label": "Pizza 2",
+          "parts": 1,
+          "fills": [
+            1
+          ]
+        },
+        {
+          "label": "Pizza 3",
+          "parts": 1,
+          "fills": [
+            1
+          ]
+        }
+      ],
+      "options": [
+        {
+          "text": "More than 1",
+          "reply": "Okay, let's test that. Count the pizzas, then count the friends."
+        },
+        {
+          "text": "Less than 1",
+          "reply": "Okay, keep that guess in your pocket. We'll check it."
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. Let's hand them out and see."
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "enough",
+        "skill": "ma.g5.fractions.fraction-as-division",
+        "figured_out": "Everyone gets less than 1 pizza",
+        "practise": "judging the size of the answer first",
+        "say": "There are 3 pizzas and 4 friends. Can everyone have a whole one?",
+        "bars": [
+          {
+            "label": "Pizza 1",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Pizza 2",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Pizza 3",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Yes, they can",
+              "match": [
+                "yes",
+                "yeah",
+                "they can"
+              ]
+            },
+            {
+              "text": "No, there aren't enough",
+              "correct": true,
+              "match": [
+                "no",
+                "nope",
+                "not enough",
+                "cant",
+                "less"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Give the first friend a pizza. Then the second. Keep going.",
+          "After 3 friends, how many pizzas are left?",
+          "One friend would get nothing, and that is not equal. So can everyone have a whole one?"
+        ],
+        "win": "Right. So each share has to be less than 1."
+      },
+      {
+        "id": "cut",
+        "skill": "ma.g5.fractions.fraction-as-division",
+        "figured_out": "Cut each pizza into one piece per person",
+        "practise": "choosing how to cut for equal shares",
+        "say": "How can we cut each pizza so all 4 friends get an equal piece of it?",
+        "bars": [
+          {
+            "label": "Pizza 1",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Pizza 2",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Pizza 3",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Into 2 pieces",
+              "match": [
+                "2",
+                "two",
+                "half"
+              ]
+            },
+            {
+              "text": "Into 3 pieces",
+              "match": [
+                "3",
+                "three"
+              ]
+            },
+            {
+              "text": "Into 4 pieces",
+              "correct": true,
+              "match": [
+                "4",
+                "four",
+                "fourths",
+                "quarters"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Think about just the first pizza. How many people want a piece of it?",
+          "Every friend should get 1 piece from it, with nothing left over.",
+          "4 friends, 1 piece each. So how many pieces?"
+        ],
+        "win": "Yes. One piece for each friend, from every pizza.",
+        "win_bars": [
+          {
+            "label": "Pizza 1",
+            "parts": 4,
+            "fills": [
+              4
+            ]
+          },
+          {
+            "label": "Pizza 2",
+            "parts": 4,
+            "fills": [
+              4
+            ]
+          },
+          {
+            "label": "Pizza 3",
+            "parts": 4,
+            "fills": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "piece",
+        "figured_out": "One piece out of 4 is a fourth",
+        "practise": "naming one equal piece",
+        "say": "You take 1 piece from the first pizza. What is that piece called?",
+        "bars": [
+          {
+            "label": "Pizza 1",
+            "parts": 4,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "A half",
+              "match": [
+                "half",
+                "1/2"
+              ]
+            },
+            {
+              "text": "A third",
+              "match": [
+                "third",
+                "1/3"
+              ]
+            },
+            {
+              "text": "A fourth",
+              "correct": true,
+              "match": [
+                "fourth",
+                "quarter",
+                "a quarter",
+                "1/4"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "How many equal pieces is the pizza cut into?",
+          "2 equal pieces are called halves. What about 4?",
+          "The number of equal pieces gives the name. This pizza has 4."
+        ],
+        "win": "Right, a fourth of a pizza."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g5.fractions.fraction-as-division",
+        "figured_out": "The homework answer",
+        "practise": "sharing things into equal fractions",
+        "say": "You take a piece like that from every pizza. How much pizza is that altogether?",
+        "bars": [
+          {
+            "label": "Pizza 1",
+            "parts": 4,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Pizza 2",
+            "parts": 4,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Pizza 3",
+            "parts": 4,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "fraction",
+          "question_id": "q1",
+          "replies": {
+            "4/3": "That's more than a whole pizza each. Do we have enough for that?",
+            "1/4": "That's your piece from 1 pizza. How many pizzas are there?"
+          }
+        },
+        "hints": [
+          "How many pizzas do you take a piece from?",
+          "Every piece you take is a fourth. So count your fourths.",
+          "You have 1 fourth, and 1 fourth, and 1 fourth. Count them, and keep calling them fourths."
+        ],
+        "win": "You got it! 3/4 of a pizza each. That's less than 1, just like we said.",
+        "win_bars": [
+          {
+            "label": "Each",
+            "parts": 4,
+            "fills": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rule",
+        "skill": "ma.g5.fractions.fraction-as-division",
+        "figured_out": "Sharing is the same as a fraction",
+        "practise": "writing a share as a fraction",
+        "say": "Last one, and it matters most. If 5 friends share 2 pizzas, how much does each one get?",
+        "bars": [
+          {
+            "label": "Pizza 1",
+            "parts": 5,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Pizza 2",
+            "parts": 5,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "5/2",
+              "match": [
+                "five halves"
+              ]
+            },
+            {
+              "text": "2/5",
+              "correct": true,
+              "match": [
+                "two fifths"
+              ]
+            },
+            {
+              "text": "2/7",
+              "match": [
+                "two sevenths"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Will each friend get more than 1 pizza, or less?",
+          "Cut each pizza into 5. Everyone takes 1 piece from each.",
+          "There are 2 pizzas, so you get 2 pieces. What size is each piece?"
+        ],
+        "win": "You spotted the pattern: the things go on top, the people go underneath. Now write it in your notebook in your own words."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g5.fractions.fraction-as-division",
+        "figured_out": "Sharing things equally",
+        "practise": "sharing things into equal fractions",
+        "say": "This one is about \"Sharing things equally\". What do you get?",
+        "bars": [
+          {
+            "label": "Bottle 1",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Bottle 2",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Bottle 3",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Bottle 4",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Bottle 5",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "fraction",
+          "question_id": "q2",
+          "replies": {
+            "6/5": "That's more than a whole bottle each. Are there enough bottles for that?",
+            "1/6": "That's from 1 bottle. How many bottles are there?"
+          }
+        },
+        "hints": [
+          "Will each runner get more than 1 bottle, or less?",
+          "Split each bottle into one equal part for every runner. What is one part called?",
+          "Everyone gets a sixth of each bottle, and there are 5 bottles. Count the sixths."
+        ],
+        "win": "Yes, 5/6 of a bottle each.",
+        "win_bars": [
+          {
+            "label": "Each",
+            "parts": 6,
+            "fills": [
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g5.fractions.fraction-as-division",
+        "figured_out": "Sharing things equally",
+        "practise": "sharing things into equal fractions",
+        "say": "This one is about \"Sharing things equally\". What do you get?",
+        "bars": [
+          {
+            "label": "Cake 1",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Cake 2",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Cake 3",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "fraction",
+          "question_id": "q3",
+          "replies": {
+            "8/3": "That's more than 2 whole cakes each. Are there enough cakes for that?",
+            "1/8": "That's from 1 cake. How many cakes are there?"
+          }
+        },
+        "hints": [
+          "Will each child get more than 1 cake, or less?",
+          "Cut each cake into one equal piece for every child. What is one piece called?",
+          "Everyone gets an eighth of each cake, and there are 3 cakes. Count the eighths."
+        ],
+        "win": "Yes, 3/8 of a cake each.",
+        "win_bars": [
+          {
+            "label": "Each",
+            "parts": 8,
+            "fills": [
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "6 runners share 5 bottles of water equally. How much of a bottle does each runner get?",
+        "rubric": [
+          "Puts the bottles on top and the runners underneath."
+        ],
+        "answer_key": "5/6",
+        "hints": [
+          "Will each runner get more than 1 bottle, or less?",
+          "Split each bottle into one equal part for every runner. What is one part called?",
+          "Everyone gets a sixth of each bottle, and there are 5 bottles. Count the sixths."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "8 children share 3 cakes equally. How much cake does each child get?",
+        "rubric": [
+          "Puts the cakes on top and the children underneath."
+        ],
+        "answer_key": "3/8",
+        "hints": [
+          "Will each child get more than 1 cake, or less?",
+          "Cut each cake into one equal piece for every child. What is one piece called?",
+          "Everyone gets an eighth of each cake, and there are 3 cakes. Count the eighths."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,413 @@
+{
+  "id": "ma.g6.percent.of-a-number",
+  "curriculum": "alsson-us-ccss-ngss",
+  "subject": "math",
+  "grade": 6,
+  "status": "draft",
+  "learning_objectives": [
+    {
+      "text": "Find a percent of a quantity by turning it into a fraction of the whole.",
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.6.RP.A.3.C"
+      ]
+    }
+  ],
+  "skills": [
+    "ma.g6.percent.percent-of",
+    "ma.g6.percent.meaning"
+  ],
+  "needs": [
+    "ma.g5.fractions.multiply",
+    "ma.g4.fractions.equivalent"
+  ],
+  "explain": "Percent means out of 100. 25% is a fourth of the whole, so 25% of a price is a fourth of that price.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "A jacket costs 80 pounds. It is 25% off. How many pounds do you save?",
+      "rubric": [
+        "Reads 25% as a fourth of the whole.",
+        "Splits 80 into 4 equal parts."
+      ],
+      "answer_key": "20",
+      "hints": [
+        "Split 80 into 4 equal parts. You save one of them.",
+        "Half of 80 is 40. A fourth is half of that.",
+        "Share 40 into 2 equal parts. One of those is a fourth of 80."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "25% off means 25 pounds off, whatever the price.",
+      "exposing_question": "What would 25 pounds off do to something that costs 10 pounds?"
+    }
+  ],
+  "explain_back": "In your own words, explain why 25% off is not always 25 pounds.",
+  "guided": {
+    "topic": "Percent and prices",
+    "opening": {
+      "say": "Quick guess first: do you save more than half the price, or less than half?",
+      "bars": [
+        {
+          "label": "Price",
+          "parts": 1,
+          "fills": [
+            1
+          ]
+        }
+      ],
+      "options": [
+        {
+          "text": "More than half",
+          "reply": "Okay, let's test that. What percent would half be?"
+        },
+        {
+          "text": "Less than half",
+          "reply": "Okay, keep that guess in your pocket. We'll check it."
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. The bar is the whole price. Let's cut it up."
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "means",
+        "skill": "ma.g6.percent.meaning",
+        "figured_out": "Percent means out of 100",
+        "practise": "knowing what percent means",
+        "say": "What is the whole price, as a percent?",
+        "bars": [
+          {
+            "label": "Price",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "25%",
+              "match": [
+                "25"
+              ]
+            },
+            {
+              "text": "80%",
+              "match": [
+                "80",
+                "eighty"
+              ]
+            },
+            {
+              "text": "100%",
+              "correct": true,
+              "match": [
+                "100",
+                "all of it"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "If you get every question right in a test, what percent is that?",
+          "Percent means \"out of a hundred\".",
+          "The whole thing is a hundred out of a hundred."
+        ],
+        "win": "Yes. The whole is always 100%, whatever the price."
+      },
+      {
+        "id": "fraction",
+        "skill": "ma.g6.percent.meaning",
+        "figured_out": "25% is a fourth of the whole",
+        "practise": "turning a percent into a fraction",
+        "say": "So what fraction of the whole is 25%?",
+        "bars": [
+          {
+            "label": "Price",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "1/2",
+              "match": [
+                "a half",
+                "half"
+              ]
+            },
+            {
+              "text": "1/4",
+              "correct": true,
+              "match": [
+                "a fourth",
+                "a quarter",
+                "quarter",
+                "fourth"
+              ]
+            },
+            {
+              "text": "1/25"
+            }
+          ]
+        },
+        "hints": [
+          "Count in 25s until you reach 100. How many jumps?",
+          "25, 50, 75, 100. Each jump is one equal part of the whole.",
+          "The whole splits into 4 parts of 25%. So one part is what fraction?"
+        ],
+        "win": "Right. 4 lots of 25% make the whole, so 25% is a fourth.",
+        "win_bars": [
+          {
+            "label": "Price",
+            "parts": 4,
+            "fills": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "trap",
+        "skill": "ma.g6.percent.meaning",
+        "figured_out": "25% isn't always 25 pounds",
+        "practise": "telling percent and pounds apart",
+        "say": "A friend says 25% off always means 25 pounds off. Would that work for a 10 pound toy?",
+        "bars": [
+          {
+            "label": "Price",
+            "parts": 4,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Yes, it would",
+              "match": [
+                "yes",
+                "yeah",
+                "it works"
+              ]
+            },
+            {
+              "text": "No, it depends on the price",
+              "correct": true,
+              "match": [
+                "no",
+                "nope",
+                "depends",
+                "cant",
+                "more than the price"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "If a toy costs 10 pounds, can you take 25 pounds off?",
+          "You would save more than the toy costs. Does that make sense?",
+          "25% is a part of the price. If the price changes, does the part change?"
+        ],
+        "win": "Good checking. The part depends on the price."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g6.percent.percent-of",
+        "figured_out": "The homework answer",
+        "practise": "finding a percent of a price",
+        "say": "The jacket costs 80 pounds. How many pounds is 25% of that?",
+        "bars": [
+          {
+            "label": "80",
+            "parts": 4,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "pounds",
+          "replies": {
+            "25": "25 is the percent, not the pounds. Which part of 80 are we looking for?",
+            "40": "That's half of 80, so that's 50%. Go one step smaller.",
+            "60": "That's what you'd pay. The question asks what you save."
+          }
+        },
+        "hints": [
+          "Split 80 into 4 equal parts. You save one of them.",
+          "Half of 80 is 40. A fourth is half of that.",
+          "Share 40 into 2 equal parts. One of those is a fourth of 80."
+        ],
+        "win": "You got it! You save 20 pounds. That's a fourth of the price."
+      },
+      {
+        "id": "pay",
+        "skill": "ma.g6.percent.percent-of",
+        "figured_out": "How to find the new price",
+        "practise": "finding the price after a discount",
+        "say": "Last one, and it's useful in any shop. You save 20 pounds. What do you pay?",
+        "bars": [
+          {
+            "label": "80",
+            "parts": 4,
+            "fills": [
+              1,
+              3
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "55"
+            },
+            {
+              "text": "60",
+              "correct": true,
+              "match": [
+                "sixty"
+              ]
+            },
+            {
+              "text": "100",
+              "match": [
+                "a hundred"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Start with the full price. What do you do with the saving?",
+          "You keep the money you save, so you pay less than 80.",
+          "Take the 20 pounds away from 80."
+        ],
+        "win": "Yes, 60 pounds. Now you can check any sale yourself. Write how you did it in your notebook."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g6.percent.percent-of",
+        "figured_out": "Percent and prices",
+        "practise": "finding a percent of a number",
+        "say": "This one is about \"Percent and prices\". What do you get?",
+        "bars": [
+          {
+            "label": "Class",
+            "parts": 10,
+            "fills": []
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "unit": "children",
+          "replies": {
+            "10": "10 is the percent, not the children. Which part of 30 is 10%?",
+            "27": "That's who is in class. The question asks who is away."
+          }
+        },
+        "hints": [
+          "How many lots of 10% make the whole class?",
+          "10% is a tenth of the whole. So split the class into 10 equal groups.",
+          "Share 30 children into 10 equal groups. How many are in one group?"
+        ],
+        "win": "Yes, 3 children.",
+        "win_bars": [
+          {
+            "label": "Class",
+            "parts": 10,
+            "fills": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g6.percent.percent-of",
+        "figured_out": "Percent and prices",
+        "practise": "finding a percent of a number",
+        "say": "This one is about \"Percent and prices\". What do you get?",
+        "bars": [
+          {
+            "label": "Price",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "unit": "pounds",
+          "replies": {
+            "20": "20 is the percent, not the pounds. Which part of 200 is 20%?",
+            "160": "That's what you'd pay. The question asks what you save.",
+            "180": "That's 20 pounds off. We want 20 percent off."
+          }
+        },
+        "hints": [
+          "How many lots of 20% make the whole price?",
+          "20% is a fifth of the whole. So split the price into 5 equal parts.",
+          "Share 200 pounds into 5 equal parts. How much is one part?"
+        ],
+        "win": "Yes, you save 40 pounds.",
+        "win_bars": [
+          {
+            "label": "Price",
+            "parts": 5,
+            "fills": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "A class has 30 children. 10% of them are away today. How many children are away?",
+        "rubric": [
+          "Reads 10% as a tenth and splits 30 into 10 parts."
+        ],
+        "answer_key": "3",
+        "hints": [
+          "How many lots of 10% make the whole class?",
+          "10% is a tenth of the whole. So split the class into 10 equal groups.",
+          "Share 30 children into 10 equal groups. How many are in one group?"
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "A school bag costs 200 pounds. It is 20% off. How many pounds do you save?",
+        "rubric": [
+          "Reads 20% as a fifth and splits 200 into 5 parts."
+        ],
+        "answer_key": "40",
+        "hints": [
+          "How many lots of 20% make the whole price?",
+          "20% is a fifth of the whole. So split the price into 5 equal parts.",
+          "Share 200 pounds into 5 equal parts. How much is one part?"
+        ]
+      }
+    ]
+  }
+}

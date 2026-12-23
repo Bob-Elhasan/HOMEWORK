@@ -1,0 +1,473 @@
+{
+  "id": "ma.g4.fractions.add-like",
+  "curriculum": "alsson-us-ccss-ngss",
+  "subject": "math",
+  "grade": 4,
+  "status": "draft",
+  "learning_objectives": [
+    {
+      "text": "Add fractions with the same denominator and explain why the denominator stays.",
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.4.NF.B.3"
+      ]
+    }
+  ],
+  "skills": [
+    "ma.g4.fractions.add-like"
+  ],
+  "needs": [],
+  "explain": "The bottom number names the size of the piece. When both amounts use the same size of piece, adding only changes how many pieces there are.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Mariam drinks 3/8 of a bottle of water in the morning and 4/8 of it in the afternoon. What fraction of the bottle is that altogether?",
+      "rubric": [
+        "Notices that both amounts are in eighths.",
+        "Adds the number of pieces and keeps the size."
+      ],
+      "answer_key": "7/8",
+      "hints": [
+        "Count all the coloured pieces, orange and teal.",
+        "The pieces are eighths before and after. Only the count changes.",
+        "You have 3 eighths and 4 eighths. Count them together, and keep calling them eighths."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Add the tops and add the bottoms, so 3/8 + 4/8 = 7/16.",
+      "exposing_question": "If one part is already half the bottle, can the total be less than half?"
+    }
+  ],
+  "explain_back": "In your own words, explain why the bottom number stays the same when you add 3/8 and 4/8.",
+  "guided": {
+    "topic": "Adding when the pieces match",
+    "opening": {
+      "say": "Quick guess first: did Mariam drink more than half the bottle, or less than half?",
+      "bars": [
+        {
+          "label": "3/8",
+          "parts": 8,
+          "fills": [
+            3
+          ]
+        },
+        {
+          "label": "4/8",
+          "parts": 8,
+          "fills": [
+            0,
+            4
+          ]
+        }
+      ],
+      "options": [
+        {
+          "text": "More than half",
+          "reply": "Okay, keep that guess in your pocket. We'll use it to check."
+        },
+        {
+          "text": "Less than half",
+          "reply": "Okay, let's test that. Look at the teal bar on its own."
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. Look at the bars, they'll help us."
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "size",
+        "figured_out": "Eighths are all the same size",
+        "practise": "checking that the pieces are the same size",
+        "say": "Look at one piece from each bar. Are they the same size?",
+        "bars": [
+          {
+            "label": "3/8",
+            "parts": 8,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "4/8",
+            "parts": 8,
+            "fills": [
+              0,
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Same size",
+              "correct": true,
+              "match": [
+                "same",
+                "yes",
+                "equal",
+                "they are"
+              ]
+            },
+            {
+              "text": "Different sizes",
+              "match": [
+                "different",
+                "no",
+                "not the same",
+                "not the same size"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Put your finger on one piece of each bar. Is one wider?",
+          "How many pieces is each bar cut into?",
+          "Both bars are cut into 8 equal pieces. So one piece from each is...?"
+        ],
+        "win": "Yes. Both bars use the same piece, an eighth."
+      },
+      {
+        "id": "trap",
+        "skill": "ma.g4.fractions.add-like",
+        "figured_out": "You can't add the bottoms",
+        "practise": "why adding the bottoms doesn't work",
+        "say": "A friend adds the tops and the bottoms and gets 7/16. That's less than half. Can that be right?",
+        "bars": [
+          {
+            "label": "3/8",
+            "parts": 8,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "4/8",
+            "parts": 8,
+            "fills": [
+              0,
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Yes, it can",
+              "match": [
+                "yes",
+                "yeah",
+                "it can",
+                "right",
+                "correct"
+              ]
+            },
+            {
+              "text": "No, it's too small",
+              "correct": true,
+              "match": [
+                "no",
+                "nope",
+                "cant",
+                "cannot",
+                "wrong",
+                "not right",
+                "too small"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Look at the teal bar by itself. How much of it is coloured?",
+          "The afternoon alone was half the bottle. And the morning came on top of that.",
+          "Half a bottle and some more is bigger than half. Does 7/16 fit?"
+        ],
+        "win": "Good checking. The afternoon alone was half, so the total must be more."
+      },
+      {
+        "id": "stay",
+        "skill": "ma.g4.fractions.add-like",
+        "figured_out": "Putting pieces together doesn't change their size",
+        "practise": "knowing what changes when you add",
+        "say": "We push the orange and teal pieces together. What happens to the size of each piece?",
+        "bars": [
+          {
+            "label": "3/8",
+            "parts": 8,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "4/8",
+            "parts": 8,
+            "fills": [
+              0,
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "It gets smaller",
+              "match": [
+                "smaller"
+              ]
+            },
+            {
+              "text": "It stays the same",
+              "correct": true,
+              "match": [
+                "same",
+                "stays",
+                "nothing",
+                "stay"
+              ]
+            },
+            {
+              "text": "It gets bigger",
+              "match": [
+                "bigger"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Imagine sliding slices onto one plate. Do you cut them again?",
+          "We only move the pieces. Nobody cuts them.",
+          "If nobody cuts a piece, does it change?"
+        ],
+        "win": "Right. We only count them, so an eighth is still an eighth."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g4.fractions.add-like",
+        "figured_out": "The homework answer",
+        "practise": "adding pieces of the same size",
+        "say": "So what fraction of the bottle did Mariam drink altogether?",
+        "bars": [
+          {
+            "label": "3/8",
+            "parts": 8,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "4/8",
+            "parts": 8,
+            "fills": [
+              0,
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "type": "fraction",
+          "question_id": "q1",
+          "replies": {
+            "7/16": "You counted the pieces well. Did the size of a piece change when you put them together?",
+            "1/8": "That's how many more. Altogether means we put them together."
+          }
+        },
+        "hints": [
+          "Count all the coloured pieces, orange and teal.",
+          "The pieces are eighths before and after. Only the count changes.",
+          "You have 3 eighths and 4 eighths. Count them together, and keep calling them eighths."
+        ],
+        "win": "You got it! 7/8. And the check works: that's more than half.",
+        "win_bars": [
+          {
+            "label": "Total",
+            "parts": 8,
+            "fills": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why",
+        "skill": "ma.g4.fractions.add-like",
+        "figured_out": "Why the bottom number stays",
+        "practise": "explaining why the bottom number stays",
+        "say": "Last one, and it matters most. Why does the bottom number stay 8?",
+        "bars": [
+          {
+            "label": "Total",
+            "parts": 8,
+            "fills": [
+              3,
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "The bottom number never matters.",
+              "match": [
+                "never",
+                "doesnt matter"
+              ]
+            },
+            {
+              "text": "The size of the pieces didn't change.",
+              "correct": true,
+              "match": [
+                "same size",
+                "size",
+                "didnt change",
+                "pieces"
+              ]
+            },
+            {
+              "text": "Because 8 is even.",
+              "match": [
+                "even"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "What does the bottom number tell you about a piece?",
+          "The top number counts pieces. The bottom number names their size.",
+          "We added pieces but never cut them. So which number changes?"
+        ],
+        "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g4.fractions.add-like",
+        "figured_out": "Adding when the pieces match",
+        "practise": "adding pieces of the same size",
+        "say": "This one is about \"Adding when the pieces match\". What do you get?",
+        "bars": [
+          {
+            "label": "2/6",
+            "parts": 6,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "3/6",
+            "parts": 6,
+            "fills": [
+              0,
+              3
+            ]
+          }
+        ],
+        "answer": {
+          "type": "fraction",
+          "question_id": "q2",
+          "replies": {
+            "5/12": "You counted the pieces well. Did the size of a piece change?"
+          }
+        },
+        "hints": [
+          "Are the pieces the same size?",
+          "Only the number of pieces changes. The size stays.",
+          "You have 2 sixths and 3 sixths. Count them together, and keep calling them sixths."
+        ],
+        "win": "Yes, 5/6 of the wall.",
+        "win_bars": [
+          {
+            "label": "Total",
+            "parts": 6,
+            "fills": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g4.fractions.add-like",
+        "figured_out": "Adding when the pieces match",
+        "practise": "adding pieces of the same size",
+        "say": "This one is about \"Adding when the pieces match\". What do you get?",
+        "bars": [
+          {
+            "label": "3/10",
+            "parts": 10,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "6/10",
+            "parts": 10,
+            "fills": [
+              0,
+              6
+            ]
+          }
+        ],
+        "answer": {
+          "type": "fraction",
+          "question_id": "q3",
+          "replies": {
+            "9/20": "You counted the pieces well. Did the size of a piece change?"
+          }
+        },
+        "hints": [
+          "Are the pieces the same size?",
+          "Only the number of pieces changes. The size stays.",
+          "You have 3 tenths and 6 tenths. Count them together, and keep calling them tenths."
+        ],
+        "win": "Yes, 9/10 of the book.",
+        "win_bars": [
+          {
+            "label": "Total",
+            "parts": 10,
+            "fills": [
+              3,
+              6
+            ]
+          }
+        ]
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Ziad paints 2/6 of a wall, then another 3/6 of it. What fraction of the wall is painted?",
+        "rubric": [
+          "Keeps sixths and adds the pieces."
+        ],
+        "answer_key": "5/6",
+        "hints": [
+          "Are the pieces the same size?",
+          "Only the number of pieces changes. The size stays.",
+          "You have 2 sixths and 3 sixths. Count them together, and keep calling them sixths."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Tarek reads 3/10 of a book on Monday and 6/10 of it on Tuesday. What fraction of the book is that altogether?",
+        "rubric": [
+          "Keeps tenths and adds the pieces."
+        ],
+        "answer_key": "9/10",
+        "hints": [
+          "Are the pieces the same size?",
+          "Only the number of pieces changes. The size stays.",
+          "You have 3 tenths and 6 tenths. Count them together, and keep calling them tenths."
+        ]
+      }
+    ]
+  }
+}
