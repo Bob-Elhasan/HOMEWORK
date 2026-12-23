@@ -1,13 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { answerChoice, answerText, askHint, currentStep, goOn, resumeLesson, startLesson, type LessonState } from '../engine.ts';
 import { dropOpen, EMPTY, openRun, parentSummary, parseProgress, record, type Progress } from '../progress.ts';
-import type { GuidedLesson } from '../types.ts';
+import { LESSONS } from './all-lessons.ts';
 
-const lesson = JSON.parse(
-  readFileSync('content/alsson-us-ccss-ngss/math/g5/fractions/add-unlike-denominators.json', 'utf8'),
-) as GuidedLesson;
+const lesson = LESSONS.find((l) => l.id === 'ma.g5.fractions.add-unlike')!;
 const DAY = '2027-01-05';
 const total = lesson.guided.steps.length;
 
@@ -71,7 +68,7 @@ test('a damaged or outdated save never blocks a lesson', () => {
   }
   const good = save(solve(begin()));
   const damage = (change: object) =>
-    openRun(reopen({ ...good, lessons: { [lesson.id]: { finished: [], open: { ...good.lessons[lesson.id].open!, ...change } } } }), lesson);
+    openRun(reopen({ ...good, lessons: { [lesson.id]: { finished: [], reviews: [], open: { ...good.lessons[lesson.id].open!, ...change } } } }), lesson);
   assert.ok(damage({}));
   for (const change of [{ index: 99 }, { index: -1 }, { index: 3 }, { hintLevel: 9 }, { phase: 'paused' }, { phase: 'question' }, { log: [] }, { log: 'x' }, { on: 'yesterday' }]) {
     assert.equal(damage(change), undefined, JSON.stringify(change));

@@ -27,7 +27,7 @@ writeFileSync(
 <head>
 <meta charset="utf-8">
 <title>HomeWork app preview</title>
-<meta name="claude:search" content="A playable preview of the HomeWork phone app. Eko, a fennec fox tutor, guides a Grade 5 learner through adding fractions with hints, coloured bars and a recap, and never gives the answer. Bright teal sky, sand and orange fox, like Duolingo.">
+<meta name="claude:search" content="A playable preview of the HomeWork phone app. Eko, a fennec fox tutor, guides learners through ten Grade 4 to 6 math lessons on fractions, decimals and percent, with hints, coloured bars and a review of older topics, and never gives the answer. Bright teal sky, sand and orange fox, like Duolingo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>html,body{height:100%}body{margin:0;overflow:hidden;background:#fff;color-scheme:light}#root{display:flex;height:100%;flex:1}</style>
 </head>

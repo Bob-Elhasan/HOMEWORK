@@ -1,47 +1,82 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ageForGrade, Eko } from '../src/eko/Eko';
 import { LESSONS } from '../src/lesson/lessons';
+import { planToday } from '../src/lesson/plan';
 import { dropOpen, openRun } from '../src/lesson/progress';
-import { updateProgress, useProgress } from '../src/lesson/progress-store';
+import { skipDays, updateProgress, useProgress, useToday } from '../src/lesson/progress-store';
 import type { GuidedLesson } from '../src/lesson/types';
 import { Button } from '../src/ui/Button';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
 
-export default function HomeScreen() {
+// The age Eko is drawn at until onboarding asks the child's grade.
+const GRADE = 5;
+
+export default function TodayScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const progress = useProgress();
+  const { next, finishedToday, review } = planToday(LESSONS, progress, useToday());
+  const openLesson = (lesson: GuidedLesson) => router.push(`/lesson/${lesson.id}`);
 
+  // Grades are left off on purpose: a child should not see that a lesson comes
+  // from a lower year.
   return (
     <ScrollView style={styles.page} contentContainerStyle={styles.content}>
       <StatusBar style="dark" />
-      <View style={[styles.sky, { paddingTop: insets.top + 24 }]}>
+      <View style={[styles.sky, { paddingTop: insets.top + 16 }]}>
         <Text style={styles.name} accessibilityRole="header">{t('app.name')}</Text>
         <Text style={styles.tagline}>{t('app.tagline')}</Text>
         <View style={styles.sand} />
-        <Eko mood="hello" age={ageForGrade(LESSONS[0].grade)} size={270} />
+        <Eko mood={finishedToday ? 'cheer' : 'hello'} age={ageForGrade(GRADE)} size={200} />
       </View>
       <View style={[styles.body, { paddingBottom: insets.bottom + 20 }]}>
-        <Text style={styles.today} accessibilityRole="header">{t('home.title')}</Text>
-        {LESSONS.map((lesson) => (
-          <LessonCard key={lesson.id} lesson={lesson} onOpen={() => router.push(`/lesson/${lesson.id}`)} />
-        ))}
+        <Text style={styles.heading} accessibilityRole="header">{t('home.title')}</Text>
+        {finishedToday && next && <Text style={styles.line}>{t('home.doneToday')}</Text>}
+        {review.length > 0 && (
+          <View style={styles.card}>
+            <View style={styles.cardText}>
+              <Text style={styles.topic}>{t('home.reviewTitle')}</Text>
+              <Text style={styles.small}>{t('home.reviewCount', { count: review.length })}</Text>
+            </View>
+            <Button kind="primary" label={t('home.reviewStart')} onPress={() => router.push('/review')} />
+          </View>
+        )}
+        {next ? <NextCard lesson={next} onOpen={() => openLesson(next)} /> : <Text style={styles.line}>{t('home.allDone')}</Text>}
+
+        <Text style={styles.heading} accessibilityRole="header">{t('home.all')}</Text>
+        <View>
+          {LESSONS.map((lesson, i) => {
+            const state = openRun(progress, lesson) ? 'rowOpen' : progress.lessons[lesson.id]?.finished.length ? 'rowDone' : null;
+            return (
+              <Pressable
+                key={lesson.id}
+                accessibilityRole="button"
+                onPress={() => openLesson(lesson)}
+                style={({ pressed }) => [styles.row, i > 0 && styles.rowLine, pressed && styles.pressed]}
+              >
+                <Text style={styles.rowTopic}>{lesson.guided.topic}</Text>
+                {state && <Text style={[styles.rowState, state === 'rowDone' && styles.rowDone]}>{t(`home.${state}`)}</Text>}
+              </Pressable>
+            );
+          })}
+        </View>
+
         <Button kind="quiet" label={t('home.parents')} onPress={() => router.push('/parents')} />
         <Text style={styles.note}>{t('app.testBuild')}</Text>
+        <Button kind="quiet" label={t('home.skipDays')} onPress={() => skipDays(2)} />
       </View>
     </ScrollView>
   );
 }
 
-function LessonCard({ lesson, onOpen }: { lesson: GuidedLesson; onOpen: () => void }) {
+function NextCard({ lesson, onOpen }: { lesson: GuidedLesson; onOpen: () => void }) {
   const { t } = useTranslation();
-  const progress = useProgress();
-  const open = openRun(progress, lesson);
-  const done = !!progress.lessons[lesson.id]?.finished.length;
+  const open = openRun(useProgress(), lesson);
   const startOver = () => {
     updateProgress((p) => dropOpen(p, lesson.id));
     onOpen();
@@ -49,13 +84,12 @@ function LessonCard({ lesson, onOpen }: { lesson: GuidedLesson; onOpen: () => vo
   return (
     <View style={styles.card}>
       <View style={styles.cardText}>
+        <Text style={styles.small}>{t(open ? 'home.partWay' : 'home.next')}</Text>
         <Text style={styles.topic}>{lesson.guided.topic}</Text>
-        <Text style={styles.grade}>{t('home.grade', { grade: lesson.grade, subject: t(`home.${lesson.subject}`) })}</Text>
-        {open && <Text style={styles.grade}>{t('lesson.progress', { step: open.index + 1, total: open.log.length })}</Text>}
-        {!open && done && <Text style={styles.done}>{t('home.done')}</Text>}
+        {open && <Text style={styles.small}>{t('lesson.progress', { step: open.index + 1, total: open.log.length })}</Text>}
       </View>
       <View style={styles.cardButtons}>
-        <Button kind="primary" label={t(open ? 'home.carryOn' : done ? 'recap.again' : 'home.startLesson')} onPress={onOpen} />
+        <Button kind="primary" label={t(open ? 'home.carryOn' : 'home.startLesson')} onPress={onOpen} />
         {open && <Button kind="quiet" label={t('home.startOver')} onPress={startOver} />}
       </View>
     </View>
@@ -65,17 +99,23 @@ function LessonCard({ lesson, onOpen }: { lesson: GuidedLesson; onOpen: () => vo
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: color.bg },
   content: { flexGrow: 1 },
-  sky: { flexGrow: 1, alignItems: 'center', justifyContent: 'flex-end', backgroundColor: color.sky, paddingHorizontal: 20, overflow: 'hidden' },
-  name: { fontFamily: font.title, fontSize: 44, lineHeight: 52, color: color.ink },
-  tagline: { fontFamily: font.body, fontSize: 18, lineHeight: 25, color: color.ink, textAlign: 'center', maxWidth: 300, marginBottom: 'auto' },
-  sand: { position: 'absolute', bottom: 0, start: 0, end: 0, height: 56, backgroundColor: color.sand },
+  sky: { alignItems: 'center', justifyContent: 'flex-end', backgroundColor: color.sky, paddingHorizontal: 20, overflow: 'hidden' },
+  name: { fontFamily: font.title, fontSize: 40, lineHeight: 48, color: color.ink },
+  tagline: { fontFamily: font.body, fontSize: 17, lineHeight: 24, color: color.ink, textAlign: 'center', maxWidth: 300, marginBottom: 12 },
+  sand: { position: 'absolute', bottom: 0, start: 0, end: 0, height: 46, backgroundColor: color.sand },
   body: { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', padding: 20, gap: 12 },
-  today: { fontFamily: font.title, fontSize: 26, lineHeight: 32, color: color.ink },
+  heading: { fontFamily: font.title, fontSize: 26, lineHeight: 32, color: color.ink },
+  line: { fontFamily: font.body, fontSize: 17, lineHeight: 24, color: color.ink },
   card: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 2, borderColor: color.line, borderRadius: 20, padding: 16 },
   cardText: { flex: 1 },
   cardButtons: { gap: 8 },
-  done: { fontFamily: font.bold, fontSize: 15, lineHeight: 21, color: color.good },
   topic: { fontFamily: font.bold, fontSize: 19, lineHeight: 25, color: color.ink },
-  grade: { fontFamily: font.body, fontSize: 15, lineHeight: 21, color: color.mute },
+  small: { fontFamily: font.body, fontSize: 15, lineHeight: 21, color: color.mute },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingVertical: 8 },
+  rowLine: { borderTopWidth: 2, borderTopColor: color.line },
+  pressed: { opacity: 0.6 },
+  rowTopic: { flex: 1, fontFamily: font.bold, fontSize: 17, lineHeight: 23, color: color.ink },
+  rowState: { fontFamily: font.bold, fontSize: 14, lineHeight: 20, color: color.mute },
+  rowDone: { color: color.good },
   note: { fontFamily: font.body, fontSize: 14, lineHeight: 20, color: color.mute },
 });

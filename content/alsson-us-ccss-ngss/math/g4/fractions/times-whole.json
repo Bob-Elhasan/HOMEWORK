@@ -1,0 +1,585 @@
+{
+  "id": "ma.g4.fractions.times-whole",
+  "curriculum": "alsson-us-ccss-ngss",
+  "subject": "math",
+  "grade": 4,
+  "status": "draft",
+  "learning_objectives": [
+    {
+      "text": "Multiply a fraction by a whole number, including answers bigger than 1.",
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.4.NF.B.4"
+      ]
+    }
+  ],
+  "skills": [
+    "ma.g4.fractions.multiply-whole",
+    "ma.g4.fractions.equivalent"
+  ],
+  "needs": [
+    "ma.g4.fractions.add-like",
+    "ma.g4.fractions.equivalent"
+  ],
+  "explain": "Multiplying a fraction by a whole number means adding that fraction again and again. The number of pieces grows. The size of a piece does not.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Yusuf walks 2/5 of a kilometre every day. How far has Yusuf walked after 4 days? Write it as one fraction.",
+      "rubric": [
+        "Reads 4 days as adding 2/5 four times.",
+        "Counts fifths and keeps the denominator."
+      ],
+      "answer_key": "8/5",
+      "hints": [
+        "Count the coloured pieces across all 4 days.",
+        "Every piece is a fifth, every day. So the bottom number stays.",
+        "Count in 2s, once for each day, and keep calling them fifths."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "4 x 2/5 means multiply the top and the bottom by 4, giving 8/20.",
+      "exposing_question": "Is 8/20 any bigger than the 2/5 we started with?"
+    }
+  ],
+  "explain_back": "In your own words, explain why 4 lots of 2/5 is more than 1 whole.",
+  "guided": {
+    "topic": "The same fraction, many times",
+    "opening": {
+      "say": "Quick guess first: after 4 days, is it more than 1 kilometre, or less?",
+      "bars": [
+        {
+          "label": "Day 1",
+          "parts": 5,
+          "fills": [
+            2
+          ]
+        },
+        {
+          "label": "Day 2",
+          "parts": 5,
+          "fills": [
+            2
+          ]
+        },
+        {
+          "label": "Day 3",
+          "parts": 5,
+          "fills": [
+            2
+          ]
+        },
+        {
+          "label": "Day 4",
+          "parts": 5,
+          "fills": [
+            2
+          ]
+        }
+      ],
+      "options": [
+        {
+          "text": "More than 1",
+          "reply": "Okay, keep that guess in your pocket. We'll check it."
+        },
+        {
+          "text": "Less than 1",
+          "reply": "Okay, let's test that. Look at how much 2 days makes."
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. Look at the bars, one for each day."
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "means",
+        "skill": "ma.g4.fractions.multiply-whole",
+        "figured_out": "Many times means adding again and again",
+        "practise": "seeing multiplying as adding again and again",
+        "say": "What does 4 days of walking look like as a sum?",
+        "bars": [
+          {
+            "label": "Day 1",
+            "parts": 5,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "Day 2",
+            "parts": 5,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "Day 3",
+            "parts": 5,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "Day 4",
+            "parts": 5,
+            "fills": [
+              2
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "2/5 + 4",
+              "match": [
+                "plus 4",
+                "add 4"
+              ]
+            },
+            {
+              "text": "2/5 + 2/5 + 2/5 + 2/5",
+              "correct": true,
+              "match": [
+                "add it four times",
+                "four times",
+                "again and again",
+                "2/5 four times"
+              ]
+            },
+            {
+              "text": "2/5 + 4/5",
+              "match": [
+                "plus 4/5"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "What does Yusuf walk on day 1? And on day 2?",
+          "Each day adds the same distance again.",
+          "There is one bar for each day. Add what each bar shows."
+        ],
+        "win": "Yes. The same distance, added once for every day."
+      },
+      {
+        "id": "two",
+        "skill": "ma.g4.fractions.multiply-whole",
+        "figured_out": "2 days makes 4 fifths",
+        "practise": "counting pieces of the same size",
+        "say": "Start small. How many fifths after 2 days?",
+        "bars": [
+          {
+            "label": "Day 1",
+            "parts": 5,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "Day 2",
+            "parts": 5,
+            "fills": [
+              2
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "2",
+              "match": [
+                "two"
+              ]
+            },
+            {
+              "text": "4",
+              "correct": true,
+              "match": [
+                "four"
+              ]
+            },
+            {
+              "text": "10",
+              "match": [
+                "ten"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Count the coloured pieces on both bars.",
+          "Day 1 has 2 coloured pieces. Day 2 has the same.",
+          "2 fifths and another 2 fifths. How many fifths?"
+        ],
+        "win": "Right, 4 fifths. Nearly a whole kilometre already."
+      },
+      {
+        "id": "trap",
+        "skill": "ma.g4.fractions.equivalent",
+        "figured_out": "Changing both numbers doesn't make it bigger",
+        "practise": "why you multiply only the top",
+        "say": "A friend multiplies the top and the bottom by 4 and gets 8/20. Is that further than 1 day of walking?",
+        "bars": [
+          {
+            "label": "Day 1",
+            "parts": 5,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "8/20",
+            "parts": 20,
+            "fills": [
+              0,
+              8
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Yes, much further",
+              "match": [
+                "yes",
+                "further",
+                "more"
+              ]
+            },
+            {
+              "text": "No, it's the same as 1 day",
+              "correct": true,
+              "match": [
+                "no",
+                "same",
+                "the same",
+                "equal"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Look at where the colour stops on each bar.",
+          "The second bar has more pieces, but are they the same size?",
+          "Smaller pieces, same length. So did the friend add any walking?"
+        ],
+        "win": "Good eye. 8/20 is just 2/5 cut smaller, so it's still 1 day."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g4.fractions.multiply-whole",
+        "figured_out": "The homework answer",
+        "practise": "multiplying a fraction by a whole number",
+        "say": "So how far is it after all 4 days?",
+        "bars": [
+          {
+            "label": "Day 1",
+            "parts": 5,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "Day 2",
+            "parts": 5,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "Day 3",
+            "parts": 5,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "Day 4",
+            "parts": 5,
+            "fills": [
+              2
+            ]
+          }
+        ],
+        "answer": {
+          "type": "fraction",
+          "question_id": "q1",
+          "replies": {
+            "8/20": "We just looked at that one. Which bar did it match?",
+            "6/5": "That's 2 and 4 added. Each day adds 2 fifths, and there are 4 days."
+          }
+        },
+        "hints": [
+          "Count the coloured pieces across all 4 days.",
+          "Every piece is a fifth, every day. So the bottom number stays.",
+          "Count in 2s, once for each day, and keep calling them fifths."
+        ],
+        "win": "You got it! 8/5. That's 1 whole kilometre and 3/5 more.",
+        "win_bars": [
+          {
+            "label": "Km 1",
+            "parts": 5,
+            "fills": [
+              5
+            ]
+          },
+          {
+            "label": "Km 2",
+            "parts": 5,
+            "fills": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why",
+        "skill": "ma.g4.fractions.multiply-whole",
+        "figured_out": "A fraction can be more than 1",
+        "practise": "reading fractions bigger than 1",
+        "say": "Last one, and it matters most. How can you tell 8/5 is more than 1 whole?",
+        "bars": [
+          {
+            "label": "Km 1",
+            "parts": 5,
+            "fills": [
+              5
+            ]
+          },
+          {
+            "label": "Km 2",
+            "parts": 5,
+            "fills": [
+              3
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "8 is a big number.",
+              "match": [
+                "big number",
+                "big"
+              ]
+            },
+            {
+              "text": "5 fifths fill 1 whole, and we have more.",
+              "correct": true,
+              "match": [
+                "five fifths",
+                "more than 5",
+                "more than five",
+                "top is bigger"
+              ]
+            },
+            {
+              "text": "5 is an odd number.",
+              "match": [
+                "odd"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "How many fifths fill the first bar?",
+          "The first bar is full. Is anything left over?",
+          "Compare the top number with how many pieces make 1 whole."
+        ],
+        "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g4.fractions.multiply-whole",
+        "figured_out": "The same fraction, many times",
+        "practise": "multiplying a fraction by a whole number",
+        "say": "This one is about \"The same fraction, many times\". What do you get?",
+        "bars": [
+          {
+            "label": "Cake 1",
+            "parts": 4,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Cake 2",
+            "parts": 4,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Cake 3",
+            "parts": 4,
+            "fills": [
+              3
+            ]
+          }
+        ],
+        "answer": {
+          "type": "fraction",
+          "question_id": "q2",
+          "replies": {
+            "9/12": "That's 3/4 cut into smaller pieces, so it's only enough for 1 cake.",
+            "6/4": "That's 3 and 3 added. Count the milk for all 3 cakes."
+          }
+        },
+        "hints": [
+          "Count the coloured pieces across all 3 cakes.",
+          "Every piece is a fourth of a cup, so the bottom number stays.",
+          "Count in 3s, once for each cake, and keep calling them fourths."
+        ],
+        "win": "Yes, 9/4 cups. That's 2 whole cups and 1/4 more.",
+        "win_bars": [
+          {
+            "label": "Cup 1",
+            "parts": 4,
+            "fills": [
+              4
+            ]
+          },
+          {
+            "label": "Cup 2",
+            "parts": 4,
+            "fills": [
+              4
+            ]
+          },
+          {
+            "label": "Cup 3",
+            "parts": 4,
+            "fills": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g4.fractions.multiply-whole",
+        "figured_out": "The same fraction, many times",
+        "practise": "multiplying a fraction by a whole number",
+        "say": "This one is about \"The same fraction, many times\". What do you get?",
+        "bars": [
+          {
+            "label": "Bag 1",
+            "parts": 3,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "Bag 2",
+            "parts": 3,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "Bag 3",
+            "parts": 3,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "Bag 4",
+            "parts": 3,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "Bag 5",
+            "parts": 3,
+            "fills": [
+              2
+            ]
+          }
+        ],
+        "answer": {
+          "type": "fraction",
+          "question_id": "q3",
+          "replies": {
+            "10/15": "That's 2/3 cut into smaller pieces, so it's only 1 bag.",
+            "7/3": "That's 2 and 5 added. Count the dates in all 5 bags."
+          }
+        },
+        "hints": [
+          "Count the coloured pieces across all 5 bags.",
+          "Every piece is a third of a kilo, so the bottom number stays.",
+          "Count in 2s, once for each bag, and keep calling them thirds."
+        ],
+        "win": "Yes, 10/3 kilos. That's 3 whole kilos and 1/3 more.",
+        "win_bars": [
+          {
+            "label": "Kilo 1",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Kilo 2",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Kilo 3",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Kilo 4",
+            "parts": 3,
+            "fills": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "One cake needs 3/4 of a cup of milk. How many cups do 3 cakes need? Write it as one fraction.",
+        "rubric": [
+          "Adds 3/4 three times and keeps fourths."
+        ],
+        "answer_key": "9/4",
+        "hints": [
+          "Count the coloured pieces across all 3 cakes.",
+          "Every piece is a fourth of a cup, so the bottom number stays.",
+          "Count in 3s, once for each cake, and keep calling them fourths."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "One bag holds 2/3 of a kilo of dates. How many kilos are in 5 bags? Write it as one fraction.",
+        "rubric": [
+          "Adds 2/3 five times and keeps thirds."
+        ],
+        "answer_key": "10/3",
+        "hints": [
+          "Count the coloured pieces across all 5 bags.",
+          "Every piece is a third of a kilo, so the bottom number stays.",
+          "Count in 2s, once for each bag, and keep calling them thirds."
+        ]
+      }
+    ]
+  }
+}

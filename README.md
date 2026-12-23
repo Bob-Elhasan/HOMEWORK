@@ -2,7 +2,7 @@
 
 An immersive AI tutor for students in grades 2-8. The tutor talks with the child, listens, interrupts when needed, and shows ideas on a whiteboard, with real images and interactive demos. It never hands over answers. It asks, hints, and checks reasoning.
 
-Current status: **building the MVP.** The first lesson plays in the app ([`docs/design/lesson-screen.md`](docs/design/lesson-screen.md)). The full roadmap is in [`docs/roadmap.md`](docs/roadmap.md).
+Current status: **building the MVP.** Ten lessons and a Today screen play in the app ([`docs/design/lesson-screen.md`](docs/design/lesson-screen.md)). The full roadmap is in [`docs/roadmap.md`](docs/roadmap.md).
 
 The team is thirty-one Claude Code agents across product, design, learning, wellbeing, AI, engineering, safety, and partnerships. See [`docs/team/README.md`](docs/team/README.md) for the roster, ownership, and how work flows between them.
 
@@ -32,6 +32,7 @@ Every lesson under `content/` must:
 - cite at least one official outcome per learning objective
 - have exactly three hints per question, none of which gives the final answer
 - have a rubric and a private `answer_key`
+- keep spare questions for the review in `guided.review_questions`, never in `questions`, which the live tutor treats as homework
 - use only licensed images, with the license recorded
 
 Lessons with `"status": "published"` also need `teacher_review` with a reviewer and a date.

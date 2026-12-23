@@ -48,8 +48,19 @@ const subscribe = (l: () => void) => {
 
 export const useProgress = () => useSyncExternalStore(subscribe, getProgress, getProgress);
 
+let daysAhead = 0;
+
+/** For trying out reviews without waiting. Forgotten when the app closes. */
+export function skipDays(n: number): void {
+  daysAhead += n;
+  listeners.forEach((l) => l());
+}
+
+export const useToday = () => useSyncExternalStore(subscribe, today, today);
+
 /** Today on this phone, as YYYY-MM-DD. */
 export function today(): string {
   const d = new Date();
+  d.setDate(d.getDate() + daysAhead);
   return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 }

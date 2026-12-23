@@ -1,0 +1,541 @@
+{
+  "id": "ma.g5.fractions.divide-unit",
+  "curriculum": "alsson-us-ccss-ngss",
+  "subject": "math",
+  "grade": 5,
+  "status": "draft",
+  "learning_objectives": [
+    {
+      "text": "Divide a whole number by a unit fraction and explain why the result is bigger.",
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NF.B.7"
+      ]
+    }
+  ],
+  "skills": [
+    "ma.g5.fractions.divide-unit"
+  ],
+  "needs": [
+    "ma.g5.fractions.fraction-as-division"
+  ],
+  "explain": "Dividing can mean asking how many of something fit. Small pieces fit many times, so dividing by a fraction smaller than 1 gives a bigger number.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Kareem has 3 metres of ribbon. Each bow uses 1/4 of a metre. How many bows can Kareem make?",
+      "rubric": [
+        "Reads the question as how many fourths fit in 3.",
+        "Finds 4 in each metre and counts all 3 metres."
+      ],
+      "answer_key": "12",
+      "hints": [
+        "Every metre makes 4 bows. How many metres are there?",
+        "You had 8 bows after 2 metres. Add the last metre.",
+        "Count in 4s, once for each metre."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "3 divided by 1/4 must be smaller than 3, because dividing makes things smaller.",
+      "exposing_question": "If 1 metre already gives more than 1 bow, can 3 metres give fewer than 3?"
+    }
+  ],
+  "explain_back": "In your own words, explain why dividing by 1/4 gives a bigger number.",
+  "guided": {
+    "topic": "How many fit?",
+    "opening": {
+      "say": "Quick guess first: can Kareem make more than 3 bows, or fewer than 3?",
+      "bars": [
+        {
+          "label": "Metre 1",
+          "parts": 1,
+          "fills": [
+            1
+          ]
+        },
+        {
+          "label": "Metre 2",
+          "parts": 1,
+          "fills": [
+            1
+          ]
+        },
+        {
+          "label": "Metre 3",
+          "parts": 1,
+          "fills": [
+            1
+          ]
+        }
+      ],
+      "options": [
+        {
+          "text": "More than 3",
+          "reply": "Okay, keep that guess in your pocket. We'll check it."
+        },
+        {
+          "text": "Fewer than 3",
+          "reply": "Okay, let's test that. Think about how short one bow is."
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. Look at the ribbon, one bar for each metre."
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "ask",
+        "skill": "ma.g5.fractions.divide-unit",
+        "figured_out": "Dividing can mean \"how many fit?\"",
+        "practise": "reading a division as how many fit",
+        "say": "What is this question really asking?",
+        "bars": [
+          {
+            "label": "Metre 1",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Metre 2",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Metre 3",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "How many fourths fit in 3 metres?",
+              "correct": true,
+              "match": [
+                "how many fit",
+                "how many fourths",
+                "fit"
+              ]
+            },
+            {
+              "text": "What is 3 take away 1/4?",
+              "match": [
+                "take away",
+                "minus",
+                "subtract"
+              ]
+            },
+            {
+              "text": "What is 3 and 1/4 together?",
+              "match": [
+                "together",
+                "add",
+                "plus"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Imagine cutting the ribbon, one bow at a time. What are you counting?",
+          "Each cut makes one more bow. You stop when the ribbon runs out.",
+          "You count pieces that are 1/4 of a metre long. So what are you finding out?"
+        ],
+        "win": "Yes. We count how many short pieces fit in the long ribbon."
+      },
+      {
+        "id": "one",
+        "skill": "ma.g5.fractions.divide-unit",
+        "figured_out": "4 fourths fit in 1 metre",
+        "practise": "finding how many pieces fit in 1 whole",
+        "say": "Start small. How many bows from just 1 metre?",
+        "bars": [
+          {
+            "label": "Metre 1",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "1",
+              "match": [
+                "one"
+              ]
+            },
+            {
+              "text": "3",
+              "match": [
+                "three"
+              ]
+            },
+            {
+              "text": "4",
+              "correct": true,
+              "match": [
+                "four"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Each bow uses 1/4 of a metre. Cut 1 metre into pieces that long.",
+          "If you cut a metre into fourths, how many pieces do you get?",
+          "It takes this many fourths to make 1 whole. Think of a pizza cut into fourths."
+        ],
+        "win": "Right, 4 bows from every metre.",
+        "win_bars": [
+          {
+            "label": "Metre 1",
+            "parts": 4,
+            "fills": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "two",
+        "skill": "ma.g5.fractions.divide-unit",
+        "figured_out": "8 fourths fit in 2 metres",
+        "practise": "counting up one whole at a time",
+        "say": "Now 2 metres. How many bows?",
+        "bars": [
+          {
+            "label": "Metre 1",
+            "parts": 4,
+            "fills": [
+              4
+            ]
+          },
+          {
+            "label": "Metre 2",
+            "parts": 4,
+            "fills": [
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "2",
+              "match": [
+                "two"
+              ]
+            },
+            {
+              "text": "6",
+              "match": [
+                "six"
+              ]
+            },
+            {
+              "text": "8",
+              "correct": true,
+              "match": [
+                "eight"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Count the pieces on both bars.",
+          "4 bows from the first metre. How many more from the second?",
+          "4 and another 4."
+        ],
+        "win": "Yes, 8. One metre to go."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g5.fractions.divide-unit",
+        "figured_out": "The homework answer",
+        "practise": "dividing by a fraction",
+        "say": "So how many bows from all 3 metres?",
+        "bars": [
+          {
+            "label": "Metre 1",
+            "parts": 4,
+            "fills": [
+              4
+            ]
+          },
+          {
+            "label": "Metre 2",
+            "parts": 4,
+            "fills": [
+              4
+            ]
+          },
+          {
+            "label": "Metre 3",
+            "parts": 4,
+            "fills": [
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "bows",
+          "replies": {
+            "7": "That's 3 and 4 added. Each metre gives 4 bows, and there are 3 metres.",
+            "8": "That's 2 metres. There's 1 more.",
+            "0.75": "That's less than 1 bow. But 1 metre already made 4."
+          }
+        },
+        "hints": [
+          "Every metre makes 4 bows. How many metres are there?",
+          "You had 8 bows after 2 metres. Add the last metre.",
+          "Count in 4s, once for each metre."
+        ],
+        "win": "You got it! 12 bows. So 3 divided by 1/4 is 12."
+      },
+      {
+        "id": "why",
+        "skill": "ma.g5.fractions.divide-unit",
+        "figured_out": "Dividing can give a bigger number",
+        "practise": "explaining why the answer got bigger",
+        "say": "Last one, and it matters most. We divided 3 and got 12. Why is that bigger?",
+        "bars": [
+          {
+            "label": "Metre 1",
+            "parts": 4,
+            "fills": [
+              4
+            ]
+          },
+          {
+            "label": "Metre 2",
+            "parts": 4,
+            "fills": [
+              4
+            ]
+          },
+          {
+            "label": "Metre 3",
+            "parts": 4,
+            "fills": [
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Dividing always makes things bigger.",
+              "match": [
+                "always"
+              ]
+            },
+            {
+              "text": "Each piece is shorter than 1 metre, so more of them fit.",
+              "correct": true,
+              "match": [
+                "shorter",
+                "smaller",
+                "more fit",
+                "more of them fit",
+                "small pieces"
+              ]
+            },
+            {
+              "text": "We really added.",
+              "match": [
+                "added",
+                "add"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "What would happen if each bow used a whole metre?",
+          "Short pieces or long pieces: which fit more times?",
+          "Each bow is only part of a metre. So does 1 metre hold one bow, or more?"
+        ],
+        "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g5.fractions.divide-unit",
+        "figured_out": "How many fit?",
+        "practise": "dividing by a fraction",
+        "say": "This one is about \"How many fit?\". What do you get?",
+        "bars": [
+          {
+            "label": "Litre 1",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Litre 2",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "unit": "glasses",
+          "replies": {
+            "5": "That's from 1 litre. There are 2.",
+            "7": "That's 2 and 5 added. How many glasses does each litre fill?"
+          }
+        },
+        "hints": [
+          "How many glasses can you fill from just 1 litre?",
+          "5 fifths make 1 whole litre. So 1 litre fills 5 glasses.",
+          "5 glasses from the first litre, and 5 more from the second."
+        ],
+        "win": "Yes, 10 glasses.",
+        "win_bars": [
+          {
+            "label": "Litre 1",
+            "parts": 5,
+            "fills": [
+              5
+            ]
+          },
+          {
+            "label": "Litre 2",
+            "parts": 5,
+            "fills": [
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g5.fractions.divide-unit",
+        "figured_out": "How many fit?",
+        "practise": "dividing by a fraction",
+        "say": "This one is about \"How many fit?\". What do you get?",
+        "bars": [
+          {
+            "label": "Loaf 1",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Loaf 2",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Loaf 3",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Loaf 4",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "unit": "children",
+          "replies": {
+            "3": "That's from 1 loaf. There are 4.",
+            "7": "That's 4 and 3 added. How many children does each loaf feed?"
+          }
+        },
+        "hints": [
+          "How many children can share just 1 loaf?",
+          "3 thirds make 1 whole loaf. So 1 loaf feeds 3 children.",
+          "Count in 3s, once for each loaf."
+        ],
+        "win": "Yes, 12 children.",
+        "win_bars": [
+          {
+            "label": "Loaf 1",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Loaf 2",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Loaf 3",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Loaf 4",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "There are 2 litres of juice. Each glass holds 1/5 of a litre. How many glasses can you fill?",
+        "rubric": [
+          "Finds 5 in each litre and counts both litres."
+        ],
+        "answer_key": "10",
+        "hints": [
+          "How many glasses can you fill from just 1 litre?",
+          "5 fifths make 1 whole litre. So 1 litre fills 5 glasses.",
+          "5 glasses from the first litre, and 5 more from the second."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "There are 4 loaves of bread. Each child gets 1/3 of a loaf. How many children can have some?",
+        "rubric": [
+          "Finds 3 in each loaf and counts all 4."
+        ],
+        "answer_key": "12",
+        "hints": [
+          "How many children can share just 1 loaf?",
+          "3 thirds make 1 whole loaf. So 1 loaf feeds 3 children.",
+          "Count in 3s, once for each loaf."
+        ]
+      }
+    ]
+  }
+}

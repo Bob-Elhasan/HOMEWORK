@@ -5,7 +5,7 @@
 // safety pause leaves no trace: it is saved as the step the child was on, so a
 // parent sees an ordinary short session (docs/safety/distress-script.md, 5).
 
-import { recap, type LessonState, type Recap, type StepLog } from './engine.ts';
+import { recap, solvedAlone, type LessonState, type Recap, type StepLog } from './engine.ts';
 import type { GuidedLesson } from './types.ts';
 
 export interface SavedRun {
@@ -24,6 +24,8 @@ export interface LessonProgress {
   open?: OpenRun;
   /** Oldest first. */
   finished: SavedRun[];
+  /** Spare questions answered later, oldest first. Each log has one row, named after the question. */
+  reviews: SavedRun[];
 }
 
 export interface Progress {
@@ -34,8 +36,9 @@ export interface Progress {
 export const EMPTY: Progress = { version: 1, lessons: {} };
 /** The first run plus this many recent ones are kept. */
 const RECENT_RUNS = 9;
+const RECENT_REVIEWS = 20;
 
-const at = (p: Progress, id: string): LessonProgress => p.lessons[id] ?? { finished: [] };
+const at = (p: Progress, id: string): LessonProgress => p.lessons[id] ?? { finished: [], reviews: [] };
 const put = (p: Progress, id: string, row: LessonProgress): Progress => ({ ...p, lessons: { ...p.lessons, [id]: row } });
 
 /** Saves where the child is. Call it after every change. */
@@ -43,7 +46,7 @@ export function record(p: Progress, lessonId: string, s: LessonState, today: str
   const row = at(p, lessonId);
   if (s.phase === 'done') {
     const [first, ...rest] = [...row.finished, { on: today, log: s.log }];
-    return put(p, lessonId, { finished: [first, ...rest.slice(-RECENT_RUNS)] });
+    return put(p, lessonId, { finished: [first, ...rest.slice(-RECENT_RUNS)], reviews: row.reviews });
   }
   const phase = s.phase === 'paused' ? s.resumePhase : s.phase;
   // Nothing worth keeping before the first question.
@@ -52,7 +55,15 @@ export function record(p: Progress, lessonId: string, s: LessonState, today: str
 }
 
 export function dropOpen(p: Progress, lessonId: string): Progress {
-  return put(p, lessonId, { finished: at(p, lessonId).finished });
+  const { finished, reviews } = at(p, lessonId);
+  return put(p, lessonId, { finished, reviews });
+}
+
+/** Saves one spare question once it is solved. */
+export function recordReview(p: Progress, lessonId: string, row: StepLog, today: string): Progress {
+  const old = at(p, lessonId);
+  if (!row.solved) return p;
+  return put(p, lessonId, { ...old, reviews: [...old.reviews, { on: today, log: [row] }].slice(-RECENT_REVIEWS) });
 }
 
 /** The run to carry on, or undefined if there is none or the lesson has changed since. */
@@ -83,6 +94,8 @@ function readRun(v: unknown): SavedRun | undefined {
   return log && { on: v.on, log };
 }
 
+const readRuns = (v: unknown): SavedRun[] => (Array.isArray(v) ? v : []).map(readRun).filter((r) => r !== undefined);
+
 function readOpen(v: unknown): OpenRun | undefined {
   const run = readRun(v);
   if (!run || !isRecord(v) || (v.phase !== 'question' && v.phase !== 'won') || !count(v.index) || !count(v.hintLevel) || v.hintLevel > 3) return undefined;
@@ -104,9 +117,10 @@ export function parseProgress(text: string | null): Progress {
   const lessons: Record<string, LessonProgress> = {};
   for (const [id, row] of Object.entries(data.lessons)) {
     if (!isRecord(row)) continue;
-    const finished = (Array.isArray(row.finished) ? row.finished : []).map(readRun).filter((r) => r !== undefined);
+    const finished = readRuns(row.finished);
+    const reviews = readRuns(row.reviews).filter((r) => r.log.length === 1);
     const open = readOpen(row.open);
-    lessons[id] = open ? { open, finished } : { finished };
+    lessons[id] = open ? { open, finished, reviews } : { finished, reviews };
   }
   return { version: 1, lessons };
 }
@@ -123,6 +137,9 @@ export interface LessonSummary {
   total: number;
   /** Steps done alone on the very first run, when there has been more than one. */
   firstAlone?: number;
+  /** Spare questions answered on later days. */
+  reviews: { total: number; alone: number };
+  practise: string[];
 }
 
 export interface ParentSummary {
@@ -135,6 +152,17 @@ export interface ParentSummary {
   practise: string[];
 }
 
+/** Spare questions seen for the first time. A repeat is practice, and proves nothing. */
+export const freshReviews = ({ reviews }: LessonProgress): SavedRun[] =>
+  reviews.filter((r, i) => reviews.findIndex((x) => x.log[0].id === r.log[0].id) === i);
+
+/** A later review is fresher news than the lesson itself. */
+function toPractise(lesson: GuidedLesson, r: Recap, last?: SavedRun): string[] {
+  if (!last) return r.withHelp.map((s) => s.practise);
+  const asked = lesson.guided.reviews.find((s) => s.id === last.log[0].id);
+  return solvedAlone(last.log[0]) || !asked ? [] : [asked.practise];
+}
+
 /** Built only from logged steps: what was done alone, what needed help. */
 export function parentSummary(all: GuidedLesson[], p: Progress): ParentSummary {
   const lessons = all
@@ -144,6 +172,8 @@ export function parentSummary(all: GuidedLesson[], p: Progress): ParentSummary {
       const run = runs.at(-1) ?? open;
       if (!run) return [];
       const r = recap(lesson, run.log);
+      const { reviews } = at(p, lesson.id);
+      const fresh = freshReviews(at(p, lesson.id));
       return [
         {
           lesson,
@@ -154,6 +184,8 @@ export function parentSummary(all: GuidedLesson[], p: Progress): ParentSummary {
           solved: r.alone.length + r.withHelp.length,
           total: lesson.guided.steps.length,
           firstAlone: runs.length > 1 ? recap(lesson, runs[0].log).alone.length : undefined,
+          reviews: { total: fresh.length, alone: fresh.filter((x) => solvedAlone(x.log[0])).length },
+          practise: toPractise(lesson, r, reviews.at(-1)),
         },
       ];
     })
@@ -165,6 +197,6 @@ export function parentSummary(all: GuidedLesson[], p: Progress): ParentSummary {
     alone: sum((l) => l.recap.alone.length),
     solved: sum((l) => l.solved),
     hints: sum((l) => l.recap.hints),
-    practise: [...new Set(lessons.flatMap((l) => l.recap.withHelp.map((s) => s.practise)))],
+    practise: [...new Set(lessons.flatMap((l) => l.practise))],
   };
 }
