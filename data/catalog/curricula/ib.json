@@ -6,7 +6,7 @@
       "name": "IB Primary Years Programme (PYP)",
       "source_url": "https://www.ibo.org/programmes/primary-years-programme/",
       "confidence": "medium",
-      "note": "PYP covers ages 3-12. IB sets strands and the six transdisciplinary themes, not a fixed topic list. Each school writes its own programme of inquiry, so actual units differ by school. Strands follow the PYP scope and sequence documents; check against the current IB release.",
+      "note": "PYP covers ages 3-12. IB sets strands and the six transdisciplinary themes, not a fixed topic list. Each school writes its own programme of inquiry, so actual units differ by school and have to come from the school itself. Language is the school's language of instruction. Strands follow the PYP scope and sequence documents; check against the current IB release.",
       "kind": "framework",
       "syllabi": [
         {
@@ -29,6 +29,15 @@
           ]
         },
         {
+          "subject": "english", "grade_min": 2, "grade_max": 5, "name": "PYP Language scope and sequence",
+          "topics": [
+            ["PYP-LA-LS", "Oral language", "Listening and speaking"],
+            ["PYP-LA-VP", "Visual language", "Viewing and presenting"],
+            ["PYP-LA-RE", "Written language", "Reading"],
+            ["PYP-LA-WR", "Written language", "Writing"]
+          ]
+        },
+        {
           "subject": "transdisciplinary", "grade_min": 2, "grade_max": 5, "name": "PYP transdisciplinary themes (programme of inquiry)",
           "topics": [
             ["PYP-TT-1", "Transdisciplinary theme", "Who we are"],
@@ -46,7 +55,7 @@
       "name": "IB Middle Years Programme (MYP), Years 1-3",
       "source_url": "https://www.ibo.org/programmes/middle-years-programme/",
       "confidence": "medium",
-      "note": "MYP covers ages 11-16. Years 1-3 are mapped here to grades 6-8. MYP Mathematics names branches. MYP Sciences sets assessment objectives, not content, so each school chooses its topics.",
+      "note": "MYP covers ages 11-16. Years 1-3 are mapped here to grades 6-8. MYP Mathematics names branches. MYP Sciences sets assessment objectives, not content, so each school chooses its topics. The same goes for Language and Literature.",
       "kind": "framework",
       "syllabi": [
         {
@@ -65,6 +74,15 @@
             ["MYP-SC-B", "Assessment objective", "Inquiring and designing"],
             ["MYP-SC-C", "Assessment objective", "Processing and evaluating"],
             ["MYP-SC-D", "Assessment objective", "Reflecting on the impacts of science"]
+          ]
+        },
+        {
+          "subject": "english", "grade_min": 6, "grade_max": 8, "name": "MYP Language and Literature, Years 1-3",
+          "topics": [
+            ["MYP-LL-A", "Assessment objective", "Analysing"],
+            ["MYP-LL-B", "Assessment objective", "Organizing"],
+            ["MYP-LL-C", "Assessment objective", "Producing text"],
+            ["MYP-LL-D", "Assessment objective", "Using language"]
           ]
         }
       ]

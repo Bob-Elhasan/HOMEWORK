@@ -69,8 +69,8 @@ def parse_link(url):
     if re.search(r'(^|_)(f|fr|french|france)(_|\.|\d)|_f_|french|france', fl):
         lang = 'fr'
     subject = 'other'
-    for key, pat in [('discover', r'discover'), ('religion-islamic', r'islam'), ('religion-christian', r'crist|christ|^ch_|chr_'),
-                     ('social-studies', r'social|studies'), ('ict', r'ict'), ('math', r'math'), ('science', r'sci|integrated'),
+    for key, pat in [('discover', r'discover'), ('religion-islamic', r'islam'), ('religion-christian', r'crist|christ|chrest|^ch_|chr_'),
+                     ('social-studies', r'social|studies|derasat'), ('ict', r'ict'), ('math', r'math'), ('science', r'sci|sience|integrated'),
                      ('english', r'english'), ('french', r'fren|france'), ('arabic', r'arab')]:
         if re.search(pat, fl):
             subject = key

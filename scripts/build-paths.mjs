@@ -42,8 +42,20 @@ export function shapeOf(t) {
   if (t.subject === 'transdisciplinary' || t.strand === 'Assessment objective') return 'not_a_topic';
   if (t.subject === 'math') return 'staircase';
   if (t.subject === 'arabic') return /-[GS]$/.test(t.topic_code) ? 'staircase' : 'spiral';
+  if (t.subject === 'english' || t.subject === 'french') return 'spiral';
   if (t.subject === 'social-studies') return 'story';
   return 'explore';
+}
+
+/** Some frameworks set one shared list for several grades. It is one path, not one per grade. */
+export function bandOf(t) {
+  if (t.system === 'american' && t.subject === 'science' && Number(t.year) >= 6) return '6-8';
+  if (t.system === 'british') {
+    if (t.topic_code.includes('-KS3-')) return '6-8';
+    if (t.topic_code.includes('-Y34-')) return '2-3';
+    if (t.topic_code.includes('-Y56-')) return '4-5';
+  }
+  return '';
 }
 
 export function buildPaths(topics, mathNeeds) {
@@ -51,9 +63,7 @@ export function buildPaths(topics, mathNeeds) {
   const seen = new Set();
   const rows = [];
   for (const t of topics) {
-    // The American middle-school science standards are one shared list for
-    // grades 6 to 8, repeated per grade in the catalog. It is one path.
-    const shared = t.system === 'american' && t.subject === 'science' && Number(t.year) >= 6;
+    const shared = bandOf(t);
     const track = `${t.system}.${t.subject}`;
     const key = shared ? `${track}|${t.topic_code}|${t.topic}` : `${track}|${t.year}|${t.topic_code}|${t.topic}`;
     if (seen.has(key)) {
@@ -64,7 +74,7 @@ export function buildPaths(topics, mathNeeds) {
     rows.push({
       track,
       from: Number(t.year),
-      grades: shared ? '6-8' : t.year,
+      grades: shared || t.year,
       term: t.term,
       shape: shapeOf(t),
       topic_code: t.topic_code,

@@ -15,7 +15,7 @@ Every number marked **(w)** is a working value we chose. None is proven for our 
 7. **A low-confidence or misheard answer is never evidence** (placement spec 6.2).
 
 ## 2. The path map
-`npm run build:paths` turns the topic catalog into `data/catalog/paths/path-map.csv`: 869 rows from 901 catalog rows (American science for grades 6 to 8 is one shared list, so 48 rows become 16). 36 of the 869 are not topics (IB themes and MYP science objectives), which leaves 833 stops.
+`npm run build:paths` turns the topic catalog into `data/catalog/paths/path-map.csv`: 3,241 rows from 3,599 catalog rows (American science for grades 6 to 8, British Years 7 to 9, and British primary English are shared lists, so each shows once). 48 of the 3,241 are not topics (IB themes and MYP objectives), which leaves 3,193 stops.
 
 | Column | Meaning |
 |---|---|
@@ -30,9 +30,9 @@ Every number marked **(w)** is a working value we chose. None is proven for our 
 | Shape | Subjects | Order | Step back | Move ahead |
 |---|---|---|---|---|
 | `staircase` | Math, Arabic grammar and spelling | By `needs` | Yes | Yes, after a check |
-| `spiral` | Arabic reading, writing, listening, poetry | Same skills, harder texts | To an easier text, same skill | To a harder text |
+| `spiral` | Arabic reading, writing, listening, poetry; English; French | Same skills, harder texts | To an easier text, same skill | To a harder text |
 | `story` | Social studies | Book order | To the earlier event or place it depends on | No. Go deeper instead |
-| `explore` | Science, Discover | Class topic, else framework order | To the earlier idea, where `needs` has one | Yes, to another topic |
+| `explore` | Science, Discover, computing | Class topic, else framework order | To the earlier idea, where `needs` has one | Yes, to another topic |
 | `book_order` | Islamic and Christian religion | Ministry book only | No | No |
 
 ## 4. Evidence

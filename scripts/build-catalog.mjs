@@ -1,7 +1,8 @@
 // Builds the curriculum catalog from data/catalog/*.json.
 // - Validates the source data (fails with a list of problems).
 // - Writes supabase/seed/catalog.sql for migration 0002.
-// - Writes CSV exports under data/catalog/export/ for spreadsheets.
+// - Writes CSV exports under data/catalog/export/ for spreadsheets. The school-by-topic
+//   table is not exported (it passed 50 MB); query the view school_curriculum_topics instead.
 // Usage: node scripts/build-catalog.mjs [--check]   (--check validates only)
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,20 +18,24 @@ export const SYSTEMS = {
   ib: 'International Baccalaureate (IB)',
   national: 'Egyptian National (MOE)',
   french: 'French',
+  british: 'British (National Curriculum in England)',
 };
 export const SUBJECTS = {
   math: 'Mathematics',
   science: 'Science',
   arabic: 'Arabic Language',
+  english: 'English Language',
+  french: 'French Language',
+  ict: 'Information and Communication Technology',
   'social-studies': 'Social Studies',
   transdisciplinary: 'Transdisciplinary (IB PYP)',
   discover: 'Discover (اكتشف), integrated (Egypt MOE)',
   'religion-islamic': 'Islamic Religious Education (Egypt MOE)',
   'religion-christian': 'Christian Religious Education (Egypt MOE)',
 };
-// Directory labels that map to a catalog system. Other labels (British, German,
-// Canadian, Montessori) stay in schools.listed_curricula only.
-const LABEL_TO_SYSTEM = { American: 'american', IB: 'ib', French: 'french', Egyptian: 'national' };
+// Directory labels that map to a catalog system. Other labels (German, Canadian,
+// Montessori) stay in schools.listed_curricula only.
+const LABEL_TO_SYSTEM = { American: 'american', British: 'british', IB: 'ib', French: 'french', Egyptian: 'national' };
 const CONFIDENCE = new Set(['high', 'medium', 'low']);
 const KINDS = new Set(['standard', 'framework', 'strand_placeholder']);
 
@@ -262,8 +267,7 @@ export function buildExports({ schools, curricula }) {
   flat.sort((a, b) => a.school.localeCompare(b.school) || cmp(a, b));
 
   const gradeCols = ['year', 'grade_label', 'system', 'curriculum', 'subject', 'syllabus', 'topic_code', 'strand', 'topic', 'topic_en', 'confidence', 'verified_on', 'term', 'academic_year', 'source_url'];
-  const flatCols = ['year', 'grade_label', 'school', 'system', 'system_basis', 'curriculum', 'subject', 'syllabus', 'topic_code', 'strand', 'topic', 'topic_en', 'confidence', 'verified_on', 'term', 'academic_year', 'source_url'];
-  const schoolCols = ['school', 'american', 'ib', 'national', 'french', 'listed_curricula', 'age_range', 'source_url'];
+  const schoolCols = ['school', 'american', 'ib', 'national', 'french', 'british', 'listed_curricula', 'age_range', 'source_url'];
   const schoolRows = [...schools]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map((s) => ({
@@ -272,6 +276,7 @@ export function buildExports({ schools, curricula }) {
       ib: s.systems.has('ib') ? 'yes' : '',
       national: s.systems.get('national') === 'mandatory_national' ? 'yes (mandatory)' : 'yes',
       french: s.systems.has('french') ? 'yes' : '',
+      british: s.systems.has('british') ? 'yes' : '',
       listed_curricula: (s.listed_curricula ?? []).join('; '),
       age_range: s.age_min != null ? `${s.age_min}-${s.age_max}` : '',
       source_url: s.source_url,
@@ -282,7 +287,6 @@ export function buildExports({ schools, curricula }) {
     flat,
     files: {
       'curriculum_topics_by_grade.csv': toCsv(byGrade, gradeCols),
-      'school_curriculum_topics.csv': toCsv(flat, flatCols),
       'schools.csv': toCsv(schoolRows, schoolCols),
     },
   };

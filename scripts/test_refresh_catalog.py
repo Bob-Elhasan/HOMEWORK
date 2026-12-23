@@ -35,6 +35,12 @@ class ParseLink(unittest.TestCase):
     def test_math_in_arabic_is_math_not_arabic(self):
         self.assertEqual(rc.parse_link(S + '2026/Primary/Primary6/Term1/StudentBook/Math_Ar_prim6_TR1.pdf')['subject'], 'math')
 
+    def test_ministry_misspellings(self):
+        base = S + '2026/Primary/Primary3/Term2/StudentBook/'
+        self.assertEqual(rc.parse_link(base + 'Chrestian_Prim3_Tr2.pdf')['subject'], 'religion-christian')
+        self.assertEqual(rc.parse_link(base + 'DERASAT_4prim_T2.pdf')['subject'], 'social-studies')
+        self.assertEqual(rc.parse_link(base + 'Sience_EN_prep2_Tr2.pdf')['subject'], 'science')
+
     def test_religion_spellings(self):
         self.assertEqual(rc.parse_link(S + '2026_2027/Primary/Primary3/Term1/StudentBook/Cristian_religion_prim3_t1.pdf')['subject'], 'religion-christian')
         self.assertEqual(rc.parse_link(S + '2026/Primary/Primary5/Term2/StudentBook/CH_Prim5_T2.pdf')['subject'], 'religion-christian')

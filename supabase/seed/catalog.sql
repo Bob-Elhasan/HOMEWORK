@@ -14,11 +14,15 @@ insert into public.systems (code, name) values
   ('american', 'American'),
   ('ib', 'International Baccalaureate (IB)'),
   ('national', 'Egyptian National (MOE)'),
-  ('french', 'French');
+  ('french', 'French'),
+  ('british', 'British (National Curriculum in England)');
 insert into public.subjects (code, name) values
   ('math', 'Mathematics'),
   ('science', 'Science'),
   ('arabic', 'Arabic Language'),
+  ('english', 'English Language'),
+  ('french', 'French Language'),
+  ('ict', 'Information and Communication Technology'),
   ('social-studies', 'Social Studies'),
   ('transdisciplinary', 'Transdisciplinary (IB PYP)'),
   ('discover', 'Discover (اكتشف), integrated (Egypt MOE)'),
@@ -185,6 +189,804 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (14, 'MS-ESS2, MS-ESS3', 'Earth and Space Science', 'Weather and Climate', NULL),
     (15, 'MS-ESS3', 'Earth and Space Science', 'Human Impacts', NULL),
     (16, 'MS-ETS1', 'Engineering Design', 'Engineering Design', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+
+-- us-ccss-ela
+insert into public.curricula (code, system_code, name, kind, confidence, source_url, note, verified_on, verified_source, verification_method) values ('us-ccss-ela', 'american', 'Common Core State Standards for English Language Arts', 'standard', 'high', 'https://corestandards.org/wp-content/uploads/2023/09/ELA_Standards1.pdf', 'One topic per grade-level standard. Codes are the official ones (strand.grade.standard). Titles are our short plain-English summaries, not the official wording. The reading-range standards (RL.10 and RI.10) are left out because they set text difficulty, not a topic. Standards do not fix a teaching order; each school sets its own.', '2026-12-23', 'https://corestandards.org/wp-content/uploads/2023/09/ELA_Standards1.pdf', 'All grade 2-8 standards read in the official standards PDF; the list of codes checked for completeness by strand and grade.');
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('us-ccss-ela', 'english', 2, 2, 'CCSS English Language Arts, Grade 2', NULL, NULL, NULL, 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RL.2.1', 'Reading: Literature', 'Ask and answer who, what, where, when, why and how questions about a story', NULL),
+    (2, 'RL.2.2', 'Reading: Literature', 'Recount fables and folktales and find the lesson or moral', NULL),
+    (3, 'RL.2.3', 'Reading: Literature', 'Describe how characters respond to events and challenges', NULL),
+    (4, 'RL.2.4', 'Reading: Literature', 'Rhythm, rhyme and repeated lines in stories, poems and songs', NULL),
+    (5, 'RL.2.5', 'Reading: Literature', 'Story structure: how the beginning and ending work', NULL),
+    (6, 'RL.2.6', 'Reading: Literature', 'Characters'' different points of view', NULL),
+    (7, 'RL.2.7', 'Reading: Literature', 'Use illustrations and words to understand characters, setting and plot', NULL),
+    (8, 'RL.2.9', 'Reading: Literature', 'Compare two versions of the same story', NULL),
+    (9, 'RI.2.1', 'Reading: Informational Text', 'Ask and answer questions about key details in nonfiction', NULL),
+    (10, 'RI.2.2', 'Reading: Informational Text', 'Find the main topic of a text and the focus of each paragraph', NULL),
+    (11, 'RI.2.3', 'Reading: Informational Text', 'Connect historical events, science ideas or steps in a procedure', NULL),
+    (12, 'RI.2.4', 'Reading: Informational Text', 'Meaning of topic words and phrases', NULL),
+    (13, 'RI.2.5', 'Reading: Informational Text', 'Use text features: captions, bold print, subheadings, glossaries, indexes', NULL),
+    (14, 'RI.2.6', 'Reading: Informational Text', 'Find the author''s main purpose', NULL),
+    (15, 'RI.2.7', 'Reading: Informational Text', 'How diagrams and images help explain a text', NULL),
+    (16, 'RI.2.8', 'Reading: Informational Text', 'How reasons support an author''s points', NULL),
+    (17, 'RI.2.9', 'Reading: Informational Text', 'Compare the main points of two texts on the same topic', NULL),
+    (18, 'RF.2.3', 'Reading: Foundational Skills', 'Phonics: long and short vowels, vowel teams, two-syllable words, prefixes and suffixes, irregular words', NULL),
+    (19, 'RF.2.4', 'Reading: Foundational Skills', 'Read accurately and fluently with understanding', NULL),
+    (20, 'W.2.1', 'Writing', 'Write opinion pieces with reasons and linking words', NULL),
+    (21, 'W.2.2', 'Writing', 'Write informative texts with facts and definitions', NULL),
+    (22, 'W.2.3', 'Writing', 'Write narratives with details and time words', NULL),
+    (23, 'W.2.5', 'Writing', 'Revise and edit writing', NULL),
+    (24, 'W.2.6', 'Writing', 'Use digital tools to produce and publish writing', NULL),
+    (25, 'W.2.7', 'Writing', 'Take part in shared research projects', NULL),
+    (26, 'W.2.8', 'Writing', 'Answer a question using experience or given sources', NULL),
+    (27, 'SL.2.1', 'Speaking and Listening', 'Collaborative conversations: rules, linking comments, asking for clarification', NULL),
+    (28, 'SL.2.2', 'Speaking and Listening', 'Recount key ideas from a text read aloud', NULL),
+    (29, 'SL.2.3', 'Speaking and Listening', 'Ask and answer questions about what a speaker says', NULL),
+    (30, 'SL.2.4', 'Speaking and Listening', 'Tell a story or recount an experience aloud', NULL),
+    (31, 'SL.2.5', 'Speaking and Listening', 'Create audio recordings and visuals for stories', NULL),
+    (32, 'SL.2.6', 'Speaking and Listening', 'Speak in complete sentences', NULL),
+    (33, 'L.2.1', 'Language', 'Grammar: collective nouns, irregular plurals and past tense, reflexive pronouns, adjectives and adverbs, simple and compound sentences', NULL),
+    (34, 'L.2.2', 'Language', 'Capitals, commas in letters, apostrophes and spelling patterns', NULL),
+    (35, 'L.2.3', 'Language', 'Compare formal and informal English', NULL),
+    (36, 'L.2.4', 'Language', 'Work out word meanings: context, prefixes, root words, compound words, dictionaries', NULL),
+    (37, 'L.2.5', 'Language', 'Shades of meaning and real-life word connections', NULL),
+    (38, 'L.2.6', 'Language', 'Use new words and phrases, including adjectives and adverbs', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('us-ccss-ela', 'english', 3, 3, 'CCSS English Language Arts, Grade 3', NULL, NULL, NULL, 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RL.3.1', 'Reading: Literature', 'Ask and answer questions using evidence from the story', NULL),
+    (2, 'RL.3.2', 'Reading: Literature', 'Recount fables, folktales and myths and explain the message', NULL),
+    (3, 'RL.3.3', 'Reading: Literature', 'Describe characters and how their actions drive events', NULL),
+    (4, 'RL.3.4', 'Reading: Literature', 'Literal and nonliteral language in stories', NULL),
+    (5, 'RL.3.5', 'Reading: Literature', 'Parts of stories, dramas and poems: chapter, scene, stanza', NULL),
+    (6, 'RL.3.6', 'Reading: Literature', 'Tell your own point of view from the narrator''s or characters''', NULL),
+    (7, 'RL.3.7', 'Reading: Literature', 'How illustrations add mood and meaning', NULL),
+    (8, 'RL.3.9', 'Reading: Literature', 'Compare themes, settings and plots by the same author', NULL),
+    (9, 'RI.3.1', 'Reading: Informational Text', 'Ask and answer questions using evidence from nonfiction', NULL),
+    (10, 'RI.3.2', 'Reading: Informational Text', 'Find the main idea and explain how key details support it', NULL),
+    (11, 'RI.3.3', 'Reading: Informational Text', 'Describe time, sequence, and cause and effect in a text', NULL),
+    (12, 'RI.3.4', 'Reading: Informational Text', 'Meaning of academic and topic words', NULL),
+    (13, 'RI.3.5', 'Reading: Informational Text', 'Use text features and search tools to find information', NULL),
+    (14, 'RI.3.6', 'Reading: Informational Text', 'Tell your own point of view from the author''s', NULL),
+    (15, 'RI.3.7', 'Reading: Informational Text', 'Learn from maps, photographs and words together', NULL),
+    (16, 'RI.3.8', 'Reading: Informational Text', 'Logical connections between sentences and paragraphs', NULL),
+    (17, 'RI.3.9', 'Reading: Informational Text', 'Compare key points and details in two texts on the same topic', NULL),
+    (18, 'RF.3.3', 'Reading: Foundational Skills', 'Phonics: prefixes, suffixes, multisyllable words, irregular words', NULL),
+    (19, 'RF.3.4', 'Reading: Foundational Skills', 'Read accurately and fluently with understanding', NULL),
+    (20, 'W.3.1', 'Writing', 'Write opinion pieces with organised reasons', NULL),
+    (21, 'W.3.2', 'Writing', 'Write informative texts with grouped facts and details', NULL),
+    (22, 'W.3.3', 'Writing', 'Write narratives with dialogue and clear event order', NULL),
+    (23, 'W.3.4', 'Writing', 'Organise writing to suit task and purpose', NULL),
+    (24, 'W.3.5', 'Writing', 'Plan, revise and edit writing', NULL),
+    (25, 'W.3.6', 'Writing', 'Use technology and keyboarding to publish writing', NULL),
+    (26, 'W.3.7', 'Writing', 'Do short research projects', NULL),
+    (27, 'W.3.8', 'Writing', 'Gather information, take notes and sort evidence', NULL),
+    (28, 'W.3.10', 'Writing', 'Write regularly over short and longer periods', NULL),
+    (29, 'SL.3.1', 'Speaking and Listening', 'Collaborative discussions: come prepared, stay on topic, build on others'' ideas', NULL),
+    (30, 'SL.3.2', 'Speaking and Listening', 'Main ideas and details of information heard or seen', NULL),
+    (31, 'SL.3.3', 'Speaking and Listening', 'Ask and answer questions about a speaker''s information', NULL),
+    (32, 'SL.3.4', 'Speaking and Listening', 'Report on a topic or tell a story with clear facts and details', NULL),
+    (33, 'SL.3.5', 'Speaking and Listening', 'Make engaging audio recordings and visual displays', NULL),
+    (34, 'SL.3.6', 'Speaking and Listening', 'Speak in complete sentences to suit the task', NULL),
+    (35, 'L.3.1', 'Language', 'Grammar: parts of speech, plurals, regular and irregular verbs, simple tenses, agreement, comparatives, conjunctions, sentence types', NULL),
+    (36, 'L.3.2', 'Language', 'Capitals in titles, commas in addresses, dialogue punctuation, possessives, adding suffixes', NULL),
+    (37, 'L.3.3', 'Language', 'Choose words for effect; spoken and written English', NULL),
+    (38, 'L.3.4', 'Language', 'Work out word meanings: context, affixes, root words, dictionaries', NULL),
+    (39, 'L.3.5', 'Language', 'Literal and nonliteral meanings, word connections, shades of meaning', NULL),
+    (40, 'L.3.6', 'Language', 'Use academic words and words for time and place', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('us-ccss-ela', 'english', 4, 4, 'CCSS English Language Arts, Grade 4', NULL, NULL, NULL, 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RL.4.1', 'Reading: Literature', 'Use details and examples to explain a text and make inferences', NULL),
+    (2, 'RL.4.2', 'Reading: Literature', 'Find the theme and summarise', NULL),
+    (3, 'RL.4.3', 'Reading: Literature', 'Describe a character, setting or event in depth', NULL),
+    (4, 'RL.4.4', 'Reading: Literature', 'Word meanings, including words from mythology', NULL),
+    (5, 'RL.4.5', 'Reading: Literature', 'Differences between poems, drama and prose', NULL),
+    (6, 'RL.4.6', 'Reading: Literature', 'Compare first-person and third-person narration', NULL),
+    (7, 'RL.4.7', 'Reading: Literature', 'Connect a text with its visual or oral presentation', NULL),
+    (8, 'RL.4.9', 'Reading: Literature', 'Compare similar themes and patterns across cultures', NULL),
+    (9, 'RI.4.1', 'Reading: Informational Text', 'Use details and examples to explain nonfiction and make inferences', NULL),
+    (10, 'RI.4.2', 'Reading: Informational Text', 'Find the main idea, explain its support and summarise', NULL),
+    (11, 'RI.4.3', 'Reading: Informational Text', 'Explain what happened and why in historical, scientific or technical texts', NULL),
+    (12, 'RI.4.4', 'Reading: Informational Text', 'Meaning of academic and topic words', NULL),
+    (13, 'RI.4.5', 'Reading: Informational Text', 'Text structure: chronology, comparison, cause and effect, problem and solution', NULL),
+    (14, 'RI.4.6', 'Reading: Informational Text', 'Compare firsthand and secondhand accounts', NULL),
+    (15, 'RI.4.7', 'Reading: Informational Text', 'Read charts, graphs, diagrams and time lines', NULL),
+    (16, 'RI.4.8', 'Reading: Informational Text', 'How an author uses reasons and evidence', NULL),
+    (17, 'RI.4.9', 'Reading: Informational Text', 'Combine information from two texts', NULL),
+    (18, 'RF.4.3', 'Reading: Foundational Skills', 'Phonics: read unfamiliar long words using syllables, roots and affixes', NULL),
+    (19, 'RF.4.4', 'Reading: Foundational Skills', 'Read accurately and fluently with understanding', NULL),
+    (20, 'W.4.1', 'Writing', 'Write opinion pieces with reasons supported by facts', NULL),
+    (21, 'W.4.2', 'Writing', 'Write informative texts with facts, examples and linking phrases', NULL),
+    (22, 'W.4.3', 'Writing', 'Write narratives with dialogue, description and sensory details', NULL),
+    (23, 'W.4.4', 'Writing', 'Write clearly for task, purpose and audience', NULL),
+    (24, 'W.4.5', 'Writing', 'Plan, revise and edit writing', NULL),
+    (25, 'W.4.6', 'Writing', 'Use technology to publish and collaborate', NULL),
+    (26, 'W.4.7', 'Writing', 'Research different aspects of a topic', NULL),
+    (27, 'W.4.8', 'Writing', 'Take notes, categorise information and list sources', NULL),
+    (28, 'W.4.9', 'Writing', 'Use evidence from texts in writing', NULL),
+    (29, 'W.4.10', 'Writing', 'Write regularly over short and longer periods', NULL),
+    (30, 'SL.4.1', 'Speaking and Listening', 'Collaborative discussions: roles, questions, reviewing key ideas', NULL),
+    (31, 'SL.4.2', 'Speaking and Listening', 'Paraphrase information heard or seen', NULL),
+    (32, 'SL.4.3', 'Speaking and Listening', 'Identify a speaker''s reasons and evidence', NULL),
+    (33, 'SL.4.4', 'Speaking and Listening', 'Report on a topic in an organised way', NULL),
+    (34, 'SL.4.5', 'Speaking and Listening', 'Add audio and visuals to presentations', NULL),
+    (35, 'SL.4.6', 'Speaking and Listening', 'When to use formal or informal English', NULL),
+    (36, 'L.4.1', 'Language', 'Grammar: relative pronouns and adverbs, progressive tenses, modals, adjective order, prepositional phrases, fragments and run-ons, confused words', NULL),
+    (37, 'L.4.2', 'Language', 'Capitals, commas and quotation marks in speech, commas in compound sentences, spelling', NULL),
+    (38, 'L.4.3', 'Language', 'Precise words, punctuation for effect, formal and informal English', NULL),
+    (39, 'L.4.4', 'Language', 'Work out word meanings: context, Greek and Latin roots, reference tools', NULL),
+    (40, 'L.4.5', 'Language', 'Similes, metaphors, idioms, proverbs, synonyms and antonyms', NULL),
+    (41, 'L.4.6', 'Language', 'Use academic words that signal actions, emotions or topics', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('us-ccss-ela', 'english', 5, 5, 'CCSS English Language Arts, Grade 5', NULL, NULL, NULL, 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RL.5.1', 'Reading: Literature', 'Quote accurately to explain a text and make inferences', NULL),
+    (2, 'RL.5.2', 'Reading: Literature', 'Find the theme from how characters respond to challenges; summarise', NULL),
+    (3, 'RL.5.3', 'Reading: Literature', 'Compare characters, settings or events', NULL),
+    (4, 'RL.5.4', 'Reading: Literature', 'Figurative language: metaphors and similes', NULL),
+    (5, 'RL.5.5', 'Reading: Literature', 'How chapters, scenes or stanzas fit together', NULL),
+    (6, 'RL.5.6', 'Reading: Literature', 'How the narrator''s point of view shapes events', NULL),
+    (7, 'RL.5.7', 'Reading: Literature', 'How visuals and multimedia add meaning, tone or beauty', NULL),
+    (8, 'RL.5.9', 'Reading: Literature', 'Compare stories in the same genre', NULL),
+    (9, 'RI.5.1', 'Reading: Informational Text', 'Quote accurately from nonfiction and make inferences', NULL),
+    (10, 'RI.5.2', 'Reading: Informational Text', 'Find two or more main ideas and summarise', NULL),
+    (11, 'RI.5.3', 'Reading: Informational Text', 'Explain relationships between people, events and ideas', NULL),
+    (12, 'RI.5.4', 'Reading: Informational Text', 'Meaning of academic and topic words', NULL),
+    (13, 'RI.5.5', 'Reading: Informational Text', 'Compare the structure of two or more texts', NULL),
+    (14, 'RI.5.6', 'Reading: Informational Text', 'Compare several accounts of the same event or topic', NULL),
+    (15, 'RI.5.7', 'Reading: Informational Text', 'Find answers quickly using several print and digital sources', NULL),
+    (16, 'RI.5.8', 'Reading: Informational Text', 'Match an author''s reasons and evidence to points', NULL),
+    (17, 'RI.5.9', 'Reading: Informational Text', 'Combine information from several texts', NULL),
+    (18, 'RF.5.3', 'Reading: Foundational Skills', 'Phonics: read unfamiliar long words using syllables, roots and affixes', NULL),
+    (19, 'RF.5.4', 'Reading: Foundational Skills', 'Read accurately and fluently with understanding', NULL),
+    (20, 'W.5.1', 'Writing', 'Write opinion pieces with logically ordered reasons', NULL),
+    (21, 'W.5.2', 'Writing', 'Write informative texts with clear focus and precise language', NULL),
+    (22, 'W.5.3', 'Writing', 'Write narratives with dialogue, description and pacing', NULL),
+    (23, 'W.5.4', 'Writing', 'Write clearly for task, purpose and audience', NULL),
+    (24, 'W.5.5', 'Writing', 'Plan, revise, edit, rewrite or try a new approach', NULL),
+    (25, 'W.5.6', 'Writing', 'Use technology to publish and collaborate', NULL),
+    (26, 'W.5.7', 'Writing', 'Research a topic using several sources', NULL),
+    (27, 'W.5.8', 'Writing', 'Summarise or paraphrase information and list sources', NULL),
+    (28, 'W.5.9', 'Writing', 'Use evidence from texts in writing', NULL),
+    (29, 'W.5.10', 'Writing', 'Write regularly over short and longer periods', NULL),
+    (30, 'SL.5.1', 'Speaking and Listening', 'Collaborative discussions: prepare, elaborate, draw conclusions', NULL),
+    (31, 'SL.5.2', 'Speaking and Listening', 'Summarise information heard or seen', NULL),
+    (32, 'SL.5.3', 'Speaking and Listening', 'Summarise a speaker''s points and how they are supported', NULL),
+    (33, 'SL.5.4', 'Speaking and Listening', 'Report on a topic or present an opinion logically', NULL),
+    (34, 'SL.5.5', 'Speaking and Listening', 'Use multimedia and visuals in presentations', NULL),
+    (35, 'SL.5.6', 'Speaking and Listening', 'Adapt speech to the task, using formal English when needed', NULL),
+    (36, 'L.5.1', 'Language', 'Grammar: conjunctions, prepositions, interjections, perfect tenses, tense shifts, correlative conjunctions', NULL),
+    (37, 'L.5.2', 'Language', 'Commas in series and after introductions, punctuating titles, spelling', NULL),
+    (38, 'L.5.3', 'Language', 'Combine and vary sentences; compare dialects and registers', NULL),
+    (39, 'L.5.4', 'Language', 'Work out word meanings: context, Greek and Latin roots, reference tools', NULL),
+    (40, 'L.5.5', 'Language', 'Figurative language, idioms, proverbs, synonyms, antonyms and homographs', NULL),
+    (41, 'L.5.6', 'Language', 'Use academic words that signal contrast, addition and logic', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('us-ccss-ela', 'english', 6, 6, 'CCSS English Language Arts, Grade 6', NULL, NULL, NULL, 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RL.6.1', 'Reading: Literature', 'Cite textual evidence and draw inferences', NULL),
+    (2, 'RL.6.2', 'Reading: Literature', 'Find a theme and give an objective summary', NULL),
+    (3, 'RL.6.3', 'Reading: Literature', 'How the plot unfolds and characters change', NULL),
+    (4, 'RL.6.4', 'Reading: Literature', 'Figurative and connotative meanings; word choice and tone', NULL),
+    (5, 'RL.6.5', 'Reading: Literature', 'How a sentence, chapter, scene or stanza fits the whole', NULL),
+    (6, 'RL.6.6', 'Reading: Literature', 'How an author develops the narrator''s point of view', NULL),
+    (7, 'RL.6.7', 'Reading: Literature', 'Compare reading a text with watching or listening to it', NULL),
+    (8, 'RL.6.9', 'Reading: Literature', 'Compare how different genres treat similar themes', NULL),
+    (9, 'RI.6.1', 'Reading: Informational Text', 'Cite textual evidence from nonfiction and draw inferences', NULL),
+    (10, 'RI.6.2', 'Reading: Informational Text', 'Find a central idea and give an objective summary', NULL),
+    (11, 'RI.6.3', 'Reading: Informational Text', 'How a person, event or idea is introduced and developed', NULL),
+    (12, 'RI.6.4', 'Reading: Informational Text', 'Figurative, connotative and technical meanings', NULL),
+    (13, 'RI.6.5', 'Reading: Informational Text', 'How a part of a text fits the overall structure', NULL),
+    (14, 'RI.6.6', 'Reading: Informational Text', 'Find the author''s point of view or purpose', NULL),
+    (15, 'RI.6.7', 'Reading: Informational Text', 'Combine information from different media and formats', NULL),
+    (16, 'RI.6.8', 'Reading: Informational Text', 'Evaluate an argument: supported and unsupported claims', NULL),
+    (17, 'RI.6.9', 'Reading: Informational Text', 'Compare two authors'' accounts of the same events', NULL),
+    (18, 'W.6.1', 'Writing', 'Write arguments with clear reasons and relevant evidence', NULL),
+    (19, 'W.6.2', 'Writing', 'Write informative texts that examine a topic', NULL),
+    (20, 'W.6.3', 'Writing', 'Write narratives with effective technique and structure', NULL),
+    (21, 'W.6.4', 'Writing', 'Write clearly for task, purpose and audience', NULL),
+    (22, 'W.6.5', 'Writing', 'Plan, revise, edit and rewrite', NULL),
+    (23, 'W.6.6', 'Writing', 'Use technology to publish and collaborate', NULL),
+    (24, 'W.6.7', 'Writing', 'Research a question and refocus the inquiry', NULL),
+    (25, 'W.6.8', 'Writing', 'Gather information, judge sources, avoid plagiarism', NULL),
+    (26, 'W.6.9', 'Writing', 'Use evidence from texts to support analysis', NULL),
+    (27, 'W.6.10', 'Writing', 'Write regularly over short and longer periods', NULL),
+    (28, 'SL.6.1', 'Speaking and Listening', 'Collaborative discussions: prepare, set goals, reflect', NULL),
+    (29, 'SL.6.2', 'Speaking and Listening', 'Interpret information from different media', NULL),
+    (30, 'SL.6.3', 'Speaking and Listening', 'Judge a speaker''s argument and claims', NULL),
+    (31, 'SL.6.4', 'Speaking and Listening', 'Present claims and findings in logical order', NULL),
+    (32, 'SL.6.5', 'Speaking and Listening', 'Use multimedia and visuals to clarify information', NULL),
+    (33, 'SL.6.6', 'Speaking and Listening', 'Adapt speech, using formal English when needed', NULL),
+    (34, 'L.6.1', 'Language', 'Grammar: pronoun case, intensive pronouns, pronoun shifts, vague pronouns', NULL),
+    (35, 'L.6.2', 'Language', 'Commas, brackets and dashes around extra information; spelling', NULL),
+    (36, 'L.6.3', 'Language', 'Vary sentence patterns; keep style and tone consistent', NULL),
+    (37, 'L.6.4', 'Language', 'Work out word meanings: context, Greek and Latin roots, reference tools', NULL),
+    (38, 'L.6.5', 'Language', 'Personification, word relationships and connotations', NULL),
+    (39, 'L.6.6', 'Language', 'Use academic and subject vocabulary', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('us-ccss-ela', 'english', 7, 7, 'CCSS English Language Arts, Grade 7', NULL, NULL, NULL, 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RL.7.1', 'Reading: Literature', 'Cite several pieces of evidence to support analysis', NULL),
+    (2, 'RL.7.2', 'Reading: Literature', 'How a theme develops over a text; objective summary', NULL),
+    (3, 'RL.7.3', 'Reading: Literature', 'How elements of a story or drama interact', NULL),
+    (4, 'RL.7.4', 'Reading: Literature', 'Figurative meanings; effect of rhyme and sound repetition', NULL),
+    (5, 'RL.7.5', 'Reading: Literature', 'How the form of a drama or poem adds meaning', NULL),
+    (6, 'RL.7.6', 'Reading: Literature', 'How an author contrasts characters'' points of view', NULL),
+    (7, 'RL.7.7', 'Reading: Literature', 'Compare a written story with its film, stage or audio version', NULL),
+    (8, 'RL.7.9', 'Reading: Literature', 'Compare fiction with historical accounts of the same period', NULL),
+    (9, 'RI.7.1', 'Reading: Informational Text', 'Cite several pieces of evidence from nonfiction', NULL),
+    (10, 'RI.7.2', 'Reading: Informational Text', 'Find two or more central ideas and how they develop', NULL),
+    (11, 'RI.7.3', 'Reading: Informational Text', 'How people, events and ideas influence each other', NULL),
+    (12, 'RI.7.4', 'Reading: Informational Text', 'Figurative, connotative and technical meanings; word choice and tone', NULL),
+    (13, 'RI.7.5', 'Reading: Informational Text', 'How an author organises a text', NULL),
+    (14, 'RI.7.6', 'Reading: Informational Text', 'How an author''s position differs from others''', NULL),
+    (15, 'RI.7.7', 'Reading: Informational Text', 'Compare a text with its audio, video or multimedia version', NULL),
+    (16, 'RI.7.8', 'Reading: Informational Text', 'Evaluate whether reasoning is sound and evidence is enough', NULL),
+    (17, 'RI.7.9', 'Reading: Informational Text', 'How authors on the same topic stress different evidence', NULL),
+    (18, 'W.7.1', 'Writing', 'Write arguments that address opposing claims', NULL),
+    (19, 'W.7.2', 'Writing', 'Write informative texts that examine a topic', NULL),
+    (20, 'W.7.3', 'Writing', 'Write narratives with effective technique and structure', NULL),
+    (21, 'W.7.4', 'Writing', 'Write clearly for task, purpose and audience', NULL),
+    (22, 'W.7.5', 'Writing', 'Plan, revise, edit and rewrite for purpose and audience', NULL),
+    (23, 'W.7.6', 'Writing', 'Use technology to publish, link and cite sources', NULL),
+    (24, 'W.7.7', 'Writing', 'Research a question using several sources', NULL),
+    (25, 'W.7.8', 'Writing', 'Search effectively, judge sources, cite correctly', NULL),
+    (26, 'W.7.9', 'Writing', 'Use evidence from texts to support analysis', NULL),
+    (27, 'W.7.10', 'Writing', 'Write regularly over short and longer periods', NULL),
+    (28, 'SL.7.1', 'Speaking and Listening', 'Collaborative discussions: prepare, question, change views with evidence', NULL),
+    (29, 'SL.7.2', 'Speaking and Listening', 'Analyse main ideas presented in different media', NULL),
+    (30, 'SL.7.3', 'Speaking and Listening', 'Evaluate a speaker''s reasoning and evidence', NULL),
+    (31, 'SL.7.4', 'Speaking and Listening', 'Present claims and findings, stressing key points', NULL),
+    (32, 'SL.7.5', 'Speaking and Listening', 'Use multimedia and visuals to clarify claims', NULL),
+    (33, 'SL.7.6', 'Speaking and Listening', 'Adapt speech, using formal English when needed', NULL),
+    (34, 'L.7.1', 'Language', 'Grammar: phrases and clauses, sentence types, misplaced and dangling modifiers', NULL),
+    (35, 'L.7.2', 'Language', 'Commas between coordinate adjectives; spelling', NULL),
+    (36, 'L.7.3', 'Language', 'Write precisely and concisely', NULL),
+    (37, 'L.7.4', 'Language', 'Work out word meanings: context, Greek and Latin roots, reference tools', NULL),
+    (38, 'L.7.5', 'Language', 'Allusions, word relationships and connotations', NULL),
+    (39, 'L.7.6', 'Language', 'Use academic and subject vocabulary', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('us-ccss-ela', 'english', 8, 8, 'CCSS English Language Arts, Grade 8', NULL, NULL, NULL, 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RL.8.1', 'Reading: Literature', 'Cite the evidence that most strongly supports an analysis', NULL),
+    (2, 'RL.8.2', 'Reading: Literature', 'How a theme develops through characters, setting and plot', NULL),
+    (3, 'RL.8.3', 'Reading: Literature', 'How dialogue or incidents drive action and reveal character', NULL),
+    (4, 'RL.8.4', 'Reading: Literature', 'Figurative meanings, analogies and allusions', NULL),
+    (5, 'RL.8.5', 'Reading: Literature', 'Compare the structure of two or more texts', NULL),
+    (6, 'RL.8.6', 'Reading: Literature', 'How differing points of view create suspense or humour', NULL),
+    (7, 'RL.8.7', 'Reading: Literature', 'How far a film or live production follows the text', NULL),
+    (8, 'RL.8.9', 'Reading: Literature', 'How modern fiction draws on myths and traditional stories', NULL),
+    (9, 'RI.8.1', 'Reading: Informational Text', 'Cite the strongest evidence from nonfiction', NULL),
+    (10, 'RI.8.2', 'Reading: Informational Text', 'How a central idea develops with supporting ideas', NULL),
+    (11, 'RI.8.3', 'Reading: Informational Text', 'How a text connects and distinguishes people, ideas and events', NULL),
+    (12, 'RI.8.4', 'Reading: Informational Text', 'Figurative, connotative and technical meanings; analogies and allusions', NULL),
+    (13, 'RI.8.5', 'Reading: Informational Text', 'Analyse how a paragraph is built', NULL),
+    (14, 'RI.8.6', 'Reading: Informational Text', 'How an author responds to conflicting evidence', NULL),
+    (15, 'RI.8.7', 'Reading: Informational Text', 'Weigh the pros and cons of different media', NULL),
+    (16, 'RI.8.8', 'Reading: Informational Text', 'Evaluate an argument and spot irrelevant evidence', NULL),
+    (17, 'RI.8.9', 'Reading: Informational Text', 'Analyse texts that give conflicting information', NULL),
+    (18, 'W.8.1', 'Writing', 'Write arguments that distinguish and answer opposing claims', NULL),
+    (19, 'W.8.2', 'Writing', 'Write informative texts that examine a topic', NULL),
+    (20, 'W.8.3', 'Writing', 'Write narratives with effective technique and structure', NULL),
+    (21, 'W.8.4', 'Writing', 'Write clearly for task, purpose and audience', NULL),
+    (22, 'W.8.5', 'Writing', 'Plan, revise, edit and rewrite for purpose and audience', NULL),
+    (23, 'W.8.6', 'Writing', 'Use technology to publish and show links between ideas', NULL),
+    (24, 'W.8.7', 'Writing', 'Research a self-generated question', NULL),
+    (25, 'W.8.8', 'Writing', 'Search effectively, judge sources, cite correctly', NULL),
+    (26, 'W.8.9', 'Writing', 'Use evidence from texts to support analysis', NULL),
+    (27, 'W.8.10', 'Writing', 'Write regularly over short and longer periods', NULL),
+    (28, 'SL.8.1', 'Speaking and Listening', 'Collaborative discussions: prepare, connect ideas, justify views', NULL),
+    (29, 'SL.8.2', 'Speaking and Listening', 'Analyse the purpose and motives behind presented information', NULL),
+    (30, 'SL.8.3', 'Speaking and Listening', 'Evaluate a speaker''s argument and spot irrelevant evidence', NULL),
+    (31, 'SL.8.4', 'Speaking and Listening', 'Present claims and findings with sound reasoning', NULL),
+    (32, 'SL.8.5', 'Speaking and Listening', 'Use multimedia and visuals to strengthen claims', NULL),
+    (33, 'SL.8.6', 'Speaking and Listening', 'Adapt speech, using formal English when needed', NULL),
+    (34, 'L.8.1', 'Language', 'Grammar: gerunds, participles and infinitives, active and passive voice, verb moods', NULL),
+    (35, 'L.8.2', 'Language', 'Commas, ellipses and dashes for pauses and omissions; spelling', NULL),
+    (36, 'L.8.3', 'Language', 'Use voice and mood for effect', NULL),
+    (37, 'L.8.4', 'Language', 'Work out word meanings: context, Greek and Latin roots, reference tools', NULL),
+    (38, 'L.8.5', 'Language', 'Verbal irony, puns, word relationships and connotations', NULL),
+    (39, 'L.8.6', 'Language', 'Use academic and subject vocabulary', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+
+-- uk-nc-english
+insert into public.curricula (code, system_code, name, kind, confidence, source_url, note, verified_on, verified_source, verification_method) values ('uk-nc-english', 'british', 'National Curriculum in England: English', 'standard', 'high', 'https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study', 'The 2014 national curriculum for England, still in force. Grade 2 = Year 3, up to grade 8 = Year 9. Topic titles are our short summaries of the statutory statements; codes are ours. A revised curriculum is expected, with first teaching planned for September 2028, so re-check in 2027. British schools in Egypt may follow Cambridge Primary and Lower Secondary instead, so confirm with each school.', '2026-12-23', 'https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study', 'Every statutory statement for Years 3 to 9 read on the official GOV.UK programme of study and summarised as a topic.');
+insert into public.grade_labels (curriculum_code, grade, label) values
+  ('uk-nc-english', 2, 'Year 3'),
+  ('uk-nc-english', 3, 'Year 4'),
+  ('uk-nc-english', 4, 'Year 5'),
+  ('uk-nc-english', 5, 'Year 6'),
+  ('uk-nc-english', 6, 'Year 7'),
+  ('uk-nc-english', 7, 'Year 8'),
+  ('uk-nc-english', 8, 'Year 9');
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('uk-nc-english', 'english', 2, 3, 'National Curriculum English, Years 3 and 4', NULL, NULL, 'https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN-Y34-WR-1', 'Reading: word reading', 'Use root words, prefixes and suffixes to read new words', NULL),
+    (2, 'EN-Y34-WR-2', 'Reading: word reading', 'Read exception words', NULL),
+    (3, 'EN-Y34-RC-1', 'Reading: comprehension', 'Listen to and discuss fiction, poetry, plays and non-fiction', NULL),
+    (4, 'EN-Y34-RC-2', 'Reading: comprehension', 'Fairy stories, myths and legends', NULL),
+    (5, 'EN-Y34-RC-3', 'Reading: comprehension', 'Themes and conventions in books', NULL),
+    (6, 'EN-Y34-RC-4', 'Reading: comprehension', 'Prepare and perform poems and play scripts', NULL),
+    (7, 'EN-Y34-RC-5', 'Reading: comprehension', 'Use a dictionary to check meanings', NULL),
+    (8, 'EN-Y34-RC-6', 'Reading: comprehension', 'Ask questions, infer and predict', NULL),
+    (9, 'EN-Y34-RC-7', 'Reading: comprehension', 'Find main ideas and summarise', NULL),
+    (10, 'EN-Y34-RC-8', 'Reading: comprehension', 'How language, structure and presentation add meaning', NULL),
+    (11, 'EN-Y34-RC-9', 'Reading: comprehension', 'Find and record information from non-fiction', NULL),
+    (12, 'EN-Y34-TR-1', 'Writing: transcription', 'Prefixes and suffixes', NULL),
+    (13, 'EN-Y34-TR-2', 'Writing: transcription', 'Homophones and commonly misspelt words', NULL),
+    (14, 'EN-Y34-TR-3', 'Writing: transcription', 'Apostrophes with plural words', NULL),
+    (15, 'EN-Y34-TR-4', 'Writing: transcription', 'Joined handwriting', NULL),
+    (16, 'EN-Y34-CO-1', 'Writing: composition', 'Plan writing from models', NULL),
+    (17, 'EN-Y34-CO-2', 'Writing: composition', 'Draft: organise paragraphs around a theme', NULL),
+    (18, 'EN-Y34-CO-3', 'Writing: composition', 'Write settings, characters and plot', NULL),
+    (19, 'EN-Y34-CO-4', 'Writing: composition', 'Use headings in non-fiction', NULL),
+    (20, 'EN-Y34-CO-5', 'Writing: composition', 'Edit, improve and proofread', NULL),
+    (21, 'EN-Y34-GR-1', 'Writing: vocabulary, grammar and punctuation', 'Conjunctions for sentences with more than one clause', NULL),
+    (22, 'EN-Y34-GR-2', 'Writing: vocabulary, grammar and punctuation', 'Present perfect verbs', NULL),
+    (23, 'EN-Y34-GR-3', 'Writing: vocabulary, grammar and punctuation', 'Nouns and pronouns for clarity', NULL),
+    (24, 'EN-Y34-GR-4', 'Writing: vocabulary, grammar and punctuation', 'Conjunctions, adverbs and prepositions of time and cause', NULL),
+    (25, 'EN-Y34-GR-5', 'Writing: vocabulary, grammar and punctuation', 'Fronted adverbials and commas', NULL),
+    (26, 'EN-Y34-GR-6', 'Writing: vocabulary, grammar and punctuation', 'Punctuate direct speech', NULL),
+    (27, 'EN-Y34-SL-1', 'Spoken language', 'Listen, discuss, explain and present', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('uk-nc-english', 'english', 4, 5, 'National Curriculum English, Years 5 and 6', NULL, NULL, 'https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN-Y56-WR-1', 'Reading: word reading', 'Use root words, prefixes and suffixes to read new words', NULL),
+    (2, 'EN-Y56-RC-1', 'Reading: comprehension', 'Read and discuss a wide range of texts, including books from other cultures', NULL),
+    (3, 'EN-Y56-RC-2', 'Reading: comprehension', 'Themes and conventions across books', NULL),
+    (4, 'EN-Y56-RC-3', 'Reading: comprehension', 'Compare books', NULL),
+    (5, 'EN-Y56-RC-4', 'Reading: comprehension', 'Learn, prepare and perform poems and plays', NULL),
+    (6, 'EN-Y56-RC-5', 'Reading: comprehension', 'Ask questions, infer and predict', NULL),
+    (7, 'EN-Y56-RC-6', 'Reading: comprehension', 'Summarise main ideas across paragraphs', NULL),
+    (8, 'EN-Y56-RC-7', 'Reading: comprehension', 'How language, structure and presentation add meaning', NULL),
+    (9, 'EN-Y56-RC-8', 'Reading: comprehension', 'Discuss the author''s use of figurative language', NULL),
+    (10, 'EN-Y56-RC-9', 'Reading: comprehension', 'Tell fact from opinion', NULL),
+    (11, 'EN-Y56-RC-10', 'Reading: comprehension', 'Find, record and present information from non-fiction', NULL),
+    (12, 'EN-Y56-RC-11', 'Reading: comprehension', 'Debate and justify views on books', NULL),
+    (13, 'EN-Y56-TR-1', 'Writing: transcription', 'Prefixes, suffixes and silent letters', NULL),
+    (14, 'EN-Y56-TR-2', 'Writing: transcription', 'Homophones and confused words', NULL),
+    (15, 'EN-Y56-TR-3', 'Writing: transcription', 'Dictionaries and thesauruses', NULL),
+    (16, 'EN-Y56-TR-4', 'Writing: transcription', 'Fluent handwriting', NULL),
+    (17, 'EN-Y56-CO-1', 'Writing: composition', 'Plan for audience and purpose', NULL),
+    (18, 'EN-Y56-CO-2', 'Writing: composition', 'Develop settings, characters and atmosphere', NULL),
+    (19, 'EN-Y56-CO-3', 'Writing: composition', 'Use dialogue to show character and move the action', NULL),
+    (20, 'EN-Y56-CO-4', 'Writing: composition', 'Summarise longer passages', NULL),
+    (21, 'EN-Y56-CO-5', 'Writing: composition', 'Link ideas within and across paragraphs', NULL),
+    (22, 'EN-Y56-CO-6', 'Writing: composition', 'Edit, improve and proofread', NULL),
+    (23, 'EN-Y56-GR-1', 'Writing: vocabulary, grammar and punctuation', 'Formal speech and writing, including the subjunctive', NULL),
+    (24, 'EN-Y56-GR-2', 'Writing: vocabulary, grammar and punctuation', 'Passive verbs', NULL),
+    (25, 'EN-Y56-GR-3', 'Writing: vocabulary, grammar and punctuation', 'Perfect verb forms for time and cause', NULL),
+    (26, 'EN-Y56-GR-4', 'Writing: vocabulary, grammar and punctuation', 'Expanded noun phrases', NULL),
+    (27, 'EN-Y56-GR-5', 'Writing: vocabulary, grammar and punctuation', 'Modal verbs and adverbs of possibility', NULL),
+    (28, 'EN-Y56-GR-6', 'Writing: vocabulary, grammar and punctuation', 'Relative clauses', NULL),
+    (29, 'EN-Y56-GR-7', 'Writing: vocabulary, grammar and punctuation', 'Commas for clarity and hyphens', NULL),
+    (30, 'EN-Y56-GR-8', 'Writing: vocabulary, grammar and punctuation', 'Brackets, dashes and commas for parenthesis', NULL),
+    (31, 'EN-Y56-GR-9', 'Writing: vocabulary, grammar and punctuation', 'Semicolons, colons and dashes between clauses', NULL),
+    (32, 'EN-Y56-GR-10', 'Writing: vocabulary, grammar and punctuation', 'Colons and bullet points in lists', NULL),
+    (33, 'EN-Y56-SL-1', 'Spoken language', 'Discuss, present, perform and debate', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('uk-nc-english', 'english', 6, 8, 'National Curriculum English, Key Stage 3 (Years 7 to 9)', NULL, NULL, 'https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN-KS3-RE-1', 'Reading', 'Read widely: novels, short stories, poems and plays', NULL),
+    (2, 'EN-KS3-RE-2', 'Reading', 'Shakespeare and world literature', NULL),
+    (3, 'EN-KS3-RE-3', 'Reading', 'Choose and reread books independently', NULL),
+    (4, 'EN-KS3-RE-4', 'Reading', 'New vocabulary in context', NULL),
+    (5, 'EN-KS3-RE-5', 'Reading', 'Inference and evidence from the text', NULL),
+    (6, 'EN-KS3-RE-6', 'Reading', 'Purpose, audience and context', NULL),
+    (7, 'EN-KS3-RE-7', 'Reading', 'Figurative language, word choice and text structure', NULL),
+    (8, 'EN-KS3-RE-8', 'Reading', 'Poetic conventions', NULL),
+    (9, 'EN-KS3-RE-9', 'Reading', 'Setting, plot and characterisation', NULL),
+    (10, 'EN-KS3-RE-10', 'Reading', 'Drama in performance and staging', NULL),
+    (11, 'EN-KS3-RE-11', 'Reading', 'Critical comparisons across texts', NULL),
+    (12, 'EN-KS3-RE-12', 'Reading', 'Study authors in depth', NULL),
+    (13, 'EN-KS3-WR-1', 'Writing', 'Essays, stories, scripts, poetry, arguments and letters', NULL),
+    (14, 'EN-KS3-WR-2', 'Writing', 'Summarise and organise material with supporting detail', NULL),
+    (15, 'EN-KS3-WR-3', 'Writing', 'Use vocabulary, grammar and text structure for form', NULL),
+    (16, 'EN-KS3-WR-4', 'Writing', 'Literary and rhetorical devices', NULL),
+    (17, 'EN-KS3-WR-5', 'Writing', 'Plan and draft for audience and purpose', NULL),
+    (18, 'EN-KS3-WR-6', 'Writing', 'Edit for coherence and effect', NULL),
+    (19, 'EN-KS3-WR-7', 'Writing', 'Proofread grammar, punctuation and spelling', NULL),
+    (20, 'EN-KS3-GV-1', 'Grammar and vocabulary', 'Apply grammar knowledge to harder texts', NULL),
+    (21, 'EN-KS3-GV-2', 'Grammar and vocabulary', 'The impact of grammatical features', NULL),
+    (22, 'EN-KS3-GV-3', 'Grammar and vocabulary', 'Use new vocabulary and constructions for effect', NULL),
+    (23, 'EN-KS3-GV-4', 'Grammar and vocabulary', 'Spoken and written language; formal and informal registers', NULL),
+    (24, 'EN-KS3-GV-5', 'Grammar and vocabulary', 'Standard English', NULL),
+    (25, 'EN-KS3-GV-6', 'Grammar and vocabulary', 'Literary and linguistic terms', NULL),
+    (26, 'EN-KS3-SP-1', 'Spoken English', 'Standard English in formal and informal settings', NULL),
+    (27, 'EN-KS3-SP-2', 'Spoken English', 'Short speeches and presentations', NULL),
+    (28, 'EN-KS3-SP-3', 'Spoken English', 'Formal debates and structured discussions', NULL),
+    (29, 'EN-KS3-SP-4', 'Spoken English', 'Perform play scripts and poetry', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+
+-- uk-nc-math
+insert into public.curricula (code, system_code, name, kind, confidence, source_url, note, verified_on, verified_source, verification_method) values ('uk-nc-math', 'british', 'National Curriculum in England: Mathematics', 'standard', 'high', 'https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study', 'The 2014 national curriculum for England, still in force. Grade 2 = Year 3, up to grade 8 = Year 9. Topic titles are our short summaries of the statutory statements; codes are ours. A revised curriculum is expected, with first teaching planned for September 2028, so re-check in 2027. British schools in Egypt may follow Cambridge Primary and Lower Secondary instead, so confirm with each school.', '2026-12-23', 'https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study', 'Every statutory statement for Years 3 to 9 read on the official GOV.UK programme of study and summarised as a topic.');
+insert into public.grade_labels (curriculum_code, grade, label) values
+  ('uk-nc-math', 2, 'Year 3'),
+  ('uk-nc-math', 3, 'Year 4'),
+  ('uk-nc-math', 4, 'Year 5'),
+  ('uk-nc-math', 5, 'Year 6'),
+  ('uk-nc-math', 6, 'Year 7'),
+  ('uk-nc-math', 7, 'Year 8'),
+  ('uk-nc-math', 8, 'Year 9');
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('uk-nc-math', 'math', 2, 2, 'National Curriculum Mathematics, Year 3', NULL, NULL, 'https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MA-Y3-NPV-1', 'Number: place value', 'Count in 4s, 8s, 50s and 100s; find 10 or 100 more or less', NULL),
+    (2, 'MA-Y3-NPV-2', 'Number: place value', 'Place value in 3-digit numbers', NULL),
+    (3, 'MA-Y3-NPV-3', 'Number: place value', 'Compare, order, read and write numbers to 1,000', NULL),
+    (4, 'MA-Y3-AS-1', 'Number: addition and subtraction', 'Add and subtract 3-digit numbers mentally', NULL),
+    (5, 'MA-Y3-AS-2', 'Number: addition and subtraction', 'Column addition and subtraction up to 3 digits', NULL),
+    (6, 'MA-Y3-AS-3', 'Number: addition and subtraction', 'Estimate answers and check with inverse operations', NULL),
+    (7, 'MA-Y3-AS-4', 'Number: addition and subtraction', 'Missing number and addition and subtraction problems', NULL),
+    (8, 'MA-Y3-MD-1', 'Number: multiplication and division', '3, 4 and 8 times tables', NULL),
+    (9, 'MA-Y3-MD-2', 'Number: multiplication and division', 'Multiply and divide 2-digit by 1-digit numbers', NULL),
+    (10, 'MA-Y3-MD-3', 'Number: multiplication and division', 'Scaling and correspondence problems', NULL),
+    (11, 'MA-Y3-F-1', 'Number: fractions', 'Tenths', NULL),
+    (12, 'MA-Y3-F-2', 'Number: fractions', 'Fractions of a set and fractions as numbers', NULL),
+    (13, 'MA-Y3-F-3', 'Number: fractions', 'Equivalent fractions with small denominators', NULL),
+    (14, 'MA-Y3-F-4', 'Number: fractions', 'Add and subtract fractions with the same denominator', NULL),
+    (15, 'MA-Y3-F-5', 'Number: fractions', 'Compare and order fractions', NULL),
+    (16, 'MA-Y3-M-1', 'Measurement', 'Measure and compare length, mass and capacity', NULL),
+    (17, 'MA-Y3-M-2', 'Measurement', 'Perimeter of 2-D shapes', NULL),
+    (18, 'MA-Y3-M-3', 'Measurement', 'Money: add, subtract and give change', NULL),
+    (19, 'MA-Y3-M-4', 'Measurement', 'Tell the time: analogue, Roman numerals, 12- and 24-hour', NULL),
+    (20, 'MA-Y3-M-5', 'Measurement', 'Seconds, minutes, months and years; compare durations', NULL),
+    (21, 'MA-Y3-G-1', 'Geometry: properties of shapes', 'Draw 2-D shapes and make 3-D shapes', NULL),
+    (22, 'MA-Y3-G-2', 'Geometry: properties of shapes', 'Angles and right angles', NULL),
+    (23, 'MA-Y3-G-3', 'Geometry: properties of shapes', 'Horizontal, vertical, perpendicular and parallel lines', NULL),
+    (24, 'MA-Y3-S-1', 'Statistics', 'Bar charts, pictograms and tables', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('uk-nc-math', 'math', 3, 3, 'National Curriculum Mathematics, Year 4', NULL, NULL, 'https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MA-Y4-NPV-1', 'Number: place value', 'Count in 6s, 7s, 9s, 25s and 1,000s', NULL),
+    (2, 'MA-Y4-NPV-2', 'Number: place value', 'Negative numbers: count back through zero', NULL),
+    (3, 'MA-Y4-NPV-3', 'Number: place value', 'Place value in 4-digit numbers; order beyond 1,000', NULL),
+    (4, 'MA-Y4-NPV-4', 'Number: place value', 'Round to the nearest 10, 100 or 1,000', NULL),
+    (5, 'MA-Y4-NPV-5', 'Number: place value', 'Roman numerals to 100', NULL),
+    (6, 'MA-Y4-AS-1', 'Number: addition and subtraction', 'Column addition and subtraction up to 4 digits', NULL),
+    (7, 'MA-Y4-AS-2', 'Number: addition and subtraction', 'Estimate and check answers', NULL),
+    (8, 'MA-Y4-AS-3', 'Number: addition and subtraction', 'Two-step addition and subtraction problems', NULL),
+    (9, 'MA-Y4-MD-1', 'Number: multiplication and division', 'Times tables up to 12 × 12', NULL),
+    (10, 'MA-Y4-MD-2', 'Number: multiplication and division', 'Mental multiplication, including three numbers', NULL),
+    (11, 'MA-Y4-MD-3', 'Number: multiplication and division', 'Factor pairs', NULL),
+    (12, 'MA-Y4-MD-4', 'Number: multiplication and division', 'Multiply 2- and 3-digit numbers by 1 digit', NULL),
+    (13, 'MA-Y4-MD-5', 'Number: multiplication and division', 'Multiplying and adding problems, scaling and correspondence', NULL),
+    (14, 'MA-Y4-F-1', 'Number: fractions and decimals', 'Families of equivalent fractions', NULL),
+    (15, 'MA-Y4-F-2', 'Number: fractions and decimals', 'Hundredths', NULL),
+    (16, 'MA-Y4-F-3', 'Number: fractions and decimals', 'Fractions of quantities problems', NULL),
+    (17, 'MA-Y4-F-4', 'Number: fractions and decimals', 'Add and subtract fractions with the same denominator', NULL),
+    (18, 'MA-Y4-F-5', 'Number: fractions and decimals', 'Decimal equivalents of tenths, hundredths, quarters and halves', NULL),
+    (19, 'MA-Y4-F-6', 'Number: fractions and decimals', 'Divide by 10 and 100', NULL),
+    (20, 'MA-Y4-F-7', 'Number: fractions and decimals', 'Round and compare decimals', NULL),
+    (21, 'MA-Y4-F-8', 'Number: fractions and decimals', 'Money and measure problems with decimals', NULL),
+    (22, 'MA-Y4-M-1', 'Measurement', 'Convert between units of measure', NULL),
+    (23, 'MA-Y4-M-2', 'Measurement', 'Perimeter of rectilinear shapes', NULL),
+    (24, 'MA-Y4-M-3', 'Measurement', 'Area by counting squares', NULL),
+    (25, 'MA-Y4-M-4', 'Measurement', 'Estimate and compare measures, including money', NULL),
+    (26, 'MA-Y4-M-5', 'Measurement', 'Convert analogue and digital time; time problems', NULL),
+    (27, 'MA-Y4-G-1', 'Geometry: properties of shapes', 'Classify quadrilaterals and triangles', NULL),
+    (28, 'MA-Y4-G-2', 'Geometry: properties of shapes', 'Acute and obtuse angles', NULL),
+    (29, 'MA-Y4-G-3', 'Geometry: properties of shapes', 'Lines of symmetry and symmetric figures', NULL),
+    (30, 'MA-Y4-P-1', 'Geometry: position and direction', 'Coordinates in the first quadrant', NULL),
+    (31, 'MA-Y4-P-2', 'Geometry: position and direction', 'Translations and plotting points', NULL),
+    (32, 'MA-Y4-S-1', 'Statistics', 'Bar charts and time graphs', NULL),
+    (33, 'MA-Y4-S-2', 'Statistics', 'Comparison, sum and difference problems from charts', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('uk-nc-math', 'math', 4, 4, 'National Curriculum Mathematics, Year 5', NULL, NULL, 'https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MA-Y5-NPV-1', 'Number: place value', 'Read, write, order and compare numbers to 1,000,000', NULL),
+    (2, 'MA-Y5-NPV-2', 'Number: place value', 'Count in powers of 10', NULL),
+    (3, 'MA-Y5-NPV-3', 'Number: place value', 'Negative numbers in context', NULL),
+    (4, 'MA-Y5-NPV-4', 'Number: place value', 'Round numbers up to 1,000,000', NULL),
+    (5, 'MA-Y5-NPV-5', 'Number: place value', 'Roman numerals to 1,000 and years', NULL),
+    (6, 'MA-Y5-AS-1', 'Number: addition and subtraction', 'Add and subtract numbers with more than 4 digits', NULL),
+    (7, 'MA-Y5-AS-2', 'Number: addition and subtraction', 'Mental addition and subtraction with large numbers', NULL),
+    (8, 'MA-Y5-AS-3', 'Number: addition and subtraction', 'Round to check answers', NULL),
+    (9, 'MA-Y5-AS-4', 'Number: addition and subtraction', 'Multi-step addition and subtraction problems', NULL),
+    (10, 'MA-Y5-MD-1', 'Number: multiplication and division', 'Multiples, factors and common factors', NULL),
+    (11, 'MA-Y5-MD-2', 'Number: multiplication and division', 'Prime and composite numbers', NULL),
+    (12, 'MA-Y5-MD-3', 'Number: multiplication and division', 'Long multiplication', NULL),
+    (13, 'MA-Y5-MD-4', 'Number: multiplication and division', 'Short division with remainders', NULL),
+    (14, 'MA-Y5-MD-5', 'Number: multiplication and division', 'Multiply and divide by 10, 100 and 1,000', NULL),
+    (15, 'MA-Y5-MD-6', 'Number: multiplication and division', 'Square and cube numbers', NULL),
+    (16, 'MA-Y5-MD-7', 'Number: multiplication and division', 'Problems with all four operations, scaling and rates', NULL),
+    (17, 'MA-Y5-F-1', 'Number: fractions, decimals and percentages', 'Compare and order fractions', NULL),
+    (18, 'MA-Y5-F-2', 'Number: fractions, decimals and percentages', 'Equivalent fractions', NULL),
+    (19, 'MA-Y5-F-3', 'Number: fractions, decimals and percentages', 'Mixed numbers and improper fractions', NULL),
+    (20, 'MA-Y5-F-4', 'Number: fractions, decimals and percentages', 'Add and subtract fractions with related denominators', NULL),
+    (21, 'MA-Y5-F-5', 'Number: fractions, decimals and percentages', 'Multiply fractions and mixed numbers by whole numbers', NULL),
+    (22, 'MA-Y5-F-6', 'Number: fractions, decimals and percentages', 'Decimals as fractions; thousandths', NULL),
+    (23, 'MA-Y5-F-7', 'Number: fractions, decimals and percentages', 'Round and compare decimals up to 3 places', NULL),
+    (24, 'MA-Y5-F-8', 'Number: fractions, decimals and percentages', 'Percentages as fractions and decimals', NULL),
+    (25, 'MA-Y5-M-1', 'Measurement', 'Convert metric units', NULL),
+    (26, 'MA-Y5-M-2', 'Measurement', 'Metric and imperial equivalents', NULL),
+    (27, 'MA-Y5-M-3', 'Measurement', 'Perimeter of composite shapes', NULL),
+    (28, 'MA-Y5-M-4', 'Measurement', 'Area of rectangles and irregular shapes', NULL),
+    (29, 'MA-Y5-M-5', 'Measurement', 'Estimate volume and capacity', NULL),
+    (30, 'MA-Y5-M-6', 'Measurement', 'Time conversion and measure problems', NULL),
+    (31, 'MA-Y5-G-1', 'Geometry: properties of shapes', 'Identify 3-D shapes from 2-D drawings', NULL),
+    (32, 'MA-Y5-G-2', 'Geometry: properties of shapes', 'Estimate, draw and measure angles in degrees', NULL),
+    (33, 'MA-Y5-G-3', 'Geometry: properties of shapes', 'Angles at a point and on a straight line', NULL),
+    (34, 'MA-Y5-G-4', 'Geometry: properties of shapes', 'Use properties of rectangles to find missing values', NULL),
+    (35, 'MA-Y5-G-5', 'Geometry: properties of shapes', 'Regular and irregular polygons', NULL),
+    (36, 'MA-Y5-P-1', 'Geometry: position and direction', 'Reflection and translation', NULL),
+    (37, 'MA-Y5-S-1', 'Statistics', 'Line graphs', NULL),
+    (38, 'MA-Y5-S-2', 'Statistics', 'Tables and timetables', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('uk-nc-math', 'math', 5, 5, 'National Curriculum Mathematics, Year 6', NULL, NULL, 'https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MA-Y6-NPV-1', 'Number: place value', 'Numbers up to 10,000,000', NULL),
+    (2, 'MA-Y6-NPV-2', 'Number: place value', 'Round to a required accuracy', NULL),
+    (3, 'MA-Y6-NPV-3', 'Number: place value', 'Negative numbers and intervals across zero', NULL),
+    (4, 'MA-Y6-OP-1', 'Number: four operations', 'Long multiplication by 2-digit numbers', NULL),
+    (5, 'MA-Y6-OP-2', 'Number: four operations', 'Long division by 2-digit numbers', NULL),
+    (6, 'MA-Y6-OP-3', 'Number: four operations', 'Short division by 2-digit numbers', NULL),
+    (7, 'MA-Y6-OP-4', 'Number: four operations', 'Mental calculation with mixed operations', NULL),
+    (8, 'MA-Y6-OP-5', 'Number: four operations', 'Common factors, common multiples and primes', NULL),
+    (9, 'MA-Y6-OP-6', 'Number: four operations', 'Order of operations', NULL),
+    (10, 'MA-Y6-OP-7', 'Number: four operations', 'Multi-step problems and estimation', NULL),
+    (11, 'MA-Y6-F-1', 'Number: fractions, decimals and percentages', 'Simplify, compare and order fractions', NULL),
+    (12, 'MA-Y6-F-2', 'Number: fractions, decimals and percentages', 'Add and subtract fractions with different denominators', NULL),
+    (13, 'MA-Y6-F-3', 'Number: fractions, decimals and percentages', 'Multiply pairs of proper fractions', NULL),
+    (14, 'MA-Y6-F-4', 'Number: fractions, decimals and percentages', 'Divide fractions by whole numbers', NULL),
+    (15, 'MA-Y6-F-5', 'Number: fractions, decimals and percentages', 'Fractions as division and decimal equivalents', NULL),
+    (16, 'MA-Y6-F-6', 'Number: fractions, decimals and percentages', 'Multiply and divide decimals', NULL),
+    (17, 'MA-Y6-F-7', 'Number: fractions, decimals and percentages', 'Fraction, decimal and percentage equivalents', NULL),
+    (18, 'MA-Y6-R-1', 'Ratio and proportion', 'Relative sizes and missing values', NULL),
+    (19, 'MA-Y6-R-2', 'Ratio and proportion', 'Percentages of amounts and comparisons', NULL),
+    (20, 'MA-Y6-R-3', 'Ratio and proportion', 'Similar shapes and scale factors', NULL),
+    (21, 'MA-Y6-R-4', 'Ratio and proportion', 'Unequal sharing and grouping', NULL),
+    (22, 'MA-Y6-A-1', 'Algebra', 'Use simple formulae', NULL),
+    (23, 'MA-Y6-A-2', 'Algebra', 'Linear number sequences', NULL),
+    (24, 'MA-Y6-A-3', 'Algebra', 'Express missing number problems with algebra', NULL),
+    (25, 'MA-Y6-A-4', 'Algebra', 'Equations with two unknowns', NULL),
+    (26, 'MA-Y6-A-5', 'Algebra', 'Combinations of two variables', NULL),
+    (27, 'MA-Y6-M-1', 'Measurement', 'Convert units up to 3 decimal places', NULL),
+    (28, 'MA-Y6-M-2', 'Measurement', 'Miles and kilometres', NULL),
+    (29, 'MA-Y6-M-3', 'Measurement', 'Shapes with the same area and different perimeters', NULL),
+    (30, 'MA-Y6-M-4', 'Measurement', 'Formulae for area and volume', NULL),
+    (31, 'MA-Y6-M-5', 'Measurement', 'Area of parallelograms and triangles', NULL),
+    (32, 'MA-Y6-M-6', 'Measurement', 'Volume of cubes and cuboids', NULL),
+    (33, 'MA-Y6-G-1', 'Geometry: properties of shapes', 'Draw 2-D shapes from given measurements', NULL),
+    (34, 'MA-Y6-G-2', 'Geometry: properties of shapes', 'Build 3-D shapes and nets', NULL),
+    (35, 'MA-Y6-G-3', 'Geometry: properties of shapes', 'Unknown angles in triangles, quadrilaterals and regular polygons', NULL),
+    (36, 'MA-Y6-G-4', 'Geometry: properties of shapes', 'Parts of a circle', NULL),
+    (37, 'MA-Y6-G-5', 'Geometry: properties of shapes', 'Vertically opposite angles and missing angles', NULL),
+    (38, 'MA-Y6-P-1', 'Geometry: position and direction', 'Coordinates in all four quadrants', NULL),
+    (39, 'MA-Y6-P-2', 'Geometry: position and direction', 'Translate and reflect shapes on axes', NULL),
+    (40, 'MA-Y6-S-1', 'Statistics', 'Pie charts and line graphs', NULL),
+    (41, 'MA-Y6-S-2', 'Statistics', 'The mean as an average', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('uk-nc-math', 'math', 6, 8, 'National Curriculum Mathematics, Key Stage 3 (Years 7 to 9)', NULL, NULL, 'https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MA-KS3-N-1', 'Number', 'Place value for decimals, measures and integers of any size', NULL),
+    (2, 'MA-KS3-N-2', 'Number', 'Order positive and negative numbers, decimals and fractions', NULL),
+    (3, 'MA-KS3-N-3', 'Number', 'Primes, factors, multiples, HCF, LCM and prime factorisation', NULL),
+    (4, 'MA-KS3-N-4', 'Number', 'Four operations with integers, decimals and fractions', NULL),
+    (5, 'MA-KS3-N-5', 'Number', 'Order of operations', NULL),
+    (6, 'MA-KS3-N-6', 'Number', 'Inverse operations', NULL),
+    (7, 'MA-KS3-N-7', 'Number', 'Powers and roots', NULL),
+    (8, 'MA-KS3-N-8', 'Number', 'Standard form', NULL),
+    (9, 'MA-KS3-N-9', 'Number', 'Convert terminating decimals and fractions', NULL),
+    (10, 'MA-KS3-N-10', 'Number', 'Percentages and percentage change', NULL),
+    (11, 'MA-KS3-N-11', 'Number', 'Fractions and percentages as operators', NULL),
+    (12, 'MA-KS3-N-12', 'Number', 'Standard units and measures', NULL),
+    (13, 'MA-KS3-N-13', 'Number', 'Rounding to decimal places and significant figures', NULL),
+    (14, 'MA-KS3-N-14', 'Number', 'Estimation and rounding errors', NULL),
+    (15, 'MA-KS3-N-15', 'Number', 'Use a calculator and interpret results', NULL),
+    (16, 'MA-KS3-N-16', 'Number', 'Integers, rational and real numbers', NULL),
+    (17, 'MA-KS3-A-1', 'Algebra', 'Algebraic notation', NULL),
+    (18, 'MA-KS3-A-2', 'Algebra', 'Substitute into formulae and expressions', NULL),
+    (19, 'MA-KS3-A-3', 'Algebra', 'Expressions, equations, inequalities, terms and factors', NULL),
+    (20, 'MA-KS3-A-4', 'Algebra', 'Simplify: like terms, expanding brackets, common factors', NULL),
+    (21, 'MA-KS3-A-5', 'Algebra', 'Use and rearrange formulae', NULL),
+    (22, 'MA-KS3-A-6', 'Algebra', 'Model situations with algebra and graphs', NULL),
+    (23, 'MA-KS3-A-7', 'Algebra', 'Solve linear equations', NULL),
+    (24, 'MA-KS3-A-8', 'Algebra', 'Coordinates in all four quadrants', NULL),
+    (25, 'MA-KS3-A-9', 'Algebra', 'Linear and quadratic graphs', NULL),
+    (26, 'MA-KS3-A-10', 'Algebra', 'Gradients and intercepts: y = mx + c', NULL),
+    (27, 'MA-KS3-A-11', 'Algebra', 'Estimate solutions from graphs, including simultaneous equations', NULL),
+    (28, 'MA-KS3-A-12', 'Algebra', 'Other graphs: piece-wise linear, exponential and reciprocal', NULL),
+    (29, 'MA-KS3-A-13', 'Algebra', 'Generate terms of a sequence', NULL),
+    (30, 'MA-KS3-A-14', 'Algebra', 'Arithmetic sequences and the nth term', NULL),
+    (31, 'MA-KS3-A-15', 'Algebra', 'Geometric and other sequences', NULL),
+    (32, 'MA-KS3-R-1', 'Ratio, proportion and rates of change', 'Convert between related units', NULL),
+    (33, 'MA-KS3-R-2', 'Ratio, proportion and rates of change', 'Scale factors, scale diagrams and maps', NULL),
+    (34, 'MA-KS3-R-3', 'Ratio, proportion and rates of change', 'One quantity as a fraction of another', NULL),
+    (35, 'MA-KS3-R-4', 'Ratio, proportion and rates of change', 'Ratio notation and simplest form', NULL),
+    (36, 'MA-KS3-R-5', 'Ratio, proportion and rates of change', 'Divide a quantity in a ratio', NULL),
+    (37, 'MA-KS3-R-6', 'Ratio, proportion and rates of change', 'Link ratios to fractions and linear functions', NULL),
+    (38, 'MA-KS3-R-7', 'Ratio, proportion and rates of change', 'Percentage change, original value and simple interest', NULL),
+    (39, 'MA-KS3-R-8', 'Ratio, proportion and rates of change', 'Direct and inverse proportion', NULL),
+    (40, 'MA-KS3-R-9', 'Ratio, proportion and rates of change', 'Compound units: speed, unit pricing and density', NULL),
+    (41, 'MA-KS3-G-1', 'Geometry and measures', 'Perimeter and area of triangles, parallelograms and trapezia', NULL),
+    (42, 'MA-KS3-G-2', 'Geometry and measures', 'Volume of cuboids, prisms and cylinders', NULL),
+    (43, 'MA-KS3-G-3', 'Geometry and measures', 'Circles: circumference, area and composite shapes', NULL),
+    (44, 'MA-KS3-G-4', 'Geometry and measures', 'Measure and draw lines, angles and scale drawings', NULL),
+    (45, 'MA-KS3-G-5', 'Geometry and measures', 'Ruler and compass constructions', NULL),
+    (46, 'MA-KS3-G-6', 'Geometry and measures', 'Geometric terms, notation and symmetry of polygons', NULL),
+    (47, 'MA-KS3-G-7', 'Geometry and measures', 'Congruent triangles', NULL),
+    (48, 'MA-KS3-G-8', 'Geometry and measures', 'Properties of triangles, quadrilaterals and circles', NULL),
+    (49, 'MA-KS3-G-9', 'Geometry and measures', 'Translations, rotations and reflections', NULL),
+    (50, 'MA-KS3-G-10', 'Geometry and measures', 'Enlargement and similar shapes', NULL),
+    (51, 'MA-KS3-G-11', 'Geometry and measures', 'Angles at a point, on a line and vertically opposite', NULL),
+    (52, 'MA-KS3-G-12', 'Geometry and measures', 'Parallel lines: alternate and corresponding angles', NULL),
+    (53, 'MA-KS3-G-13', 'Geometry and measures', 'Angle sums in triangles and polygons', NULL),
+    (54, 'MA-KS3-G-14', 'Geometry and measures', 'Simple geometric proofs', NULL),
+    (55, 'MA-KS3-G-15', 'Geometry and measures', 'Pythagoras'' theorem and trigonometric ratios', NULL),
+    (56, 'MA-KS3-G-16', 'Geometry and measures', 'Properties of 3-D shapes', NULL),
+    (57, 'MA-KS3-PR-1', 'Probability', 'Experiments, fairness and the 0 to 1 scale', NULL),
+    (58, 'MA-KS3-PR-2', 'Probability', 'Probabilities of all outcomes sum to 1', NULL),
+    (59, 'MA-KS3-PR-3', 'Probability', 'Sets, tables, grids and Venn diagrams', NULL),
+    (60, 'MA-KS3-PR-4', 'Probability', 'Sample spaces and theoretical probability', NULL),
+    (61, 'MA-KS3-S-1', 'Statistics', 'Compare distributions: mean, mode, median and range', NULL),
+    (62, 'MA-KS3-S-2', 'Statistics', 'Frequency tables, bar charts, pie charts and pictograms', NULL),
+    (63, 'MA-KS3-S-3', 'Statistics', 'Scatter graphs and relationships between two variables', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+
+-- uk-nc-science
+insert into public.curricula (code, system_code, name, kind, confidence, source_url, note, verified_on, verified_source, verification_method) values ('uk-nc-science', 'british', 'National Curriculum in England: Science', 'standard', 'high', 'https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study', 'The 2014 national curriculum for England, still in force. Grade 2 = Year 3, up to grade 8 = Year 9. Topic titles are our short summaries of the statutory statements; codes are ours. Years 7 to 9 science uses the official section headings. A revised curriculum is expected, with first teaching planned for September 2028, so re-check in 2027. British schools in Egypt may follow Cambridge Primary and Lower Secondary instead, so confirm with each school.', '2026-12-23', 'https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study', 'Every statutory statement for Years 3 to 9 read on the official GOV.UK programme of study and summarised as a topic.');
+insert into public.grade_labels (curriculum_code, grade, label) values
+  ('uk-nc-science', 2, 'Year 3'),
+  ('uk-nc-science', 3, 'Year 4'),
+  ('uk-nc-science', 4, 'Year 5'),
+  ('uk-nc-science', 5, 'Year 6'),
+  ('uk-nc-science', 6, 'Year 7'),
+  ('uk-nc-science', 7, 'Year 8'),
+  ('uk-nc-science', 8, 'Year 9');
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('uk-nc-science', 'science', 2, 2, 'National Curriculum Science, Year 3', NULL, NULL, 'https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SC-Y3-PL-1', 'Plants', 'Functions of roots, stem, leaves and flowers', NULL),
+    (2, 'SC-Y3-PL-2', 'Plants', 'What plants need to live and grow', NULL),
+    (3, 'SC-Y3-PL-3', 'Plants', 'How water moves through plants', NULL),
+    (4, 'SC-Y3-PL-4', 'Plants', 'Flowers in the plant life cycle: pollination, seed formation and dispersal', NULL),
+    (5, 'SC-Y3-AN-1', 'Animals, including humans', 'Nutrition: getting food from what we eat', NULL),
+    (6, 'SC-Y3-AN-2', 'Animals, including humans', 'Skeletons and muscles', NULL),
+    (7, 'SC-Y3-RO-1', 'Rocks', 'Compare and group rocks', NULL),
+    (8, 'SC-Y3-RO-2', 'Rocks', 'How fossils form', NULL),
+    (9, 'SC-Y3-RO-3', 'Rocks', 'Soils', NULL),
+    (10, 'SC-Y3-LI-1', 'Light', 'Light, dark and seeing', NULL),
+    (11, 'SC-Y3-LI-2', 'Light', 'Reflection from surfaces', NULL),
+    (12, 'SC-Y3-LI-3', 'Light', 'Staying safe from sunlight', NULL),
+    (13, 'SC-Y3-LI-4', 'Light', 'Shadows and how they change', NULL),
+    (14, 'SC-Y3-FO-1', 'Forces and magnets', 'How things move on different surfaces', NULL),
+    (15, 'SC-Y3-FO-2', 'Forces and magnets', 'Contact forces and magnetic forces', NULL),
+    (16, 'SC-Y3-FO-3', 'Forces and magnets', 'Magnets attract and repel; magnetic materials', NULL),
+    (17, 'SC-Y3-FO-4', 'Forces and magnets', 'Magnetic poles', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('uk-nc-science', 'science', 3, 3, 'National Curriculum Science, Year 4', NULL, NULL, 'https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SC-Y4-LT-1', 'Living things and their habitats', 'Group living things', NULL),
+    (2, 'SC-Y4-LT-2', 'Living things and their habitats', 'Classification keys', NULL),
+    (3, 'SC-Y4-LT-3', 'Living things and their habitats', 'Changing environments and dangers to living things', NULL),
+    (4, 'SC-Y4-AN-1', 'Animals, including humans', 'The digestive system', NULL),
+    (5, 'SC-Y4-AN-2', 'Animals, including humans', 'Types of teeth', NULL),
+    (6, 'SC-Y4-AN-3', 'Animals, including humans', 'Food chains: producers, predators and prey', NULL),
+    (7, 'SC-Y4-SM-1', 'States of matter', 'Solids, liquids and gases', NULL),
+    (8, 'SC-Y4-SM-2', 'States of matter', 'Heating, cooling and changes of state', NULL),
+    (9, 'SC-Y4-SM-3', 'States of matter', 'Evaporation and condensation in the water cycle', NULL),
+    (10, 'SC-Y4-SO-1', 'Sound', 'How sounds are made: vibration', NULL),
+    (11, 'SC-Y4-SO-2', 'Sound', 'How sound travels to the ear', NULL),
+    (12, 'SC-Y4-SO-3', 'Sound', 'Pitch', NULL),
+    (13, 'SC-Y4-SO-4', 'Sound', 'Volume, and sound over distance', NULL),
+    (14, 'SC-Y4-EL-1', 'Electricity', 'Appliances that run on electricity', NULL),
+    (15, 'SC-Y4-EL-2', 'Electricity', 'Build a simple series circuit', NULL),
+    (16, 'SC-Y4-EL-3', 'Electricity', 'Complete loops and switches', NULL),
+    (17, 'SC-Y4-EL-4', 'Electricity', 'Conductors and insulators', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('uk-nc-science', 'science', 4, 4, 'National Curriculum Science, Year 5', NULL, NULL, 'https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SC-Y5-LT-1', 'Living things and their habitats', 'Life cycles of a mammal, amphibian, insect and bird', NULL),
+    (2, 'SC-Y5-LT-2', 'Living things and their habitats', 'Reproduction in plants and animals', NULL),
+    (3, 'SC-Y5-AN-1', 'Animals, including humans', 'How humans change to old age', NULL),
+    (4, 'SC-Y5-MA-1', 'Properties and changes of materials', 'Compare and group everyday materials', NULL),
+    (5, 'SC-Y5-MA-2', 'Properties and changes of materials', 'Dissolving and recovering a substance from a solution', NULL),
+    (6, 'SC-Y5-MA-3', 'Properties and changes of materials', 'Separate mixtures: filtering, sieving and evaporating', NULL),
+    (7, 'SC-Y5-MA-4', 'Properties and changes of materials', 'Reasons for the uses of everyday materials', NULL),
+    (8, 'SC-Y5-MA-5', 'Properties and changes of materials', 'Reversible changes', NULL),
+    (9, 'SC-Y5-MA-6', 'Properties and changes of materials', 'Changes that make new materials', NULL),
+    (10, 'SC-Y5-ES-1', 'Earth and space', 'Movement of the Earth and planets around the Sun', NULL),
+    (11, 'SC-Y5-ES-2', 'Earth and space', 'Movement of the Moon', NULL),
+    (12, 'SC-Y5-ES-3', 'Earth and space', 'Sun, Earth and Moon as spheres', NULL),
+    (13, 'SC-Y5-ES-4', 'Earth and space', 'Day and night', NULL),
+    (14, 'SC-Y5-FO-1', 'Forces', 'Gravity', NULL),
+    (15, 'SC-Y5-FO-2', 'Forces', 'Air resistance, water resistance and friction', NULL),
+    (16, 'SC-Y5-FO-3', 'Forces', 'Levers, pulleys and gears', NULL),
+    (17, 'SC-Y5-WS-1', 'Working scientifically (Years 5 and 6)', 'Plan enquiries and control variables', NULL),
+    (18, 'SC-Y5-WS-2', 'Working scientifically (Years 5 and 6)', 'Measure accurately and repeat readings', NULL),
+    (19, 'SC-Y5-WS-3', 'Working scientifically (Years 5 and 6)', 'Record and present results', NULL),
+    (20, 'SC-Y5-WS-4', 'Working scientifically (Years 5 and 6)', 'Use results to make predictions', NULL),
+    (21, 'SC-Y5-WS-5', 'Working scientifically (Years 5 and 6)', 'Report conclusions and explain findings', NULL),
+    (22, 'SC-Y5-WS-6', 'Working scientifically (Years 5 and 6)', 'Use evidence to support or refute ideas', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('uk-nc-science', 'science', 5, 5, 'National Curriculum Science, Year 6', NULL, NULL, 'https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SC-Y6-LT-1', 'Living things and their habitats', 'Classify living things, including micro-organisms', NULL),
+    (2, 'SC-Y6-LT-2', 'Living things and their habitats', 'Give reasons for classifying plants and animals', NULL),
+    (3, 'SC-Y6-AN-1', 'Animals, including humans', 'The circulatory system: heart, blood vessels and blood', NULL),
+    (4, 'SC-Y6-AN-2', 'Animals, including humans', 'Diet, exercise, drugs and lifestyle', NULL),
+    (5, 'SC-Y6-AN-3', 'Animals, including humans', 'How nutrients and water are transported', NULL),
+    (6, 'SC-Y6-EV-1', 'Evolution and inheritance', 'Fossils and change over time', NULL),
+    (7, 'SC-Y6-EV-2', 'Evolution and inheritance', 'Offspring vary from their parents', NULL),
+    (8, 'SC-Y6-EV-3', 'Evolution and inheritance', 'Adaptation and evolution', NULL),
+    (9, 'SC-Y6-LI-1', 'Light', 'Light travels in straight lines', NULL),
+    (10, 'SC-Y6-LI-2', 'Light', 'How we see things', NULL),
+    (11, 'SC-Y6-LI-3', 'Light', 'Why shadows match the shape of objects', NULL),
+    (12, 'SC-Y6-EL-1', 'Electricity', 'Cells, voltage, lamp brightness and buzzer volume', NULL),
+    (13, 'SC-Y6-EL-2', 'Electricity', 'How components work and vary', NULL),
+    (14, 'SC-Y6-EL-3', 'Electricity', 'Circuit symbols and diagrams', NULL),
+    (15, 'SC-Y6-WS-1', 'Working scientifically (Years 5 and 6)', 'Plan enquiries and control variables', NULL),
+    (16, 'SC-Y6-WS-2', 'Working scientifically (Years 5 and 6)', 'Measure accurately and repeat readings', NULL),
+    (17, 'SC-Y6-WS-3', 'Working scientifically (Years 5 and 6)', 'Record and present results', NULL),
+    (18, 'SC-Y6-WS-4', 'Working scientifically (Years 5 and 6)', 'Use results to make predictions', NULL),
+    (19, 'SC-Y6-WS-5', 'Working scientifically (Years 5 and 6)', 'Report conclusions and explain findings', NULL),
+    (20, 'SC-Y6-WS-6', 'Working scientifically (Years 5 and 6)', 'Use evidence to support or refute ideas', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('uk-nc-science', 'science', 6, 8, 'National Curriculum Science, Key Stage 3 (Years 7 to 9)', NULL, NULL, 'https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SC-KS3-WS-1', 'Working scientifically', 'Scientific attitudes', NULL),
+    (2, 'SC-KS3-WS-2', 'Working scientifically', 'Experimental skills and investigations', NULL),
+    (3, 'SC-KS3-WS-3', 'Working scientifically', 'Analysis and evaluation', NULL),
+    (4, 'SC-KS3-WS-4', 'Working scientifically', 'Measurement', NULL),
+    (5, 'SC-KS3-BI-1', 'Biology', 'Cells and organisation', NULL),
+    (6, 'SC-KS3-BI-2', 'Biology', 'The skeletal and muscular systems', NULL),
+    (7, 'SC-KS3-BI-3', 'Biology', 'Nutrition and digestion', NULL),
+    (8, 'SC-KS3-BI-4', 'Biology', 'Gas exchange systems', NULL),
+    (9, 'SC-KS3-BI-5', 'Biology', 'Reproduction', NULL),
+    (10, 'SC-KS3-BI-6', 'Biology', 'Health', NULL),
+    (11, 'SC-KS3-BI-7', 'Biology', 'Photosynthesis', NULL),
+    (12, 'SC-KS3-BI-8', 'Biology', 'Cellular respiration', NULL),
+    (13, 'SC-KS3-BI-9', 'Biology', 'Relationships in an ecosystem', NULL),
+    (14, 'SC-KS3-BI-10', 'Biology', 'Inheritance, chromosomes, DNA and genes', NULL),
+    (15, 'SC-KS3-CH-1', 'Chemistry', 'The particulate nature of matter', NULL),
+    (16, 'SC-KS3-CH-2', 'Chemistry', 'Atoms, elements and compounds', NULL),
+    (17, 'SC-KS3-CH-3', 'Chemistry', 'Pure and impure substances', NULL),
+    (18, 'SC-KS3-CH-4', 'Chemistry', 'Chemical reactions', NULL),
+    (19, 'SC-KS3-CH-5', 'Chemistry', 'Energetics', NULL),
+    (20, 'SC-KS3-CH-6', 'Chemistry', 'The periodic table', NULL),
+    (21, 'SC-KS3-CH-7', 'Chemistry', 'Materials', NULL),
+    (22, 'SC-KS3-CH-8', 'Chemistry', 'Earth and atmosphere', NULL),
+    (23, 'SC-KS3-PH-1', 'Physics', 'Calculation of fuel uses and costs in the domestic context', NULL),
+    (24, 'SC-KS3-PH-2', 'Physics', 'Energy changes and transfers', NULL),
+    (25, 'SC-KS3-PH-3', 'Physics', 'Changes in systems', NULL),
+    (26, 'SC-KS3-PH-4', 'Physics', 'Describing motion', NULL),
+    (27, 'SC-KS3-PH-5', 'Physics', 'Forces', NULL),
+    (28, 'SC-KS3-PH-6', 'Physics', 'Pressure in fluids', NULL),
+    (29, 'SC-KS3-PH-7', 'Physics', 'Balanced forces', NULL),
+    (30, 'SC-KS3-PH-8', 'Physics', 'Forces and motion', NULL),
+    (31, 'SC-KS3-PH-9', 'Physics', 'Observed waves', NULL),
+    (32, 'SC-KS3-PH-10', 'Physics', 'Sound waves', NULL),
+    (33, 'SC-KS3-PH-11', 'Physics', 'Energy and waves', NULL),
+    (34, 'SC-KS3-PH-12', 'Physics', 'Light waves', NULL),
+    (35, 'SC-KS3-PH-13', 'Physics', 'Current electricity', NULL),
+    (36, 'SC-KS3-PH-14', 'Physics', 'Static electricity', NULL),
+    (37, 'SC-KS3-PH-15', 'Physics', 'Magnetism', NULL),
+    (38, 'SC-KS3-PH-16', 'Physics', 'Physical changes', NULL),
+    (39, 'SC-KS3-PH-17', 'Physics', 'Particle model', NULL),
+    (40, 'SC-KS3-PH-18', 'Physics', 'Energy in matter', NULL),
+    (41, 'SC-KS3-PH-19', 'Physics', 'Space physics', NULL)
   ) as v(ordinal, code, strand, title, title_en);
 
 -- fr-math
@@ -380,8 +1182,237 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (3, 'FR-SC-TE-3', 'Technologie', 'Création, conception, réalisation, innovations : des objets à concevoir et à réaliser', 'Creation, design, making, innovation: objects to design and build')
   ) as v(ordinal, code, strand, title, title_en);
 
+-- fr-francais
+insert into public.curricula (code, system_code, name, kind, confidence, source_url, note, verified_on, verified_source, verification_method) values ('fr-francais', 'french', 'Programmes de français de l''Éducation nationale (in force 2026/2027)', 'standard', 'high', 'https://www.education.gouv.fr/bo', 'French language programmes in force in the 2026/2027 school year, mapped as grade 2 = CE1, 3 = CE2, 4 = CM1, 5 = CM2, 6 = 6e, 7 = 5e, 8 = 4e. Topics are the official domains and main headings in French, with English translations by us. Re-check each September: 4e switches to the new programme in 2027.', '2026-12-23', 'Official programme PDFs on education.gouv.fr and cache.media.education.gouv.fr (BO pages blocked from our servers)', 'Every heading compared with the text of the official annexe; the few that differ are our own summaries of the learning objectives and are flagged in the notes. Start dates come from published summaries of the BO, not the BO page itself.');
+insert into public.grade_labels (curriculum_code, grade, label) values
+  ('fr-francais', 2, 'CE1'),
+  ('fr-francais', 3, 'CE2'),
+  ('fr-francais', 4, 'CM1'),
+  ('fr-francais', 5, 'CM2'),
+  ('fr-francais', 6, '6e'),
+  ('fr-francais', 7, '5e'),
+  ('fr-francais', 8, '4e');
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('fr-francais', 'french', 2, 2, 'Français, CE1', NULL, '2026/2027', 'https://www.education.gouv.fr/sites/default/files/ensel135_annexe3.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'FR-FR-CE1-1', 'Lecture', 'Identifier les mots de manière de plus en plus aisée', 'Recognise words more and more easily'),
+    (2, 'FR-FR-CE1-2', 'Lecture', 'Lire à voix haute', 'Read aloud'),
+    (3, 'FR-FR-CE1-3', 'Lecture', 'Comprendre un texte', 'Understand a text'),
+    (4, 'FR-FR-CE1-4', 'Lecture', 'Devenir lecteur', 'Become a reader'),
+    (5, 'FR-FR-CE1-5', 'Écriture', 'Apprendre à écrire en écriture cursive', 'Learn cursive handwriting'),
+    (6, 'FR-FR-CE1-6', 'Écriture', 'Encoder puis écrire sous dictée', 'Spell out words, then write from dictation'),
+    (7, 'FR-FR-CE1-7', 'Écriture', 'Copier et acquérir des stratégies de copie', 'Copy text and learn copying strategies'),
+    (8, 'FR-FR-CE1-8', 'Écriture', 'Produire des écrits', 'Produce written texts'),
+    (9, 'FR-FR-CE1-9', 'Oral', 'Écouter pour comprendre', 'Listen to understand'),
+    (10, 'FR-FR-CE1-10', 'Oral', 'Dire pour être compris', 'Speak to be understood'),
+    (11, 'FR-FR-CE1-11', 'Oral', 'Participer à des échanges', 'Take part in conversations'),
+    (12, 'FR-FR-CE1-12', 'Vocabulaire', 'Enrichir son vocabulaire dans toutes les disciplines', 'Build vocabulary across all subjects'),
+    (13, 'FR-FR-CE1-13', 'Vocabulaire', 'Établir des relations entre les mots', 'Make links between words'),
+    (14, 'FR-FR-CE1-14', 'Vocabulaire', 'Réemployer le vocabulaire étudié', 'Reuse the vocabulary learned'),
+    (15, 'FR-FR-CE1-15', 'Vocabulaire', 'Mémoriser l’orthographe des mots', 'Memorise word spellings'),
+    (16, 'FR-FR-CE1-16', 'Grammaire et orthographe', 'Se repérer dans la phrase simple : groupe sujet, verbe et compléments', 'Simple sentence: subject group, verb and complements'),
+    (17, 'FR-FR-CE1-17', 'Grammaire et orthographe', 'Les trois types de phrases : déclarative, interrogative et impérative', 'Three sentence types: statement, question, command'),
+    (18, 'FR-FR-CE1-18', 'Grammaire et orthographe', 'Les formes négative et exclamative', 'Negative and exclamative forms'),
+    (19, 'FR-FR-CE1-19', 'Grammaire et orthographe', 'Les principales classes de mots', 'Main word classes'),
+    (20, 'FR-FR-CE1-20', 'Grammaire et orthographe', 'La chaine d’accords dans le groupe nominal', 'Agreement in the noun group'),
+    (21, 'FR-FR-CE1-21', 'Grammaire et orthographe', 'La relation sujet-verbe', 'Subject and verb agreement'),
+    (22, 'FR-FR-CE1-22', 'Grammaire et orthographe', 'Radical, terminaison et infinitif du verbe', 'Verb stem, ending and infinitive'),
+    (23, 'FR-FR-CE1-23', 'Grammaire et orthographe', 'Conjuguer être, avoir et les verbes du premier groupe : présent, imparfait, futur, passé composé', 'Conjugate être, avoir and first-group verbs: present, imperfect, future, passé composé')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('fr-francais', 'french', 3, 3, 'Français, CE2', NULL, '2026/2027', 'https://www.education.gouv.fr/sites/default/files/ensel135_annexe3.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'FR-FR-CE2-1', 'Lecture', 'Identifier les mots de manière de plus en plus aisée', 'Recognise words more and more easily'),
+    (2, 'FR-FR-CE2-2', 'Lecture', 'Lire à voix haute', 'Read aloud'),
+    (3, 'FR-FR-CE2-3', 'Lecture', 'Comprendre un texte', 'Understand a text'),
+    (4, 'FR-FR-CE2-4', 'Lecture', 'Devenir lecteur', 'Become a reader'),
+    (5, 'FR-FR-CE2-5', 'Écriture', 'Apprendre à écrire en écriture cursive', 'Learn cursive handwriting'),
+    (6, 'FR-FR-CE2-6', 'Écriture', 'Encoder puis écrire sous dictée', 'Spell out words, then write from dictation'),
+    (7, 'FR-FR-CE2-7', 'Écriture', 'Copier et acquérir des stratégies de copie', 'Copy text and learn copying strategies'),
+    (8, 'FR-FR-CE2-8', 'Écriture', 'Produire des écrits', 'Produce written texts'),
+    (9, 'FR-FR-CE2-9', 'Oral', 'Écouter pour comprendre', 'Listen to understand'),
+    (10, 'FR-FR-CE2-10', 'Oral', 'Dire pour être compris', 'Speak to be understood'),
+    (11, 'FR-FR-CE2-11', 'Oral', 'Participer à des échanges', 'Take part in conversations'),
+    (12, 'FR-FR-CE2-12', 'Vocabulaire', 'Enrichir son vocabulaire dans toutes les disciplines', 'Build vocabulary across all subjects'),
+    (13, 'FR-FR-CE2-13', 'Vocabulaire', 'Établir des relations entre les mots', 'Make links between words'),
+    (14, 'FR-FR-CE2-14', 'Vocabulaire', 'Réemployer le vocabulaire étudié', 'Reuse the vocabulary learned'),
+    (15, 'FR-FR-CE2-15', 'Vocabulaire', 'Mémoriser l’orthographe des mots', 'Memorise word spellings'),
+    (16, 'FR-FR-CE2-16', 'Grammaire et orthographe', 'Se repérer dans la phrase simple : groupe sujet, verbe et compléments', 'Simple sentence: subject group, verb and complements'),
+    (17, 'FR-FR-CE2-17', 'Grammaire et orthographe', 'Reconnaitre et produire les trois types de phrases', 'Recognise and produce the three sentence types'),
+    (18, 'FR-FR-CE2-18', 'Grammaire et orthographe', 'Reconnaitre et produire les formes négative et exclamative', 'Recognise and produce negative and exclamative forms'),
+    (19, 'FR-FR-CE2-19', 'Grammaire et orthographe', 'Les principales classes de mots, dont l’adverbe', 'Main word classes, including the adverb'),
+    (20, 'FR-FR-CE2-20', 'Grammaire et orthographe', 'La ponctuation de fin de phrase et les marques du discours rapporté', 'End punctuation and speech marks'),
+    (21, 'FR-FR-CE2-21', 'Grammaire et orthographe', 'Les marques d’accord dans le groupe nominal', 'Agreement marks in the noun group'),
+    (22, 'FR-FR-CE2-22', 'Grammaire et orthographe', 'La relation sujet-verbe', 'Subject and verb agreement'),
+    (23, 'FR-FR-CE2-23', 'Grammaire et orthographe', 'Radical, terminaison et infinitif du verbe', 'Verb stem, ending and infinitive'),
+    (24, 'FR-FR-CE2-24', 'Grammaire et orthographe', 'Conjuguer aussi les verbes irréguliers du 3e groupe : présent, imparfait, futur, passé composé', 'Conjugate irregular third-group verbs too: present, imperfect, future, passé composé')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('fr-francais', 'french', 4, 4, 'Français, CM1', NULL, '2026/2027', 'https://www.education.gouv.fr/sites/default/files/ensel620_annexe1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'FR-FR-CM1-1', 'Lecture', 'Lire avec fluidité', 'Read fluently'),
+    (2, 'FR-FR-CM1-2', 'Lecture', 'Lire à voix haute avec expressivité', 'Read aloud with expression'),
+    (3, 'FR-FR-CM1-3', 'Lecture', 'Lire et comprendre seul des textes, des documents et des images', 'Read and understand texts, documents and images alone'),
+    (4, 'FR-FR-CM1-4', 'Lecture', 'Lire et comprendre des textes, des documents et des images pour apprendre dans toutes les disciplines', 'Read to learn in all subjects'),
+    (5, 'FR-FR-CM1-5', 'Lecture', 'Lire une œuvre et se l’approprier', 'Read a whole work and make it your own'),
+    (6, 'FR-FR-CM1-6', 'Culture littéraire et artistique (CM1 et CM2)', 'Découvrir des héroïnes, des héros', 'Discover heroines and heroes'),
+    (7, 'FR-FR-CM1-7', 'Culture littéraire et artistique (CM1 et CM2)', 'Se confronter au merveilleux, à l’étrange', 'Meet the marvellous and the strange'),
+    (8, 'FR-FR-CM1-8', 'Culture littéraire et artistique (CM1 et CM2)', 'Imaginer et vivre d’autres vies', 'Imagine and live other lives'),
+    (9, 'FR-FR-CM1-9', 'Culture littéraire et artistique (CM1 et CM2)', 'Comprendre et interroger la morale', 'Understand and question morals'),
+    (10, 'FR-FR-CM1-10', 'Culture littéraire et artistique (CM1 et CM2)', 'Savourer le goût des mots, imaginer et créer en poésie', 'Enjoy words, imagine and create poetry'),
+    (11, 'FR-FR-CM1-11', 'Culture littéraire et artistique (CM1 et CM2)', 'Se découvrir, s’affirmer dans le rapport aux autres', 'Discover and assert yourself with others'),
+    (12, 'FR-FR-CM1-12', 'Écriture', 'Écrire à la main de manière fluide et efficace', 'Write by hand fluently'),
+    (13, 'FR-FR-CM1-13', 'Écriture', 'Écrire pour réfléchir, apprendre et mémoriser', 'Write to think, learn and remember'),
+    (14, 'FR-FR-CM1-14', 'Écriture', 'Produire des écrits variés', 'Produce varied texts'),
+    (15, 'FR-FR-CM1-15', 'Oral', 'Écouter pour comprendre', 'Listen to understand'),
+    (16, 'FR-FR-CM1-16', 'Oral', 'Dire pour être compris dans toutes les disciplines', 'Speak to be understood in all subjects'),
+    (17, 'FR-FR-CM1-17', 'Oral', 'Participer à des échanges verbaux', 'Take part in spoken exchanges'),
+    (18, 'FR-FR-CM1-18', 'Vocabulaire', 'Enrichir son vocabulaire dans toutes les disciplines', 'Build vocabulary across all subjects'),
+    (19, 'FR-FR-CM1-19', 'Vocabulaire', 'Établir des relations entre les mots', 'Make links between words'),
+    (20, 'FR-FR-CM1-20', 'Vocabulaire', 'Réemployer le vocabulaire étudié', 'Reuse the vocabulary learned'),
+    (21, 'FR-FR-CM1-21', 'Vocabulaire', 'Mémoriser l’orthographe des mots', 'Memorise word spellings'),
+    (22, 'FR-FR-CM1-22', 'Grammaire et orthographe grammaticale', 'Connaître les trois types de phrases et leurs formes', 'Know the three sentence types and their forms'),
+    (23, 'FR-FR-CM1-23', 'Grammaire et orthographe grammaticale', 'Analyser une phrase simple', 'Analyse a simple sentence'),
+    (24, 'FR-FR-CM1-24', 'Grammaire et orthographe grammaticale', 'Distinguer les notions de nature ou classe grammaticale et de fonction', 'Tell word class from function'),
+    (25, 'FR-FR-CM1-25', 'Grammaire et orthographe grammaticale', 'Identifier les mots, un groupe de mots selon leur nature', 'Identify words and word groups by class'),
+    (26, 'FR-FR-CM1-26', 'Grammaire et orthographe grammaticale', 'Analyser le groupe nominal', 'Analyse the noun group'),
+    (27, 'FR-FR-CM1-27', 'Grammaire et orthographe grammaticale', 'Identifier les classes de mots subissant des variations', 'Identify word classes that change form'),
+    (28, 'FR-FR-CM1-28', 'Grammaire et orthographe grammaticale', 'Réaliser la chaîne d’accords au sein du groupe nominal', 'Make the noun group agree'),
+    (29, 'FR-FR-CM1-29', 'Grammaire et orthographe grammaticale', 'Accorder le sujet et le verbe', 'Make subject and verb agree'),
+    (30, 'FR-FR-CM1-30', 'Grammaire et orthographe grammaticale', 'Approfondir sa maîtrise de la conjugaison : présent, imparfait, futur, passé composé', 'Deepen conjugation: present, imperfect, future, passé composé')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('fr-francais', 'french', 5, 5, 'Français, CM2', NULL, '2026/2027', 'https://www.education.gouv.fr/sites/default/files/ensel620_annexe1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'FR-FR-CM2-1', 'Lecture', 'Lire avec fluidité', 'Read fluently'),
+    (2, 'FR-FR-CM2-2', 'Lecture', 'Lire à voix haute avec expressivité', 'Read aloud with expression'),
+    (3, 'FR-FR-CM2-3', 'Lecture', 'Lire et comprendre seul des textes, des documents et des images', 'Read and understand texts, documents and images alone'),
+    (4, 'FR-FR-CM2-4', 'Lecture', 'Lire et comprendre des textes, des documents et des images pour apprendre dans toutes les disciplines', 'Read to learn in all subjects'),
+    (5, 'FR-FR-CM2-5', 'Lecture', 'Lire une œuvre et se l’approprier', 'Read a whole work and make it your own'),
+    (6, 'FR-FR-CM2-6', 'Culture littéraire et artistique (CM1 et CM2)', 'Découvrir des héroïnes, des héros', 'Discover heroines and heroes'),
+    (7, 'FR-FR-CM2-7', 'Culture littéraire et artistique (CM1 et CM2)', 'Se confronter au merveilleux, à l’étrange', 'Meet the marvellous and the strange'),
+    (8, 'FR-FR-CM2-8', 'Culture littéraire et artistique (CM1 et CM2)', 'Imaginer et vivre d’autres vies', 'Imagine and live other lives'),
+    (9, 'FR-FR-CM2-9', 'Culture littéraire et artistique (CM1 et CM2)', 'Comprendre et interroger la morale', 'Understand and question morals'),
+    (10, 'FR-FR-CM2-10', 'Culture littéraire et artistique (CM1 et CM2)', 'Savourer le goût des mots, imaginer et créer en poésie', 'Enjoy words, imagine and create poetry'),
+    (11, 'FR-FR-CM2-11', 'Culture littéraire et artistique (CM1 et CM2)', 'Se découvrir, s’affirmer dans le rapport aux autres', 'Discover and assert yourself with others'),
+    (12, 'FR-FR-CM2-12', 'Écriture', 'Écrire à la main de manière fluide et efficace', 'Write by hand fluently'),
+    (13, 'FR-FR-CM2-13', 'Écriture', 'Écrire pour réfléchir, apprendre et mémoriser', 'Write to think, learn and remember'),
+    (14, 'FR-FR-CM2-14', 'Écriture', 'Produire des écrits variés', 'Produce varied texts'),
+    (15, 'FR-FR-CM2-15', 'Oral', 'Écouter pour comprendre', 'Listen to understand'),
+    (16, 'FR-FR-CM2-16', 'Oral', 'Dire pour être compris dans toutes les disciplines', 'Speak to be understood in all subjects'),
+    (17, 'FR-FR-CM2-17', 'Oral', 'Participer à des échanges verbaux', 'Take part in spoken exchanges'),
+    (18, 'FR-FR-CM2-18', 'Vocabulaire', 'Enrichir son vocabulaire dans toutes les disciplines', 'Build vocabulary across all subjects'),
+    (19, 'FR-FR-CM2-19', 'Vocabulaire', 'Établir des relations entre les mots', 'Make links between words'),
+    (20, 'FR-FR-CM2-20', 'Vocabulaire', 'Réemployer le vocabulaire étudié', 'Reuse the vocabulary learned'),
+    (21, 'FR-FR-CM2-21', 'Vocabulaire', 'Mémoriser l’orthographe des mots', 'Memorise word spellings'),
+    (22, 'FR-FR-CM2-22', 'Grammaire et orthographe grammaticale', 'Connaître les trois types de phrases et leurs formes', 'Know the three sentence types and their forms'),
+    (23, 'FR-FR-CM2-23', 'Grammaire et orthographe grammaticale', 'Analyser une phrase simple', 'Analyse a simple sentence'),
+    (24, 'FR-FR-CM2-24', 'Grammaire et orthographe grammaticale', 'Distinguer les notions de nature/classe grammaticales et de fonction', 'Tell word class from function'),
+    (25, 'FR-FR-CM2-25', 'Grammaire et orthographe grammaticale', 'Identifier les mots, un groupe de mots selon leur nature/classe grammaticale', 'Identify words and word groups by class'),
+    (26, 'FR-FR-CM2-26', 'Grammaire et orthographe grammaticale', 'Analyser le groupe nominal', 'Analyse the noun group'),
+    (27, 'FR-FR-CM2-27', 'Grammaire et orthographe grammaticale', 'Différencier phrase simple et phrase complexe', 'Tell simple from complex sentences'),
+    (28, 'FR-FR-CM2-28', 'Grammaire et orthographe grammaticale', 'Identifier les classes de mots subissant des variations', 'Identify word classes that change form'),
+    (29, 'FR-FR-CM2-29', 'Grammaire et orthographe grammaticale', 'Réaliser la chaîne d’accords au sein du groupe nominal', 'Make the noun group agree'),
+    (30, 'FR-FR-CM2-30', 'Grammaire et orthographe grammaticale', 'Accorder le sujet et le verbe', 'Make subject and verb agree'),
+    (31, 'FR-FR-CM2-31', 'Grammaire et orthographe grammaticale', 'Approfondir sa maîtrise de la conjugaison : passé simple, plus-que-parfait', 'Deepen conjugation: passé simple, pluperfect')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('fr-francais', 'french', 6, 6, 'Français, 6e', NULL, '2026/2027', 'https://www.education.gouv.fr/sites/default/files/ensel620_annexe1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'FR-FR-6E-1', 'Lecture', 'Lire avec fluidité', 'Read fluently'),
+    (2, 'FR-FR-6E-2', 'Lecture', 'Lire à voix haute avec expressivité', 'Read aloud with expression'),
+    (3, 'FR-FR-6E-3', 'Lecture', 'Lire et comprendre seul des textes, des documents et des images', 'Read and understand texts, documents and images alone'),
+    (4, 'FR-FR-6E-4', 'Lecture', 'Lire et comprendre des textes, des documents et des images pour apprendre dans toutes les disciplines', 'Read to learn in all subjects'),
+    (5, 'FR-FR-6E-5', 'Lecture', 'Lire une œuvre et se l’approprier', 'Read a whole work and make it your own'),
+    (6, 'FR-FR-6E-6', 'Culture littéraire et artistique', 'Créer, recréer le monde : récits des origines', 'Create and recreate the world: origin stories'),
+    (7, 'FR-FR-6E-7', 'Culture littéraire et artistique', 'Chanter et enchanter le monde : mots et merveilles', 'Sing and enchant the world: words and wonders (poetry)'),
+    (8, 'FR-FR-6E-8', 'Culture littéraire et artistique', 'Se masquer, jouer, déjouer : ruses en action', 'Masks, play and tricks: cunning in action (theatre)'),
+    (9, 'FR-FR-6E-9', 'Culture littéraire et artistique', 'Partir à l’aventure !', 'Set off on an adventure!'),
+    (10, 'FR-FR-6E-10', 'Culture littéraire et artistique', 'Rencontrer des monstres : expérience de l’autre, expérience de soi', 'Meet monsters: experiencing others and oneself'),
+    (11, 'FR-FR-6E-11', 'Écriture', 'Écrire à la main de manière fluide et efficace', 'Write by hand fluently'),
+    (12, 'FR-FR-6E-12', 'Écriture', 'Écrire pour réfléchir, apprendre et mémoriser', 'Write to think, learn and remember'),
+    (13, 'FR-FR-6E-13', 'Écriture', 'Produire des écrits variés', 'Produce varied texts'),
+    (14, 'FR-FR-6E-14', 'Oral', 'Écouter pour comprendre', 'Listen to understand'),
+    (15, 'FR-FR-6E-15', 'Oral', 'Dire pour être compris dans toutes les disciplines', 'Speak to be understood in all subjects'),
+    (16, 'FR-FR-6E-16', 'Oral', 'Participer à des échanges verbaux', 'Take part in spoken exchanges'),
+    (17, 'FR-FR-6E-17', 'Vocabulaire', 'Enrichir son vocabulaire dans toutes les disciplines', 'Build vocabulary across all subjects'),
+    (18, 'FR-FR-6E-18', 'Vocabulaire', 'Établir des relations entre les mots', 'Make links between words'),
+    (19, 'FR-FR-6E-19', 'Vocabulaire', 'Réemployer le vocabulaire étudié', 'Reuse the vocabulary learned'),
+    (20, 'FR-FR-6E-20', 'Vocabulaire', 'Mémoriser l’orthographe des mots', 'Memorise word spellings'),
+    (21, 'FR-FR-6E-21', 'Grammaire et orthographe grammaticale', 'Analyser une phrase simple', 'Analyse a simple sentence'),
+    (22, 'FR-FR-6E-22', 'Grammaire et orthographe grammaticale', 'Identifier les mots, un groupe de mots selon leur nature', 'Identify words and word groups by class'),
+    (23, 'FR-FR-6E-23', 'Grammaire et orthographe grammaticale', 'Analyser le groupe nominal', 'Analyse the noun group'),
+    (24, 'FR-FR-6E-24', 'Grammaire et orthographe grammaticale', 'Différencier phrase simple et phrase complexe à partir de la notion de proposition', 'Tell simple from complex sentences using clauses'),
+    (25, 'FR-FR-6E-25', 'Grammaire et orthographe grammaticale', 'Repérer les différents modes d’articulation des propositions au sein de la phrase complexe', 'Spot how clauses are joined in a complex sentence'),
+    (26, 'FR-FR-6E-26', 'Grammaire et orthographe grammaticale', 'Identifier les classes de mots subissant des variations', 'Identify word classes that change form'),
+    (27, 'FR-FR-6E-27', 'Grammaire et orthographe grammaticale', 'Réaliser la chaîne d’accords au sein du groupe nominal', 'Make the noun group agree'),
+    (28, 'FR-FR-6E-28', 'Grammaire et orthographe grammaticale', 'Accorder le sujet et le verbe', 'Make subject and verb agree'),
+    (29, 'FR-FR-6E-29', 'Grammaire et orthographe grammaticale', 'Approfondir sa maîtrise de la conjugaison : impératif présent, conditionnel présent, temps composés', 'Deepen conjugation: present imperative, present conditional, compound tenses')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('fr-francais', 'french', 7, 7, 'Français, 5e', NULL, '2026/2027', 'https://www.education.gouv.fr/sites/default/files/document/Annexe%201%20%E2%80%93%20Programme%20de%20fran%C3%A7ais%20pour%20le%20cycle%204-480713.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'FR-FR-5E-1', 'Lecture', 'Comprendre, interpréter, apprécier', 'Understand, interpret, appreciate'),
+    (2, 'FR-FR-5E-2', 'Lecture', 'Lire à voix haute, seul ou à plusieurs', 'Read aloud, alone or in a group'),
+    (3, 'FR-FR-5E-3', 'Lecture', 'Appréhender une œuvre dans des contextes artistiques variés', 'Approach a work in varied artistic contexts'),
+    (4, 'FR-FR-5E-4', 'Lecture', 'Acquérir, structurer et mobiliser des connaissances littéraires et culturelles', 'Build and use literary and cultural knowledge'),
+    (5, 'FR-FR-5E-5', 'Culture littéraire et artistique', 'Devenir héroïne/héros : destins romanesques', 'Becoming a heroine or hero: fictional destinies'),
+    (6, 'FR-FR-5E-6', 'Culture littéraire et artistique', 'Voyager en poésie : « Du monde entier au cœur du monde »', 'Travelling through poetry'),
+    (7, 'FR-FR-5E-7', 'Culture littéraire et artistique', 'Expérimenter et jouer au théâtre : la société sens dessus dessous', 'Trying out theatre: society upside down'),
+    (8, 'FR-FR-5E-8', 'Culture littéraire et artistique', 'Imaginer, sentir, raisonner : des histoires pour plaire et instruire', 'Imagine, feel, reason: stories to please and teach'),
+    (9, 'FR-FR-5E-9', 'Écriture', 'Écrire pour réfléchir, apprendre et mémoriser', 'Write to think, learn and remember'),
+    (10, 'FR-FR-5E-10', 'Écriture', 'Écrire des textes d’invention et de réflexion pour soi et pour autrui', 'Write creative and reflective texts'),
+    (11, 'FR-FR-5E-11', 'Écriture', 'Évaluer son écrit et savoir le faire évoluer', 'Assess and improve your own writing'),
+    (12, 'FR-FR-5E-12', 'Oral', 'Prendre la parole, communiquer et interagir', 'Speak up, communicate and interact'),
+    (13, 'FR-FR-5E-13', 'Oral', 'Écouter, comprendre et interpréter', 'Listen, understand and interpret'),
+    (14, 'FR-FR-5E-14', 'Oral', 'Dire, lire, jouer un texte', 'Recite, read and act a text'),
+    (15, 'FR-FR-5E-15', 'Vocabulaire et orthographe lexicale', 'Enrichir son vocabulaire', 'Build vocabulary'),
+    (16, 'FR-FR-5E-16', 'Vocabulaire et orthographe lexicale', 'Identifier les types de relations entre les mots', 'Identify types of links between words'),
+    (17, 'FR-FR-5E-17', 'Vocabulaire et orthographe lexicale', 'Réemployer son lexique et jouer avec les mots', 'Reuse vocabulary and play with words'),
+    (18, 'FR-FR-5E-18', 'Vocabulaire et orthographe lexicale', 'Comprendre la formation des mots', 'Understand how words are formed'),
+    (19, 'FR-FR-5E-19', 'Vocabulaire et orthographe lexicale', 'Écrire avec justesse (orthographe)', 'Write accurately (spelling)'),
+    (20, 'FR-FR-5E-20', 'Grammaire et orthographe grammaticale', 'Comprendre ce qu’est une phrase pour mieux lire et mieux écrire', 'Understand what a sentence is'),
+    (21, 'FR-FR-5E-21', 'Grammaire et orthographe grammaticale', 'Connaitre les différents constituants d’une phrase', 'Know the parts of a sentence'),
+    (22, 'FR-FR-5E-22', 'Grammaire et orthographe grammaticale', 'Distinguer les registres de langue et ajuster ses choix au contexte', 'Tell language registers apart and adapt to context'),
+    (23, 'FR-FR-5E-23', 'Grammaire et orthographe grammaticale', 'Analyser et employer des paroles rapportées', 'Analyse and use reported speech'),
+    (24, 'FR-FR-5E-24', 'Grammaire et orthographe grammaticale', 'Maitriser la composition des formes verbales pour identifier un temps et le conjuguer', 'Master verb forms to identify and conjugate tenses'),
+    (25, 'FR-FR-5E-25', 'Grammaire et orthographe grammaticale', 'Maitriser l’emploi des temps et des modes', 'Master the use of tenses and moods'),
+    (26, 'FR-FR-5E-26', 'Grammaire et orthographe grammaticale', 'Savoir accorder les mots dans la phrase et expliquer ses choix', 'Make words agree and explain why')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('fr-francais', 'french', 8, 8, 'Français, 4e', NULL, '2026/2027', 'https://cache.media.education.gouv.fr/file/31/89/1/ensel714_annexe3_1312891.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'FR-FR-4E-1', 'Langage oral', 'Comprendre et interpréter des messages et des discours oraux complexes', 'Understand and interpret complex spoken messages'),
+    (2, 'FR-FR-4E-2', 'Langage oral', 'S’exprimer de façon maîtrisée en s’adressant à un auditoire', 'Speak with control to an audience'),
+    (3, 'FR-FR-4E-3', 'Langage oral', 'Participer de façon constructive à des échanges oraux', 'Take a constructive part in discussions'),
+    (4, 'FR-FR-4E-4', 'Langage oral', 'Exploiter les ressources expressives et créatives de la parole', 'Use the expressive and creative power of speech'),
+    (5, 'FR-FR-4E-5', 'Lecture et compréhension de l’écrit et de l’image', 'Contrôler sa compréhension, devenir un lecteur autonome', 'Check understanding, become an independent reader'),
+    (6, 'FR-FR-4E-6', 'Lecture et compréhension de l’écrit et de l’image', 'Lire des textes non littéraires, des images et des documents composites', 'Read non-literary texts, images and mixed documents'),
+    (7, 'FR-FR-4E-7', 'Lecture et compréhension de l’écrit et de l’image', 'Lire des œuvres littéraires et fréquenter des œuvres d’art', 'Read literary works and meet works of art'),
+    (8, 'FR-FR-4E-8', 'Lecture et compréhension de l’écrit et de l’image', 'Élaborer une interprétation de textes littéraires', 'Build an interpretation of literary texts'),
+    (9, 'FR-FR-4E-9', 'Culture littéraire et artistique', 'Dire l’amour', 'Speaking of love'),
+    (10, 'FR-FR-4E-10', 'Culture littéraire et artistique', 'Individu et société : confrontations de valeurs ?', 'Individual and society: clashing values?'),
+    (11, 'FR-FR-4E-11', 'Culture littéraire et artistique', 'La fiction pour interroger le réel', 'Fiction to question reality'),
+    (12, 'FR-FR-4E-12', 'Culture littéraire et artistique', 'Informer, s’informer, déformer ?', 'Inform, get informed, distort?'),
+    (13, 'FR-FR-4E-13', 'Culture littéraire et artistique', 'La ville, lieu de tous les possibles ? (questionnement complémentaire)', 'The city, place of all possibilities? (optional theme)'),
+    (14, 'FR-FR-4E-14', 'Écriture', 'Exploiter les principales fonctions de l’écrit', 'Use the main functions of writing'),
+    (15, 'FR-FR-4E-15', 'Écriture', 'Adopter des stratégies et des procédures d’écriture efficaces', 'Adopt effective writing strategies'),
+    (16, 'FR-FR-4E-16', 'Écriture', 'Exploiter des lectures pour enrichir son écrit', 'Use reading to enrich writing'),
+    (17, 'FR-FR-4E-17', 'Écriture', 'Passer du recours intuitif à l’argumentation à un usage plus maîtrisé', 'Move from intuitive to controlled argument'),
+    (18, 'FR-FR-4E-18', 'Étude de la langue', 'Connaître les différences entre l’oral et l’écrit', 'Know the differences between spoken and written French'),
+    (19, 'FR-FR-4E-19', 'Étude de la langue', 'Fonctionnement de la phrase simple : fonctions, classes de mots, types et formes', 'Simple sentence: functions, word classes, types and forms'),
+    (20, 'FR-FR-4E-20', 'Étude de la langue', 'Fonctionnement de la phrase complexe : propositions subordonnées', 'Complex sentence: subordinate clauses'),
+    (21, 'FR-FR-4E-21', 'Étude de la langue', 'Rôle de la ponctuation', 'Role of punctuation'),
+    (22, 'FR-FR-4E-22', 'Étude de la langue', 'Connaître le fonctionnement des chaînes d’accord', 'Know how agreement works'),
+    (23, 'FR-FR-4E-23', 'Étude de la langue', 'Maîtriser la morphologie verbale écrite : temps simples, temps composés, passif', 'Master written verb forms: simple tenses, compound tenses, passive'),
+    (24, 'FR-FR-4E-24', 'Étude de la langue', 'Mettre en évidence le lien entre le temps employé et le sens', 'Link tense to meaning'),
+    (25, 'FR-FR-4E-25', 'Étude de la langue', 'Consolider l’orthographe lexicale', 'Consolidate word spelling'),
+    (26, 'FR-FR-4E-26', 'Étude de la langue', 'Enrichir et structurer le lexique', 'Enrich and organise vocabulary'),
+    (27, 'FR-FR-4E-27', 'Étude de la langue', 'Construire les notions permettant l’analyse et l’élaboration des textes et des discours', 'Build the ideas needed to analyse and write texts')
+  ) as v(ordinal, code, strand, title, title_en);
+
 -- ib-pyp
-insert into public.curricula (code, system_code, name, kind, confidence, source_url, note, verified_on, verified_source, verification_method) values ('ib-pyp', 'ib', 'IB Primary Years Programme (PYP)', 'framework', 'medium', 'https://www.ibo.org/programmes/primary-years-programme/', 'PYP covers ages 3-12. IB sets strands and the six transdisciplinary themes, not a fixed topic list. Each school writes its own programme of inquiry, so actual units differ by school. Strands follow the PYP scope and sequence documents; check against the current IB release.', NULL, NULL, NULL);
+insert into public.curricula (code, system_code, name, kind, confidence, source_url, note, verified_on, verified_source, verification_method) values ('ib-pyp', 'ib', 'IB Primary Years Programme (PYP)', 'framework', 'medium', 'https://www.ibo.org/programmes/primary-years-programme/', 'PYP covers ages 3-12. IB sets strands and the six transdisciplinary themes, not a fixed topic list. Each school writes its own programme of inquiry, so actual units differ by school and have to come from the school itself. Language is the school''s language of instruction. Strands follow the PYP scope and sequence documents; check against the current IB release.', NULL, NULL, NULL);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('ib-pyp', 'math', 2, 5, 'PYP Mathematics scope and sequence', NULL, NULL, NULL, 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
@@ -399,6 +1430,14 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (3, 'PYP-SC-MM', 'Strand', 'Materials and matter', NULL),
     (4, 'PYP-SC-FE', 'Strand', 'Forces and energy', NULL)
   ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('ib-pyp', 'english', 2, 5, 'PYP Language scope and sequence', NULL, NULL, NULL, 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'PYP-LA-LS', 'Oral language', 'Listening and speaking', NULL),
+    (2, 'PYP-LA-VP', 'Visual language', 'Viewing and presenting', NULL),
+    (3, 'PYP-LA-RE', 'Written language', 'Reading', NULL),
+    (4, 'PYP-LA-WR', 'Written language', 'Writing', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('ib-pyp', 'transdisciplinary', 2, 5, 'PYP transdisciplinary themes (programme of inquiry)', NULL, NULL, NULL, 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
@@ -411,7 +1450,7 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
   ) as v(ordinal, code, strand, title, title_en);
 
 -- ib-myp
-insert into public.curricula (code, system_code, name, kind, confidence, source_url, note, verified_on, verified_source, verification_method) values ('ib-myp', 'ib', 'IB Middle Years Programme (MYP), Years 1-3', 'framework', 'medium', 'https://www.ibo.org/programmes/middle-years-programme/', 'MYP covers ages 11-16. Years 1-3 are mapped here to grades 6-8. MYP Mathematics names branches. MYP Sciences sets assessment objectives, not content, so each school chooses its topics.', NULL, NULL, NULL);
+insert into public.curricula (code, system_code, name, kind, confidence, source_url, note, verified_on, verified_source, verification_method) values ('ib-myp', 'ib', 'IB Middle Years Programme (MYP), Years 1-3', 'framework', 'medium', 'https://www.ibo.org/programmes/middle-years-programme/', 'MYP covers ages 11-16. Years 1-3 are mapped here to grades 6-8. MYP Mathematics names branches. MYP Sciences sets assessment objectives, not content, so each school chooses its topics. The same goes for Language and Literature.', NULL, NULL, NULL);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('ib-myp', 'math', 6, 8, 'MYP Mathematics, Years 1-3', NULL, NULL, NULL, 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
@@ -428,9 +1467,17 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (3, 'MYP-SC-C', 'Assessment objective', 'Processing and evaluating', NULL),
     (4, 'MYP-SC-D', 'Assessment objective', 'Reflecting on the impacts of science', NULL)
   ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('ib-myp', 'english', 6, 8, 'MYP Language and Literature, Years 1-3', NULL, NULL, NULL, 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MYP-LL-A', 'Assessment objective', 'Analysing', NULL),
+    (2, 'MYP-LL-B', 'Assessment objective', 'Organizing', NULL),
+    (3, 'MYP-LL-C', 'Assessment objective', 'Producing text', NULL),
+    (4, 'MYP-LL-D', 'Assessment objective', 'Using language', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
 
 -- eg-moe-textbooks
-insert into public.curricula (code, system_code, name, kind, confidence, source_url, note, verified_on, verified_source, verification_method) values ('eg-moe-textbooks', 'national', 'Egyptian MOE national curriculum, from official student books', 'standard', 'high', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/', 'Units and lessons copied from the contents pages of Ministry of Education and Technical Education student books hosted on the Ministry''s e-learning storage. Topic titles are the book''s own headings, with the book''s own spelling; English titles are our translations. Generic items (speaking practice, self-assessment, lesson and unit assessments, reviews, practice repeats of an earlier topic, projects) are left out. Term 2 books are the 2025/2026 editions, the latest available. Book links come from data/catalog/sources/moe-book-links.csv.', '2026-11-24', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/', 'Read from the contents page of each linked Ministry student book; cover checked for Ministry branding, grade, and academic year.');
+insert into public.curricula (code, system_code, name, kind, confidence, source_url, note, verified_on, verified_source, verification_method) values ('eg-moe-textbooks', 'national', 'Egyptian MOE national curriculum, from official student books', 'standard', 'high', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/', 'Units and lessons copied from the contents pages of Ministry of Education and Technical Education student books hosted on the Ministry''s e-learning storage. Topic titles are the book''s own headings, with the book''s own spelling; English titles are our translations. For the English books, topics are our short summaries of each unit. Generic items (speaking practice, self-assessment, lesson and unit assessments, reviews, practice repeats of an earlier topic, projects) are left out. Term 2 books are the 2025/2026 editions, the latest available. Term 1 mathematics for grades 2-3 and science for grades 4-6 moved to a new series in 2026/2027, so their Term 2 lists are provisional until the matching Term 2 books are published. Not published by the Ministry: grade 8 Term 2 Islamic and Christian religion. Book links come from data/catalog/sources/moe-book-links.csv.', '2026-12-23', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/', 'Contents pages of every linked student book read from the Ministry''s own files, for every grade 2-8 and both terms.');
 insert into public.grade_labels (curriculum_code, grade, label) values
   ('eg-moe-textbooks', 2, 'Primary 2'),
   ('eg-moe-textbooks', 3, 'Primary 3'),
@@ -439,6 +1486,33 @@ insert into public.grade_labels (curriculum_code, grade, label) values
   ('eg-moe-textbooks', 6, 'Primary 6'),
   ('eg-moe-textbooks', 7, 'Preparatory 1'),
   ('eg-moe-textbooks', 8, 'Preparatory 2');
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'arabic', 2, 2, 'Arabic Language (اللغة العربية), Primary 2, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary2/Term1/StudentBook/Arabic_language_prim2_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'AR2-T1-U1-L1', 'الوحدة الأولى: المعاملة الطيبة', 'يوم جميل', 'A beautiful day (listening)'),
+    (2, 'AR2-T1-U1-L2-R', 'الوحدة الأولى: المعاملة الطيبة', 'كلماتي الجميلة', 'My beautiful words (reading)'),
+    (3, 'AR2-T1-U1-L2-G', 'الوحدة الأولى: المعاملة الطيبة', 'المفرد والمثنى', 'Singular and dual (styles and structures)'),
+    (4, 'AR2-T1-U1-L2-S', 'الوحدة الأولى: المعاملة الطيبة', 'تحليل الكلمات إلى مقاطع صوتية', 'Breaking words into syllables (spelling)'),
+    (5, 'AR2-T1-U1-L2-W', 'الوحدة الأولى: المعاملة الطيبة', 'وصف صورة', 'Describing a picture (writing)'),
+    (6, 'AR2-T1-U1-L3-R', 'الوحدة الأولى: المعاملة الطيبة', 'أحب أصدقائي', 'I love my friends (reading)'),
+    (7, 'AR2-T1-U1-L3-G', 'الوحدة الأولى: المعاملة الطيبة', 'أسماء الإشارة', 'Demonstratives (styles and structures)'),
+    (8, 'AR2-T1-U1-L4', 'الوحدة الأولى: المعاملة الطيبة', 'الطفل المهذب', 'The polite child (song)'),
+    (9, 'AR2-T1-U2-L1', 'الوحدة الثانية: عادات صحية', 'أرتب حياتي', 'I organise my life (listening)'),
+    (10, 'AR2-T1-U2-L2-R', 'الوحدة الثانية: عادات صحية', 'أسناني قوية', 'My teeth are strong (reading)'),
+    (11, 'AR2-T1-U2-L2-G', 'الوحدة الثانية: عادات صحية', 'من أسماء الإشارة (ذلك – تلك)', 'Demonstratives "that" (dhalika, tilka) (styles and structures)'),
+    (12, 'AR2-T1-U2-L2-S', 'الوحدة الثانية: عادات صحية', 'اللام الشمسية – اللام القمرية', 'Sun letters and moon letters (spelling)'),
+    (13, 'AR2-T1-U2-L2-W', 'الوحدة الثانية: عادات صحية', 'البطاقة التعريفية', 'An identity card (writing)'),
+    (14, 'AR2-T1-U2-L3-R', 'الوحدة الثانية: عادات صحية', 'طعامي الصحي', 'My healthy food (reading)'),
+    (15, 'AR2-T1-U2-L3-G', 'الوحدة الثانية: عادات صحية', 'ظرف الزمان – ظرف المكان', 'Adverbs of time and place (styles and structures)'),
+    (16, 'AR2-T1-U2-L4', 'الوحدة الثانية: عادات صحية', 'البطل الصغير', 'The little hero (song)'),
+    (17, 'AR2-T1-U3-L1', 'الوحدة الثالثة: الرياضة والتكنولوجيا', 'الرياضة لنا جميعًا', 'Sport is for all of us (listening)'),
+    (18, 'AR2-T1-U3-L2-R', 'الوحدة الثالثة: الرياضة والتكنولوجيا', 'حسام والكمبيوتر', 'Hossam and the computer (reading)'),
+    (19, 'AR2-T1-U3-L2-G', 'الوحدة الثالثة: الرياضة والتكنولوجيا', 'أسلوب الأمر – أسلوب النهي', 'Commands and prohibitions (styles and structures)'),
+    (20, 'AR2-T1-U3-L2-S', 'الوحدة الثالثة: الرياضة والتكنولوجيا', 'الحروف المتشابهة في النطق', 'Letters that sound alike (spelling)'),
+    (21, 'AR2-T1-U3-L3-R', 'الوحدة الثالثة: الرياضة والتكنولوجيا', 'في النادي', 'At the club (reading)'),
+    (22, 'AR2-T1-U3-L3-G', 'الوحدة الثالثة: الرياضة والتكنولوجيا', 'الأسماء الموصولة', 'Relative pronouns (styles and structures)'),
+    (23, 'AR2-T1-U3-L4', 'الوحدة الثالثة: الرياضة والتكنولوجيا', 'رياضتي', 'My sport (song)')
+  ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'arabic', 2, 2, 'Arabic Language (اللغة العربية), Primary 2, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary2/Term2/StudentBook/Arabic_Prim2_T2.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
@@ -465,6 +1539,113 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (21, 'AR2-T2-U3-L3-G', 'الوحدة الثالثة: أماكن جميلة', 'حروف العطف (و - أو)', 'Conjunctions (and, or)'),
     (22, 'AR2-T2-U3-L4', 'الوحدة الثالثة: أماكن جميلة', 'رأيت في الحديقة', 'I Saw in the Garden (song/poem)')
   ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'math', 2, 2, 'Mathematics (الرياضيات), Primary 2, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary2/Term1/StudentBook/Math_Ar_prim2_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MA2-T1-U1-L1', 'الفصل ١: الرسوم البيانية والجداول', 'الرسوم البيانية والجداول', 'Graphs and tables'),
+    (2, 'MA2-T1-U1-L2', 'الفصل ١: الرسوم البيانية والجداول', 'هيا نقرأ الرسوم البيانية والجداول', 'Let''s read graphs and tables'),
+    (3, 'MA2-T1-U1-L3', 'الفصل ١: الرسوم البيانية والجداول', 'هيا نُقارن بين الرسوم البيانية', 'Let''s compare graphs'),
+    (4, 'MA2-T1-U2-L1', 'الفصل ٢: الجمع الرأسي', 'الجمع الرأسي (الجزء الأول)', 'Column addition (part 1)'),
+    (5, 'MA2-T1-U2-L2', 'الفصل ٢: الجمع الرأسي', 'الجمع الرأسي (الجزء الثاني)', 'Column addition (part 2)'),
+    (6, 'MA2-T1-U2-L3', 'الفصل ٢: الجمع الرأسي', 'الجمع الرأسي (الجزء الثالث)', 'Column addition (part 3)'),
+    (7, 'MA2-T1-U2-L4', 'الفصل ٢: الجمع الرأسي', 'الجمع الرأسي (الجزء الرابع)', 'Column addition (part 4)'),
+    (8, 'MA2-T1-U2-L5', 'الفصل ٢: الجمع الرأسي', 'الجمع الرأسي (الجزء الخامس)', 'Column addition (part 5)'),
+    (9, 'MA2-T1-U3-L1', 'الفصل ٣: الطرح الرأسي', 'الطرح الرأسي (الجزء الأول)', 'Column subtraction (part 1)'),
+    (10, 'MA2-T1-U3-L2', 'الفصل ٣: الطرح الرأسي', 'الطرح الرأسي (الجزء الثاني)', 'Column subtraction (part 2)'),
+    (11, 'MA2-T1-U3-L3', 'الفصل ٣: الطرح الرأسي', 'الطرح الرأسي (الجزء الثالث)', 'Column subtraction (part 3)'),
+    (12, 'MA2-T1-U3-L4', 'الفصل ٣: الطرح الرأسي', 'الطرح الرأسي (الجزء الرابع)', 'Column subtraction (part 4)'),
+    (13, 'MA2-T1-U3-L5', 'الفصل ٣: الطرح الرأسي', 'العلاقة بين الطرح والجمع', 'The relationship between subtraction and addition'),
+    (14, 'MA2-T1-U4-L1', 'الفصل ٤: الوقت والمدة الزمنية', 'الوقت والمدة الزمنية (الجزء الأول)', 'Time and duration (part 1)'),
+    (15, 'MA2-T1-U4-L2', 'الفصل ٤: الوقت والمدة الزمنية', 'الوقت والمدة الزمنية (الجزء الثاني)', 'Time and duration (part 2)'),
+    (16, 'MA2-T1-U5-L1', 'الفصل ٥: وحدات الطول', 'وحدات الطول (الجزء الأول)', 'Units of length (part 1)'),
+    (17, 'MA2-T1-U5-L2', 'الفصل ٥: وحدات الطول', 'وحدات الطول (الجزء الثاني)', 'Units of length (part 2)'),
+    (18, 'MA2-T1-U5-L3', 'الفصل ٥: وحدات الطول', 'وحدات الطول (الجزء الثالث)', 'Units of length (part 3)'),
+    (19, 'MA2-T1-U5-L4', 'الفصل ٥: وحدات الطول', 'كيف ترسم خطًا مستقيمًا', 'How to draw a straight line'),
+    (20, 'MA2-T1-U5-L5', 'الفصل ٥: وحدات الطول', 'حساب الأطوال', 'Calculating lengths'),
+    (21, 'MA2-T1-U6-L1', 'الفصل ٦: أعداد أكبر من ١٠٠', 'أعداد أكبر من ١٠٠ (الجزء الأول)', 'Numbers greater than 100 (part 1)'),
+    (22, 'MA2-T1-U6-L2', 'الفصل ٦: أعداد أكبر من ١٠٠', 'أعداد أكبر من ١٠٠ (الجزء الثاني)', 'Numbers greater than 100 (part 2)'),
+    (23, 'MA2-T1-U6-L3', 'الفصل ٦: أعداد أكبر من ١٠٠', 'أعداد أكبر من ١٠٠ (الجزء الثالث)', 'Numbers greater than 100 (part 3)'),
+    (24, 'MA2-T1-U6-L4', 'الفصل ٦: أعداد أكبر من ١٠٠', 'أعداد أكبر من ١٠٠ (الجزء الرابع)', 'Numbers greater than 100 (part 4)'),
+    (25, 'MA2-T1-U6-L5', 'الفصل ٦: أعداد أكبر من ١٠٠', 'أعداد أكبر من ١٠٠ (الجزء الخامس)', 'Numbers greater than 100 (part 5)'),
+    (26, 'MA2-T1-U6-L6', 'الفصل ٦: أعداد أكبر من ١٠٠', 'أعداد أكبر من ١٠٠ (الجزء السادس)', 'Numbers greater than 100 (part 6)'),
+    (27, 'MA2-T1-U6-L7', 'الفصل ٦: أعداد أكبر من ١٠٠', 'أعداد أكبر من ١٠٠ (الجزء السابع)', 'Numbers greater than 100 (part 7)'),
+    (28, 'MA2-T1-U6-L8', 'الفصل ٦: أعداد أكبر من ١٠٠', 'أعداد أكبر من ١٠٠ (الجزء الثامن)', 'Numbers greater than 100 (part 8)'),
+    (29, 'MA2-T1-U6-L9', 'الفصل ٦: أعداد أكبر من ١٠٠', 'أعداد أكبر من ١٠٠ (الجزء التاسع)', 'Numbers greater than 100 (part 9)'),
+    (30, 'MA2-T1-U6-L10', 'الفصل ٦: أعداد أكبر من ١٠٠', 'أعداد أكبر من ١٠٠ (الجزء العاشر)', 'Numbers greater than 100 (part 10)'),
+    (31, 'MA2-T1-U7-L1', 'الفصل ٧: وحدات السعة', 'الديسيلتر (دل) والسعة', 'The decilitre (dL) and capacity'),
+    (32, 'MA2-T1-U7-L2', 'الفصل ٧: وحدات السعة', 'اللتر (ل) والسعة', 'The litre (L) and capacity'),
+    (33, 'MA2-T1-U7-L3', 'الفصل ٧: وحدات السعة', 'الملليتر (مل) والسعة', 'The millilitre (mL) and capacity'),
+    (34, 'MA2-T1-U8-L1', 'الفصل ٨: الجمع والطرح الرأسي', 'الجمع والطرح بالطريقة الرأسية (الجزء ١)', 'Column addition and subtraction (part 1)'),
+    (35, 'MA2-T1-U8-L2', 'الفصل ٨: الجمع والطرح الرأسي', 'الجمع والطرح بالطريقة الرأسية (الجزء ٢)', 'Column addition and subtraction (part 2)'),
+    (36, 'MA2-T1-U8-L3', 'الفصل ٨: الجمع والطرح الرأسي', 'الجمع والطرح بالطريقة الرأسية (الجزء ٣)', 'Column addition and subtraction (part 3)'),
+    (37, 'MA2-T1-U8-L4', 'الفصل ٨: الجمع والطرح الرأسي', 'الجمع والطرح بالطريقة الرأسية (الجزء ٤)', 'Column addition and subtraction (part 4)'),
+    (38, 'MA2-T1-U8-L5', 'الفصل ٨: الجمع والطرح الرأسي', 'الجمع والطرح بالطريقة الرأسية (الجزء ٥)', 'Column addition and subtraction (part 5)'),
+    (39, 'MA2-T1-U8-L6', 'الفصل ٨: الجمع والطرح الرأسي', 'الجمع والطرح بالطريقة الرأسية (الجزء ٦)', 'Column addition and subtraction (part 6)'),
+    (40, 'MA2-T1-U9-L1', 'الفصل ٩: طرق الحساب الذهني', 'طرق الحساب الذهني (الجزء ١)', 'Mental calculation methods (part 1)'),
+    (41, 'MA2-T1-U9-L2', 'الفصل ٩: طرق الحساب الذهني', 'طرق الحساب الذهني (الجزء ٢)', 'Mental calculation methods (part 2)')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'math', 2, 2, 'Mathematics (الرياضيات), Primary 2, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary2/Term2/StudentBook/Math_AR_prim2_TR2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MA2-T2-U7-L1', 'الفصل السابع', 'استكشاف النقود', 'Exploring money'),
+    (2, 'MA2-T2-U7-L2', 'الفصل السابع', 'تكوين مبلغ محدد', 'Making a given amount'),
+    (3, 'MA2-T2-U7-L3', 'الفصل السابع', 'تطبيقات على النقود', 'Money applications'),
+    (4, 'MA2-T2-U7-L4', 'الفصل السابع', 'مزيد من التطبيقات على النقود', 'More money applications'),
+    (5, 'MA2-T2-U7-L5', 'الفصل السابع', 'التعامل بالنقود', 'Using money'),
+    (6, 'MA2-T2-U7-L6', 'الفصل السابع', 'الادخار والشراء', 'Saving and buying'),
+    (7, 'MA2-T2-U7-L7', 'الفصل السابع', 'القيمة المكانية لمبالغ نقدية', 'Place value in amounts of money'),
+    (8, 'MA2-T2-U7-L8', 'الفصل السابع', 'الجمع باستخدام النقود', 'Adding with money'),
+    (9, 'MA2-T2-U7-L9', 'الفصل السابع', 'الطرح باستخدام النقود', 'Subtracting with money'),
+    (10, 'MA2-T2-U7-L10', 'الفصل السابع', 'تطبيقات على جمع وطرح النقود', 'Applications of adding and subtracting money'),
+    (11, 'MA2-T2-U8-L1', 'الفصل الثامن', 'استكشاف العدد الزوجي والعدد الفردي', 'Exploring even and odd numbers'),
+    (12, 'MA2-T2-U8-L2', 'الفصل الثامن', 'مضاعفة العدد', 'Doubling a number'),
+    (13, 'MA2-T2-U8-L3', 'الفصل الثامن', 'عدد زوجي أم عدد فردي؟', 'Even or odd?'),
+    (14, 'MA2-T2-U8-L4', 'الفصل الثامن', 'الأنماط العددية', 'Number patterns'),
+    (15, 'MA2-T2-U8-L5', 'الفصل الثامن', 'مزيد من الأنماط العددية', 'More number patterns'),
+    (16, 'MA2-T2-U8-L6', 'الفصل الثامن', 'استكشاف قاعدة النمط', 'Finding the pattern rule'),
+    (17, 'MA2-T2-U8-L7', 'الفصل الثامن', 'تكوين أنماط تتضمن الجمع والطرح', 'Making patterns with addition and subtraction'),
+    (18, 'MA2-T2-U8-L8', 'الفصل الثامن', 'استكشاف المصفوفات', 'Exploring arrays'),
+    (19, 'MA2-T2-U8-L9', 'الفصل الثامن', 'الجمع المتكرر والمصفوفات', 'Repeated addition and arrays'),
+    (20, 'MA2-T2-U8-L10', 'الفصل الثامن', 'تكوين مصفوفات', 'Making arrays'),
+    (21, 'MA2-T2-U9-L1', 'الفصل التاسع', 'تقدير ناتج الجمع أو الطرح', 'Estimating a sum or difference'),
+    (22, 'MA2-T2-U9-L2', 'الفصل التاسع', 'التقريب لأقرب عشرة', 'Rounding to the nearest ten'),
+    (23, 'MA2-T2-U9-L3', 'الفصل التاسع', 'تطبيقات على التقدير والتقريب', 'Applications of estimating and rounding'),
+    (24, 'MA2-T2-U9-L4', 'الفصل التاسع', 'جمع عددين كل منهما مكوّن من رقمين بإعادة التجميع', 'Adding two 2-digit numbers with regrouping'),
+    (25, 'MA2-T2-U9-L5', 'الفصل التاسع', 'مزيد من جمع عددين كل منهما مكوّن من رقمين بإعادة التجميع', 'More adding two 2-digit numbers with regrouping'),
+    (26, 'MA2-T2-U9-L6', 'الفصل التاسع', 'جمع عددين كل منهما مكوّن من ٣ أرقام بإعادة التجميع', 'Adding two 3-digit numbers with regrouping'),
+    (27, 'MA2-T2-U9-L7', 'الفصل التاسع', 'مزيد من جمع عددين كل منهما مكوّن من ٣ أرقام بإعادة التجميع', 'More adding two 3-digit numbers with regrouping'),
+    (28, 'MA2-T2-U9-L8', 'الفصل التاسع', 'جمع عددين بدون أو مع إعادة التجميع باستخدام النماذج', 'Adding two numbers with or without regrouping, using models'),
+    (29, 'MA2-T2-U9-L9', 'الفصل التاسع', 'جمع عددين بدون أو مع إعادة التجميع', 'Adding two numbers with or without regrouping'),
+    (30, 'MA2-T2-U9-L10', 'الفصل التاسع', 'استراتيجيات متنوعة على جمع عددين', 'Different strategies for adding two numbers'),
+    (31, 'MA2-T2-U10-L1', 'الفصل العاشر', 'العلاقة بين الجمع والطرح باستخدام عائلة الحقائق', 'Relating addition and subtraction with fact families'),
+    (32, 'MA2-T2-U10-L2', 'الفصل العاشر', 'الطرح باستخدام خط الأعداد', 'Subtracting with a number line'),
+    (33, 'MA2-T2-U10-L3', 'الفصل العاشر', 'مسائل كلامية على الطرح', 'Subtraction word problems'),
+    (34, 'MA2-T2-U10-L4', 'الفصل العاشر', 'تحليل مكونات الأعداد', 'Decomposing numbers'),
+    (35, 'MA2-T2-U10-L5', 'الفصل العاشر', 'طرح الأعداد باستخدام الرياضيات الذهنية', 'Subtracting with mental maths'),
+    (36, 'MA2-T2-U10-L6', 'الفصل العاشر', 'أنماط طرح الأعداد بإعادة التجميع', 'Patterns in subtracting with regrouping'),
+    (37, 'MA2-T2-U10-L7', 'الفصل العاشر', 'استراتيجيات طرح عددين باستخدام النماذج', 'Strategies for subtracting two numbers with models'),
+    (38, 'MA2-T2-U10-L8', 'الفصل العاشر', 'مزيد من استراتيجيات طرح عددين باستخدام النماذج', 'More strategies for subtracting two numbers with models'),
+    (39, 'MA2-T2-U10-L9', 'الفصل العاشر', 'طرح عددين بإعادة التجميع', 'Subtracting two numbers with regrouping'),
+    (40, 'MA2-T2-U10-L10', 'الفصل العاشر', 'جمع وطرح عددين بإعادة التجميع', 'Adding and subtracting two numbers with regrouping'),
+    (41, 'MA2-T2-U11-L1', 'الفصل الحادي عشر', 'تكوين الكسور (أنصاف - أثلاث - أرباع)', 'Making fractions (halves, thirds, quarters)'),
+    (42, 'MA2-T2-U11-L2', 'الفصل الحادي عشر', 'صيغ متنوعة للكسور (أنصاف - أثلاث - أرباع)', 'Different forms of fractions (halves, thirds, quarters)'),
+    (43, 'MA2-T2-U11-L3', 'الفصل الحادي عشر', 'تمثيل وكتابة كسور بسطها أكبر من ١', 'Showing and writing fractions with a numerator greater than 1'),
+    (44, 'MA2-T2-U11-L4', 'الفصل الحادي عشر', 'الكسر كجزء من وحدة', 'A fraction as part of a whole'),
+    (45, 'MA2-T2-U11-L5', 'الفصل الحادي عشر', 'بطاقات تكوين الكسور', 'Fraction-making cards'),
+    (46, 'MA2-T2-U11-L6', 'الفصل الحادي عشر', 'اللعب مع الكسور', 'Playing with fractions'),
+    (47, 'MA2-T2-U11-L7', 'الفصل الحادي عشر', 'الكسر كجزء من مجموعة', 'A fraction as part of a set'),
+    (48, 'MA2-T2-U11-L8', 'الفصل الحادي عشر', 'تطبيقات على الكسر كجزء من مجموعة', 'Applications of a fraction as part of a set'),
+    (49, 'MA2-T2-U11-L9', 'الفصل الحادي عشر', 'مسائل كلامية تتضمن كسور', 'Word problems with fractions'),
+    (50, 'MA2-T2-U11-L10', 'الفصل الحادي عشر', 'تطبيقات على الكسور', 'Fraction applications'),
+    (51, 'MA2-T2-U12-L1', 'الفصل الثاني عشر', 'قراءة وتفسير البيانات', 'Reading and interpreting data'),
+    (52, 'MA2-T2-U12-L2', 'الفصل الثاني عشر', 'مقياس مناسب لتمثيل البيانات بالأعمدة', 'A suitable scale for bar graphs'),
+    (53, 'MA2-T2-U12-L3', 'الفصل الثاني عشر', 'مقياس مناسب لتمثيل البيانات بالصور', 'A suitable scale for picture graphs'),
+    (54, 'MA2-T2-U12-L4', 'الفصل الثاني عشر', 'تطبيقات على المصفوفات', 'Applications of arrays'),
+    (55, 'MA2-T2-U12-L5', 'الفصل الثاني عشر', 'اللعب مع المصفوفات', 'Playing with arrays'),
+    (56, 'MA2-T2-U12-L6', 'الفصل الثاني عشر', 'استراتيجيات متنوعة على الجمع والطرح', 'Different strategies for addition and subtraction'),
+    (57, 'MA2-T2-U12-L7', 'الفصل الثاني عشر', 'مسائل كلامية على الجمع والطرح', 'Addition and subtraction word problems'),
+    (58, 'MA2-T2-U12-L8', 'الفصل الثاني عشر', 'اللعب مع جمع وطرح الأعداد', 'Playing with adding and subtracting numbers')
+  ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'discover', 2, 2, 'Discover (اكتشف), Primary 2', NULL, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary2/Term2/StudentBook/Discovery_AR_prim2_TR1_2.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
@@ -480,28 +1661,6 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (10, 'D2-A4-C1', 'المحور الرابع: التواصل | Term 2', 'التواصل في مجتمعنا', 'Communication in Our Community'),
     (11, 'D2-A4-C2', 'المحور الرابع: التواصل | Term 2', 'التعبير عن الثقافات', 'Expressing Cultures'),
     (12, 'D2-A4-C3', 'المحور الرابع: التواصل | Term 2', 'أدوات التواصل', 'Communication Tools')
-  ) as v(ordinal, code, strand, title, title_en);
-with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 2, 2, 'Christian Religious Education (التربية المسيحية), Primary 2, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary2/Term2/StudentBook/CH_Prim2_T2_.pdf', 'current') returning id)
-insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
-select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
-    (1, 'RC2-T2-U1-L1', 'الوحدة الأولى: الرب راعي', 'العقيدة: قوَّة كلمة الله', 'Doctrine: The power of the word of God'),
-    (2, 'RC2-T2-U1-L2', 'الوحدة الأولى: الرب راعي', 'المحفوظات: (صلاة الشكر جزء ٤) - (بعض الآيات الذهبية)', 'Memorisation: (Prayer of Thanksgiving, part 4) - (Some golden verses)'),
-    (3, 'RC2-T2-U1-L3', 'الوحدة الأولى: الرب راعي', 'العبادة: مَلاكي الحارِس', 'Worship: My guardian angel'),
-    (4, 'RC2-T2-U1-L4', 'الوحدة الأولى: الرب راعي', 'شخصيات كتابية: أبينا يعقوب – التَّوأمان', 'Biblical figures: Our father Jacob - The twins'),
-    (5, 'RC2-T2-U1-L5', 'الوحدة الأولى: الرب راعي', 'شخصيات تاريخية: القديسة بربارة والقديسة يوليانا', 'Historical figures: Saint Barbara and Saint Juliana'),
-    (6, 'RC2-T2-U1-L6', 'الوحدة الأولى: الرب راعي', 'القيم والأخلاق: آدابُ الكَنيسَة – الأَصدِقاءُ الثَّلاثَة', 'Values and ethics: Church etiquette - The three friends'),
-    (7, 'RC2-T2-U2-L1', 'الوحدة الثانية: الرب قريب', 'العقيدة: مَعْجِزَةُ صيد السمك', 'Doctrine: The miracle of the catch of fish'),
-    (8, 'RC2-T2-U2-L2', 'الوحدة الثانية: الرب قريب', 'المحفوظات: (مرقس ١٠ : ١٣-١٦) - صلاة - (بعض الآيات الذهبية)', 'Memorisation: (Mark 10:13-16) - A prayer - (Some golden verses)'),
-    (9, 'RC2-T2-U2-L3', 'الوحدة الثانية: الرب قريب', 'العبادة: الكنيسة تصلي من أجل بطرس الرسول', 'Worship: The Church prays for Peter the Apostle'),
-    (10, 'RC2-T2-U2-L4', 'الوحدة الثانية: الرب قريب', 'شخصيات كتابية: أَبينا يَعقوب - صِراعٌ مَعَ الله', 'Biblical figures: Our father Jacob - Wrestling with God'),
-    (11, 'RC2-T2-U2-L5', 'الوحدة الثانية: الرب قريب', 'شخصيات تاريخية: القديس مارمينا', 'Historical figures: Saint Mina (Mar Mina)'),
-    (12, 'RC2-T2-U2-L6', 'الوحدة الثانية: الرب قريب', 'القيم والأخلاق: الصَّبْر - الأنبا أَنْطونيوس فِي البَرِّيَّة', 'Values and ethics: Patience - Anba Antony in the wilderness'),
-    (13, 'RC2-T2-U3-L1', 'الوحدة الثالثة: الرب يسمعنا', 'العقيدة: انتهار الريح', 'Doctrine: Rebuking the wind'),
-    (14, 'RC2-T2-U3-L2', 'الوحدة الثالثة: الرب يسمعنا', 'المحفوظات: (صلاة قبل وبعد تناول الطعام) - (بعض الآيات الذهبية)', 'Memorisation: (Prayer before and after eating) - (Some golden verses)'),
-    (15, 'RC2-T2-U3-L3', 'الوحدة الثالثة: الرب يسمعنا', 'العبادة: تيموثاوس يكرز بالانجيل', 'Worship: Timothy preaches the Gospel'),
-    (16, 'RC2-T2-U3-L4', 'الوحدة الثالثة: الرب يسمعنا', 'شخصيات كتابية: يعقوب : العودة إلى أبيه', 'Biblical figures: Jacob: The return to his father'),
-    (17, 'RC2-T2-U3-L5', 'الوحدة الثالثة: الرب يسمعنا', 'شخصيات تاريخية: طابيثا', 'Historical figures: Tabitha'),
-    (18, 'RC2-T2-U3-L6', 'الوحدة الثالثة: الرب يسمعنا', 'القيم والأخلاق: الصلاة من اجل الأخرين - بولس وسيلا في السجن', 'Values and ethics: Praying for others - Paul and Silas in prison')
   ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-islamic', 2, 2, 'Islamic Religious Education (التربية الإسلامية), Primary 2, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary2/Term1/StudentBook/Islamic_religion_prim2_t1.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
@@ -553,6 +1712,119 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (20, 'RI2-T2-U3-L6', 'الوحدة الثالثة: الدعاء عبادة', 'سيدنا يونس عليه السلام', '[Seerah and figures] Prophet Yunus (Jonah), peace be upon him'),
     (21, 'RI2-T2-U3-L7', 'الوحدة الثالثة: الدعاء عبادة', 'الدعاء', '[Values and morals] Supplication (du''a)')
   ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 2, 2, 'Christian Religious Education (التربية المسيحية), Primary 2, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary2/Term1/StudentBook/Cristian_religion_prim2_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RC2-T1-U1-L1', 'الوحدة الأولى: تدبير الله لنا', 'العقيدة: الله خلق العالم من أجلي', 'Doctrine: God created the world for me'),
+    (2, 'RC2-T1-U1-L2', 'الوحدة الأولى: تدبير الله لنا', 'المحفوظات: (تكوين ١٢ : ١-٣) - بعض الآيات الذهبية', 'Memorisation: (Genesis 12:1-3) - Some golden verses'),
+    (3, 'RC2-T1-U1-L3', 'الوحدة الأولى: تدبير الله لنا', 'العبادة: الصلاة: إشباع الجموع', 'Worship: Prayer: Feeding the multitude'),
+    (4, 'RC2-T1-U1-L4', 'الوحدة الأولى: تدبير الله لنا', 'شخصيات كتابية: حياة إبراهيم - (١) دعوة الله لإبراهيم', 'Biblical figures: The life of Abraham - (1) God''s call to Abraham'),
+    (5, 'RC2-T1-U1-L5', 'الوحدة الأولى: تدبير الله لنا', 'شخصيات تاريخية: موسى النبي - طفل في سلة', 'Historical figures: Moses the prophet - A child in a basket'),
+    (6, 'RC2-T1-U1-L6', 'الوحدة الأولى: تدبير الله لنا', 'القيم والأخلاق: التوكل على الله – داود وجليات', 'Values and ethics: Trusting in God - David and Goliath'),
+    (7, 'RC2-T1-U2-L1', 'الوحدة الثانية: العطاء والأمانة', 'العقيدة: يسوع في الهيكل', 'Doctrine: Jesus in the temple'),
+    (8, 'RC2-T1-U2-L2', 'الوحدة الثانية: العطاء والأمانة', 'المحفوظات: (لوقا ١ : ٣٠-٣٢) - بعض الآيات الذهبية', 'Memorisation: (Luke 1:30-32) - Some golden verses'),
+    (9, 'RC2-T1-U2-L3', 'الوحدة الثانية: العطاء والأمانة', 'العبادة: الصوم - أستير', 'Worship: Fasting - Esther'),
+    (10, 'RC2-T1-U2-L4', 'الوحدة الثانية: العطاء والأمانة', 'شخصيات كتابية: حياة إبراهيم - (٢) وعد الله بإسحاق', 'Biblical figures: The life of Abraham - (2) God''s promise of Isaac'),
+    (11, 'RC2-T1-U2-L5', 'الوحدة الثانية: العطاء والأمانة', 'شخصيات تاريخية: الأنبا أبرام - رجل العطاء', 'Historical figures: Anba Abraam - Man of giving'),
+    (12, 'RC2-T1-U2-L6', 'الوحدة الثانية: العطاء والأمانة', 'القيم والأخلاق: الأمانة – يوسف الصديق', 'Values and ethics: Honesty - Joseph the Righteous'),
+    (13, 'RC2-T1-U3-L1', 'الوحدة الثالثة: الله يستجيب', 'العقيدة: الرب يسوع يقبل الكل', 'Doctrine: The Lord Jesus accepts everyone'),
+    (14, 'RC2-T1-U3-L2', 'الوحدة الثالثة: الله يستجيب', 'المحفوظات: بعض الآيات الذهبية', 'Memorisation: Some golden verses'),
+    (15, 'RC2-T1-U3-L3', 'الوحدة الثالثة: الله يستجيب', 'العبادة: الملك الصغير – كلام الله', 'Worship: The young king - The word of God'),
+    (16, 'RC2-T1-U3-L4', 'الوحدة الثالثة: الله يستجيب', 'شخصيات كتابية: حياة إبراهيم - (٣) زواج إسحاق', 'Biblical figures: The life of Abraham - (3) The marriage of Isaac'),
+    (17, 'RC2-T1-U3-L5', 'الوحدة الثالثة: الله يستجيب', 'شخصيات تاريخية: القديسة فيرينا - صاحبة الفلاية الفرعونية', 'Historical figures: Saint Verena - Owner of the Pharaonic comb'),
+    (18, 'RC2-T1-U3-L6', 'الوحدة الثالثة: الله يستجيب', 'القيم والأخلاق: الشكر - شفاء عشرة رجال برص', 'Values and ethics: Thankfulness - The healing of ten lepers')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 2, 2, 'Christian Religious Education (التربية المسيحية), Primary 2, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary2/Term2/StudentBook/CH_Prim2_T2_.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RC2-T2-U1-L1', 'الوحدة الأولى: الرب راعي', 'العقيدة: قوَّة كلمة الله', 'Doctrine: The power of the word of God'),
+    (2, 'RC2-T2-U1-L2', 'الوحدة الأولى: الرب راعي', 'المحفوظات: (صلاة الشكر جزء ٤) - (بعض الآيات الذهبية)', 'Memorisation: (Prayer of Thanksgiving, part 4) - (Some golden verses)'),
+    (3, 'RC2-T2-U1-L3', 'الوحدة الأولى: الرب راعي', 'العبادة: مَلاكي الحارِس', 'Worship: My guardian angel'),
+    (4, 'RC2-T2-U1-L4', 'الوحدة الأولى: الرب راعي', 'شخصيات كتابية: أبينا يعقوب – التَّوأمان', 'Biblical figures: Our father Jacob - The twins'),
+    (5, 'RC2-T2-U1-L5', 'الوحدة الأولى: الرب راعي', 'شخصيات تاريخية: القديسة بربارة والقديسة يوليانا', 'Historical figures: Saint Barbara and Saint Juliana'),
+    (6, 'RC2-T2-U1-L6', 'الوحدة الأولى: الرب راعي', 'القيم والأخلاق: آدابُ الكَنيسَة – الأَصدِقاءُ الثَّلاثَة', 'Values and ethics: Church etiquette - The three friends'),
+    (7, 'RC2-T2-U2-L1', 'الوحدة الثانية: الرب قريب', 'العقيدة: مَعْجِزَةُ صيد السمك', 'Doctrine: The miracle of the catch of fish'),
+    (8, 'RC2-T2-U2-L2', 'الوحدة الثانية: الرب قريب', 'المحفوظات: (مرقس ١٠ : ١٣-١٦) - صلاة - (بعض الآيات الذهبية)', 'Memorisation: (Mark 10:13-16) - A prayer - (Some golden verses)'),
+    (9, 'RC2-T2-U2-L3', 'الوحدة الثانية: الرب قريب', 'العبادة: الكنيسة تصلي من أجل بطرس الرسول', 'Worship: The Church prays for Peter the Apostle'),
+    (10, 'RC2-T2-U2-L4', 'الوحدة الثانية: الرب قريب', 'شخصيات كتابية: أَبينا يَعقوب - صِراعٌ مَعَ الله', 'Biblical figures: Our father Jacob - Wrestling with God'),
+    (11, 'RC2-T2-U2-L5', 'الوحدة الثانية: الرب قريب', 'شخصيات تاريخية: القديس مارمينا', 'Historical figures: Saint Mina (Mar Mina)'),
+    (12, 'RC2-T2-U2-L6', 'الوحدة الثانية: الرب قريب', 'القيم والأخلاق: الصَّبْر - الأنبا أَنْطونيوس فِي البَرِّيَّة', 'Values and ethics: Patience - Anba Antony in the wilderness'),
+    (13, 'RC2-T2-U3-L1', 'الوحدة الثالثة: الرب يسمعنا', 'العقيدة: انتهار الريح', 'Doctrine: Rebuking the wind'),
+    (14, 'RC2-T2-U3-L2', 'الوحدة الثالثة: الرب يسمعنا', 'المحفوظات: (صلاة قبل وبعد تناول الطعام) - (بعض الآيات الذهبية)', 'Memorisation: (Prayer before and after eating) - (Some golden verses)'),
+    (15, 'RC2-T2-U3-L3', 'الوحدة الثالثة: الرب يسمعنا', 'العبادة: تيموثاوس يكرز بالانجيل', 'Worship: Timothy preaches the Gospel'),
+    (16, 'RC2-T2-U3-L4', 'الوحدة الثالثة: الرب يسمعنا', 'شخصيات كتابية: يعقوب : العودة إلى أبيه', 'Biblical figures: Jacob: The return to his father'),
+    (17, 'RC2-T2-U3-L5', 'الوحدة الثالثة: الرب يسمعنا', 'شخصيات تاريخية: طابيثا', 'Historical figures: Tabitha'),
+    (18, 'RC2-T2-U3-L6', 'الوحدة الثالثة: الرب يسمعنا', 'القيم والأخلاق: الصلاة من اجل الأخرين - بولس وسيلا في السجن', 'Values and ethics: Praying for others - Paul and Silas in prison')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'english', 2, 2, 'English Language (اللغة الإنجليزية), Primary 2, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary2/Term1/StudentBook/English_language_prim2_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN2-T1-U1-V', 'Unit 1: Let''s Get Started!', 'Vocabulary: greetings and classroom objects', NULL),
+    (2, 'EN2-T1-U1-G', 'Unit 1: Let''s Get Started!', 'Grammar: introducing yourself; this is / that is', NULL),
+    (3, 'EN2-T1-U1-P', 'Unit 1: Let''s Get Started!', 'Phonics: short vowels a, e, i', NULL),
+    (4, 'EN2-T1-U2-V', 'Unit 2: Colors, Shapes, and Numbers', 'Vocabulary: colors, shapes, numbers 1 to 20 and tens', NULL),
+    (5, 'EN2-T1-U2-G', 'Unit 2: Colors, Shapes, and Numbers', 'Grammar: What color is this?; How many ... do you have?', NULL),
+    (6, 'EN2-T1-U2-P', 'Unit 2: Colors, Shapes, and Numbers', 'Phonics: short vowels o, u; long a', NULL),
+    (7, 'EN2-T1-U3-V', 'Unit 3: Classroom Actions & Routines', 'Vocabulary: classroom action verbs', NULL),
+    (8, 'EN2-T1-U3-G', 'Unit 3: Classroom Actions & Routines', 'Grammar: simple statements about actions; classroom instructions', NULL),
+    (9, 'EN2-T1-U3-P', 'Unit 3: Classroom Actions & Routines', 'Phonics: initial consonant sounds', NULL),
+    (10, 'EN2-T1-U4-V', 'Unit 4: Everyday Life', 'Vocabulary: family members', NULL),
+    (11, 'EN2-T1-U4-G', 'Unit 4: Everyday Life', 'Grammar: Who''s this? This is my / your ...', NULL),
+    (12, 'EN2-T1-U4-P', 'Unit 4: Everyday Life', 'Phonics: long o and long u; digraph th (thin)', NULL),
+    (13, 'EN2-T1-U5-V', 'Unit 5: My Home', 'Vocabulary: furniture and home activities', NULL),
+    (14, 'EN2-T1-U5-G', 'Unit 5: My Home', 'Grammar: saying where things are (on the table); I help ...', NULL),
+    (15, 'EN2-T1-U5-P', 'Unit 5: My Home', 'Phonics: digraphs sh and th (mother)', NULL),
+    (16, 'EN2-T1-U6-V', 'Unit 6: Rooms at Home', 'Vocabulary: rooms of the house', NULL),
+    (17, 'EN2-T1-U6-G', 'Unit 6: Rooms at Home', 'Grammar: There is a ... in my ...', NULL),
+    (18, 'EN2-T1-U6-P', 'Unit 6: Rooms at Home', 'Phonics: digraph ch', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'english', 2, 2, 'English Language (اللغة الإنجليزية), Primary 2, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary2/Term2/StudentBook/English_Prim2_Tr2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN2-T2-U1-V', 'Unit 1: Our Environment', 'Vocabulary: nature and keeping places clean', NULL),
+    (2, 'EN2-T2-U1-G', 'Unit 1: Our Environment', 'Grammar: There is: affirmative and negative', NULL),
+    (3, 'EN2-T2-U1-P', 'Unit 1: Our Environment', 'Phonics: long vowels a and i', NULL),
+    (4, 'EN2-T2-U2-V', 'Unit 2: At the Store', 'Vocabulary: stationery, clothes and shopping', NULL),
+    (5, 'EN2-T2-U2-G', 'Unit 2: At the Store', 'Grammar: There are: affirmative and negative', NULL),
+    (6, 'EN2-T2-U2-P', 'Unit 2: At the Store', 'Phonics: long vowels u and o', NULL),
+    (7, 'EN2-T2-U3-V', 'Unit 3: Sports', 'Vocabulary: sports and sports actions', NULL),
+    (8, 'EN2-T2-U3-G', 'Unit 3: Sports', 'Grammar: counting from 20 to 50; plurals with -s', NULL),
+    (9, 'EN2-T2-U3-P', 'Unit 3: Sports', 'Phonics: final blends -mp, -ft, -lt', NULL),
+    (10, 'EN2-T2-U4-V', 'Unit 4: Transportation', 'Vocabulary: transport and places in the city', NULL),
+    (11, 'EN2-T2-U4-G', 'Unit 4: Transportation', 'Grammar: nouns', NULL),
+    (12, 'EN2-T2-U4-P', 'Unit 4: Transportation', 'Phonics: review of long vowels and final blends', NULL),
+    (13, 'EN2-T2-U5-V', 'Unit 5: The Pyramids', 'Vocabulary: a trip to the Pyramids', NULL),
+    (14, 'EN2-T2-U5-G', 'Unit 5: The Pyramids', 'Grammar: present simple action words; counting from 50 to 100 and by tens', NULL),
+    (15, 'EN2-T2-U5-P', 'Unit 5: The Pyramids', 'Phonics: final blends -nd, -sk', NULL),
+    (16, 'EN2-T2-U6-V', 'Unit 6: A Day with My Family', 'Vocabulary: a family day at the park', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'arabic', 3, 3, 'Arabic Language (اللغة العربية), Primary 3, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary3/Term1/StudentBook/Arabic_language_prim3_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'AR3-T1-U1-L1', 'الوحدة الأولى: العمل والأمل', 'ازرع نبتة', 'Plant a seedling (listening)'),
+    (2, 'AR3-T1-U1-L2-R', 'الوحدة الأولى: العمل والأمل', 'من فضلك.. كرر المحاولة', 'Please, try again (reading)'),
+    (3, 'AR3-T1-U1-L2-G', 'الوحدة الأولى: العمل والأمل', 'من أدوات الاستفهام (من – ما – هل – لماذا)', 'Question words (who, what, is/do, why) (styles and structures)'),
+    (4, 'AR3-T1-U1-L2-S', 'الوحدة الأولى: العمل والأمل', 'المقاطع الصوتية', 'Syllables (spelling)'),
+    (5, 'AR3-T1-U1-L2-W', 'الوحدة الأولى: العمل والأمل', 'القصة المصورة', 'A picture story (writing)'),
+    (6, 'AR3-T1-U1-L3-R', 'الوحدة الأولى: العمل والأمل', 'البطل الخفي', 'The hidden hero (reading)'),
+    (7, 'AR3-T1-U1-L3-G', 'الوحدة الأولى: العمل والأمل', 'من أسماء الإشارة (هؤلاء – أولئك)', 'Demonstratives "these" and "those" (ha''ula'', ula''ik) (styles and structures)'),
+    (8, 'AR3-T1-U1-L4', 'الوحدة الأولى: العمل والأمل', 'أسرار النجاح', 'Secrets of success (song)'),
+    (9, 'AR3-T1-U2-L1', 'الوحدة الثانية: صفاتي الجميلة', 'الزهرة والصبار', 'The flower and the cactus (listening)'),
+    (10, 'AR3-T1-U2-L2-R', 'الوحدة الثانية: صفاتي الجميلة', 'السعادة في المساعدة', 'Happiness is in helping (reading)'),
+    (11, 'AR3-T1-U2-L2-G', 'الوحدة الثانية: صفاتي الجميلة', 'المفرد – المثنى – الجمع', 'Singular, dual, plural (styles and structures)'),
+    (12, 'AR3-T1-U2-L2-S', 'الوحدة الثانية: صفاتي الجميلة', 'التنوين', 'Tanween (spelling)'),
+    (13, 'AR3-T1-U2-L2-W', 'الوحدة الثانية: صفاتي الجميلة', 'كتابة نهاية جديدة لقصة', 'A new ending for a story (writing)'),
+    (14, 'AR3-T1-U2-L3-R', 'الوحدة الثانية: صفاتي الجميلة', 'أول من رفع يده', 'The first to raise a hand (reading)'),
+    (15, 'AR3-T1-U2-L3-G', 'الوحدة الثانية: صفاتي الجميلة', 'أسلوب النفي (لم – لن)', 'Negation (lam, lan) (styles and structures)'),
+    (16, 'AR3-T1-U2-L4', 'الوحدة الثانية: صفاتي الجميلة', 'أخلاقنا', 'Our manners (song)'),
+    (17, 'AR3-T1-U3-L1', 'الوحدة الثالثة: أحب بلدي', 'العصفور الجريء', 'The brave sparrow (listening)'),
+    (18, 'AR3-T1-U3-L2-R', 'الوحدة الثالثة: أحب بلدي', 'صندوق الابتكار', 'The innovation box (reading)'),
+    (19, 'AR3-T1-U3-L2-G', 'الوحدة الثالثة: أحب بلدي', 'من حروف الجر (عن – على)', 'Prepositions (about, on) (styles and structures)'),
+    (20, 'AR3-T1-U3-L2-S', 'الوحدة الثالثة: أحب بلدي', 'التاء المفتوحة والتاء المربوطة والهاء', 'Open taa, taa marbuta and haa (spelling)'),
+    (21, 'AR3-T1-U3-L3-R', 'الوحدة الثالثة: أحب بلدي', 'ورقة من التاريخ', 'A page from history (reading)'),
+    (22, 'AR3-T1-U3-L3-G', 'الوحدة الثالثة: أحب بلدي', 'من حروف العطف (ثم – فـ)', 'Conjunctions (thumma, fa) (styles and structures)'),
+    (23, 'AR3-T1-U3-L4', 'الوحدة الثالثة: أحب بلدي', 'وطني', 'My homeland (song)')
+  ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'arabic', 3, 3, 'Arabic Language (اللغة العربية), Primary 3, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary3/Term2/StudentBook/Arabic_Prim3_TR2.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
@@ -580,6 +1852,97 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (22, 'AR3-T2-U3-L3-G', 'الوحدة الثالثة: كل منا له دور', 'الأسماء الموصولة', 'Relative pronouns'),
     (23, 'AR3-T2-U3-L4', 'الوحدة الثالثة: كل منا له دور', 'أبني وطني', 'I Build My Homeland (song/poem)')
   ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'math', 3, 3, 'Mathematics (الرياضيات), Primary 3, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary3/Term1/StudentBook/Math_Ar_prim3_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MA3-T1-U1-L1', 'الفصل ١: قواعد الضرب', 'خواص الضرب (الجزء الأول)', 'Properties of multiplication (part 1)'),
+    (2, 'MA3-T1-U1-L2', 'الفصل ١: قواعد الضرب', 'خواص الضرب (الجزء الثاني)', 'Properties of multiplication (part 2)'),
+    (3, 'MA3-T1-U1-L3', 'الفصل ١: قواعد الضرب', 'الضرب في ١٠ وفي ٠ (الجزء الأول)', 'Multiplying by 10 and by 0 (part 1)'),
+    (4, 'MA3-T1-U1-L4', 'الفصل ١: قواعد الضرب', 'الضرب في ١٠ وفي ٠ (الجزء الثاني)', 'Multiplying by 10 and by 0 (part 2)'),
+    (5, 'MA3-T1-U1-L5', 'الفصل ١: قواعد الضرب', 'إيجاد العدد المجهول', 'Finding the unknown number'),
+    (6, 'MA3-T1-U2-L1', 'الفصل ٢: الوقت والمدة الزمنية', 'إيجاد الوقت قبل وبعد (الجزء الأول)', 'Finding the time before and after (part 1)'),
+    (7, 'MA3-T1-U2-L2', 'الفصل ٢: الوقت والمدة الزمنية', 'إيجاد الوقت قبل وبعد (الجزء الثاني)', 'Finding the time before and after (part 2)'),
+    (8, 'MA3-T1-U2-L3', 'الفصل ٢: الوقت والمدة الزمنية', 'وحدات زمنية أقصر', 'Shorter units of time'),
+    (9, 'MA3-T1-U3-L1', 'الفصل ٣: القسمة', 'القسمة', 'Division'),
+    (10, 'MA3-T1-U3-L2', 'الفصل ٣: القسمة', 'التوزيع والقسمة', 'Sharing and division'),
+    (11, 'MA3-T1-U3-L3', 'الفصل ٣: القسمة', 'حالات استخدام القسمة', 'When to use division'),
+    (12, 'MA3-T1-U3-L4', 'الفصل ٣: القسمة', 'القسمة للمقارنة', 'Division for comparison'),
+    (13, 'MA3-T1-U4-L1', 'الفصل ٤: الجمع والطرح', 'جمع الأعداد المكونة من ٣ و٤ أرقام', 'Adding 3-digit and 4-digit numbers'),
+    (14, 'MA3-T1-U4-L2', 'الفصل ٤: الجمع والطرح', 'طرح الأعداد المكونة من ٣ و٤ أرقام (الجزء الأول)', 'Subtracting 3-digit and 4-digit numbers (part 1)'),
+    (15, 'MA3-T1-U4-L3', 'الفصل ٤: الجمع والطرح', 'طرح الأعداد المكونة من ٣ و٤ أرقام (الجزء الثاني)', 'Subtracting 3-digit and 4-digit numbers (part 2)'),
+    (16, 'MA3-T1-U4-L4', 'الفصل ٤: الجمع والطرح', 'مسائل كلامية على الجمع والطرح', 'Addition and subtraction word problems'),
+    (17, 'MA3-T1-U5-L1', 'الفصل ٥: الطول', 'وحدات الطول الأكبر', 'Larger units of length'),
+    (18, 'MA3-T1-U5-L2', 'الفصل ٥: الطول', 'المسافة وأقصر مسافة', 'Distance along a path and shortest distance'),
+    (19, 'MA3-T1-U6-L1', 'الفصل ٦: تنظيم البيانات', 'استخدام علامات العدّ والجداول', 'Using tally marks and tables'),
+    (20, 'MA3-T1-U6-L2', 'الفصل ٦: تنظيم البيانات', 'قراءة الأعمدة البيانية', 'Reading bar graphs'),
+    (21, 'MA3-T1-U6-L3', 'الفصل ٦: تنظيم البيانات', 'رسم الأعمدة البيانية', 'Drawing bar graphs'),
+    (22, 'MA3-T1-U6-L4', 'الفصل ٦: تنظيم البيانات', 'تنظيم البيانات في جداول', 'Organising data in tables'),
+    (23, 'MA3-T1-U7-L1', 'الفصل ٧: الحساب الذهني', 'الحساب الذهني للجمع', 'Mental addition'),
+    (24, 'MA3-T1-U7-L2', 'الفصل ٧: الحساب الذهني', 'الحساب الذهني للطرح', 'Mental subtraction'),
+    (25, 'MA3-T1-U8-L1', 'الفصل ٨: القسمة مع الباقي', 'القسمة مع الباقي', 'Division with a remainder'),
+    (26, 'MA3-T1-U8-L2', 'الفصل ٨: القسمة مع الباقي', 'التحقق من الإجابة', 'Checking the answer'),
+    (27, 'MA3-T1-U8-L3', 'الفصل ٨: القسمة مع الباقي', 'استخدام القسمة مع الباقي (الجزء الأول)', 'Using division with a remainder (part 1)'),
+    (28, 'MA3-T1-U8-L4', 'الفصل ٨: القسمة مع الباقي', 'استخدام القسمة مع الباقي (الجزء الثاني)', 'Using division with a remainder (part 2)'),
+    (29, 'MA3-T1-U9-L1', 'الفصل ٩: أعداد أكبر من ١٠٠٠٠', 'كيف نكتب الأعداد الكبيرة', 'How we write large numbers'),
+    (30, 'MA3-T1-U9-L2', 'الفصل ٩: أعداد أكبر من ١٠٠٠٠', 'الأعداد الكبيرة وخط الأعداد', 'Large numbers and the number line'),
+    (31, 'MA3-T1-U9-L3', 'الفصل ٩: أعداد أكبر من ١٠٠٠٠', 'مقارنة الأعداد الكبيرة', 'Comparing large numbers'),
+    (32, 'MA3-T1-U9-L4', 'الفصل ٩: أعداد أكبر من ١٠٠٠٠', 'الضرب في ١٠ والقسمة على ١٠', 'Multiplying by 10 and dividing by 10'),
+    (33, 'MA3-T1-U10-L1', 'الفصل ١٠: الضرب الرأسي (الجزء الأول)', 'الضرب في العشرات والمئات', 'Multiplying by tens and hundreds'),
+    (34, 'MA3-T1-U10-L2', 'الفصل ١٠: الضرب الرأسي (الجزء الأول)', 'الضرب الرأسي (عدد من رقمين × عدد من رقم واحد)', 'Column multiplication (2-digit by 1-digit)'),
+    (35, 'MA3-T1-U10-L3', 'الفصل ١٠: الضرب الرأسي (الجزء الأول)', 'الضرب الرأسي (عدد من ٣ أرقام × عدد من رقم واحد)', 'Column multiplication (3-digit by 1-digit)'),
+    (36, 'MA3-T1-U10-L4', 'الفصل ١٠: الضرب الرأسي (الجزء الأول)', 'قواعد الضرب', 'Rules of multiplication'),
+    (37, 'MA3-T1-U10-L5', 'الفصل ١٠: الضرب الرأسي (الجزء الأول)', 'استخدام الضرب', 'Using multiplication')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'math', 3, 3, 'Mathematics (الرياضيات), Primary 3, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary3/Term2/StudentBook/Math_AR_prim3_TR2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MA3-T2-U7-L1', 'الفصل السابع', 'خاصية التجميع في الضرب', 'The associative property of multiplication'),
+    (2, 'MA3-T2-U7-L2', 'الفصل السابع', 'خاصية التوزيع في الضرب', 'The distributive property of multiplication'),
+    (3, 'MA3-T2-U7-L3', 'الفصل السابع', 'تقدير ناتج الضرب', 'Estimating products'),
+    (4, 'MA3-T2-U7-L4', 'الفصل السابع', 'تطبيقات على الضرب والقسمة', 'Applications of multiplication and division'),
+    (5, 'MA3-T2-U7-L5', 'الفصل السابع', 'استراتيجيات متنوعة على الضرب والقسمة', 'Different strategies for multiplication and division'),
+    (6, 'MA3-T2-U7-L6', 'الفصل السابع', 'محيط المربع والمستطيل', 'Perimeter of squares and rectangles'),
+    (7, 'MA3-T2-U7-L7', 'الفصل السابع', 'مسائل كلامية من خطوتين', 'Two-step word problems'),
+    (8, 'MA3-T2-U7-L8', 'الفصل السابع', 'استراتيجيات متنوعة لحل مسائل كلامية من خطوتين', 'Different strategies for two-step word problems'),
+    (9, 'MA3-T2-U7-L9', 'الفصل السابع', 'كتابة مسائل كلامية', 'Writing word problems'),
+    (10, 'MA3-T2-U8-L1', 'الفصل الثامن', 'مزيد من الكسور', 'More fractions'),
+    (11, 'MA3-T2-U8-L2', 'الفصل الثامن', 'استكشاف كسور الوحدة', 'Exploring unit fractions'),
+    (12, 'MA3-T2-U8-L3', 'الفصل الثامن', 'تطبيقات على كسور الوحدة باستخدام النماذج', 'Applications of unit fractions with models'),
+    (13, 'MA3-T2-U8-L4', 'الفصل الثامن', 'مقارنة كسور الوحدة باستخدام النماذج', 'Comparing unit fractions with models'),
+    (14, 'MA3-T2-U8-L5', 'الفصل الثامن', 'أيهما أكبر ؟', 'Which is greater?'),
+    (15, 'MA3-T2-U8-L6', 'الفصل الثامن', 'التعبير عن الواحد الصحيح بكسور الوحدة', 'Expressing one whole with unit fractions'),
+    (16, 'MA3-T2-U8-L7', 'الفصل الثامن', 'العلاقة بين الكسور والقسمة', 'The relationship between fractions and division'),
+    (17, 'MA3-T2-U8-L8', 'الفصل الثامن', 'مزيد من العلاقة بين الكسور والقسمة', 'More on the relationship between fractions and division'),
+    (18, 'MA3-T2-U8-L9', 'الفصل الثامن', 'تطبيقات حياتية على الكسور', 'Real-life fraction applications'),
+    (19, 'MA3-T2-U9-L1', 'الفصل التاسع', 'تمثيل الكسور على خط الأعداد', 'Showing fractions on a number line'),
+    (20, 'MA3-T2-U9-L2', 'الفصل التاسع', 'مقارنة كسور الوحدة باستخدام خط الأعداد', 'Comparing unit fractions on a number line'),
+    (21, 'MA3-T2-U9-L3', 'الفصل التاسع', 'مقارنة الكسور باستخدام النماذج', 'Comparing fractions with models'),
+    (22, 'MA3-T2-U9-L4', 'الفصل التاسع', 'مقارنة الكسور باستخدام خط الأعداد', 'Comparing fractions on a number line'),
+    (23, 'MA3-T2-U9-L5', 'الفصل التاسع', 'مقارنة كسرين لهما نفس البسط أو نفس المقام', 'Comparing two fractions with the same numerator or denominator'),
+    (24, 'MA3-T2-U9-L6', 'الفصل التاسع', 'جمع كسرين لهما نفس المقام', 'Adding two fractions with the same denominator'),
+    (25, 'MA3-T2-U9-L7', 'الفصل التاسع', 'طرح كسرين لهما نفس المقام', 'Subtracting two fractions with the same denominator'),
+    (26, 'MA3-T2-U9-L8', 'الفصل التاسع', 'مسائل كلامية على جمع وطرح الكسور', 'Word problems on adding and subtracting fractions'),
+    (27, 'MA3-T2-U10-L1', 'الفصل العاشر', 'الكسور المكافئة للنصف', 'Fractions equivalent to one half'),
+    (28, 'MA3-T2-U10-L2', 'الفصل العاشر', 'مزيد من الكسور المتكافئة', 'More equivalent fractions'),
+    (29, 'MA3-T2-U10-L3', 'الفصل العاشر', 'أنماط الكسور المتكافئة', 'Patterns in equivalent fractions'),
+    (30, 'MA3-T2-U10-L4', 'الفصل العاشر', 'الكسور المتكافئة باستخدام خط الأعداد', 'Equivalent fractions on a number line'),
+    (31, 'MA3-T2-U10-L5', 'الفصل العاشر', 'تطبيقات حياتية على الكسور المتكافئة', 'Real-life applications of equivalent fractions'),
+    (32, 'MA3-T2-U10-L6', 'الفصل العاشر', 'القسمة باستخدام النماذج الشريطية', 'Division with bar models'),
+    (33, 'MA3-T2-U10-L7', 'الفصل العاشر', 'مسائل كلامية عن القسمة', 'Division word problems'),
+    (34, 'MA3-T2-U10-L8', 'الفصل العاشر', 'العلاقة بين الضرب والقسمة', 'The relationship between multiplication and division'),
+    (35, 'MA3-T2-U11-L1', 'الفصل الحادي عشر', 'حقائق الضرب باستراتيجيات متنوعة', 'Multiplication facts with different strategies'),
+    (36, 'MA3-T2-U11-L2', 'الفصل الحادي عشر', 'مسائل كلامية على الضرب والقسمة', 'Multiplication and division word problems'),
+    (37, 'MA3-T2-U11-L3', 'الفصل الحادي عشر', 'كتابة مسائل كلامية على الضرب', 'Writing multiplication word problems'),
+    (38, 'MA3-T2-U11-L4', 'الفصل الحادي عشر', 'كتابة مسائل كلامية على القسمة', 'Writing division word problems'),
+    (39, 'MA3-T2-U11-L5', 'الفصل الحادي عشر', 'مسائل كلامية على المحيط والمساحة', 'Perimeter and area word problems'),
+    (40, 'MA3-T2-U11-L6', 'الفصل الحادي عشر', 'المحيط بمعلومية المساحة وطول أحد الأضلاع', 'Finding perimeter from the area and one side length'),
+    (41, 'MA3-T2-U11-L7', 'الفصل الحادي عشر', 'تطبيقات حياتية على المحيط والمساحة', 'Real-life applications of perimeter and area'),
+    (42, 'MA3-T2-U12-L1', 'الفصل الثاني عشر', 'تكوين أنصاف بطرق غير تقليدية', 'Making halves in unusual ways'),
+    (43, 'MA3-T2-U12-L2', 'الفصل الثاني عشر', 'ترتيب الكسور باستخدام خط الأعداد', 'Ordering fractions on a number line'),
+    (44, 'MA3-T2-U12-L3', 'الفصل الثاني عشر', 'تطبيقات على الأعداد', 'Number applications'),
+    (45, 'MA3-T2-U12-L4', 'الفصل الثاني عشر', 'الوقت المنقضي', 'Elapsed time'),
+    (46, 'MA3-T2-U12-L5', 'الفصل الثاني عشر', 'تطبيقات على التمثيلات البيانية', 'Graph applications')
+  ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'discover', 3, 3, 'Discover (اكتشف), Primary 3', NULL, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary3/Term1/StudentBook/Discovery_AR_prim3_TR1_2.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
@@ -596,27 +1959,27 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (11, 'D3-A4-C2', 'المحور الرابع: التواصل (الروابط) | Term 2', 'التواصل بين البشر', 'Communication between people'),
     (12, 'D3-A4-C3', 'المحور الرابع: التواصل (الروابط) | Term 2', 'التواصل الاجتماعي', 'Social communication')
   ) as v(ordinal, code, strand, title, title_en);
-with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 3, 3, 'Christian Religious Education (التربية المسيحية), Primary 3, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary3/Term1/StudentBook/Cristian_religion_prim3_t1.pdf', 'current') returning id)
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-islamic', 3, 3, 'Islamic Religious Education (التربية الإسلامية), Primary 3, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary3/Term1/StudentBook/Islamic_religion_prim3_t1.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
-    (1, 'RC3-T1-U1-L1', 'الوحدة الأولى: تدبير الله لنا', 'العقيدة: آدم وحواء', 'Doctrine: Adam and Eve'),
-    (2, 'RC3-T1-U1-L2', 'الوحدة الأولى: تدبير الله لنا', 'المحفوظات: بعض الآيات الذهبية', 'Memorisation: some golden verses'),
-    (3, 'RC3-T1-U1-L3', 'الوحدة الأولى: تدبير الله لنا', 'العبادة: التناول - خميس العهد', 'Worship: Communion, Maundy Thursday'),
-    (4, 'RC3-T1-U1-L4', 'الوحدة الأولى: تدبير الله لنا', 'شخصيات كتابية: حياة يوسف الصديق (١) - (الطفولة)', 'Biblical figures: the life of Joseph the Righteous (1), childhood'),
-    (5, 'RC3-T1-U1-L5', 'الوحدة الأولى: تدبير الله لنا', 'شخصيات تاريخية: الرعاة والمجوس', 'Historical figures: the shepherds and the Magi'),
-    (6, 'RC3-T1-U1-L6', 'الوحدة الأولى: تدبير الله لنا', 'القيم والأخلاق: الثقة بالله - دانيال في جب الأسود', 'Values and morals: trust in God, Daniel in the lions'' den'),
-    (7, 'RC3-T1-U2-L1', 'الوحدة الثانية: الرب يسوع على أرضنا', 'العقيدة: سلطان الرب يسوع على الأمراض - شفاء مريض بيت حسدا', 'Doctrine: the Lord Jesus''s authority over illness, healing the sick man at Bethesda'),
-    (8, 'RC3-T1-U2-L2', 'الوحدة الثانية: الرب يسوع على أرضنا', 'المحفوظات: بعض الآيات الذهبية', 'Memorisation: some golden verses'),
-    (9, 'RC3-T1-U2-L3', 'الوحدة الثانية: الرب يسوع على أرضنا', 'العبادة: الصوم - دانيال والفتية الثلاثة', 'Worship: fasting, Daniel and the three young men'),
-    (10, 'RC3-T1-U2-L4', 'الوحدة الثانية: الرب يسوع على أرضنا', 'شخصيات كتابية: حياة يوسف الصديق (٢) - (في السجن)', 'Biblical figures: the life of Joseph the Righteous (2), in prison'),
-    (11, 'RC3-T1-U2-L5', 'الوحدة الثانية: الرب يسوع على أرضنا', 'شخصيات تاريخية: العائلة المقدسة في مصر', 'Historical figures: the Holy Family in Egypt'),
-    (12, 'RC3-T1-U2-L6', 'الوحدة الثانية: الرب يسوع على أرضنا', 'القيم والأخلاق: المحبة - عنقود العنب', 'Values and morals: love, the bunch of grapes'),
-    (13, 'RC3-T1-U3-L1', 'الوحدة الثالثة: المحبة والعطاء', 'العقيدة: سلطان الرب يسوع على الموت', 'Doctrine: the Lord Jesus''s authority over death'),
-    (14, 'RC3-T1-U3-L2', 'الوحدة الثالثة: المحبة والعطاء', 'المحفوظات: بعض الآيات الذهبية', 'Memorisation: some golden verses'),
-    (15, 'RC3-T1-U3-L3', 'الوحدة الثالثة: المحبة والعطاء', 'العبادة: محبة الله والقريب - السامري الصالح', 'Worship: love of God and neighbour, the Good Samaritan'),
-    (16, 'RC3-T1-U3-L4', 'الوحدة الثالثة: المحبة والعطاء', 'شخصيات كتابية: حياة يوسف الصديق (٣) - (في قصر فرعون)', 'Biblical figures: the life of Joseph the Righteous (3), in Pharaoh''s palace'),
-    (17, 'RC3-T1-U3-L5', 'الوحدة الثالثة: المحبة والعطاء', 'شخصيات تاريخية: القديس باخوميوس - الجندي الذي أحب المسيح', 'Historical figures: Saint Pachomius, the soldier who loved Christ'),
-    (18, 'RC3-T1-U3-L6', 'الوحدة الثالثة: المحبة والعطاء', 'القيم والأخلاق: الصداقة - داود ويوناثان', 'Values and morals: friendship, David and Jonathan')
+    (1, 'RI3-T1-U1-L1', 'الوحدة الأولى: الثقة بالله', 'أركان الإيمان', '[Doctrine] The pillars of faith'),
+    (2, 'RI3-T1-U1-L2', 'الوحدة الأولى: الثقة بالله', 'سورة الغاشية', '[Quran and tafsir] Surat Al-Ghashiyah'),
+    (3, 'RI3-T1-U1-L3', 'الوحدة الأولى: الثقة بالله', 'صلاة الجمعة', '[Acts of worship] The Friday prayer'),
+    (4, 'RI3-T1-U1-L4', 'الوحدة الأولى: الثقة بالله', 'عام الحزن', '[Seerah and figures] The Year of Sorrow'),
+    (5, 'RI3-T1-U1-L5', 'الوحدة الأولى: الثقة بالله', 'نبي الله زكريا عليه السلام', '[Seerah and figures] The Prophet Zakariyya (peace be upon him)'),
+    (6, 'RI3-T1-U1-L6', 'الوحدة الأولى: الثقة بالله', 'الثقة بالله', '[Values and morals] Trust in God'),
+    (7, 'RI3-T1-U2-L1', 'الوحدة الثانية: الإيمان والمحبة', 'بين الإسلام والإيمان', '[Doctrine] Between Islam and faith (iman)'),
+    (8, 'RI3-T1-U2-L2', 'الوحدة الثانية: الإيمان والمحبة', 'سورة الأعلى', '[Quran and tafsir] Surat Al-A''la'),
+    (9, 'RI3-T1-U2-L3', 'الوحدة الثانية: الإيمان والمحبة', 'صلاة العيدين', '[Acts of worship] The two Eid prayers'),
+    (10, 'RI3-T1-U2-L4', 'الوحدة الثانية: الإيمان والمحبة', 'رحلة النبي ﷺ إلى الطائف ودعوة أهلها', '[Seerah and figures] The Prophet''s (peace be upon him) journey to Ta''if and his call to its people'),
+    (11, 'RI3-T1-U2-L5', 'الوحدة الثانية: الإيمان والمحبة', 'نبي الله عيسى عليه السلام', '[Seerah and figures] The Prophet Isa (peace be upon him)'),
+    (12, 'RI3-T1-U2-L6', 'الوحدة الثانية: الإيمان والمحبة', 'من صفات المؤمن: المحبة', '[Values and morals] Qualities of the believer: Love'),
+    (13, 'RI3-T1-U3-L1', 'الوحدة الثالثة: الإيمان والصداقة', 'من أركان الإيمان: الإيمان بالله (تعالى)', '[Doctrine] From the pillars of faith: Belief in God Almighty'),
+    (14, 'RI3-T1-U3-L2', 'الوحدة الثالثة: الإيمان والصداقة', 'سورة الطارق', '[Quran and tafsir] Surat At-Tariq'),
+    (15, 'RI3-T1-U3-L3', 'الوحدة الثالثة: الإيمان والصداقة', 'شروط صحة الصلاة', '[Acts of worship] Conditions for a valid prayer'),
+    (16, 'RI3-T1-U3-L4', 'الوحدة الثالثة: الإيمان والصداقة', 'الإسراء والمعراج', '[Seerah and figures] The Night Journey and Ascension'),
+    (17, 'RI3-T1-U3-L5', 'الوحدة الثالثة: الإيمان والصداقة', 'أبو بكر الصديق رضي الله عنه', '[Seerah and figures] Abu Bakr As-Siddiq, may God be pleased with him'),
+    (18, 'RI3-T1-U3-L6', 'الوحدة الثالثة: الإيمان والصداقة', 'الصداقة', '[Values and morals] Friendship')
   ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-islamic', 3, 3, 'Islamic Religious Education (التربية الإسلامية), Primary 3, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary3/Term2/StudentBook/Islamic_prim3_Tr2.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
@@ -641,6 +2004,119 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (18, 'RI3-T2-U3-L4', 'الوحدة الثالثة: إيمان وتضحية', 'هجرة النبي ﷺ إلى المدينة المنورة', '[Seerah and figures] The Prophet''s (peace be upon him) migration to Al-Madinah Al-Munawwarah'),
     (19, 'RI3-T2-U3-L5', 'الوحدة الثالثة: إيمان وتضحية', 'أسماء بنت أبي بكر رضي الله عنهما', '[Seerah and figures] Asma bint Abi Bakr, may God be pleased with them both'),
     (20, 'RI3-T2-U3-L6', 'الوحدة الثالثة: إيمان وتضحية', 'المساواة وعدم التمييز', '[Values and morals] Equality and non-discrimination')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 3, 3, 'Christian Religious Education (التربية المسيحية), Primary 3, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary3/Term1/StudentBook/Cristian_religion_prim3_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RC3-T1-U1-L1', 'الوحدة الأولى: تدبير الله لنا', 'العقيدة: آدم وحواء', 'Doctrine: Adam and Eve'),
+    (2, 'RC3-T1-U1-L2', 'الوحدة الأولى: تدبير الله لنا', 'المحفوظات: بعض الآيات الذهبية', 'Memorisation: some golden verses'),
+    (3, 'RC3-T1-U1-L3', 'الوحدة الأولى: تدبير الله لنا', 'العبادة: التناول - خميس العهد', 'Worship: Communion, Maundy Thursday'),
+    (4, 'RC3-T1-U1-L4', 'الوحدة الأولى: تدبير الله لنا', 'شخصيات كتابية: حياة يوسف الصديق (١) - (الطفولة)', 'Biblical figures: the life of Joseph the Righteous (1), childhood'),
+    (5, 'RC3-T1-U1-L5', 'الوحدة الأولى: تدبير الله لنا', 'شخصيات تاريخية: الرعاة والمجوس', 'Historical figures: the shepherds and the Magi'),
+    (6, 'RC3-T1-U1-L6', 'الوحدة الأولى: تدبير الله لنا', 'القيم والأخلاق: الثقة بالله - دانيال في جب الأسود', 'Values and morals: trust in God, Daniel in the lions'' den'),
+    (7, 'RC3-T1-U2-L1', 'الوحدة الثانية: الرب يسوع على أرضنا', 'العقيدة: سلطان الرب يسوع على الأمراض - شفاء مريض بيت حسدا', 'Doctrine: the Lord Jesus''s authority over illness, healing the sick man at Bethesda'),
+    (8, 'RC3-T1-U2-L2', 'الوحدة الثانية: الرب يسوع على أرضنا', 'المحفوظات: بعض الآيات الذهبية', 'Memorisation: some golden verses'),
+    (9, 'RC3-T1-U2-L3', 'الوحدة الثانية: الرب يسوع على أرضنا', 'العبادة: الصوم - دانيال والفتية الثلاثة', 'Worship: fasting, Daniel and the three young men'),
+    (10, 'RC3-T1-U2-L4', 'الوحدة الثانية: الرب يسوع على أرضنا', 'شخصيات كتابية: حياة يوسف الصديق (٢) - (في السجن)', 'Biblical figures: the life of Joseph the Righteous (2), in prison'),
+    (11, 'RC3-T1-U2-L5', 'الوحدة الثانية: الرب يسوع على أرضنا', 'شخصيات تاريخية: العائلة المقدسة في مصر', 'Historical figures: the Holy Family in Egypt'),
+    (12, 'RC3-T1-U2-L6', 'الوحدة الثانية: الرب يسوع على أرضنا', 'القيم والأخلاق: المحبة - عنقود العنب', 'Values and morals: love, the bunch of grapes'),
+    (13, 'RC3-T1-U3-L1', 'الوحدة الثالثة: المحبة والعطاء', 'العقيدة: سلطان الرب يسوع على الموت', 'Doctrine: the Lord Jesus''s authority over death'),
+    (14, 'RC3-T1-U3-L2', 'الوحدة الثالثة: المحبة والعطاء', 'المحفوظات: بعض الآيات الذهبية', 'Memorisation: some golden verses'),
+    (15, 'RC3-T1-U3-L3', 'الوحدة الثالثة: المحبة والعطاء', 'العبادة: محبة الله والقريب - السامري الصالح', 'Worship: love of God and neighbour, the Good Samaritan'),
+    (16, 'RC3-T1-U3-L4', 'الوحدة الثالثة: المحبة والعطاء', 'شخصيات كتابية: حياة يوسف الصديق (٣) - (في قصر فرعون)', 'Biblical figures: the life of Joseph the Righteous (3), in Pharaoh''s palace'),
+    (17, 'RC3-T1-U3-L5', 'الوحدة الثالثة: المحبة والعطاء', 'شخصيات تاريخية: القديس باخوميوس - الجندي الذي أحب المسيح', 'Historical figures: Saint Pachomius, the soldier who loved Christ'),
+    (18, 'RC3-T1-U3-L6', 'الوحدة الثالثة: المحبة والعطاء', 'القيم والأخلاق: الصداقة - داود ويوناثان', 'Values and morals: friendship, David and Jonathan')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 3, 3, 'Christian Religious Education (التربية المسيحية), Primary 3, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary3/Term2/StudentBook/Chrestian_Prim3_Tr2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RC3-T2-U1-L1', 'الوحدة الأولى: من وصايا الرب', 'العقيدة: شفاء المفلوج', 'Doctrine: The healing of the paralysed man'),
+    (2, 'RC3-T2-U1-L2', 'الوحدة الأولى: من وصايا الرب', 'المحفوظات: الوصايا العشر - مقدمة قانون الإيمان - بعض الآيات الذهبية', 'Memorisation: The Ten Commandments - Introduction to the Creed - Some golden verses'),
+    (3, 'RC3-T2-U1-L3', 'الوحدة الأولى: من وصايا الرب', 'العبادة: وصايا الله العشر', 'Worship: God''s Ten Commandments'),
+    (4, 'RC3-T2-U1-L4', 'الوحدة الأولى: من وصايا الرب', 'شخصيات كتابية: موسى – من الطفولة إلى الخروج', 'Biblical figures: Moses - From childhood to the Exodus'),
+    (5, 'RC3-T2-U1-L5', 'الوحدة الأولى: من وصايا الرب', 'شخصيات تاريخية: يوسف النجار', 'Historical figures: Joseph the Carpenter'),
+    (6, 'RC3-T2-U1-L6', 'الوحدة الأولى: من وصايا الرب', 'القيم والأخلاق: العدل – الملك سليمان والمرأتان', 'Values and ethics: Justice - King Solomon and the two women'),
+    (7, 'RC3-T2-U2-L1', 'الوحدة الثانية: من بركات الرب', 'العقيدة: شفاء نازفة الدم', 'Doctrine: The healing of the woman with the issue of blood'),
+    (8, 'RC3-T2-U2-L2', 'الوحدة الثانية: من بركات الرب', 'المحفوظات: بعض الآيات الذهبية', 'Memorisation: Some golden verses'),
+    (9, 'RC3-T2-U2-L3', 'الوحدة الثانية: من بركات الرب', 'العبادة: الشاب الغني والوصايا الإلهية (مرقس ١٠)', 'Worship: The rich young man and the divine commandments (Mark 10)'),
+    (10, 'RC3-T2-U2-L4', 'الوحدة الثانية: من بركات الرب', 'شخصيات كتابية: موسى النبي – الخروج والشريعة (خروج ٥ – ١٥)', 'Biblical figures: Moses the prophet - The Exodus and the Law (Exodus 5-15)'),
+    (11, 'RC3-T2-U2-L5', 'الوحدة الثانية: من بركات الرب', 'شخصيات تاريخية: الأنبا برسوم', 'Historical figures: Anba Barsoum'),
+    (12, 'RC3-T2-U2-L6', 'الوحدة الثانية: من بركات الرب', 'القيم الإنسانية: تقدير قطرة الماء – الأنبا شنوده وبركة المطر', 'Human values: Valuing every drop of water - Anba Shenouda and the blessing of rain'),
+    (13, 'RC3-T2-U3-L1', 'الوحدة الثالثة: من عطايا الرب', 'العقيدة: إقامة ابنة يايرس', 'Doctrine: The raising of Jairus''s daughter'),
+    (14, 'RC3-T2-U3-L2', 'الوحدة الثالثة: من عطايا الرب', 'المحفوظات: (كورنثوس الأولى ١٣ : ٤ - ٨) - بعض الآيات الذهبية', 'Memorisation: (1 Corinthians 13:4-8) - Some golden verses'),
+    (15, 'RC3-T2-U3-L3', 'الوحدة الثالثة: من عطايا الرب', 'العبادة: الموعظة على الجبل – التطويبات', 'Worship: The Sermon on the Mount - The Beatitudes'),
+    (16, 'RC3-T2-U3-L4', 'الوحدة الثالثة: من عطايا الرب', 'شخصيات كتابية: موسى النبي – أحداث البرية', 'Biblical figures: Moses the prophet - Events in the wilderness'),
+    (17, 'RC3-T2-U3-L5', 'الوحدة الثالثة: من عطايا الرب', 'شخصيات تاريخية: الأنبا رويس', 'Historical figures: Anba Ruwais'),
+    (18, 'RC3-T2-U3-L6', 'الوحدة الثالثة: من عطايا الرب', 'القيم والأخلاق: المساواة وعدم التمييز – بطرس وكرنيليوس', 'Values and ethics: Equality and non-discrimination - Peter and Cornelius')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'english', 3, 3, 'English Language (اللغة الإنجليزية), Primary 3, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary3/Term1/StudentBook/English_language_prim3_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN3-T1-U1-V', 'Unit 1: Let''s Learn Together!', 'Vocabulary: greetings and polite phrases', NULL),
+    (2, 'EN3-T1-U1-G', 'Unit 1: Let''s Learn Together!', 'Grammar: present simple: verb to be and daily routines', NULL),
+    (3, 'EN3-T1-U1-P', 'Unit 1: Let''s Learn Together!', 'Phonics: digraph wh', NULL),
+    (4, 'EN3-T1-U2-V', 'Unit 2: My Family and I', 'Vocabulary: family members and jobs', NULL),
+    (5, 'EN3-T1-U2-G', 'Unit 2: My Family and I', 'Grammar: possessives (my, his, her)', NULL),
+    (6, 'EN3-T1-U2-P', 'Unit 2: My Family and I', 'Phonics: digraph ph; letter x as /gz/', NULL),
+    (7, 'EN3-T1-U3-V', 'Unit 3: New Adventures', 'Vocabulary: places in town', NULL),
+    (8, 'EN3-T1-U3-G', 'Unit 3: New Adventures', 'Grammar: capitalization and punctuation; prepositions of place; regular past-tense verbs', NULL),
+    (9, 'EN3-T1-U3-P', 'Unit 3: New Adventures', 'Phonics: double-consonant endings zz, ss, ll; digraph ck', NULL),
+    (10, 'EN3-T1-U4-V', 'Unit 4: Let''s Tell Stories!', 'Vocabulary: feelings', NULL),
+    (11, 'EN3-T1-U4-G', 'Unit 4: Let''s Tell Stories!', 'Grammar: past simple narrative', NULL),
+    (12, 'EN3-T1-U4-P', 'Unit 4: Let''s Tell Stories!', 'Phonics: hard c and soft c', NULL),
+    (13, 'EN3-T1-U5-V', 'Unit 5: Together Is Better', 'Vocabulary: chores and helping others', NULL),
+    (14, 'EN3-T1-U5-G', 'Unit 5: Together Is Better', 'Grammar: action verbs for cooperation', NULL),
+    (15, 'EN3-T1-U5-P', 'Unit 5: Together Is Better', 'Phonics: hard g and soft g', NULL),
+    (16, 'EN3-T1-U6-V', 'Unit 6: Dare to Dream', 'Vocabulary: goals and success', NULL),
+    (17, 'EN3-T1-U6-G', 'Unit 6: Dare to Dream', 'Grammar: present continuous tense', NULL),
+    (18, 'EN3-T1-U6-P', 'Unit 6: Dare to Dream', 'Phonics: three-consonant clusters spr, spl, scr', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'english', 3, 3, 'English Language (اللغة الإنجليزية), Primary 3, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary3/Term2/StudentBook/English_Prim3_Tr2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN3-T2-U1-V', 'Unit 1: Safety', 'Vocabulary: safety and emergencies', NULL),
+    (2, 'EN3-T2-U1-G', 'Unit 1: Safety', 'Grammar: imperatives; modals for rules (must, mustn''t)', NULL),
+    (3, 'EN3-T2-U1-P', 'Unit 1: Safety', 'Phonics: consonant blends sl, st, gr, tr', NULL),
+    (4, 'EN3-T2-U2-V', 'Unit 2: Food and Health', 'Vocabulary: food, meals and healthy habits', NULL),
+    (5, 'EN3-T2-U2-G', 'Unit 2: Food and Health', 'Grammar: reflexive pronouns; countable and uncountable nouns', NULL),
+    (6, 'EN3-T2-U2-P', 'Unit 2: Food and Health', 'Phonics: ea and ee', NULL),
+    (7, 'EN3-T2-U3-V', 'Unit 3: Heroes Around Us', 'Vocabulary: heroes and rescue', NULL),
+    (8, 'EN3-T2-U3-G', 'Unit 3: Heroes Around Us', 'Grammar: adverbs of sequence (first, then)', NULL),
+    (9, 'EN3-T2-U3-P', 'Unit 3: Heroes Around Us', 'Phonics: magic e: short and long vowels', NULL),
+    (10, 'EN3-T2-U4-V', 'Unit 4: Living with Technology', 'Vocabulary: technology and online safety', NULL),
+    (11, 'EN3-T2-U4-G', 'Unit 4: Living with Technology', 'Grammar: coordinating conjunctions (and, or, but); simple future', NULL),
+    (12, 'EN3-T2-U4-P', 'Unit 4: Living with Technology', 'Phonics: r-controlled vowels ar, er, or', NULL),
+    (13, 'EN3-T2-U5-V', 'Unit 5: Animals & Habitats', 'Vocabulary: animals and their habitats', NULL),
+    (14, 'EN3-T2-U5-G', 'Unit 5: Animals & Habitats', 'Grammar: adjectives for animals and habitats; can / can''t', NULL),
+    (15, 'EN3-T2-U5-P', 'Unit 5: Animals & Habitats', 'Phonics: sounds of oo and ow', NULL),
+    (16, 'EN3-T2-U6-V', 'Unit 6: Story: The Honest Choice', 'Vocabulary: words from the story: honesty at school', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'arabic', 4, 4, 'Arabic Language (اللغة العربية), Primary 4, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Arabic_language_prim4_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'AR4-T1-U1-L1', 'الوحدة الأولى: أنا وحلمي', 'كلٌّ منا له حُلم', 'Each of us has a dream (listening)'),
+    (2, 'AR4-T1-U1-L2-R', 'الوحدة الأولى: أنا وحلمي', 'صندوق الأحلام', 'The box of dreams (reading)'),
+    (3, 'AR4-T1-U1-L2-G', 'الوحدة الأولى: أنا وحلمي', 'أنواع الكلمة – علامات الاسم', 'Parts of speech, signs of the noun (grammar)'),
+    (4, 'AR4-T1-U1-L2-S', 'الوحدة الأولى: أنا وحلمي', 'دخول حروف (فـ – بـ – كـ – لـ) على الكلمة المعرَّفة بـ (الـ)', 'Adding fa, bi, ka, li to a word with al- (spelling)'),
+    (5, 'AR4-T1-U1-L2-W', 'الوحدة الأولى: أنا وحلمي', 'رسالة شخصية', 'A personal letter (writing)'),
+    (6, 'AR4-T1-U1-L3-R', 'الوحدة الأولى: أنا وحلمي', 'مَن أنا؟', 'Who am I? (reading)'),
+    (7, 'AR4-T1-U1-L3-G', 'الوحدة الأولى: أنا وحلمي', 'المفرد والمثنى والجمع', 'Singular, dual and plural (grammar)'),
+    (8, 'AR4-T1-U1-L4', 'الوحدة الأولى: أنا وحلمي', 'اسلمي يا مصر', 'Be safe, O Egypt (poem)'),
+    (9, 'AR4-T1-U2-L1', 'الوحدة الثانية: أخلاقي.. حياتي', 'قوة الأخلاق في حياتنا', 'The power of good character in our lives (listening)'),
+    (10, 'AR4-T1-U2-L2-R', 'الوحدة الثانية: أخلاقي.. حياتي', 'الغالي المجاني', 'Precious yet free (reading)'),
+    (11, 'AR4-T1-U2-L2-G', 'الوحدة الثانية: أخلاقي.. حياتي', 'الضمائر', 'Pronouns (grammar)'),
+    (12, 'AR4-T1-U2-L2-S', 'الوحدة الثانية: أخلاقي.. حياتي', 'علامات الترقيم', 'Punctuation marks (spelling)'),
+    (13, 'AR4-T1-U2-L2-W', 'الوحدة الثانية: أخلاقي.. حياتي', 'مناقشة فكرة', 'Discussing an idea (writing)'),
+    (14, 'AR4-T1-U2-L3-R', 'الوحدة الثانية: أخلاقي.. حياتي', 'فكِّر قليلًا.. تربح كثيرًا', 'Think a little, gain a lot (reading)'),
+    (15, 'AR4-T1-U2-L3-G', 'الوحدة الثانية: أخلاقي.. حياتي', 'ركنا الجملة الاسمية (المبتدأ والخبر)', 'The two parts of the nominal sentence (subject and predicate) (grammar)'),
+    (16, 'AR4-T1-U2-L4', 'الوحدة الثانية: أخلاقي.. حياتي', 'طريق السعادة', 'The road to happiness (poem)'),
+    (17, 'AR4-T1-U3-L1', 'الوحدة الثالثة: رسالة من أطفال مصر', 'رسالة إلى أصدقاء الطبيعة', 'A message to nature''s friends (listening)'),
+    (18, 'AR4-T1-U3-L2-R', 'الوحدة الثالثة: رسالة من أطفال مصر', 'رسالة الشجرة العجوز', 'The old tree''s message (reading)'),
+    (19, 'AR4-T1-U3-L2-G', 'الوحدة الثالثة: رسالة من أطفال مصر', 'المبتدأ والخبر المثنى', 'Dual subject and predicate (grammar)'),
+    (20, 'AR4-T1-U3-L2-S', 'الوحدة الثالثة: رسالة من أطفال مصر', 'حروف تُنطَق ولا تُكتَب', 'Letters pronounced but not written (spelling)'),
+    (21, 'AR4-T1-U3-L3-R', 'الوحدة الثالثة: رسالة من أطفال مصر', 'أفعال صغيرة ونتائج كبيرة', 'Small actions, big results (reading)'),
+    (22, 'AR4-T1-U3-L3-G', 'الوحدة الثالثة: رسالة من أطفال مصر', 'المبتدأ والخبر جمع المذكر السالم', 'Sound masculine plural subject and predicate (grammar)'),
+    (23, 'AR4-T1-U3-L4', 'الوحدة الثالثة: رسالة من أطفال مصر', 'في البستان', 'In the orchard (poem)')
   ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'arabic', 4, 4, 'Arabic Language (اللغة العربية), Primary 4, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term2/StudentBook/Arabic_prim4_TR2.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
@@ -669,27 +2145,203 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (22, 'AR4-T2-U3-L3-G2', 'الوحدة الثالثة: نعيش في سلام', 'الفاعل الضمير', 'The pronoun as subject'),
     (23, 'AR4-T2-U3-L4', 'الوحدة الثالثة: نعيش في سلام', 'للجميع', 'For Everyone (poetic text)')
   ) as v(ordinal, code, strand, title, title_en);
-with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 4, 4, 'Christian Religious Education (التربية المسيحية), Primary 4, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term2/StudentBook/CH_Prim4_T2_.pdf', 'current') returning id)
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'math', 4, 4, 'Mathematics (الرياضيات), Primary 4, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Math_Ar_prim4_t1.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
-    (1, 'RC4-T2-U1-L1', 'الوحدة الأولى: الطاعة والشكر', 'العقيدة: اسحق رمز للسيد المسيح', 'Doctrine: Isaac, a symbol of the Lord Christ'),
-    (2, 'RC4-T2-U1-L2', 'الوحدة الأولى: الطاعة والشكر', 'المحفوظات: ( يوحنا ١٤ : ٢٦ - ٣١ ) - بعض الآيات الذهبية', 'Memorisation: (John 14:26-31) - Some golden verses'),
-    (3, 'RC4-T2-U1-L3', 'الوحدة الأولى: الطاعة والشكر', 'العبادة: المنّ والصخرة', 'Worship: The manna and the rock'),
-    (4, 'RC4-T2-U1-L4', 'الوحدة الأولى: الطاعة والشكر', 'شخصيات كتابية: راعوث', 'Biblical figures: Ruth'),
-    (5, 'RC4-T2-U1-L5', 'الوحدة الأولى: الطاعة والشكر', 'شخصيات تاريخية: البابا كيرلس الرابع – أبو الإصلاح', 'Historical figures: Pope Cyril IV - Father of Reform'),
-    (6, 'RC4-T2-U1-L6', 'الوحدة الأولى: الطاعة والشكر', 'القيم والأخلاق: الحيَّة النُّحاسيَّة – الشُّكر وعدم التَّذمُّر', 'Values and ethics: The bronze serpent - Thankfulness and not grumbling'),
-    (7, 'RC4-T2-U2-L1', 'الوحدة الثانية: الإيمان والقدوة', 'العقيدة: رموز الفداء في العهد القديم – خروف الفصح', 'Doctrine: Symbols of redemption in the Old Testament - The Passover lamb'),
-    (8, 'RC4-T2-U2-L2', 'الوحدة الثانية: الإيمان والقدوة', 'المحفوظات: ( لوقا ٩ : ١٠ - ١٧ ) - بعض الآيات الذهبية', 'Memorisation: (Luke 9:10-17) - Some golden verses'),
-    (9, 'RC4-T2-U2-L3', 'الوحدة الثانية: الإيمان والقدوة', 'العبادة: التناول - خميس العهد', 'Worship: Communion - Covenant Thursday (Maundy Thursday)'),
-    (10, 'RC4-T2-U2-L4', 'الوحدة الثانية: الإيمان والقدوة', 'شخصيات كتابية: صموئيل النّبيّ', 'Biblical figures: Samuel the prophet'),
-    (11, 'RC4-T2-U2-L5', 'الوحدة الثانية: الإيمان والقدوة', 'شخصيات تاريخية: الأنبا شَنُودَة رَئِيسُ المُتَوَحِّدِينَ', 'Historical figures: Anba Shenouda, head of the solitaries (the Archimandrite)'),
-    (12, 'RC4-T2-U2-L6', 'الوحدة الثانية: الإيمان والقدوة', 'القيم والأخلاق: الاستعانةُ بالله – بطرسُ يَمشي على الماءِ', 'Values and ethics: Seeking God''s help - Peter walks on water'),
-    (13, 'RC4-T2-U3-L1', 'الوحدة الثالثة: التضحية والعطاء', 'العقيدة: صَلْبُ الرَّبِّ يَسُوع', 'Doctrine: The crucifixion of the Lord Jesus'),
-    (14, 'RC4-T2-U3-L2', 'الوحدة الثالثة: التضحية والعطاء', 'المحفوظات: ( متى ٢٧ : ٥٠ - ٥٤ ) - كلمات السيد المسيح على الصليب - بعض الآيات الذهبية', 'Memorisation: (Matthew 27:50-54) - The words of the Lord Christ on the cross - Some golden verses'),
-    (15, 'RC4-T2-U3-L3', 'الوحدة الثالثة: التضحية والعطاء', 'العبادة: الصلاة – حَرْبُ عَمَالِيقَ', 'Worship: Prayer - The battle with Amalek'),
-    (16, 'RC4-T2-U3-L4', 'الوحدة الثالثة: التضحية والعطاء', 'شخصيات كتابية: شاولُ المَلِكُ', 'Biblical figures: King Saul'),
-    (17, 'RC4-T2-U3-L5', 'الوحدة الثالثة: التضحية والعطاء', 'شخصيات تاريخية: القديسة دميانة', 'Historical figures: Saint Demiana'),
-    (18, 'RC4-T2-U3-L6', 'الوحدة الثالثة: التضحية والعطاء', 'القيم والأخلاق: حب الوطن - أقباط في حب الوطن', 'Values and ethics: Love of the homeland - Copts in love of the homeland')
+    (1, 'MA4-T1-U1-L1', 'الوحدة الأولى: القيمة المكانية', 'الأعداد الكبيرة', 'Large numbers'),
+    (2, 'MA4-T1-U1-L2', 'الوحدة الأولى: القيمة المكانية', 'تغيير القيم المكانية', 'Changing place values'),
+    (3, 'MA4-T1-U1-L3', 'الوحدة الأولى: القيمة المكانية', 'صيغ متنوعة لكتابة الأعداد', 'Different forms of writing numbers'),
+    (4, 'MA4-T1-U1-L4', 'الوحدة الأولى: القيمة المكانية', 'تكوين الأعداد وتحليلها', 'Composing and decomposing numbers'),
+    (5, 'MA4-T1-U1-L5', 'الوحدة الأولى: القيمة المكانية', 'مقارنة الأعداد الكبيرة', 'Comparing large numbers'),
+    (6, 'MA4-T1-U1-L6', 'الوحدة الأولى: القيمة المكانية', 'مقارنة الأعداد في صيغ مختلفة', 'Comparing numbers in different forms'),
+    (7, 'MA4-T1-U1-L7', 'الوحدة الأولى: القيمة المكانية', 'ترتيب الأعداد تنازليًا وتصاعديًا', 'Ordering numbers in descending and ascending order'),
+    (8, 'MA4-T1-U1-L8', 'الوحدة الأولى: القيمة المكانية', 'قواعد التقريب', 'Rounding rules'),
+    (9, 'MA4-T1-U2-L1', 'الوحدة الثانية: إستراتيجيات عمليتي الجمع والطرح', 'خواص عملية الجمع', 'Properties of addition'),
+    (10, 'MA4-T1-U2-L2', 'الوحدة الثانية: إستراتيجيات عمليتي الجمع والطرح', 'الجمع مع إعادة التسمية', 'Addition with regrouping'),
+    (11, 'MA4-T1-U2-L3', 'الوحدة الثانية: إستراتيجيات عمليتي الجمع والطرح', 'الطرح مع إعادة التسمية', 'Subtraction with regrouping'),
+    (12, 'MA4-T1-U2-L4', 'الوحدة الثانية: إستراتيجيات عمليتي الجمع والطرح', 'النماذج الشريطية والمتغيرات والمسائل الكلامية', 'Bar models, variables and word problems'),
+    (13, 'MA4-T1-U2-L5', 'الوحدة الثانية: إستراتيجيات عمليتي الجمع والطرح', 'حل مسائل كلامية متعددة الخطوات باستخدام الجمع والطرح', 'Solving multi-step word problems with addition and subtraction'),
+    (14, 'MA4-T1-U3-L1', 'الوحدة الثالثة: مفاهيم القياس', 'قياس الطول', 'Measuring length'),
+    (15, 'MA4-T1-U3-L2', 'الوحدة الثالثة: مفاهيم القياس', 'قياس الكتلة', 'Measuring mass'),
+    (16, 'MA4-T1-U3-L3', 'الوحدة الثالثة: مفاهيم القياس', 'وحدات قياس السعة', 'Units of capacity'),
+    (17, 'MA4-T1-U3-L4', 'الوحدة الثالثة: مفاهيم القياس', 'وحدات قياس الوقت', 'Units of time'),
+    (18, 'MA4-T1-U3-L5', 'الوحدة الثالثة: مفاهيم القياس', 'الوقت المنقضي', 'Elapsed time'),
+    (19, 'MA4-T1-U3-L6', 'الوحدة الثالثة: مفاهيم القياس', 'تطبيقات القياس 1', 'Measurement applications 1'),
+    (20, 'MA4-T1-U3-L7', 'الوحدة الثالثة: مفاهيم القياس', 'تطبيقات القياس 2', 'Measurement applications 2'),
+    (21, 'MA4-T1-U4-L1', 'الوحدة الرابعة: المساحة والمحيط', 'إيجاد المحيط', 'Finding perimeter'),
+    (22, 'MA4-T1-U4-L2', 'الوحدة الرابعة: المساحة والمحيط', 'إيجاد المساحة', 'Finding area'),
+    (23, 'MA4-T1-U4-L3', 'الوحدة الرابعة: المساحة والمحيط', 'أبعاد مجهولة', 'Unknown dimensions'),
+    (24, 'MA4-T1-U4-L4', 'الوحدة الرابعة: المساحة والمحيط', 'الأشكال الهندسية المركبة', 'Composite shapes'),
+    (25, 'MA4-T1-U5-L1', 'الوحدة الخامسة: عملية الضرب كعلاقة', 'مقارنة الأعداد باستخدام عملية الضرب', 'Comparing numbers using multiplication'),
+    (26, 'MA4-T1-U5-L2', 'الوحدة الخامسة: عملية الضرب كعلاقة', 'تكوين معادلات للمقارنة باستخدام عملية الضرب', 'Writing multiplicative comparison equations'),
+    (27, 'MA4-T1-U5-L3', 'الوحدة الخامسة: عملية الضرب كعلاقة', 'حل معادلات للمقارنة باستخدام عملية الضرب', 'Solving multiplicative comparison equations'),
+    (28, 'MA4-T1-U5-L4', 'الوحدة الخامسة: عملية الضرب كعلاقة', 'خاصية الإبدال في عملية الضرب', 'The commutative property of multiplication'),
+    (29, 'MA4-T1-U5-L5', 'الوحدة الخامسة: عملية الضرب كعلاقة', 'خاصية العنصر المحايد والضرب في صفر', 'The identity property and multiplying by zero'),
+    (30, 'MA4-T1-U5-L6', 'الوحدة الخامسة: عملية الضرب كعلاقة', 'خاصية الدمج في عملية الضرب', 'The associative property of multiplication'),
+    (31, 'MA4-T1-U5-L7', 'الوحدة الخامسة: عملية الضرب كعلاقة', 'تطبيق الأنماط في عملية الضرب', 'Applying patterns in multiplication'),
+    (32, 'MA4-T1-U6-L1', 'الوحدة السادسة: العوامل والمضاعفات', 'تحديد عوامل الأعداد الصحيحة', 'Finding factors of whole numbers'),
+    (33, 'MA4-T1-U6-L2', 'الوحدة السادسة: العوامل والمضاعفات', 'الأعداد الأولية والأعداد متعددة العوامل', 'Prime and composite numbers'),
+    (34, 'MA4-T1-U6-L3', 'الوحدة السادسة: العوامل والمضاعفات', 'العامل المشترك الأكبر (ع. م. أ)', 'Greatest common factor (GCF)'),
+    (35, 'MA4-T1-U6-L4', 'الوحدة السادسة: العوامل والمضاعفات', 'تحديد مضاعفات الأعداد الصحيحة', 'Finding multiples of whole numbers'),
+    (36, 'MA4-T1-U6-L5', 'الوحدة السادسة: العوامل والمضاعفات', 'المضاعفات المشتركة', 'Common multiples'),
+    (37, 'MA4-T1-U6-L6', 'الوحدة السادسة: العوامل والمضاعفات', 'العلاقات بين العوامل والمضاعفات', 'Relationships between factors and multiples'),
+    (38, 'MA4-T1-U7-L1', 'الوحدة السابعة: عمليتا الضرب والقسمة: الحساب والعلاقات', 'إستراتيجية نموذج مساحة المستطيل', 'The area model strategy'),
+    (39, 'MA4-T1-U7-L2', 'الوحدة السابعة: عمليتا الضرب والقسمة: الحساب والعلاقات', 'خاصية التوزيع', 'The distributive property'),
+    (40, 'MA4-T1-U7-L3', 'الوحدة السابعة: عمليتا الضرب والقسمة: الحساب والعلاقات', 'خوارزمية عملية الضرب بالتجزئة', 'The partial products algorithm'),
+    (41, 'MA4-T1-U7-L4', 'الوحدة السابعة: عمليتا الضرب والقسمة: الحساب والعلاقات', 'الضرب في عدد مكون من رقم واحد', 'Multiplying by a 1-digit number'),
+    (42, 'MA4-T1-U7-L5', 'الوحدة السابعة: عمليتا الضرب والقسمة: الحساب والعلاقات', 'ضرب عدد مكون من رقمين في مضاعفات العدد 10', 'Multiplying a 2-digit number by multiples of 10'),
+    (43, 'MA4-T1-U7-L6', 'الوحدة السابعة: عمليتا الضرب والقسمة: الحساب والعلاقات', 'استكشاف باقي القسمة', 'Exploring remainders'),
+    (44, 'MA4-T1-U7-L7', 'الوحدة السابعة: عمليتا الضرب والقسمة: الحساب والعلاقات', 'الأنماط في عملية القسمة', 'Patterns in division'),
+    (45, 'MA4-T1-U7-L8', 'الوحدة السابعة: عمليتا الضرب والقسمة: الحساب والعلاقات', 'القسمة باستخدام نموذج مساحة المستطيل', 'Division with the area model'),
+    (46, 'MA4-T1-U7-L9', 'الوحدة السابعة: عمليتا الضرب والقسمة: الحساب والعلاقات', 'خوارزمية خارج القسمة بالتجزئة', 'The partial quotients algorithm'),
+    (47, 'MA4-T1-U7-L10', 'الوحدة السابعة: عمليتا الضرب والقسمة: الحساب والعلاقات', 'خوارزمية القسمة المعيارية', 'The standard division algorithm'),
+    (48, 'MA4-T1-U7-L11', 'الوحدة السابعة: عمليتا الضرب والقسمة: الحساب والعلاقات', 'القسمة والضرب', 'Division and multiplication'),
+    (49, 'MA4-T1-U8-L1', 'الوحدة الثامنة: ترتيب العمليات', 'ترتيب إجراء العمليات الحسابية', 'The order of operations'),
+    (50, 'MA4-T1-U8-L2', 'الوحدة الثامنة: ترتيب العمليات', 'ترتيب العمليات والمسائل الكلامية', 'Order of operations and word problems')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'math', 4, 4, 'Mathematics (الرياضيات), Primary 4, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term2/StudentBook/Math_Ar_prim4_TR2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MA4-T2-U9-L1', 'الوحدة التاسعة: الكسور الاعتيادية', 'كسور الوحدة', 'Unit fractions'),
+    (2, 'MA4-T2-U9-L2', 'الوحدة التاسعة: الكسور الاعتيادية', 'تحليل الكسور', 'Decomposing fractions'),
+    (3, 'MA4-T2-U9-L3', 'الوحدة التاسعة: الكسور الاعتيادية', 'مزيد من تحليل الكسور', 'More decomposing fractions'),
+    (4, 'MA4-T2-U9-L4', 'الوحدة التاسعة: الكسور الاعتيادية', 'الكسور والأعداد الكسرية', 'Fractions and mixed numbers'),
+    (5, 'MA4-T2-U9-L5', 'الوحدة التاسعة: الكسور الاعتيادية', 'جمع وطرح الكسور الاعتيادية', 'Adding and subtracting fractions'),
+    (6, 'MA4-T2-U9-L6', 'الوحدة التاسعة: الكسور الاعتيادية', 'جمع الأعداد الكسرية', 'Adding mixed numbers'),
+    (7, 'MA4-T2-U9-L7', 'الوحدة التاسعة: الكسور الاعتيادية', 'طرح الأعداد الكسرية', 'Subtracting mixed numbers'),
+    (8, 'MA4-T2-U9-L8', 'الوحدة التاسعة: الكسور الاعتيادية', 'مقارنة الكسور متحدة المقام أو البسط', 'Comparing fractions with the same denominator or numerator'),
+    (9, 'MA4-T2-U9-L9', 'الوحدة التاسعة: الكسور الاعتيادية', 'نفس الكسر بأشكال مختلفة', 'The same fraction in different forms'),
+    (10, 'MA4-T2-U9-L10', 'الوحدة التاسعة: الكسور الاعتيادية', 'الكسور المرجعية', 'Benchmark fractions'),
+    (11, 'MA4-T2-U9-L11', 'الوحدة التاسعة: الكسور الاعتيادية', 'تطبيقات على الكسور المرجعية', 'Applications of benchmark fractions'),
+    (12, 'MA4-T2-U9-L12', 'الوحدة التاسعة: الكسور الاعتيادية', 'كسور متكافئة باستخدام العنصر المحايد', 'Equivalent fractions using the identity element'),
+    (13, 'MA4-T2-U9-L13', 'الوحدة التاسعة: الكسور الاعتيادية', 'كسور متكافئة باستخدام الضرب والقسمة', 'Equivalent fractions using multiplication and division'),
+    (14, 'MA4-T2-U9-L14', 'الوحدة التاسعة: الكسور الاعتيادية', 'إيجاد المجهول في كسور متكافئة', 'Finding the unknown in equivalent fractions'),
+    (15, 'MA4-T2-U9-L15', 'الوحدة التاسعة: الكسور الاعتيادية', 'الضرب في عدد صحيح', 'Multiplying by a whole number'),
+    (16, 'MA4-T2-U10-L1', 'الوحدة العاشرة: الكسور العشرية', 'استكشاف الكسور العشرية', 'Exploring decimals'),
+    (17, 'MA4-T2-U10-L2', 'الوحدة العاشرة: الكسور العشرية', 'الأجزاء من مائة', 'Hundredths'),
+    (18, 'MA4-T2-U10-L3', 'الوحدة العاشرة: الكسور العشرية', 'القيمة المكانية', 'Place value'),
+    (19, 'MA4-T2-U10-L4', 'الوحدة العاشرة: الكسور العشرية', 'صيغ مختلفة للكسور العشرية', 'Different forms of decimals'),
+    (20, 'MA4-T2-U10-L5', 'الوحدة العاشرة: الكسور العشرية', 'نفس القيمة بصور مختلفة', 'The same value in different forms'),
+    (21, 'MA4-T2-U10-L6', 'الوحدة العاشرة: الكسور العشرية', 'أجزاء الواحد الصحيح', 'Parts of a whole'),
+    (22, 'MA4-T2-U10-L7', 'الوحدة العاشرة: الكسور العشرية', 'الصور المتكافئة للكسور', 'Equivalent forms of fractions'),
+    (23, 'MA4-T2-U10-L8', 'الوحدة العاشرة: الكسور العشرية', 'مقارنة الكسور العشرية', 'Comparing decimals'),
+    (24, 'MA4-T2-U10-L9', 'الوحدة العاشرة: الكسور العشرية', 'مقارنة كسور اعتيادية وكسور عشرية', 'Comparing fractions and decimals'),
+    (25, 'MA4-T2-U10-L10', 'الوحدة العاشرة: الكسور العشرية', 'جمع كسرين مقامهما 10 أو 100 باستخدام النماذج', 'Adding two fractions with denominators 10 or 100 using models'),
+    (26, 'MA4-T2-U10-L11', 'الوحدة العاشرة: الكسور العشرية', 'جمع كسرين مقامهما 10 أو 100 بالتحويل إلى كسور متكافئة', 'Adding two fractions with denominators 10 or 100 by converting to equivalent fractions'),
+    (27, 'MA4-T2-U11-L1', 'الوحدة الحادية عشرة: بيانات تحتوي على كسور', 'تمثيلات مختلفة للبيانات', 'Different representations of data'),
+    (28, 'MA4-T2-U11-L2', 'الوحدة الحادية عشرة: بيانات تحتوي على كسور', 'التمثيل البياني بالنقاط', 'Line plots'),
+    (29, 'MA4-T2-U11-L3', 'الوحدة الحادية عشرة: بيانات تحتوي على كسور', 'تحليل التمثيل البياني', 'Analysing graphs'),
+    (30, 'MA4-T2-U12-L1', 'الوحدة الثانية عشرة: الهندسة', 'النقاط والخطوط المستقيمة والأشعة والقطع المستقيمة', 'Points, lines, rays and line segments'),
+    (31, 'MA4-T2-U12-L2', 'الوحدة الثانية عشرة: الهندسة', 'العلاقة بين المستقيمين', 'The relationship between two lines'),
+    (32, 'MA4-T2-U12-L3', 'الوحدة الثانية عشرة: الهندسة', 'التماثل', 'Symmetry'),
+    (33, 'MA4-T2-U12-L4', 'الوحدة الثانية عشرة: الهندسة', 'الهندسة في حياتنا', 'Geometry in our lives'),
+    (34, 'MA4-T2-U12-L5', 'الوحدة الثانية عشرة: الهندسة', 'تصنيف الزوايا', 'Classifying angles'),
+    (35, 'MA4-T2-U12-L6', 'الوحدة الثانية عشرة: الهندسة', 'رسم الزوايا', 'Drawing angles'),
+    (36, 'MA4-T2-U12-L7', 'الوحدة الثانية عشرة: الهندسة', 'تصنيف المثلثات', 'Classifying triangles'),
+    (37, 'MA4-T2-U12-L8', 'الوحدة الثانية عشرة: الهندسة', 'رسم المثلثات', 'Drawing triangles'),
+    (38, 'MA4-T2-U12-L9', 'الوحدة الثانية عشرة: الهندسة', 'تصنيف الأشكال الرباعية', 'Classifying quadrilaterals'),
+    (39, 'MA4-T2-U13-L1', 'الوحدة الثالثة عشرة: الزوايا والدائرة', 'الدائرة وقياسات الزوايا', 'The circle and angle measures'),
+    (40, 'MA4-T2-U13-L2', 'الوحدة الثالثة عشرة: الزوايا والدائرة', 'قياسات الزوايا باستخدام نموذج الدائرة', 'Angle measures using a circle model'),
+    (41, 'MA4-T2-U13-L3', 'الوحدة الثالثة عشرة: الزوايا والدائرة', 'استخدام المنقلة', 'Using a protractor'),
+    (42, 'MA4-T2-U13-L4', 'الوحدة الثالثة عشرة: الزوايا والدائرة', 'قياس الزوايا', 'Measuring angles'),
+    (43, 'MA4-T2-U13-L5', 'الوحدة الثالثة عشرة: الزوايا والدائرة', 'رسم الزوايا', 'Drawing angles'),
+    (44, 'MA4-T2-U13-L6', 'الوحدة الثالثة عشرة: الزوايا والدائرة', 'رسم زوايا باستخدام المنقلة', 'Drawing angles with a protractor'),
+    (45, 'MA4-T2-U13-L7', 'الوحدة الثالثة عشرة: الزوايا والدائرة', 'تصنيف المثلثات باستخدام الأدوات الهندسية', 'Classifying triangles with geometry tools')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'science', 4, 4, 'Science (العلوم), Primary 4, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SC4-T1-U1-L1', 'الفصل ١: الطبيعة من حولنا', 'لنبحث عن الكائنات الحية', 'Let''s look for living things'),
+    (2, 'SC4-T1-U1-L2', 'الفصل ١: الطبيعة من حولنا', 'كيف نلاحظ؟', 'How do we observe?'),
+    (3, 'SC4-T1-U1-L3', 'الفصل ١: الطبيعة من حولنا', 'ألوان وأشكال الكائنات الحية', 'Colours and shapes of living things'),
+    (4, 'SC4-T1-U1-L4', 'الفصل ١: الطبيعة من حولنا', 'أماكن مختلفة، كائنات حية مختلفة', 'Different places, different living things'),
+    (5, 'SC4-T1-U1-L5', 'الفصل ١: الطبيعة من حولنا', 'الكائنات الحية الصحراوية', 'Desert living things'),
+    (6, 'SC4-T1-U2-L1', 'الفصل ٢: كيف تنمو الحشرات؟', 'البيض واليرقات', 'Eggs and larvae'),
+    (7, 'SC4-T1-U2-L2', 'الفصل ٢: كيف تنمو الحشرات؟', 'الشرنقة والحشرات البالغة', 'The pupa and adult insects'),
+    (8, 'SC4-T1-U2-L3', 'الفصل ٢: كيف تنمو الحشرات؟', 'تركيب جسم الحشرات البالغة', 'Body structure of adult insects'),
+    (9, 'SC4-T1-U3-L1', 'الفصل ٣: كيف تنمو النباتات؟', 'زراعة البذور', 'Planting seeds'),
+    (10, 'SC4-T1-U3-L2', 'الفصل ٣: كيف تنمو النباتات؟', 'بعد الإنبات', 'After germination'),
+    (11, 'SC4-T1-U3-L3', 'الفصل ٣: كيف تنمو النباتات؟', 'الأزهار والثمار', 'Flowers and fruits'),
+    (12, 'SC4-T1-U3-L4', 'الفصل ٣: كيف تنمو النباتات؟', 'أجزاء النبات', 'Parts of a plant'),
+    (13, 'SC4-T1-U4-L1', 'الفصل ٤: خصائص الضوء', 'كيف ينتقل ضوء الشمس؟', 'How does sunlight travel?'),
+    (14, 'SC4-T1-U4-L2', 'الفصل ٤: خصائص الضوء', 'تجميع الضوء', 'Focusing light'),
+    (15, 'SC4-T1-U4-L3', 'الفصل ٤: خصائص الضوء', 'الظلال والشمس (١)', 'Shadows and the Sun (1)'),
+    (16, 'SC4-T1-U4-L4', 'الفصل ٤: خصائص الضوء', 'الظلال والشمس (٢)', 'Shadows and the Sun (2)'),
+    (17, 'SC4-T1-U4-L5', 'الفصل ٤: خصائص الضوء', 'الشمس والظل', 'Sun and shade'),
+    (18, 'SC4-T1-U5-L1', 'الفصل ٥: خصائص الصوت', 'كيف ينتج الصوت؟', 'How is sound produced?'),
+    (19, 'SC4-T1-U5-L2', 'الفصل ٥: خصائص الصوت', 'شدة الصوت والاهتزاز', 'Loudness and vibration'),
+    (20, 'SC4-T1-U5-L3', 'الفصل ٥: خصائص الصوت', 'كيف ينتقل الصوت؟', 'How does sound travel?'),
+    (21, 'SC4-T1-U6-L1', 'الفصل ٦: قوة الرياح', 'السيارات التي تعمل بقوة الرياح', 'Wind-powered cars'),
+    (22, 'SC4-T1-U6-L2', 'الفصل ٦: قوة الرياح', 'حجم الشراع', 'Sail size'),
+    (23, 'SC4-T1-U7-L1', 'الفصل ٧: قوة المطاط', 'السيارات التي تعمل بقوة المطاط', 'Rubber-band-powered cars'),
+    (24, 'SC4-T1-U7-L2', 'الفصل ٧: قوة المطاط', 'قوة الأشرطة المطاطية', 'The force of rubber bands'),
+    (25, 'SC4-T1-U8-L1', 'الفصل ٨: التربة والماء والحياة في مصر', 'العلاقة بين اليابسة والماء', 'The relationship between land and water'),
+    (26, 'SC4-T1-U8-L2', 'الفصل ٨: التربة والماء والحياة في مصر', 'نقل التماثيل الحجرية الضخمة', 'Moving huge stone statues')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'science', 4, 4, 'Science (العلوم), Primary 4, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term2/StudentBook/Science_AR_prim4_TR2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SC4-T2-U3-L1', 'الوحدة الثالثة: الطاقة والوقود', 'الأجهزة والطاقة', 'Devices and energy'),
+    (2, 'SC4-T2-U3-L2', 'الوحدة الثالثة: الطاقة والوقود', 'عن الوقود', 'About fuel'),
+    (3, 'SC4-T2-U3-L3', 'الوحدة الثالثة: الطاقة والوقود', 'مصادر الطاقة المتجددة', 'Renewable energy sources'),
+    (4, 'SC4-T2-U4-L1', 'الوحدة الرابعة: أسطح متحركة', 'تفتت الصخور وتحركها', 'How rocks break down and move'),
+    (5, 'SC4-T2-U4-L2', 'الوحدة الرابعة: أسطح متحركة', 'تغير مظاهر سطح الأرض', 'How the Earth''s surface features change')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'social-studies', 4, 4, 'Social Studies (الدراسات الاجتماعية), Primary 4, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Social_studies_prim4_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SS4-T1-U1-L1', 'الوحدة الأولى: اتجاهاتنا ترسم خطواتنا', 'الأماكن والاتجاهات من حولنا', 'Places and directions around us'),
+    (2, 'SS4-T1-U1-L2', 'الوحدة الأولى: اتجاهاتنا ترسم خطواتنا', 'الخريطة في حياتنا', 'Maps in our lives'),
+    (3, 'SS4-T1-U1-L3', 'الوحدة الأولى: اتجاهاتنا ترسم خطواتنا', 'تطور الخريطة', 'How maps developed'),
+    (4, 'SS4-T1-U1-L4', 'الوحدة الأولى: اتجاهاتنا ترسم خطواتنا', 'مصادر جمع المعلومات', 'Sources for gathering information'),
+    (5, 'SS4-T1-U2-L1', 'الوحدة الثانية: مدينتنا وحياتنا اليومية', 'كيف تبدو مدينتنا؟', 'What does our city look like?'),
+    (6, 'SS4-T1-U2-L2', 'الوحدة الثانية: مدينتنا وحياتنا اليومية', 'تطور مدينتنا', 'How our city developed'),
+    (7, 'SS4-T1-U2-L3', 'الوحدة الثانية: مدينتنا وحياتنا اليومية', 'الأماكن الخدمية في مدينتنا', 'Service places in our city'),
+    (8, 'SS4-T1-U2-L4', 'الوحدة الثانية: مدينتنا وحياتنا اليومية', 'مدينتنا في المستقبل', 'Our city in the future'),
+    (9, 'SS4-T1-U2-L5', 'الوحدة الثانية: مدينتنا وحياتنا اليومية', 'أين تقع محافظتي؟', 'Where is my governorate?'),
+    (10, 'SS4-T1-U3-L1', 'الوحدة الثالثة: مصر وطننا', 'علم وطننا مصر', 'The flag of our homeland, Egypt'),
+    (11, 'SS4-T1-U3-L2', 'الوحدة الثالثة: مصر وطننا', 'مصر على خريطة العالم', 'Egypt on the world map'),
+    (12, 'SS4-T1-U3-L3', 'الوحدة الثالثة: مصر وطننا', 'تضاريس أرضنا الجميلة', 'The landforms of our beautiful land'),
+    (13, 'SS4-T1-U3-L4', 'الوحدة الثالثة: مصر وطننا', 'ثروات مصر الطبيعية والبشرية', 'Egypt''s natural and human resources'),
+    (14, 'SS4-T1-U3-L5', 'الوحدة الثالثة: مصر وطننا', 'المعالم التاريخية في مصر', 'Historical landmarks in Egypt')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'social-studies', 4, 4, 'Social Studies (الدراسات الاجتماعية), Primary 4, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term2/StudentBook/DERASAT_4prim_T2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SS4-T2-U1-L1', 'الوحدة الأولى: سكان بلدنا', 'توزيع سكان بلدنا وخصائصهم', 'Distribution and characteristics of our country''s population'),
+    (2, 'SS4-T2-U1-L2', 'الوحدة الأولى: سكان بلدنا', 'المهن في بلدنا', 'Occupations in our country'),
+    (3, 'SS4-T2-U1-L3', 'الوحدة الأولى: سكان بلدنا', 'المشاركة في صنع القرار في بلدنا', 'Taking part in decision-making in our country'),
+    (4, 'SS4-T2-U2-L1', 'الوحدة الثانية: تراث بلدنا وهويتي', 'الحِرَف التراثية في بلدنا', 'Heritage crafts in our country'),
+    (5, 'SS4-T2-U2-L2', 'الوحدة الثانية: تراث بلدنا وهويتي', 'الأماكن التراثية في بلدنا', 'Heritage places in our country'),
+    (6, 'SS4-T2-U2-L3', 'الوحدة الثانية: تراث بلدنا وهويتي', 'أنواع السياحة في بلدنا', 'Types of tourism in our country'),
+    (7, 'SS4-T2-U2-L4', 'الوحدة الثانية: تراث بلدنا وهويتي', 'حرب أكتوبر (معركة الحفاظ على الهوية والكرامة)', 'The October War (the battle to preserve identity and dignity)'),
+    (8, 'SS4-T2-U3-L1', 'الوحدة الثالثة: رحلتنا عبر الزمن', 'تطور وسائل النقل في بلدنا', 'Development of transport in our country'),
+    (9, 'SS4-T2-U3-L2', 'الوحدة الثالثة: رحلتنا عبر الزمن', 'التعليم في مصر عبر التاريخ', 'Education in Egypt through history'),
+    (10, 'SS4-T2-U3-L3', 'الوحدة الثالثة: رحلتنا عبر الزمن', 'العملات النقدية حول العالم وفي بلدنا', 'Currencies around the world and in our country')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-islamic', 4, 4, 'Islamic Religious Education (التربية الإسلامية), Primary 4, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Islamic_religion_prim4_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RI4-T1-U1-L1', 'الوحدة الأولى: الدين والكرم', 'الإيمان بالرسل', '[Doctrine] Belief in the messengers'),
+    (2, 'RI4-T1-U1-L2', 'الوحدة الأولى: الدين والكرم', 'سورة الانفطار (حفظ وتلاوة وتفسير)', '[Quran and tafsir] Surat Al-Infitar (memorisation, recitation and explanation)'),
+    (3, 'RI4-T1-U1-L3', 'الوحدة الأولى: الدين والكرم', 'ورتل القرآن ترتيلًا: أحكام لام (أل)', '[Quran and tafsir] Recite the Quran with tartil: Rules of the lam of "al-"'),
+    (4, 'RI4-T1-U1-L4', 'الوحدة الأولى: الدين والكرم', 'الزكاة', '[Acts of worship] Zakat'),
+    (5, 'RI4-T1-U1-L5', 'الوحدة الأولى: الدين والكرم', 'بناء المسجد النبوي', '[Seerah and figures] Building the Prophet''s Mosque'),
+    (6, 'RI4-T1-U1-L6', 'الوحدة الأولى: الدين والكرم', 'أبو أيوب الأنصاري رضي الله عنه', '[Seerah and figures] Abu Ayyub Al-Ansari, may God be pleased with him'),
+    (7, 'RI4-T1-U1-L7', 'الوحدة الأولى: الدين والكرم', 'إكرام الضيف', '[Values and morals] Honouring the guest'),
+    (8, 'RI4-T1-U2-L1', 'الوحدة الثانية: الأخوة في الدين', 'وظيفة الرسل', '[Doctrine] The role of the messengers'),
+    (9, 'RI4-T1-U2-L2', 'الوحدة الثانية: الأخوة في الدين', 'سورة التكوير (حفظ وتلاوة وتفسير)', '[Quran and tafsir] Surat At-Takwir (memorisation, recitation and explanation)'),
+    (10, 'RI4-T1-U2-L3', 'الوحدة الثانية: الأخوة في الدين', 'ورتل القرآن ترتيلًا: أحكام النون الساكنة والتنوين (الإظهار الحلقي)', '[Quran and tafsir] Recite the Quran with tartil: Rules of the silent nun and tanween (clear throat pronunciation, izhar)'),
+    (11, 'RI4-T1-U2-L4', 'الوحدة الثانية: الأخوة في الدين', 'شروط الزكاة', '[Acts of worship] Conditions of zakat'),
+    (12, 'RI4-T1-U2-L5', 'الوحدة الثانية: الأخوة في الدين', 'المؤاخاة بين المهاجرين والأنصار', '[Seerah and figures] The brotherhood between the Muhajirun and the Ansar'),
+    (13, 'RI4-T1-U2-L6', 'الوحدة الثانية: الأخوة في الدين', 'عبد الرحمن بن عوف رضي الله عنه', '[Seerah and figures] Abdur-Rahman ibn Awf, may God be pleased with him'),
+    (14, 'RI4-T1-U2-L7', 'الوحدة الثانية: الأخوة في الدين', 'الاعتماد على النفس', '[Values and morals] Self-reliance'),
+    (15, 'RI4-T1-U3-L1', 'الوحدة الثالثة: الدين وقبول الآخر', 'بين النبوة والرسالة', '[Doctrine] Between prophethood and messengership'),
+    (16, 'RI4-T1-U3-L2', 'الوحدة الثالثة: الدين وقبول الآخر', 'سورة عبس (حفظ وتلاوة وتفسير)', '[Quran and tafsir] Surat Abasa (memorisation, recitation and explanation)'),
+    (17, 'RI4-T1-U3-L3', 'الوحدة الثالثة: الدين وقبول الآخر', 'أنواع الزكاة', '[Acts of worship] Types of zakat'),
+    (18, 'RI4-T1-U3-L4', 'الوحدة الثالثة: الدين وقبول الآخر', 'وثيقة المدينة وأسس الدولة الإسلامية', '[Seerah and figures] The Charter of Medina and the foundations of the Islamic state'),
+    (19, 'RI4-T1-U3-L5', 'الوحدة الثالثة: الدين وقبول الآخر', 'عثمان بن عفان رضي الله عنه', '[Seerah and figures] Uthman ibn Affan, may God be pleased with him'),
+    (20, 'RI4-T1-U3-L6', 'الوحدة الثالثة: الدين وقبول الآخر', 'السخاء', '[Values and morals] Generosity')
   ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-islamic', 4, 4, 'Islamic Religious Education (التربية الإسلامية), Primary 4, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term2/StudentBook/Islamic_prim4_TR2.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
@@ -716,23 +2368,144 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (20, 'RI4-T2-U3-L6', 'الوحدة الثالثة: حُبُّ الوطنِ في حياةِ المُسلمِ', 'سلمان الفارسي رضي الله عنه', '[Seerah and figures] Salman Al-Farisi, may God be pleased with him'),
     (21, 'RI4-T2-U3-L7', 'الوحدة الثالثة: حُبُّ الوطنِ في حياةِ المُسلمِ', 'حب الوطن', '[Values and morals] Love of the homeland')
   ) as v(ordinal, code, strand, title, title_en);
-with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'social-studies', 4, 4, 'Social Studies (الدراسات الاجتماعية), Primary 4, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Social_studies_prim4_t1.pdf', 'current') returning id)
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 4, 4, 'Christian Religious Education (التربية المسيحية), Primary 4, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Cristian_religion_prim4_t1.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
-    (1, 'SS4-T1-U1-L1', 'الوحدة الأولى: اتجاهاتنا ترسم خطواتنا', 'الأماكن والاتجاهات من حولنا', 'Places and directions around us'),
-    (2, 'SS4-T1-U1-L2', 'الوحدة الأولى: اتجاهاتنا ترسم خطواتنا', 'الخريطة في حياتنا', 'Maps in our lives'),
-    (3, 'SS4-T1-U1-L3', 'الوحدة الأولى: اتجاهاتنا ترسم خطواتنا', 'تطور الخريطة', 'How maps developed'),
-    (4, 'SS4-T1-U1-L4', 'الوحدة الأولى: اتجاهاتنا ترسم خطواتنا', 'مصادر جمع المعلومات', 'Sources for gathering information'),
-    (5, 'SS4-T1-U2-L1', 'الوحدة الثانية: مدينتنا وحياتنا اليومية', 'كيف تبدو مدينتنا؟', 'What does our city look like?'),
-    (6, 'SS4-T1-U2-L2', 'الوحدة الثانية: مدينتنا وحياتنا اليومية', 'تطور مدينتنا', 'How our city developed'),
-    (7, 'SS4-T1-U2-L3', 'الوحدة الثانية: مدينتنا وحياتنا اليومية', 'الأماكن الخدمية في مدينتنا', 'Service places in our city'),
-    (8, 'SS4-T1-U2-L4', 'الوحدة الثانية: مدينتنا وحياتنا اليومية', 'مدينتنا في المستقبل', 'Our city in the future'),
-    (9, 'SS4-T1-U2-L5', 'الوحدة الثانية: مدينتنا وحياتنا اليومية', 'أين تقع محافظتي؟', 'Where is my governorate?'),
-    (10, 'SS4-T1-U3-L1', 'الوحدة الثالثة: مصر وطننا', 'علم وطننا مصر', 'The flag of our homeland, Egypt'),
-    (11, 'SS4-T1-U3-L2', 'الوحدة الثالثة: مصر وطننا', 'مصر على خريطة العالم', 'Egypt on the world map'),
-    (12, 'SS4-T1-U3-L3', 'الوحدة الثالثة: مصر وطننا', 'تضاريس أرضنا الجميلة', 'The landforms of our beautiful land'),
-    (13, 'SS4-T1-U3-L4', 'الوحدة الثالثة: مصر وطننا', 'ثروات مصر الطبيعية والبشرية', 'Egypt''s natural and human resources'),
-    (14, 'SS4-T1-U3-L5', 'الوحدة الثالثة: مصر وطننا', 'المعالم التاريخية في مصر', 'Historical landmarks in Egypt')
+    (1, 'RC4-T1-U1-L1', 'الوحدة الأولى: محبة الآخرين', 'العقيدة: تدبير الخلاص – بشارة الملاك لزكريا', 'Doctrine: The plan of salvation - The angel''s announcement to Zechariah'),
+    (2, 'RC4-T1-U1-L2', 'الوحدة الأولى: محبة الآخرين', 'المحفوظات: تسبحة العذراء (لوقا ١ : ٤٦ - ٥٣) - بعض الآيات الذهبية', 'Memorisation: The Virgin''s hymn of praise (Luke 1:46-53) - Some golden verses'),
+    (3, 'RC4-T1-U1-L3', 'الوحدة الأولى: محبة الآخرين', 'العبادة: يا رب علمنا أن نصلي', 'Worship: Lord, teach us to pray'),
+    (4, 'RC4-T1-U1-L4', 'الوحدة الأولى: محبة الآخرين', 'شخصيات كتابية: يشوع بن نون', 'Biblical figures: Joshua son of Nun'),
+    (5, 'RC4-T1-U1-L5', 'الوحدة الأولى: محبة الآخرين', 'شخصيات تاريخية: العذراء وأليصابات – زيارة سماوية', 'Historical figures: The Virgin and Elizabeth - A heavenly visit'),
+    (6, 'RC4-T1-U1-L6', 'الوحدة الأولى: محبة الآخرين', 'القيم والأخلاق: ضيافة الغرباء – أليشع والمرأة الشونمية', 'Values and ethics: Welcoming strangers - Elisha and the Shunammite woman'),
+    (7, 'RC4-T1-U2-L1', 'الوحدة الثانية: الصلاة ومشيئة الله', 'العقيدة: طفولة السيد المسيح', 'Doctrine: The childhood of the Lord Christ'),
+    (8, 'RC4-T1-U2-L2', 'الوحدة الثانية: الصلاة ومشيئة الله', 'المحفوظات: (لوقا ٢ : ٢٥ - ٣٢) - بعض الآيات الذهبية', 'Memorisation: (Luke 2:25-32) - Some golden verses'),
+    (9, 'RC4-T1-U2-L3', 'الوحدة الثانية: الصلاة ومشيئة الله', 'العبادة: قوة الصلاة – إيليا والمطر', 'Worship: The power of prayer - Elijah and the rain'),
+    (10, 'RC4-T1-U2-L4', 'الوحدة الثانية: الصلاة ومشيئة الله', 'شخصيات كتابية: دبورة وباراق', 'Biblical figures: Deborah and Barak'),
+    (11, 'RC4-T1-U2-L5', 'الوحدة الثانية: الصلاة ومشيئة الله', 'شخصيات تاريخية: القديس أبانوب', 'Historical figures: Saint Abanoub'),
+    (12, 'RC4-T1-U2-L6', 'الوحدة الثانية: الصلاة ومشيئة الله', 'القيم والأخلاق: الاعتماد على النفس – زكا العشار', 'Values and ethics: Self-reliance - Zacchaeus the tax collector'),
+    (13, 'RC4-T1-U3-L1', 'الوحدة الثالثة: الشجاعة والسخاء', 'العقيدة: يوحنا يمهد الطريق للسيد المسيح', 'Doctrine: John prepares the way for the Lord Christ'),
+    (14, 'RC4-T1-U3-L2', 'الوحدة الثالثة: الشجاعة والسخاء', 'المحفوظات: بعض الآيات الذهبية', 'Memorisation: Some golden verses'),
+    (15, 'RC4-T1-U3-L3', 'الوحدة الثالثة: الشجاعة والسخاء', 'العبادة: الصوم: التجربة على الجبل', 'Worship: Fasting: The temptation on the mountain'),
+    (16, 'RC4-T1-U3-L4', 'الوحدة الثالثة: الشجاعة والسخاء', 'شخصيات كتابية: جدعون', 'Biblical figures: Gideon'),
+    (17, 'RC4-T1-U3-L5', 'الوحدة الثالثة: الشجاعة والسخاء', 'شخصيات تاريخية: أمير الشهداء – مارجرجس', 'Historical figures: The Prince of Martyrs - Saint George'),
+    (18, 'RC4-T1-U3-L6', 'الوحدة الثالثة: الشجاعة والسخاء', 'القيم والأخلاق: السخاء – الأرملة والفلسين', 'Values and ethics: Generosity - The widow and the two mites')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 4, 4, 'Christian Religious Education (التربية المسيحية), Primary 4, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term2/StudentBook/CH_Prim4_T2_.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RC4-T2-U1-L1', 'الوحدة الأولى: الطاعة والشكر', 'العقيدة: اسحق رمز للسيد المسيح', 'Doctrine: Isaac, a symbol of the Lord Christ'),
+    (2, 'RC4-T2-U1-L2', 'الوحدة الأولى: الطاعة والشكر', 'المحفوظات: ( يوحنا ١٤ : ٢٦ - ٣١ ) - بعض الآيات الذهبية', 'Memorisation: (John 14:26-31) - Some golden verses'),
+    (3, 'RC4-T2-U1-L3', 'الوحدة الأولى: الطاعة والشكر', 'العبادة: المنّ والصخرة', 'Worship: The manna and the rock'),
+    (4, 'RC4-T2-U1-L4', 'الوحدة الأولى: الطاعة والشكر', 'شخصيات كتابية: راعوث', 'Biblical figures: Ruth'),
+    (5, 'RC4-T2-U1-L5', 'الوحدة الأولى: الطاعة والشكر', 'شخصيات تاريخية: البابا كيرلس الرابع – أبو الإصلاح', 'Historical figures: Pope Cyril IV - Father of Reform'),
+    (6, 'RC4-T2-U1-L6', 'الوحدة الأولى: الطاعة والشكر', 'القيم والأخلاق: الحيَّة النُّحاسيَّة – الشُّكر وعدم التَّذمُّر', 'Values and ethics: The bronze serpent - Thankfulness and not grumbling'),
+    (7, 'RC4-T2-U2-L1', 'الوحدة الثانية: الإيمان والقدوة', 'العقيدة: رموز الفداء في العهد القديم – خروف الفصح', 'Doctrine: Symbols of redemption in the Old Testament - The Passover lamb'),
+    (8, 'RC4-T2-U2-L2', 'الوحدة الثانية: الإيمان والقدوة', 'المحفوظات: ( لوقا ٩ : ١٠ - ١٧ ) - بعض الآيات الذهبية', 'Memorisation: (Luke 9:10-17) - Some golden verses'),
+    (9, 'RC4-T2-U2-L3', 'الوحدة الثانية: الإيمان والقدوة', 'العبادة: التناول - خميس العهد', 'Worship: Communion - Covenant Thursday (Maundy Thursday)'),
+    (10, 'RC4-T2-U2-L4', 'الوحدة الثانية: الإيمان والقدوة', 'شخصيات كتابية: صموئيل النّبيّ', 'Biblical figures: Samuel the prophet'),
+    (11, 'RC4-T2-U2-L5', 'الوحدة الثانية: الإيمان والقدوة', 'شخصيات تاريخية: الأنبا شَنُودَة رَئِيسُ المُتَوَحِّدِينَ', 'Historical figures: Anba Shenouda, head of the solitaries (the Archimandrite)'),
+    (12, 'RC4-T2-U2-L6', 'الوحدة الثانية: الإيمان والقدوة', 'القيم والأخلاق: الاستعانةُ بالله – بطرسُ يَمشي على الماءِ', 'Values and ethics: Seeking God''s help - Peter walks on water'),
+    (13, 'RC4-T2-U3-L1', 'الوحدة الثالثة: التضحية والعطاء', 'العقيدة: صَلْبُ الرَّبِّ يَسُوع', 'Doctrine: The crucifixion of the Lord Jesus'),
+    (14, 'RC4-T2-U3-L2', 'الوحدة الثالثة: التضحية والعطاء', 'المحفوظات: ( متى ٢٧ : ٥٠ - ٥٤ ) - كلمات السيد المسيح على الصليب - بعض الآيات الذهبية', 'Memorisation: (Matthew 27:50-54) - The words of the Lord Christ on the cross - Some golden verses'),
+    (15, 'RC4-T2-U3-L3', 'الوحدة الثالثة: التضحية والعطاء', 'العبادة: الصلاة – حَرْبُ عَمَالِيقَ', 'Worship: Prayer - The battle with Amalek'),
+    (16, 'RC4-T2-U3-L4', 'الوحدة الثالثة: التضحية والعطاء', 'شخصيات كتابية: شاولُ المَلِكُ', 'Biblical figures: King Saul'),
+    (17, 'RC4-T2-U3-L5', 'الوحدة الثالثة: التضحية والعطاء', 'شخصيات تاريخية: القديسة دميانة', 'Historical figures: Saint Demiana'),
+    (18, 'RC4-T2-U3-L6', 'الوحدة الثالثة: التضحية والعطاء', 'القيم والأخلاق: حب الوطن - أقباط في حب الوطن', 'Values and ethics: Love of the homeland - Copts in love of the homeland')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'english', 4, 4, 'English Language (اللغة الإنجليزية), Primary 4, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/English_language_prim4_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN4-T1-U1-V', 'Unit 1: The Five Senses', 'Vocabulary: the senses and healthy habits', NULL),
+    (2, 'EN4-T1-U1-G', 'Unit 1: The Five Senses', 'Grammar: present simple: affirmative', NULL),
+    (3, 'EN4-T1-U1-P', 'Unit 1: The Five Senses', 'Phonics: short and long vowel sounds', NULL),
+    (4, 'EN4-T1-U1-R', 'Unit 1: The Five Senses', 'Reading: informational text on healthy habits; story about sharing', NULL),
+    (5, 'EN4-T1-U1-W', 'Unit 1: The Five Senses', 'Writing: sentences in the present simple with sequence words', NULL),
+    (6, 'EN4-T1-U2-V', 'Unit 2: My Community', 'Vocabulary: community, neighborhood and culture', NULL),
+    (7, 'EN4-T1-U2-G', 'Unit 2: My Community', 'Grammar: present simple: negative and questions', NULL),
+    (8, 'EN4-T1-U2-P', 'Unit 2: My Community', 'Phonics: the sounds /f/ and /v/', NULL),
+    (9, 'EN4-T1-U2-R', 'Unit 2: My Community', 'Reading: dialog on helping the community; informational text about Egypt', NULL),
+    (10, 'EN4-T1-U2-W', 'Unit 2: My Community', 'Writing: diary entry on community history; problem and solution poster', NULL),
+    (11, 'EN4-T1-U3-V', 'Unit 3: Animals In Our World', 'Vocabulary: animals and endangered species', NULL),
+    (12, 'EN4-T1-U3-G', 'Unit 3: Animals In Our World', 'Grammar: comparative adjectives', NULL),
+    (13, 'EN4-T1-U3-P', 'Unit 3: Animals In Our World', 'Phonics: consonant blends fr, dr, pl', NULL),
+    (14, 'EN4-T1-U3-R', 'Unit 3: Animals In Our World', 'Reading: informational text on helping animals; story with a moral, main idea', NULL),
+    (15, 'EN4-T1-U3-W', 'Unit 3: Animals In Our World', 'Writing: report about endangered animals', NULL),
+    (16, 'EN4-T1-U4-V', 'Unit 4: Egypt - My Homeland', 'Vocabulary: famous places in Egypt', NULL),
+    (17, 'EN4-T1-U4-G', 'Unit 4: Egypt - My Homeland', 'Grammar: prepositions of place', NULL),
+    (18, 'EN4-T1-U4-P', 'Unit 4: Egypt - My Homeland', 'Phonics: the sounds /p/ and /b/', NULL),
+    (19, 'EN4-T1-U4-R', 'Unit 4: Egypt - My Homeland', 'Reading: informational text about places in the city', NULL),
+    (20, 'EN4-T1-U4-W', 'Unit 4: Egypt - My Homeland', 'Writing: blog post about a famous place in Egypt', NULL),
+    (21, 'EN4-T1-U5-V', 'Unit 5: A Day At Work', 'Vocabulary: jobs and work', NULL),
+    (22, 'EN4-T1-U5-G', 'Unit 5: A Day At Work', 'Grammar: superlative adjectives', NULL),
+    (23, 'EN4-T1-U5-P', 'Unit 5: A Day At Work', 'Phonics: long vowels with silent e', NULL),
+    (24, 'EN4-T1-U5-R', 'Unit 5: A Day At Work', 'Reading: informational text on jobs; story on work ethics', NULL),
+    (25, 'EN4-T1-U5-W', 'Unit 5: A Day At Work', 'Writing: non-fiction text about jobs', NULL),
+    (26, 'EN4-T1-U6-V', 'Unit 6: The Hundred Dresses', 'Vocabulary: words from the story: school, winning and bullying', NULL),
+    (27, 'EN4-T1-U6-R', 'Unit 6: The Hundred Dresses', 'Reading: setting, characters and events in a story', NULL),
+    (28, 'EN4-T1-U6-W', 'Unit 6: The Hundred Dresses', 'Writing: a reply based on a story', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'english', 4, 4, 'English Language (اللغة الإنجليزية), Primary 4, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term2/StudentBook/English_Prim4_Tr2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN4-T2-U1-V', 'Unit 1: This Is Where I Live', 'Vocabulary: environments and places to live', NULL),
+    (2, 'EN4-T2-U1-G', 'Unit 1: This Is Where I Live', 'Grammar: past tense: regular and irregular verbs', NULL),
+    (3, 'EN4-T2-U1-P', 'Unit 1: This Is Where I Live', 'Phonics: silent letters k, l', NULL),
+    (4, 'EN4-T2-U1-R', 'Unit 1: This Is Where I Live', 'Reading: texts and dialogs about environments: main ideas and vocabulary', NULL),
+    (5, 'EN4-T2-U1-W', 'Unit 1: This Is Where I Live', 'Writing: friendly letter about a personal experience', NULL),
+    (6, 'EN4-T2-U2-V', 'Unit 2: Our World, Our Responsibility', 'Vocabulary: protecting the planet', NULL),
+    (7, 'EN4-T2-U2-G', 'Unit 2: Our World, Our Responsibility', 'Grammar: conjunctions', NULL),
+    (8, 'EN4-T2-U2-P', 'Unit 2: Our World, Our Responsibility', 'Phonics: r-controlled words', NULL),
+    (9, 'EN4-T2-U2-R', 'Unit 2: Our World, Our Responsibility', 'Reading: texts and dialogs about protecting the planet; email structure', NULL),
+    (10, 'EN4-T2-U2-W', 'Unit 2: Our World, Our Responsibility', 'Writing: sentences and a simple email about the environment', NULL),
+    (11, 'EN4-T2-U3-V', 'Unit 3: What''s in the Package?', 'Vocabulary: packaging and quantities of food', NULL),
+    (12, 'EN4-T2-U3-G', 'Unit 3: What''s in the Package?', 'Grammar: countable and uncountable nouns', NULL),
+    (13, 'EN4-T2-U3-P', 'Unit 3: What''s in the Package?', 'Phonics: silent letters b, w', NULL),
+    (14, 'EN4-T2-U3-R', 'Unit 3: What''s in the Package?', 'Reading: dialogs about packaging and shopping', NULL),
+    (15, 'EN4-T2-U3-W', 'Unit 3: What''s in the Package?', 'Writing: narrative writing with countable and uncountable nouns', NULL),
+    (16, 'EN4-T2-U4-V', 'Unit 4: Let''s Celebrate', 'Vocabulary: celebrations and parties', NULL),
+    (17, 'EN4-T2-U4-G', 'Unit 4: Let''s Celebrate', 'Grammar: adjectives', NULL),
+    (18, 'EN4-T2-U4-P', 'Unit 4: Let''s Celebrate', 'Phonics: plural endings -s (/s/, /z/, /iz/)', NULL),
+    (19, 'EN4-T2-U4-R', 'Unit 4: Let''s Celebrate', 'Reading: texts about celebrations; blog structure', NULL),
+    (20, 'EN4-T2-U4-W', 'Unit 4: Let''s Celebrate', 'Writing: a short blog about a celebration', NULL),
+    (21, 'EN4-T2-U5-V', 'Unit 5: Exploring Wonders in Egypt', 'Vocabulary: trips and sights in Egypt', NULL),
+    (22, 'EN4-T2-U5-G', 'Unit 5: Exploring Wonders in Egypt', 'Grammar: should and shouldn''t for advice', NULL),
+    (23, 'EN4-T2-U5-P', 'Unit 5: Exploring Wonders in Egypt', 'Phonics: oi and oy', NULL),
+    (24, 'EN4-T2-U5-R', 'Unit 5: Exploring Wonders in Egypt', 'Reading: short texts about trips; postcard structure', NULL),
+    (25, 'EN4-T2-U5-W', 'Unit 5: Exploring Wonders in Egypt', 'Writing: a postcard and advice sentences', NULL),
+    (26, 'EN4-T2-U6-V', 'Unit 6: Story Time - The Lost Kite', 'Vocabulary: words from the story: village and kindness', NULL),
+    (27, 'EN4-T2-U6-R', 'Unit 6: Story Time - The Lost Kite', 'Reading: characters, setting, problem, solution and moral', NULL),
+    (28, 'EN4-T2-U6-W', 'Unit 6: Story Time - The Lost Kite', 'Writing: a short paragraph about story elements', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'ict', 4, 4, 'Information and Communication Technology (تكنولوجيا المعلومات والاتصالات), Primary 4, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/ICT_ARABIC_Prim4_TR1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'IC4-T1-U1-L1', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'أدوات الاستكشافات العلمية', 'Tools for scientific exploration'),
+    (2, 'IC4-T1-U1-L2', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'أجهزة الحاسب ومكوناتها', 'Computers and their components'),
+    (3, 'IC4-T1-U1-L3', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'أنظمة التشغيل', 'Operating systems'),
+    (4, 'IC4-T1-U1-L4', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'التكنولوجيا المساعدة', 'Assistive technology'),
+    (5, 'IC4-T1-U1-L5', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'المشكلات التكنولوجية الشائعة وحلولها', 'Common technology problems and their solutions'),
+    (6, 'IC4-T1-U1-L6', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'مصادر جمع البيانات وتحليلها', 'Sources for collecting and analysing data'),
+    (7, 'IC4-T1-U2-L1', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'الحماية من مخاطر شبكة الإنترنت', 'Protection from internet risks'),
+    (8, 'IC4-T1-U2-L2', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'الاستخدام الصحيح والأخلاقي لتكنولوجيا المعلومات', 'Correct and ethical use of information technology'),
+    (9, 'IC4-T1-U2-L3', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'عمليات البحث على شبكة الإنترنت', 'Searching the internet'),
+    (10, 'IC4-T1-U2-L4', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'الجهات المسئولة عن حل مشكلات الإنترنت', 'Who is responsible for solving internet problems'),
+    (11, 'IC4-T1-U2-L5', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'الأمان الرقمي', 'Digital safety')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'ict', 4, 4, 'Information and Communication Technology (تكنولوجيا المعلومات والاتصالات), Primary 4, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary4/Term2/StudentBook/ICT_AR_prim4_Tr2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'IC4-T2-U3-L1', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'التطبيقات التكنولوجية في حياتنا', 'Technology applications in our lives'),
+    (2, 'IC4-T2-U3-L2', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'المواطنة الرقمية: حقوقي ومسؤولياتي على الإنترنت', 'Digital citizenship: my rights and responsibilities online'),
+    (3, 'IC4-T2-U3-L3', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'طرق التواصل عبر الإنترنت: المتزامن وغير المتزامن', 'Ways to communicate online: synchronous and asynchronous'),
+    (4, 'IC4-T2-U3-L4', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'أدوات التواصل الرقمي', 'Digital communication tools'),
+    (5, 'IC4-T2-U3-L5', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'أدواتي في التعلم عبر الإنترنت', 'My online learning tools'),
+    (6, 'IC4-T2-U3-L6', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'مهارات البحث الرقمي: التخطيط وتقييم المصادر', 'Digital research skills: planning and evaluating sources'),
+    (7, 'IC4-T2-U4-L1', 'الوحدة الرابعة: مشروعي الرقمي', 'حل المشكلات الرقمية', 'Solving digital problems'),
+    (8, 'IC4-T2-U4-L2', 'الوحدة الرابعة: مشروعي الرقمي', 'تقديم المعلومات', 'Presenting information'),
+    (9, 'IC4-T2-U4-L3', 'الوحدة الرابعة: مشروعي الرقمي', 'الخوارزميات (Algorithms)', 'Algorithms'),
+    (10, 'IC4-T2-U4-L4', 'الوحدة الرابعة: مشروعي الرقمي', 'البرمجة لغة الكمبيوتر وصنع الألعاب', 'Programming, the computer''s language, and making games'),
+    (11, 'IC4-T2-U4-L5', 'الوحدة الرابعة: مشروعي الرقمي', 'استكشاف برنامج سكراتش (Scratch)', 'Exploring Scratch'),
+    (12, 'IC4-T2-U4-L6', 'الوحدة الرابعة: مشروعي الرقمي', 'فن الجرافيك – ابتكار وتعديل الصور الرقمية', 'Graphic art: creating and editing digital images')
   ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'arabic', 5, 5, 'Arabic Language (اللغة العربية), Primary 5, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Arabic_langugae_prim5_t1.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
@@ -788,27 +2561,193 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (22, 'AR5-T2-U3-L3-G', 'الوحدة الثالثة: أنا وصورتي في أعين الآخرين', 'المضاف إليه (المثنى - جمع المذكر السالم)', 'The genitive in idafa (dual, sound masculine plural)'),
     (23, 'AR5-T2-U3-L4', 'الوحدة الثالثة: أنا وصورتي في أعين الآخرين', 'مسئوليتي أمانة', 'My Responsibility Is a Trust (poetic text)')
   ) as v(ordinal, code, strand, title, title_en);
-with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 5, 5, 'Christian Religious Education (التربية المسيحية), Primary 5, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term2/StudentBook/CH_Prim5_T2.pdf', 'current') returning id)
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'math', 5, 5, 'Mathematics (الرياضيات), Primary 5, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Math_Ar_prim5_t1.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
-    (1, 'RC5-T2-U1-L1', 'الوحدة الأولى: الطاعة والبركة', 'العقيدة: رِحلةُ الآلام: المَلِكُ المُنتصِر - أحدُ الشَّعانين', 'Doctrine: The journey of the Passion: The victorious King - Palm Sunday'),
-    (2, 'RC5-T2-U1-L2', 'الوحدة الأولى: الطاعة والبركة', 'المحفوظات: المحفوظات: يوحنا (١ : ١- ١٧ ) - بعض الآيات الذهبية', 'Memorisation: (John 1:1-17) - Some golden verses'),
-    (3, 'RC5-T2-U1-L3', 'الوحدة الأولى: الطاعة والبركة', 'العبادة: رِحلةُ الآلام: يومُ الإثنين – بيتُ الصَّلاةِ والتِّينةُ اليابِسَةُ', 'Worship: The journey of the Passion: Monday - The house of prayer and the withered fig tree'),
-    (4, 'RC5-T2-U1-L4', 'الوحدة الأولى: الطاعة والبركة', 'شخصيات كتابية: سليمان الحكيم: وِلادَتُهُ وحِكْمَتُهُ', 'Biblical figures: Solomon the Wise: His birth and his wisdom'),
-    (5, 'RC5-T2-U1-L5', 'الوحدة الأولى: الطاعة والبركة', 'شخصيات تاريخية: ليديا بائعة الارجوان', 'Historical figures: Lydia, the seller of purple'),
-    (6, 'RC5-T2-U1-L6', 'الوحدة الأولى: الطاعة والبركة', 'القيم والأخلاق: الشَّجَاعَة – بُطْرُس وَالْمُقْعَد', 'Values and ethics: Courage - Peter and the lame man'),
-    (7, 'RC5-T2-U2-L1', 'الوحدة الثانية: المحبة والتسامح', 'العقيدة: رحلة الآلام: يوم الثلاثاء – السيد المسيح المعلّم الصالح', 'Doctrine: The journey of the Passion: Tuesday - The Lord Christ, the Good Teacher'),
-    (8, 'RC5-T2-U2-L2', 'الوحدة الثانية: المحبة والتسامح', 'المحفوظات: (متى ٢٥ : ١ – ١٣) – بعض الآيات الذهبية', 'Memorisation: (Matthew 25:1-13) - Some golden verses'),
-    (9, 'RC5-T2-U2-L3', 'الوحدة الثانية: المحبة والتسامح', 'العبادة: رحلة الآلام: يومُ الأربعاء – ساكبةُ الطِّيب', 'Worship: The journey of the Passion: Wednesday - The woman who poured the perfume'),
-    (10, 'RC5-T2-U2-L4', 'الوحدة الثانية: المحبة والتسامح', 'شخصيات كتابية: سليمانُ الحكيمُ: من ملكِه لوفاتِه', 'Biblical figures: Solomon the Wise: From his reign to his death'),
-    (11, 'RC5-T2-U2-L5', 'الوحدة الثانية: المحبة والتسامح', 'شخصيات تاريخية: القدِّيسُ فِيلُوبَاتِير مَرقوريوس (أبو سيفين)', 'Historical figures: Saint Philopateer Mercurius (Abu Sefein)'),
-    (12, 'RC5-T2-U2-L6', 'الوحدة الثانية: المحبة والتسامح', 'القيم والأخلاق: الإخلاص - رحلة الآلام : خيانة يهوذا', 'Values and ethics: Faithfulness - The journey of the Passion: The betrayal of Judas'),
-    (13, 'RC5-T2-U3-L1', 'الوحدة الثالثة: الصليب والفرح', 'العقيدة: رِحْلَةُ الآلَامِ – الْمُحَاكَمَات – لَيْلَةُ الْجُمُعَةِ', 'Doctrine: The journey of the Passion - The trials - The night before Friday'),
-    (14, 'RC5-T2-U3-L2', 'الوحدة الثالثة: الصليب والفرح', 'المحفوظات: آيات مختارة عن الصليب - بعض الآيات الذهبية', 'Memorisation: Selected verses about the cross - Some golden verses'),
-    (15, 'RC5-T2-U3-L3', 'الوحدة الثالثة: الصليب والفرح', 'العبادة: رحلة الآلام: جمعةُ الصَّلبوت', 'Worship: The journey of the Passion: Good Friday (Friday of the Crucifixion)'),
-    (16, 'RC5-T2-U3-L4', 'الوحدة الثالثة: الصليب والفرح', 'شخصيات كتابية: رحبعام بن سليمان', 'Biblical figures: Rehoboam son of Solomon'),
-    (17, 'RC5-T2-U3-L5', 'الوحدة الثالثة: الصليب والفرح', 'شخصيات تاريخية: سِرُّ الْمَلِكَةِ هِيلَانَة', 'Historical figures: The secret of Queen Helena'),
-    (18, 'RC5-T2-U3-L6', 'الوحدة الثالثة: الصليب والفرح', 'القيم والأخلاق: الصَّبْرُ: القِدِّيسَة مَارِينَا – قَاهِرَة الشَّيْطَان', 'Values and ethics: Patience: Saint Marina - Conqueror of the devil')
+    (1, 'MA5-T1-U1-L1', 'الوحدة الأولى: القيمة المكانية للأعداد العشرية وحسابها', 'الكسور العشرية حتى جزء من الألف', 'Decimals to the thousandths'),
+    (2, 'MA5-T1-U1-L2', 'الوحدة الأولى: القيمة المكانية للأعداد العشرية وحسابها', 'تغيير القيم المكانية', 'Changing place values'),
+    (3, 'MA5-T1-U1-L3', 'الوحدة الأولى: القيمة المكانية للأعداد العشرية وحسابها', 'تكوين الكسور العشرية وتحليلها', 'Composing and decomposing decimals'),
+    (4, 'MA5-T1-U1-L4', 'الوحدة الأولى: القيمة المكانية للأعداد العشرية وحسابها', 'مقارنة الكسور العشرية', 'Comparing decimals'),
+    (5, 'MA5-T1-U1-L5', 'الوحدة الأولى: القيمة المكانية للأعداد العشرية وحسابها', 'تقريب الكسور العشرية', 'Rounding decimals'),
+    (6, 'MA5-T1-U1-L6', 'الوحدة الأولى: القيمة المكانية للأعداد العشرية وحسابها', 'تقدير مجموع الأعداد العشرية', 'Estimating decimal sums'),
+    (7, 'MA5-T1-U1-L7', 'الوحدة الأولى: القيمة المكانية للأعداد العشرية وحسابها', 'نمذجة جمع الكسور العشرية', 'Modelling decimal addition'),
+    (8, 'MA5-T1-U1-L8', 'الوحدة الأولى: القيمة المكانية للأعداد العشرية وحسابها', 'نمذجة طرح الكسور العشرية', 'Modelling decimal subtraction'),
+    (9, 'MA5-T1-U1-L9', 'الوحدة الأولى: القيمة المكانية للأعداد العشرية وحسابها', 'تقدير الفرق بين عددين عشريين', 'Estimating the difference between two decimals'),
+    (10, 'MA5-T1-U1-L10', 'الوحدة الأولى: القيمة المكانية للأعداد العشرية وحسابها', 'طرح الكسور العشرية حتى جزء من الألف', 'Subtracting decimals to the thousandths'),
+    (11, 'MA5-T1-U1-L11', 'الوحدة الأولى: القيمة المكانية للأعداد العشرية وحسابها', 'مسائل كلامية على الكسور العشرية', 'Decimal word problems'),
+    (12, 'MA5-T1-U2-L1', 'الوحدة الثانية: العلاقات بين الأعداد', 'التعبيرات الرياضية والمعادلات والمتغيرات', 'Expressions, equations and variables'),
+    (13, 'MA5-T1-U2-L2', 'الوحدة الثانية: العلاقات بين الأعداد', 'المتغيرات في المعادلات', 'Variables in equations'),
+    (14, 'MA5-T1-U2-L3', 'الوحدة الثانية: العلاقات بين الأعداد', 'القصص والأعداد', 'Stories and numbers'),
+    (15, 'MA5-T1-U2-L4', 'الوحدة الثانية: العلاقات بين الأعداد', 'تحليل العدد إلى عوامل أولية', 'Prime factorisation'),
+    (16, 'MA5-T1-U2-L5', 'الوحدة الثانية: العلاقات بين الأعداد', 'العامل المشترك الأكبر (ع.م.أ)', 'Greatest common factor (GCF)'),
+    (17, 'MA5-T1-U2-L6', 'الوحدة الثانية: العلاقات بين الأعداد', 'تحديد المضاعفات', 'Identifying multiples'),
+    (18, 'MA5-T1-U2-L7', 'الوحدة الثانية: العلاقات بين الأعداد', 'المضاعف المشترك الأصغر (م.م.أ)', 'Least common multiple (LCM)'),
+    (19, 'MA5-T1-U2-L8', 'الوحدة الثانية: العلاقات بين الأعداد', 'عوامل أم مضاعفات؟', 'Factors or multiples?'),
+    (20, 'MA5-T1-U3-L1', 'الوحدة الثالثة: ضرب الأعداد الصحيحة', 'استخدام نموذج مساحة المستطيل في عملية الضرب', 'Using the area model in multiplication'),
+    (21, 'MA5-T1-U3-L2', 'الوحدة الثالثة: ضرب الأعداد الصحيحة', 'خاصية التوزيع في عملية الضرب', 'The distributive property in multiplication'),
+    (22, 'MA5-T1-U3-L3', 'الوحدة الثالثة: ضرب الأعداد الصحيحة', 'الضرب في عدد مكوَّن من رقمين باستخدام الخوارزمية المعيارية', 'Multiplying by a 2-digit number with the standard algorithm'),
+    (23, 'MA5-T1-U3-L4', 'الوحدة الثالثة: ضرب الأعداد الصحيحة', 'ضرب الأعداد متعددة الأرقام', 'Multiplying multi-digit numbers'),
+    (24, 'MA5-T1-U3-L5', 'الوحدة الثالثة: ضرب الأعداد الصحيحة', 'مسائل كلامية على الضرب', 'Multiplication word problems'),
+    (25, 'MA5-T1-U4-L1', 'الوحدة الرابعة: القسمة على أعداد صحيحة', 'القسمة باستخدام نموذج مساحة المستطيل', 'Division with the area model'),
+    (26, 'MA5-T1-U4-L2', 'الوحدة الرابعة: القسمة على أعداد صحيحة', 'تقدير خارج القسمة', 'Estimating quotients'),
+    (27, 'MA5-T1-U4-L3', 'الوحدة الرابعة: القسمة على أعداد صحيحة', 'استخدام خوارزمية القسمة', 'Using the division algorithm'),
+    (28, 'MA5-T1-U4-L4', 'الوحدة الرابعة: القسمة على أعداد صحيحة', 'علاقة القسمة بالضرب', 'How division relates to multiplication'),
+    (29, 'MA5-T1-U4-L5', 'الوحدة الرابعة: القسمة على أعداد صحيحة', 'مسائل كلامية متعددة الخطوات', 'Multi-step word problems'),
+    (30, 'MA5-T1-U5-L1', 'الوحدة الخامسة: عمليتا الضرب والقسمة مع الكسور العشرية', 'الضرب في قوى العدد 10', 'Multiplying by powers of 10'),
+    (31, 'MA5-T1-U5-L2', 'الوحدة الخامسة: عمليتا الضرب والقسمة مع الكسور العشرية', 'ضرب الكسور العشرية في أعداد صحيحة', 'Multiplying decimals by whole numbers'),
+    (32, 'MA5-T1-U5-L3', 'الوحدة الخامسة: عمليتا الضرب والقسمة مع الكسور العشرية', 'ضرب الأجزاء من عشرة في أجزاء من عشرة', 'Multiplying tenths by tenths'),
+    (33, 'MA5-T1-U5-L4', 'الوحدة الخامسة: عمليتا الضرب والقسمة مع الكسور العشرية', 'ضرب الكسور العشرية باستخدام نموذج مساحة المستطيل', 'Multiplying decimals with the area model'),
+    (34, 'MA5-T1-U5-L5', 'الوحدة الخامسة: عمليتا الضرب والقسمة مع الكسور العشرية', 'ضرب الكسور العشرية حتى جزء من مائة', 'Multiplying decimals to the hundredths'),
+    (35, 'MA5-T1-U5-L6', 'الوحدة الخامسة: عمليتا الضرب والقسمة مع الكسور العشرية', 'ضرب الكسور العشرية حتى جزء من الألف', 'Multiplying decimals to the thousandths'),
+    (36, 'MA5-T1-U5-L7', 'الوحدة الخامسة: عمليتا الضرب والقسمة مع الكسور العشرية', 'الكسور العشرية والنظام المتري', 'Decimals and the metric system'),
+    (37, 'MA5-T1-U5-L8', 'الوحدة الخامسة: عمليتا الضرب والقسمة مع الكسور العشرية', 'القياس والكسور العشرية وقوى العدد 10', 'Measurement, decimals and powers of 10'),
+    (38, 'MA5-T1-U5-L9', 'الوحدة الخامسة: عمليتا الضرب والقسمة مع الكسور العشرية', 'حل مسائل كلامية متعددة الخطوات', 'Solving multi-step word problems'),
+    (39, 'MA5-T1-U5-L10', 'الوحدة الخامسة: عمليتا الضرب والقسمة مع الكسور العشرية', 'القسمة على قوى العدد 10', 'Dividing by powers of 10'),
+    (40, 'MA5-T1-U5-L11', 'الوحدة الخامسة: عمليتا الضرب والقسمة مع الكسور العشرية', 'الأنماط والعلاقات في قوى العدد 10', 'Patterns and relationships in powers of 10'),
+    (41, 'MA5-T1-U5-L12', 'الوحدة الخامسة: عمليتا الضرب والقسمة مع الكسور العشرية', 'قسمة كسور عشرية على أعداد صحيحة', 'Dividing decimals by whole numbers'),
+    (42, 'MA5-T1-U5-L13', 'الوحدة الخامسة: عمليتا الضرب والقسمة مع الكسور العشرية', 'قسمة كسور عشرية على كسور عشرية', 'Dividing decimals by decimals'),
+    (43, 'MA5-T1-U6-L1', 'الوحدة السادسة: التعبيرات العددية والأنماط', 'ترتيب إجراء العمليات الحسابية', 'The order of operations'),
+    (44, 'MA5-T1-U6-L2', 'الوحدة السادسة: التعبيرات العددية والأنماط', 'تعبيرات عددية تتضمن أقواسًا', 'Numerical expressions with brackets'),
+    (45, 'MA5-T1-U6-L3', 'الوحدة السادسة: التعبيرات العددية والأنماط', 'كتابة تعبير عددي لتمثيل موقف ما', 'Writing a numerical expression for a situation'),
+    (46, 'MA5-T1-U6-L4', 'الوحدة السادسة: التعبيرات العددية والأنماط', 'تحديد الأنماط العددية', 'Identifying number patterns')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'math', 5, 5, 'Mathematics (الرياضيات), Primary 5, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term2/StudentBook/Math_AR_prim5_TR2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MA5-T2-U7-L1', 'الوحدة السابعة: جمع الكسور الاعتيادية وطرحها', 'إيجاد كسور متحدة المقام باستخدام م.م.أ', 'Finding fractions with a common denominator using the LCM'),
+    (2, 'MA5-T2-U7-L2', 'الوحدة السابعة: جمع الكسور الاعتيادية وطرحها', 'استخدام النماذج لجمع الكسور غير متحدة المقام وطرحها', 'Using models to add and subtract fractions with unlike denominators'),
+    (3, 'MA5-T2-U7-L3', 'الوحدة السابعة: جمع الكسور الاعتيادية وطرحها', 'جمع الكسور غير متحدة المقام وطرحها', 'Adding and subtracting fractions with unlike denominators'),
+    (4, 'MA5-T2-U7-L4', 'الوحدة السابعة: جمع الكسور الاعتيادية وطرحها', 'مزيد من جمع الكسور غير متحدة المقام وطرحها', 'More adding and subtracting fractions with unlike denominators'),
+    (5, 'MA5-T2-U8-L1', 'الوحدة الثامنة: جمع الأعداد الكسرية وطرحها', 'جمع الأعداد الكسرية متحدة المقام وطرحها', 'Adding and subtracting mixed numbers with like denominators'),
+    (6, 'MA5-T2-U8-L2', 'الوحدة الثامنة: جمع الأعداد الكسرية وطرحها', 'توحيد مقامات الأعداد الكسرية', 'Finding common denominators for mixed numbers'),
+    (7, 'MA5-T2-U8-L3', 'الوحدة الثامنة: جمع الأعداد الكسرية وطرحها', 'استخدام النماذج لجمع الأعداد الكسرية وطرحها', 'Using models to add and subtract mixed numbers'),
+    (8, 'MA5-T2-U8-L4', 'الوحدة الثامنة: جمع الأعداد الكسرية وطرحها', 'جمع الأعداد الكسرية وطرحها', 'Adding and subtracting mixed numbers'),
+    (9, 'MA5-T2-U8-L5', 'الوحدة الثامنة: جمع الأعداد الكسرية وطرحها', 'مزيد من جمع الأعداد الكسرية وطرحها', 'More adding and subtracting mixed numbers'),
+    (10, 'MA5-T2-U8-L6', 'الوحدة الثامنة: جمع الأعداد الكسرية وطرحها', 'مسائل كلامية بها أعداد كسرية', 'Word problems with mixed numbers'),
+    (11, 'MA5-T2-U9-L1', 'الوحدة التاسعة: ضرب الكسور الاعتيادية وقسمتها', 'ضرب كسور وأعداد كسرية في عدد صحيح', 'Multiplying fractions and mixed numbers by a whole number'),
+    (12, 'MA5-T2-U9-L2', 'الوحدة التاسعة: ضرب الكسور الاعتيادية وقسمتها', 'استخدام النماذج لضرب الكسور الاعتيادية', 'Using models to multiply fractions'),
+    (13, 'MA5-T2-U9-L3', 'الوحدة التاسعة: ضرب الكسور الاعتيادية وقسمتها', 'ضرب كسر اعتيادي في كسر اعتيادي', 'Multiplying a fraction by a fraction'),
+    (14, 'MA5-T2-U9-L4', 'الوحدة التاسعة: ضرب الكسور الاعتيادية وقسمتها', 'ضرب كسر اعتيادي في عدد كسري', 'Multiplying a fraction by a mixed number'),
+    (15, 'MA5-T2-U9-L5', 'الوحدة التاسعة: ضرب الكسور الاعتيادية وقسمتها', 'ضرب الأعداد الكسرية باستخدام كسور غير فعلية', 'Multiplying mixed numbers using improper fractions'),
+    (16, 'MA5-T2-U9-L6', 'الوحدة التاسعة: ضرب الكسور الاعتيادية وقسمتها', 'مسائل كلامية على ضرب الكسور والأعداد الكسرية', 'Word problems on multiplying fractions and mixed numbers'),
+    (17, 'MA5-T2-U9-L7', 'الوحدة التاسعة: ضرب الكسور الاعتيادية وقسمتها', 'تحويل كسر غير فعلي إلى عدد كسري', 'Converting an improper fraction to a mixed number'),
+    (18, 'MA5-T2-U9-L8', 'الوحدة التاسعة: ضرب الكسور الاعتيادية وقسمتها', 'قسمة كسور الوحدة على أعداد صحيحة', 'Dividing unit fractions by whole numbers'),
+    (19, 'MA5-T2-U9-L9', 'الوحدة التاسعة: ضرب الكسور الاعتيادية وقسمتها', 'قسمة أعداد صحيحة على كسور الوحدة', 'Dividing whole numbers by unit fractions'),
+    (20, 'MA5-T2-U9-L10', 'الوحدة التاسعة: ضرب الكسور الاعتيادية وقسمتها', 'مسائل كلامية لقسمة أعداد صحيحة على كسور الوحدة والعكس', 'Word problems dividing whole numbers by unit fractions and the reverse'),
+    (21, 'MA5-T2-U10-L1', 'الوحدة العاشرة: الأشكال الهندسية ثنائية الأبعاد والمستوى الإحداثي', 'تصنيف الأشكال الهندسية', 'Classifying shapes'),
+    (22, 'MA5-T2-U10-L2', 'الوحدة العاشرة: الأشكال الهندسية ثنائية الأبعاد والمستوى الإحداثي', 'مثلثات متنوعة', 'Different triangles'),
+    (23, 'MA5-T2-U10-L3', 'الوحدة العاشرة: الأشكال الهندسية ثنائية الأبعاد والمستوى الإحداثي', 'حساب المساحة باستخدام أبعاد تحتوي على كسور', 'Finding area with fractional dimensions'),
+    (24, 'MA5-T2-U10-L4', 'الوحدة العاشرة: الأشكال الهندسية ثنائية الأبعاد والمستوى الإحداثي', 'تطبيق قانون المساحة', 'Applying the area formula'),
+    (25, 'MA5-T2-U10-L5', 'الوحدة العاشرة: الأشكال الهندسية ثنائية الأبعاد والمستوى الإحداثي', 'استكشاف المستوى الإحداثي', 'Exploring the coordinate plane'),
+    (26, 'MA5-T2-U10-L6', 'الوحدة العاشرة: الأشكال الهندسية ثنائية الأبعاد والمستوى الإحداثي', 'تحديد النقاط على المستوى الإحداثي', 'Locating points on the coordinate plane'),
+    (27, 'MA5-T2-U10-L7', 'الوحدة العاشرة: الأشكال الهندسية ثنائية الأبعاد والمستوى الإحداثي', 'رسومات في المستوى الإحداثي', 'Drawings on the coordinate plane'),
+    (28, 'MA5-T2-U10-L8', 'الوحدة العاشرة: الأشكال الهندسية ثنائية الأبعاد والمستوى الإحداثي', 'تمثيل النقاط وتكوين أنماط', 'Plotting points and making patterns'),
+    (29, 'MA5-T2-U10-L9', 'الوحدة العاشرة: الأشكال الهندسية ثنائية الأبعاد والمستوى الإحداثي', 'رسوم بيانية لمسائل حياتية', 'Graphs for real-life problems'),
+    (30, 'MA5-T2-U11-L1', 'الوحدة الحادية عشرة: الحجم', 'الأشكال الهندسية في حياتنا', 'Shapes in our lives'),
+    (31, 'MA5-T2-U11-L2', 'الوحدة الحادية عشرة: الحجم', 'قياس الحجم بوحدات مكعبة', 'Measuring volume with cubic units'),
+    (32, 'MA5-T2-U11-L3', 'الوحدة الحادية عشرة: الحجم', 'نفس الحجم وشكل مختلف', 'Same volume, different shape'),
+    (33, 'MA5-T2-U11-L4', 'الوحدة الحادية عشرة: الحجم', 'تحديد قانون لحساب الحجم', 'Finding a formula for volume'),
+    (34, 'MA5-T2-U11-L5', 'الوحدة الحادية عشرة: الحجم', 'استخدام قانون لحساب الحجم', 'Using a formula for volume'),
+    (35, 'MA5-T2-U11-L6', 'الوحدة الحادية عشرة: الحجم', 'إيجاد حجم الأشكال الهندسية المركبة', 'Finding the volume of composite solids'),
+    (36, 'MA5-T2-U11-L7', 'الوحدة الحادية عشرة: الحجم', 'حل مسائل كلامية حياتية عن الحجم', 'Solving real-life volume word problems'),
+    (37, 'MA5-T2-U12-L1', 'الوحدة الثانية عشرة: القطاعات الدائرية', 'استكشاف القطاعات الدائرية', 'Exploring pie charts'),
+    (38, 'MA5-T2-U12-L2', 'الوحدة الثانية عشرة: القطاعات الدائرية', 'تفسير بيانات القطاعات الدائرية', 'Interpreting pie chart data'),
+    (39, 'MA5-T2-U12-L3', 'الوحدة الثانية عشرة: القطاعات الدائرية', 'رسم قطاعات دائرية', 'Drawing pie charts')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'science', 5, 5, 'Science (العلوم), Primary 5, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_Ar_prim5_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SC5-T1-U1-L1', 'الفصل ١: العظام والعضلات', 'العظام والعضلات', 'Bones and muscles'),
+    (2, 'SC5-T1-U1-L2', 'الفصل ١: العظام والعضلات', 'تركيب العظام', 'Structure of bones'),
+    (3, 'SC5-T1-U1-L3', 'الفصل ١: العظام والعضلات', 'الهيكل العظمي الكامل للجسم', 'The body''s complete skeleton'),
+    (4, 'SC5-T1-U1-L4', 'الفصل ١: العظام والعضلات', 'أجسام الحيوانات', 'Animals'' bodies'),
+    (5, 'SC5-T1-U2-L1', 'الفصل ٢: التغيرات في الفصول', 'التغيرات خلال السنة', 'Changes through the year'),
+    (6, 'SC5-T1-U2-L2', 'الفصل ٢: التغيرات في الفصول', 'الحيوانات ودرجة الحرارة', 'Animals and temperature'),
+    (7, 'SC5-T1-U3-L1', 'الفصل ٣: شروط الإنبات', 'ما بداخل البذرة', 'What is inside a seed'),
+    (8, 'SC5-T1-U3-L2', 'الفصل ٣: شروط الإنبات', 'الماء والإنبات', 'Water and germination'),
+    (9, 'SC5-T1-U3-L3', 'الفصل ٣: شروط الإنبات', 'الهواء والإنبات', 'Air and germination'),
+    (10, 'SC5-T1-U3-L4', 'الفصل ٣: شروط الإنبات', 'درجة الحرارة والإنبات', 'Temperature and germination'),
+    (11, 'SC5-T1-U3-L5', 'الفصل ٣: شروط الإنبات', 'ملخص الإنبات', 'Germination summary'),
+    (12, 'SC5-T1-U4-L1', 'الفصل ٤: شروط النمو', 'ضوء الشمس والنمو', 'Sunlight and growth'),
+    (13, 'SC5-T1-U4-L2', 'الفصل ٤: شروط النمو', 'السماد والنمو', 'Fertiliser and growth'),
+    (14, 'SC5-T1-U5-L1', 'الفصل ٥: من الزهرة إلى الثمرة', 'تركيب زهرة نبات اللوف', 'Structure of the luffa flower'),
+    (15, 'SC5-T1-U5-L2', 'الفصل ٥: من الزهرة إلى الثمرة', 'كيف نستخدم المجهر؟', 'How do we use a microscope?'),
+    (16, 'SC5-T1-U5-L3', 'الفصل ٥: من الزهرة إلى الثمرة', 'التلقيح وكيف تنمو الثمار', 'Pollination and how fruits grow'),
+    (17, 'SC5-T1-U6-L1', 'الفصل ٦: نمو الإنسان والتكاثر', 'مراحل نمو الإنسان', 'Stages of human growth'),
+    (18, 'SC5-T1-U6-L2', 'الفصل ٦: نمو الإنسان والتكاثر', 'أوجه التشابه بين الآباء والأبناء', 'Similarities between parents and children'),
+    (19, 'SC5-T1-U6-L3', 'الفصل ٦: نمو الإنسان والتكاثر', 'شروط النمو الصحي', 'Conditions for healthy growth'),
+    (20, 'SC5-T1-U7-L1', 'الفصل ٧: نمو الحيوانات وتكاثرها', 'حيوانات تلد صغارًا', 'Animals that give birth to live young'),
+    (21, 'SC5-T1-U7-L2', 'الفصل ٧: نمو الحيوانات وتكاثرها', 'حيوانات تضع البيض', 'Animals that lay eggs'),
+    (22, 'SC5-T1-U7-L3', 'الفصل ٧: نمو الحيوانات وتكاثرها', 'مقارنة الحيوانات والحفاظ على النوع', 'Comparing animals and survival of the species'),
+    (23, 'SC5-T1-U8-L1', 'الفصل ٨: تغيرات الطقس', 'السحب والطقس', 'Clouds and weather'),
+    (24, 'SC5-T1-U8-L2', 'الفصل ٨: تغيرات الطقس', 'حركة السحب', 'Movement of clouds'),
+    (25, 'SC5-T1-U8-L3', 'الفصل ٨: تغيرات الطقس', 'التنبؤ بالطقس', 'Weather forecasting'),
+    (26, 'SC5-T1-U9-L1', 'الفصل ٩: دورة الماء', 'تبخر الماء', 'Evaporation of water'),
+    (27, 'SC5-T1-U9-L2', 'الفصل ٩: دورة الماء', 'بخار الماء في الهواء', 'Water vapour in the air'),
+    (28, 'SC5-T1-U9-L3', 'الفصل ٩: دورة الماء', 'إلى أين يذهب الماء؟', 'Where does the water go?')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'science', 5, 5, 'Science (العلوم), Primary 5, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term2/StudentBook/Science_AR_prim5_TR2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SC5-T2-U3-L1', 'الوحدة الثالثة: الموارد الطبيعية على سطح الأرض', 'التفاعلات بين الغلاف الحيوي والغلاف المائي', 'Interactions between the biosphere and hydrosphere'),
+    (2, 'SC5-T2-U3-L2', 'الوحدة الثالثة: الموارد الطبيعية على سطح الأرض', 'الماء كأهم الموارد الطبيعية على سطح الأرض', 'Water as the most important natural resource on Earth''s surface'),
+    (3, 'SC5-T2-U4-L1', 'الوحدة الرابعة: الأنماط في السماء', 'تأثير الجاذبية', 'The effect of gravity'),
+    (4, 'SC5-T2-U4-L2', 'الوحدة الرابعة: الأنماط في السماء', 'أنماط حركة الأجسام في السماء', 'Patterns of motion of objects in the sky')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'social-studies', 5, 5, 'Social Studies (الدراسات الاجتماعية), Primary 5, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Social_studies_prim5_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SS5-T1-U1-L1', 'الوحدة الأولى: مصر موقع متميز وطبيعة متنوعة', 'موقع مصر الفلكي', 'Egypt''s astronomical location (latitude and longitude)'),
+    (2, 'SS5-T1-U1-L2', 'الوحدة الأولى: مصر موقع متميز وطبيعة متنوعة', 'مظاهر سطح مصر', 'Egypt''s landforms'),
+    (3, 'SS5-T1-U1-L3', 'الوحدة الأولى: مصر موقع متميز وطبيعة متنوعة', 'مناخ مصر', 'Egypt''s climate'),
+    (4, 'SS5-T1-U1-L4', 'الوحدة الأولى: مصر موقع متميز وطبيعة متنوعة', 'النباتات الطبيعية والحيوانات البرية', 'Natural vegetation and wildlife'),
+    (5, 'SS5-T1-U2-L1', 'الوحدة الثانية: الحضارة المصرية القديمة', 'عوامل قيام الحضارة المصرية القديمة', 'Factors behind the rise of ancient Egyptian civilization'),
+    (6, 'SS5-T1-U2-L2', 'الوحدة الثانية: الحضارة المصرية القديمة', 'حياة المصري القديم «عصور ما قبل التاريخ»', 'Life of the ancient Egyptian: prehistoric eras'),
+    (7, 'SS5-T1-U2-L3', 'الوحدة الثانية: الحضارة المصرية القديمة', 'حياة المصري القديم «العصور التاريخية»', 'Life of the ancient Egyptian: historical eras'),
+    (8, 'SS5-T1-U2-L4', 'الوحدة الثانية: الحضارة المصرية القديمة', 'مصر في عصري البطالمة والرومان', 'Egypt under the Ptolemies and the Romans'),
+    (9, 'SS5-T1-U3-L1', 'الوحدة الثالثة: كنوز مصر', 'الثروة المعدنية ومصادر الطاقة', 'Mineral wealth and energy sources'),
+    (10, 'SS5-T1-U3-L2', 'الوحدة الثالثة: كنوز مصر', 'موارد المياه', 'Water resources'),
+    (11, 'SS5-T1-U3-L3', 'الوحدة الثالثة: كنوز مصر', 'المشروعات القومية (رؤية مصر للمستقبل)', 'National projects (Egypt''s vision for the future)')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'social-studies', 5, 5, 'Social Studies (الدراسات الاجتماعية), Primary 5, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term2/StudentBook/DERASAT_5prim_T2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SS5-T2-U1-L1', 'الوحدة الأولى: خرائط ومواقع في مصر والعالم', 'خصائص قارات العالم', 'Features of the world''s continents'),
+    (2, 'SS5-T2-U1-L2', 'الوحدة الأولى: خرائط ومواقع في مصر والعالم', 'تأثيرات خطوط الطول ودوائر العرض', 'Effects of lines of longitude and latitude'),
+    (3, 'SS5-T2-U1-L3', 'الوحدة الأولى: خرائط ومواقع في مصر والعالم', 'مواقع بيئات بلدنا', 'Where our country''s environments are'),
+    (4, 'SS5-T2-U1-L4', 'الوحدة الأولى: خرائط ومواقع في مصر والعالم', 'جولة في محافظات مصر', 'A tour of Egypt''s governorates'),
+    (5, 'SS5-T2-U2-L1', 'الوحدة الثانية: أرض بلادي ومواردها', 'الغذاء وحياتنا', 'Food and our lives'),
+    (6, 'SS5-T2-U2-L2', 'الوحدة الثانية: أرض بلادي ومواردها', 'بلادي مسئوليتي', 'My country, my responsibility'),
+    (7, 'SS5-T2-U2-L3', 'الوحدة الثانية: أرض بلادي ومواردها', 'سيناء كاملة لمصر', 'All of Sinai for Egypt'),
+    (8, 'SS5-T2-U3-L0', 'الوحدة الثالثة: حضارة بلدنا', 'تمهيد: العصور التاريخية لمصر', 'Introduction: Egypt''s historical eras'),
+    (9, 'SS5-T2-U3-L1', 'الوحدة الثالثة: حضارة بلدنا', 'منجزات حضارتنا', 'Achievements of our civilisation'),
+    (10, 'SS5-T2-U3-L2', 'الوحدة الثالثة: حضارة بلدنا', 'العلوم والآداب في بلدنا', 'Sciences and literature in our country'),
+    (11, 'SS5-T2-U3-L3', 'الوحدة الثالثة: حضارة بلدنا', 'العمارة والفنون في بلدنا', 'Architecture and arts in our country'),
+    (12, 'SS5-T2-U3-L4', 'الوحدة الثالثة: حضارة بلدنا', 'شخصيات صنعت التاريخ', 'People who made history')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-islamic', 5, 5, 'Islamic Religious Education (التربية الإسلامية), Primary 5, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Islamic_prim5_tr1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RI5-T1-U1-L1', 'الوحدة الأولى: الإيمان والسلام', 'الإيمان بالكتب السماوية', '[Doctrine] Belief in the revealed books'),
+    (2, 'RI5-T1-U1-L2', 'الوحدة الأولى: الإيمان والسلام', 'سورة الإنسان (تلاوة وحفظ وتفسير)', '[Quran and tafsir] Surat Al-Insan (recitation, memorisation and explanation)'),
+    (3, 'RI5-T1-U1-L3', 'الوحدة الأولى: الإيمان والسلام', 'أحكام النون الساكنة والتنوين', '[Quran and tafsir] Rules of the silent nun and tanween'),
+    (4, 'RI5-T1-U1-L4', 'الوحدة الأولى: الإيمان والسلام', 'رمضان شهر الصيام', '[Acts of worship] Ramadan, the month of fasting'),
+    (5, 'RI5-T1-U1-L5', 'الوحدة الأولى: الإيمان والسلام', 'صلح الحديبية', '[Seerah and figures] The Treaty of Hudaybiyyah'),
+    (6, 'RI5-T1-U1-L6', 'الوحدة الأولى: الإيمان والسلام', 'أبو ذر الغفاري رضي الله عنه', '[Seerah and figures] Abu Dharr Al-Ghifari, may God be pleased with him'),
+    (7, 'RI5-T1-U1-L7', 'الوحدة الأولى: الإيمان والسلام', 'حق الجار', '[Values and morals] The rights of a neighbour'),
+    (8, 'RI5-T1-U2-L1', 'الوحدة الثانية: طريق الإيمان', 'القرآن الكريم (آخر الكتب السماوية)', '[Doctrine] The Noble Quran (the last of the revealed books)'),
+    (9, 'RI5-T1-U2-L2', 'الوحدة الثانية: طريق الإيمان', 'سورة القيامة (تلاوة وحفظ وتفسير)', '[Quran and tafsir] Surat Al-Qiyamah (recitation, memorisation and explanation)'),
+    (10, 'RI5-T1-U2-L3', 'الوحدة الثانية: طريق الإيمان', 'مخارج الحروف', '[Quran and tafsir] Points of articulation of the letters'),
+    (11, 'RI5-T1-U2-L4', 'الوحدة الثانية: طريق الإيمان', 'معنى الصوم', '[Acts of worship] The meaning of fasting'),
+    (12, 'RI5-T1-U2-L5', 'الوحدة الثانية: طريق الإيمان', 'رسائل النبي ﷺ إلى الملوك', '[Seerah and figures] The Prophet''s (peace be upon him) letters to the kings'),
+    (13, 'RI5-T1-U2-L6', 'الوحدة الثانية: طريق الإيمان', 'زيد بن ثابت رضي الله عنه كاتب الوحي وجامع القرآن', '[Seerah and figures] Zayd ibn Thabit, may God be pleased with him, scribe of the revelation and compiler of the Quran'),
+    (14, 'RI5-T1-U2-L7', 'الوحدة الثانية: طريق الإيمان', 'طلب العلم', '[Values and morals] Seeking knowledge'),
+    (15, 'RI5-T1-U3-L1', 'الوحدة الثالثة: الدين والتواضع', 'نزول القرآن الكريم', '[Doctrine] The revelation of the Noble Quran'),
+    (16, 'RI5-T1-U3-L2', 'الوحدة الثالثة: الدين والتواضع', 'سورة المدثر (تلاوة وحفظ وتفسير)', '[Quran and tafsir] Surat Al-Muddaththir (recitation, memorisation and explanation)'),
+    (17, 'RI5-T1-U3-L3', 'الوحدة الثالثة: الدين والتواضع', 'شروط الصوم وآدابه', '[Acts of worship] Conditions and manners of fasting'),
+    (18, 'RI5-T1-U3-L4', 'الوحدة الثالثة: الدين والتواضع', 'غزوة خيبر', '[Seerah and figures] The Battle of Khaybar'),
+    (19, 'RI5-T1-U3-L5', 'الوحدة الثالثة: الدين والتواضع', 'سعد بن أبي وقاص رضي الله عنه', '[Seerah and figures] Sa''d ibn Abi Waqqas, may God be pleased with him'),
+    (20, 'RI5-T1-U3-L6', 'الوحدة الثالثة: الدين والتواضع', 'التواضع خلق المسلم', '[Values and morals] Humility is the character of a Muslim')
   ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-islamic', 5, 5, 'Islamic Religious Education (التربية الإسلامية), Primary 5, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term2/StudentBook/Islamic_prim5_Tr2.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
@@ -834,20 +2773,169 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (19, 'RI5-T2-U3-L5', 'الوحدة الثالثة: أثر الإيمان على سلوك المسلم', 'بلال بن رباح رضي الله عنه', '[Seerah and figures] Bilal ibn Rabah, may God be pleased with him'),
     (20, 'RI5-T2-U3-L6', 'الوحدة الثالثة: أثر الإيمان على سلوك المسلم', 'الصبر', '[Values and morals] Patience')
   ) as v(ordinal, code, strand, title, title_en);
-with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'social-studies', 5, 5, 'Social Studies (الدراسات الاجتماعية), Primary 5, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Social_studies_prim5_t1.pdf', 'current') returning id)
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 5, 5, 'Christian Religious Education (التربية المسيحية), Primary 5, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Cristian_reliogion_prim5_t1.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
-    (1, 'SS5-T1-U1-L1', 'الوحدة الأولى: مصر موقع متميز وطبيعة متنوعة', 'موقع مصر الفلكي', 'Egypt''s astronomical location (latitude and longitude)'),
-    (2, 'SS5-T1-U1-L2', 'الوحدة الأولى: مصر موقع متميز وطبيعة متنوعة', 'مظاهر سطح مصر', 'Egypt''s landforms'),
-    (3, 'SS5-T1-U1-L3', 'الوحدة الأولى: مصر موقع متميز وطبيعة متنوعة', 'مناخ مصر', 'Egypt''s climate'),
-    (4, 'SS5-T1-U1-L4', 'الوحدة الأولى: مصر موقع متميز وطبيعة متنوعة', 'النباتات الطبيعية والحيوانات البرية', 'Natural vegetation and wildlife'),
-    (5, 'SS5-T1-U2-L1', 'الوحدة الثانية: الحضارة المصرية القديمة', 'عوامل قيام الحضارة المصرية القديمة', 'Factors behind the rise of ancient Egyptian civilization'),
-    (6, 'SS5-T1-U2-L2', 'الوحدة الثانية: الحضارة المصرية القديمة', 'حياة المصري القديم «عصور ما قبل التاريخ»', 'Life of the ancient Egyptian: prehistoric eras'),
-    (7, 'SS5-T1-U2-L3', 'الوحدة الثانية: الحضارة المصرية القديمة', 'حياة المصري القديم «العصور التاريخية»', 'Life of the ancient Egyptian: historical eras'),
-    (8, 'SS5-T1-U2-L4', 'الوحدة الثانية: الحضارة المصرية القديمة', 'مصر في عصري البطالمة والرومان', 'Egypt under the Ptolemies and the Romans'),
-    (9, 'SS5-T1-U3-L1', 'الوحدة الثالثة: كنوز مصر', 'الثروة المعدنية ومصادر الطاقة', 'Mineral wealth and energy sources'),
-    (10, 'SS5-T1-U3-L2', 'الوحدة الثالثة: كنوز مصر', 'موارد المياه', 'Water resources'),
-    (11, 'SS5-T1-U3-L3', 'الوحدة الثالثة: كنوز مصر', 'المشروعات القومية (رؤية مصر للمستقبل)', 'National projects (Egypt''s vision for the future)')
+    (1, 'RC5-T1-U1-L1', 'الوحدة الأولى: الطاعة والبركة', 'العقيدة: الملائكة', 'Doctrine: Angels'),
+    (2, 'RC5-T1-U1-L2', 'الوحدة الأولى: الطاعة والبركة', 'المحفوظات: الموعظة على الجبل (متى ٥ : ١ - ١٦) - بعض الآيات الذهبية', 'Memorisation: The Sermon on the Mount (Matthew 5:1-16) - Some golden verses'),
+    (3, 'RC5-T1-U1-L3', 'الوحدة الأولى: الطاعة والبركة', 'العبادة: الكنيسة في العهد القديم: فلك نوح', 'Worship: The Church in the Old Testament: Noah''s Ark'),
+    (4, 'RC5-T1-U1-L4', 'الوحدة الأولى: الطاعة والبركة', 'شخصيات كتابية: داود (١) الراعي الصغير', 'Biblical figures: David (1) The young shepherd'),
+    (5, 'RC5-T1-U1-L5', 'الوحدة الأولى: الطاعة والبركة', 'شخصيات تاريخية: السامرية – لقاء عند البئر', 'Historical figures: The Samaritan woman - A meeting at the well'),
+    (6, 'RC5-T1-U1-L6', 'الوحدة الأولى: الطاعة والبركة', 'القيم والأخلاق: حق الجار – إيليا والأرملة', 'Values and ethics: The rights of a neighbour - Elijah and the widow'),
+    (7, 'RC5-T1-U2-L1', 'الوحدة الثانية: المحبة والتسامح', 'العقيدة: التجلي', 'Doctrine: The Transfiguration'),
+    (8, 'RC5-T1-U2-L2', 'الوحدة الثانية: المحبة والتسامح', 'المحفوظات: (متى ٥ : ١٧ - ٢٠) - بعض الآيات الذهبية', 'Memorisation: (Matthew 5:17-20) - Some golden verses'),
+    (9, 'RC5-T1-U2-L3', 'الوحدة الثانية: المحبة والتسامح', 'العبادة: الكنيسة في العهد القديم – خيمة الاجتماع', 'Worship: The Church in the Old Testament - The Tabernacle'),
+    (10, 'RC5-T1-U2-L4', 'الوحدة الثانية: المحبة والتسامح', 'شخصيات كتابية: داود (٢): المحارب', 'Biblical figures: David (2): The warrior'),
+    (11, 'RC5-T1-U2-L5', 'الوحدة الثانية: المحبة والتسامح', 'شخصيات تاريخية: يوحنا الحبيب', 'Historical figures: John the Beloved'),
+    (12, 'RC5-T1-U2-L6', 'الوحدة الثانية: المحبة والتسامح', 'القيم والأخلاق: السعي في طلب العلم: الدكتور مجدي يعقوب', 'Values and ethics: Striving for knowledge: Dr Magdi Yacoub'),
+    (13, 'RC5-T1-U3-L1', 'الوحدة الثالثة: التواضع والتوبة', 'العقيدة: رموز العذراء مريم في العهد القديم', 'Doctrine: Symbols of the Virgin Mary in the Old Testament'),
+    (14, 'RC5-T1-U3-L2', 'الوحدة الثالثة: التواضع والتوبة', 'المحفوظات: (متى ٥ : ٢١ - ٢٤) - (متى ٥ : ٣٣ - ٤١) - بعض الآيات الذهبية', 'Memorisation: (Matthew 5:21-24) - (Matthew 5:33-41) - Some golden verses'),
+    (15, 'RC5-T1-U3-L3', 'الوحدة الثالثة: التواضع والتوبة', 'العبادة: التوبة – الابن الضال', 'Worship: Repentance - The prodigal son'),
+    (16, 'RC5-T1-U3-L4', 'الوحدة الثالثة: التواضع والتوبة', 'شخصيات كتابية: حياة داود (٣) – داود الملك', 'Biblical figures: The life of David (3) - David the king'),
+    (17, 'RC5-T1-U3-L5', 'الوحدة الثالثة: التواضع والتوبة', 'شخصيات تاريخية: الأنبا هيدرا', 'Historical figures: Anba Hidra'),
+    (18, 'RC5-T1-U3-L6', 'الوحدة الثالثة: التواضع والتوبة', 'القيم والأخلاق: التواضع – غسل الأرجل', 'Values and ethics: Humility - The washing of the feet')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 5, 5, 'Christian Religious Education (التربية المسيحية), Primary 5, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term2/StudentBook/CH_Prim5_T2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RC5-T2-U1-L1', 'الوحدة الأولى: الطاعة والبركة', 'العقيدة: رِحلةُ الآلام: المَلِكُ المُنتصِر - أحدُ الشَّعانين', 'Doctrine: The journey of the Passion: The victorious King - Palm Sunday'),
+    (2, 'RC5-T2-U1-L2', 'الوحدة الأولى: الطاعة والبركة', 'المحفوظات: المحفوظات: يوحنا (١ : ١- ١٧ ) - بعض الآيات الذهبية', 'Memorisation: (John 1:1-17) - Some golden verses'),
+    (3, 'RC5-T2-U1-L3', 'الوحدة الأولى: الطاعة والبركة', 'العبادة: رِحلةُ الآلام: يومُ الإثنين – بيتُ الصَّلاةِ والتِّينةُ اليابِسَةُ', 'Worship: The journey of the Passion: Monday - The house of prayer and the withered fig tree'),
+    (4, 'RC5-T2-U1-L4', 'الوحدة الأولى: الطاعة والبركة', 'شخصيات كتابية: سليمان الحكيم: وِلادَتُهُ وحِكْمَتُهُ', 'Biblical figures: Solomon the Wise: His birth and his wisdom'),
+    (5, 'RC5-T2-U1-L5', 'الوحدة الأولى: الطاعة والبركة', 'شخصيات تاريخية: ليديا بائعة الارجوان', 'Historical figures: Lydia, the seller of purple'),
+    (6, 'RC5-T2-U1-L6', 'الوحدة الأولى: الطاعة والبركة', 'القيم والأخلاق: الشَّجَاعَة – بُطْرُس وَالْمُقْعَد', 'Values and ethics: Courage - Peter and the lame man'),
+    (7, 'RC5-T2-U2-L1', 'الوحدة الثانية: المحبة والتسامح', 'العقيدة: رحلة الآلام: يوم الثلاثاء – السيد المسيح المعلّم الصالح', 'Doctrine: The journey of the Passion: Tuesday - The Lord Christ, the Good Teacher'),
+    (8, 'RC5-T2-U2-L2', 'الوحدة الثانية: المحبة والتسامح', 'المحفوظات: (متى ٢٥ : ١ – ١٣) – بعض الآيات الذهبية', 'Memorisation: (Matthew 25:1-13) - Some golden verses'),
+    (9, 'RC5-T2-U2-L3', 'الوحدة الثانية: المحبة والتسامح', 'العبادة: رحلة الآلام: يومُ الأربعاء – ساكبةُ الطِّيب', 'Worship: The journey of the Passion: Wednesday - The woman who poured the perfume'),
+    (10, 'RC5-T2-U2-L4', 'الوحدة الثانية: المحبة والتسامح', 'شخصيات كتابية: سليمانُ الحكيمُ: من ملكِه لوفاتِه', 'Biblical figures: Solomon the Wise: From his reign to his death'),
+    (11, 'RC5-T2-U2-L5', 'الوحدة الثانية: المحبة والتسامح', 'شخصيات تاريخية: القدِّيسُ فِيلُوبَاتِير مَرقوريوس (أبو سيفين)', 'Historical figures: Saint Philopateer Mercurius (Abu Sefein)'),
+    (12, 'RC5-T2-U2-L6', 'الوحدة الثانية: المحبة والتسامح', 'القيم والأخلاق: الإخلاص - رحلة الآلام : خيانة يهوذا', 'Values and ethics: Faithfulness - The journey of the Passion: The betrayal of Judas'),
+    (13, 'RC5-T2-U3-L1', 'الوحدة الثالثة: الصليب والفرح', 'العقيدة: رِحْلَةُ الآلَامِ – الْمُحَاكَمَات – لَيْلَةُ الْجُمُعَةِ', 'Doctrine: The journey of the Passion - The trials - The night before Friday'),
+    (14, 'RC5-T2-U3-L2', 'الوحدة الثالثة: الصليب والفرح', 'المحفوظات: آيات مختارة عن الصليب - بعض الآيات الذهبية', 'Memorisation: Selected verses about the cross - Some golden verses'),
+    (15, 'RC5-T2-U3-L3', 'الوحدة الثالثة: الصليب والفرح', 'العبادة: رحلة الآلام: جمعةُ الصَّلبوت', 'Worship: The journey of the Passion: Good Friday (Friday of the Crucifixion)'),
+    (16, 'RC5-T2-U3-L4', 'الوحدة الثالثة: الصليب والفرح', 'شخصيات كتابية: رحبعام بن سليمان', 'Biblical figures: Rehoboam son of Solomon'),
+    (17, 'RC5-T2-U3-L5', 'الوحدة الثالثة: الصليب والفرح', 'شخصيات تاريخية: سِرُّ الْمَلِكَةِ هِيلَانَة', 'Historical figures: The secret of Queen Helena'),
+    (18, 'RC5-T2-U3-L6', 'الوحدة الثالثة: الصليب والفرح', 'القيم والأخلاق: الصَّبْرُ: القِدِّيسَة مَارِينَا – قَاهِرَة الشَّيْطَان', 'Values and ethics: Patience: Saint Marina - Conqueror of the devil')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'english', 5, 5, 'English Language (اللغة الإنجليزية), Primary 5, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/English_language_prim5_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN5-T1-U1-V', 'Unit 1: Food, Nature, and Culture', 'Vocabulary: river life, food and desert animals', NULL),
+    (2, 'EN5-T1-U1-G', 'Unit 1: Food, Nature, and Culture', 'Grammar: adverbs of frequency', NULL),
+    (3, 'EN5-T1-U1-P', 'Unit 1: Food, Nature, and Culture', 'Phonics: consonant clusters', NULL),
+    (4, 'EN5-T1-U1-R', 'Unit 1: Food, Nature, and Culture', 'Reading: texts on Nile life, Egyptian food and desert animals', NULL),
+    (5, 'EN5-T1-U1-W', 'Unit 1: Food, Nature, and Culture', 'Writing: paragraph with sequence words; descriptive sentences', NULL),
+    (6, 'EN5-T1-U2-V', 'Unit 2: My Healthy Body', 'Vocabulary: the body and health', NULL),
+    (7, 'EN5-T1-U2-G', 'Unit 2: My Healthy Body', 'Grammar: articles (a, an) and quantifiers (some, any)', NULL),
+    (8, 'EN5-T1-U2-P', 'Unit 2: My Healthy Body', 'Phonics: one-syllable words', NULL),
+    (9, 'EN5-T1-U2-R', 'Unit 2: My Healthy Body', 'Reading: informational texts on the body, healthy habits and the heart', NULL),
+    (10, 'EN5-T1-U2-W', 'Unit 2: My Healthy Body', 'Writing: reflection on personal health; non-fiction text', NULL),
+    (11, 'EN5-T1-U3-V', 'Unit 3: When Nature Changes', 'Vocabulary: extreme weather', NULL),
+    (12, 'EN5-T1-U3-G', 'Unit 3: When Nature Changes', 'Grammar: past simple: affirmative, negative and questions, including wh- questions', NULL),
+    (13, 'EN5-T1-U3-P', 'Unit 3: When Nature Changes', 'Phonics: vowel digraphs', NULL),
+    (14, 'EN5-T1-U3-R', 'Unit 3: When Nature Changes', 'Reading: stories and non-fiction on extreme weather', NULL),
+    (15, 'EN5-T1-U3-W', 'Unit 3: When Nature Changes', 'Writing: describing past events; a fiction story', NULL),
+    (16, 'EN5-T1-U4-V', 'Unit 4: My Community', 'Vocabulary: places in the community', NULL),
+    (17, 'EN5-T1-U4-G', 'Unit 4: My Community', 'Grammar: prepositions of time (in, on, at)', NULL),
+    (18, 'EN5-T1-U4-P', 'Unit 4: My Community', 'Phonics: trigraphs', NULL),
+    (19, 'EN5-T1-U4-R', 'Unit 4: My Community', 'Reading: informational texts on community places, old and new cities', NULL),
+    (20, 'EN5-T1-U4-W', 'Unit 4: My Community', 'Writing: first-person narrative', NULL),
+    (21, 'EN5-T1-U5-V', 'Unit 5: Our World, Our Resources', 'Vocabulary: natural resources', NULL),
+    (22, 'EN5-T1-U5-G', 'Unit 5: Our World, Our Resources', 'Grammar: comparative adjectives', NULL),
+    (23, 'EN5-T1-U5-P', 'Unit 5: Our World, Our Resources', 'Phonics: prefixes', NULL),
+    (24, 'EN5-T1-U5-R', 'Unit 5: Our World, Our Resources', 'Reading: informational texts on Egypt''s natural resources', NULL),
+    (25, 'EN5-T1-U5-W', 'Unit 5: Our World, Our Resources', 'Writing: narrative from an object''s point of view', NULL),
+    (26, 'EN5-T1-U6-V', 'Unit 6: The Talking Earth', 'Vocabulary: nature words from the story', NULL),
+    (27, 'EN5-T1-U6-G', 'Unit 6: The Talking Earth', 'Grammar: expressive sentences; present versus past tense', NULL),
+    (28, 'EN5-T1-U6-R', 'Unit 6: The Talking Earth', 'Reading: literary narrative on nature and identity', NULL),
+    (29, 'EN5-T1-U6-W', 'Unit 6: The Talking Earth', 'Writing: creative reflection on personal and environmental themes', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'english', 5, 5, 'English Language (اللغة الإنجليزية), Primary 5, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term2/StudentBook/English_Prim5_Tr2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN5-T2-U1-V', 'Unit 1: Hobbies Make Us Shine!', 'Vocabulary: hobbies and talents', NULL),
+    (2, 'EN5-T2-U1-G', 'Unit 1: Hobbies Make Us Shine!', 'Grammar: expressing ability in the present and past', NULL),
+    (3, 'EN5-T2-U1-R', 'Unit 1: Hobbies Make Us Shine!', 'Reading: texts about hobbies; sequencing words; suffixes -ment, -ship', NULL),
+    (4, 'EN5-T2-U1-W', 'Unit 1: Hobbies Make Us Shine!', 'Writing: survey, opinion answers and guided writing about hobbies', NULL),
+    (5, 'EN5-T2-U2-V', 'Unit 2: At the Doctor''s', 'Vocabulary: illness, first aid and the clinic', NULL),
+    (6, 'EN5-T2-U2-G', 'Unit 2: At the Doctor''s', 'Grammar: have / has, have to / has to, must / mustn''t', NULL),
+    (7, 'EN5-T2-U2-R', 'Unit 2: At the Doctor''s', 'Reading: informational texts about health; following written rules', NULL),
+    (8, 'EN5-T2-U2-W', 'Unit 2: At the Doctor''s', 'Writing: short emails and health tips', NULL),
+    (9, 'EN5-T2-U3-V', 'Unit 3: Suitcase Stories', 'Vocabulary: travel and vacations', NULL),
+    (10, 'EN5-T2-U3-G', 'Unit 3: Suitcase Stories', 'Grammar: future with going to', NULL),
+    (11, 'EN5-T2-U3-R', 'Unit 3: Suitcase Stories', 'Reading: short travel texts: main ideas and details', NULL),
+    (12, 'EN5-T2-U3-W', 'Unit 3: Suitcase Stories', 'Writing: email invitations and travel plans', NULL),
+    (13, 'EN5-T2-U4-V', 'Unit 4: Jobs in The Animal Kingdom', 'Vocabulary: animals that help people', NULL),
+    (14, 'EN5-T2-U4-G', 'Unit 4: Jobs in The Animal Kingdom', 'Grammar: present simple versus present continuous', NULL),
+    (15, 'EN5-T2-U4-R', 'Unit 4: Jobs in The Animal Kingdom', 'Reading: short texts about animals: details', NULL),
+    (16, 'EN5-T2-U4-W', 'Unit 4: Jobs in The Animal Kingdom', 'Writing: descriptive sentences and short texts about animals', NULL),
+    (17, 'EN5-T2-U5-V', 'Unit 5: Our Solar System', 'Vocabulary: planets and space', NULL),
+    (18, 'EN5-T2-U5-G', 'Unit 5: Our Solar System', 'Grammar: comparatives and superlatives', NULL),
+    (19, 'EN5-T2-U5-R', 'Unit 5: Our Solar System', 'Reading: informational texts about space: facts about planets', NULL),
+    (20, 'EN5-T2-U5-W', 'Unit 5: Our Solar System', 'Writing: descriptive sentences comparing planets', NULL),
+    (21, 'EN5-T2-U6-V', 'Unit 6: Offline but Happy', 'Vocabulary: words from the story: screens and outdoor play', NULL),
+    (22, 'EN5-T2-U6-G', 'Unit 6: Offline but Happy', 'Grammar: past simple tense', NULL),
+    (23, 'EN5-T2-U6-R', 'Unit 6: Offline but Happy', 'Reading: characters, main idea and moral of a story', NULL),
+    (24, 'EN5-T2-U6-W', 'Unit 6: Offline but Happy', 'Writing: opinions and reflections about a story', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'ict', 5, 5, 'Information and Communication Technology (تكنولوجيا المعلومات والاتصالات), Primary 5, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/ICT_ARABIC_Prim5_TR1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'IC5-T1-U1-L1', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'الأجهزة الملحقة بالحاسب الآلي', 'Computer peripherals'),
+    (2, 'IC5-T1-U1-L2', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'الشبكات وأنواعها', 'Networks and their types'),
+    (3, 'IC5-T1-U1-L3', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'أنظمة التواصل الذكية', 'Smart communication systems'),
+    (4, 'IC5-T1-U1-L4', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'مشكلات الاتصال بالإنترنت وخطوات حلها', 'Internet connection problems and steps to solve them'),
+    (5, 'IC5-T1-U1-L5', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'الملفات الرقمية وكيفية التعامل معها', 'Digital files and how to handle them'),
+    (6, 'IC5-T1-U1-L6', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'مشاركة المعلومات: متى وأين وكيف؟', 'Sharing information: when, where and how?'),
+    (7, 'IC5-T1-U2-L1', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'أساليب حماية البيانات والمعلومات', 'Ways to protect data and information'),
+    (8, 'IC5-T1-U2-L2', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'إدارة كلمات المرور', 'Managing passwords'),
+    (9, 'IC5-T1-U2-L3', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'طرق التعامل مع المواقع الإلكترونية الاحتيالية', 'How to deal with fraudulent websites'),
+    (10, 'IC5-T1-U2-L4', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'حقوق النشر', 'Copyright'),
+    (11, 'IC5-T1-U2-L5', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'الأمن الوقائي وانتقاء المصادر الرقمية', 'Preventive security and choosing digital sources'),
+    (12, 'IC5-T1-U2-L6', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'توثيق المعلومات', 'Citing information')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'ict', 5, 5, 'Information and Communication Technology (تكنولوجيا المعلومات والاتصالات), Primary 5, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary5/Term2/StudentBook/ICT_Ar_5prim_T2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'IC5-T2-U3-L1', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'مسئوليتي الرقمية تجاه الآخرين', 'My digital responsibility towards others'),
+    (2, 'IC5-T2-U3-L2', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'رحلتي في عالم المواقع الإلكترونية', 'My journey in the world of websites'),
+    (3, 'IC5-T2-U3-L3', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'خدمات الإنترنت', 'Internet services'),
+    (4, 'IC5-T2-U3-L4', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'متصفحات الويب', 'Web browsers'),
+    (5, 'IC5-T2-U3-L5', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'رحلتي في البحث عن المعلومة الموثوقة', 'My search for reliable information'),
+    (6, 'IC5-T2-U3-L6', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'فن التواصل والتعاون في العالم الرقمي', 'The art of communication and collaboration in the digital world'),
+    (7, 'IC5-T2-U4-L1', 'الوحدة الرابعة: مشروعي الرقمي', 'استعادة ملفاتي المحذوفة', 'Recovering my deleted files'),
+    (8, 'IC5-T2-U4-L2', 'الوحدة الرابعة: مشروعي الرقمي', 'كيف نجمع وننظم بياناتنا؟', 'How do we collect and organise our data?'),
+    (9, 'IC5-T2-U4-L3', 'الوحدة الرابعة: مشروعي الرقمي', 'كيف نصمم عرضًا يجذب الآخرين؟', 'How do we design a presentation that attracts others?'),
+    (10, 'IC5-T2-U4-L4', 'الوحدة الرابعة: مشروعي الرقمي', 'كيف أُعد عرضًا مميزًا باستخدام PowerPoint؟', 'How do I prepare a great presentation with PowerPoint?'),
+    (11, 'IC5-T2-U4-L5', 'الوحدة الرابعة: مشروعي الرقمي', 'كيف أصمم موقعًا بسيطًا وجذابًا؟', 'How do I design a simple, attractive website?'),
+    (12, 'IC5-T2-U4-L6', 'الوحدة الرابعة: مشروعي الرقمي', 'من فكرة إلى مشروع رقمي', 'From an idea to a digital project')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'arabic', 6, 6, 'Arabic Language (اللغة العربية), Primary 6, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Arabic_Primary6_T1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'AR6-T1-U1-L1', 'الوحدة الأولى: أطور ذاتي', 'سمر تطور نفسها', 'Samar improves herself (listening)'),
+    (2, 'AR6-T1-U1-L2-R', 'الوحدة الأولى: أطور ذاتي', 'كنز لا يقدر بثمن', 'A priceless treasure (reading)'),
+    (3, 'AR6-T1-U1-L2-G', 'الوحدة الأولى: أطور ذاتي', 'الاسم النكرة والاسم المعرفة', 'Indefinite and definite nouns (grammar)'),
+    (4, 'AR6-T1-U1-L2-S', 'الوحدة الأولى: أطور ذاتي', 'الهمزة المتوسطة على الألف', 'Medial hamza on alif (spelling)'),
+    (5, 'AR6-T1-U1-L2-W', 'الوحدة الأولى: أطور ذاتي', 'نص معلوماتي', 'An informational text (writing)'),
+    (6, 'AR6-T1-U1-L3-R', 'الوحدة الأولى: أطور ذاتي', 'اصنع قرارك', 'Make your own decision (reading)'),
+    (7, 'AR6-T1-U1-L3-G', 'الوحدة الأولى: أطور ذاتي', 'أنواع المعارف', 'Types of definite nouns (grammar)'),
+    (8, 'AR6-T1-U1-L4', 'الوحدة الأولى: أطور ذاتي', 'إلى الشباب', 'To the youth (poem)'),
+    (9, 'AR6-T1-U2-L1', 'الوحدة الثانية: أنا مسئول', 'من هم الناجحون؟', 'Who are the successful? (listening)'),
+    (10, 'AR6-T1-U2-L2-R', 'الوحدة الثانية: أنا مسئول', 'قوة الكلمات', 'The power of words (reading)'),
+    (11, 'AR6-T1-U2-L2-G', 'الوحدة الثانية: أنا مسئول', 'الأسماء الخمسة وعلاماتها الإعرابية', 'The five nouns and their case signs (grammar)'),
+    (12, 'AR6-T1-U2-L2-S', 'الوحدة الثانية: أنا مسئول', 'الهمزة المتوسطة على الياء (النبرة)', 'Medial hamza on yaa (nabra) (spelling)'),
+    (13, 'AR6-T1-U2-L2-W', 'الوحدة الثانية: أنا مسئول', 'التقرير', 'A report (writing)'),
+    (14, 'AR6-T1-U2-L3-R', 'الوحدة الثانية: أنا مسئول', 'سر القوة والنجاح', 'The secret of strength and success (reading)'),
+    (15, 'AR6-T1-U2-L3-G', 'الوحدة الثانية: أنا مسئول', 'أنواع الخبر', 'Types of predicate (grammar)'),
+    (16, 'AR6-T1-U2-L4', 'الوحدة الثانية: أنا مسئول', 'بناة المجد', 'Builders of glory (poem)'),
+    (17, 'AR6-T1-U3-L1', 'الوحدة الثالثة: العلم والخيال والمستقبل', 'من الخيال إلى الواقع', 'From imagination to reality (listening)'),
+    (18, 'AR6-T1-U3-L2-R', 'الوحدة الثالثة: العلم والخيال والمستقبل', 'مَن وراء الكاميرا؟', 'Who is behind the camera? (reading)'),
+    (19, 'AR6-T1-U3-L2-G', 'الوحدة الثالثة: العلم والخيال والمستقبل', 'كان وأخواتها', 'Kana and its sisters (grammar)'),
+    (20, 'AR6-T1-U3-L2-S', 'الوحدة الثالثة: العلم والخيال والمستقبل', 'الهمزة المتوسطة على واو', 'Medial hamza on waw (spelling)'),
+    (21, 'AR6-T1-U3-L3-R', 'الوحدة الثالثة: العلم والخيال والمستقبل', 'رحلة إلى المستقبل', 'A journey to the future (reading)'),
+    (22, 'AR6-T1-U3-L3-G', 'الوحدة الثالثة: العلم والخيال والمستقبل', 'إن وأخواتها', 'Inna and its sisters (grammar)'),
+    (23, 'AR6-T1-U3-L4', 'الوحدة الثالثة: العلم والخيال والمستقبل', 'سعادة الأوطان', 'The happiness of homelands (poem)')
   ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'arabic', 6, 6, 'Arabic Language (اللغة العربية), Primary 6, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term2/StudentBook/Arabic_prim6_TR2.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
@@ -875,27 +2963,171 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (21, 'AR6-T2-U3-L3-G', 'الوحدة الثالثة: العلم يصنع المستقبل', 'الأفعال الخمسة', 'The five verbs (al-af''al al-khamsa)'),
     (22, 'AR6-T2-U3-L4', 'الوحدة الثالثة: العلم يصنع المستقبل', 'عليك بالعلم', 'Hold Fast to Knowledge (poetic text)')
   ) as v(ordinal, code, strand, title, title_en);
-with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 6, 6, 'Christian Religious Education (التربية المسيحية), Primary 6, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term2/StudentBook/CH_prim6_Tr2.pdf', 'current') returning id)
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'math', 6, 6, 'Mathematics (الرياضيات), Primary 6, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Math_Primary6_T1.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
-    (1, 'RC6-T2-U1-L1', 'الوحدة الأولى: الإيمان وخدمة المجتمع', 'العقيدة: رِحْلَةُ الخَلَاصِ - الوَعْدُ بِالخَلَاص', 'Doctrine: The journey of salvation - The promise of salvation'),
-    (2, 'RC6-T2-U1-L2', 'الوحدة الأولى: الإيمان وخدمة المجتمع', 'المحفوظات: المزمور الأول - بعض الآيات الذهبية', 'Memorisation: Psalm 1 - Some golden verses'),
-    (3, 'RC6-T2-U1-L3', 'الوحدة الأولى: الإيمان وخدمة المجتمع', 'العبادة: التَّوْبَة - شاوُلُ الطَّرسُوسيُّ', 'Worship: Repentance - Saul of Tarsus'),
-    (4, 'RC6-T2-U1-L4', 'الوحدة الأولى: الإيمان وخدمة المجتمع', 'شخصيات كتابية: دانيالُ النَّبيُّ – الكِتابةُ على الحائِط', 'Biblical figures: Daniel the prophet - The writing on the wall'),
-    (5, 'RC6-T2-U1-L5', 'الوحدة الأولى: الإيمان وخدمة المجتمع', 'شخصيات تاريخية: يوحنا المعمدان', 'Historical figures: John the Baptist'),
-    (6, 'RC6-T2-U1-L6', 'الوحدة الأولى: الإيمان وخدمة المجتمع', 'القيم والأخلاق: المسيحية وَخِدْمَة المُجتَمَع', 'Values and ethics: Christianity and service to society'),
-    (7, 'RC6-T2-U2-L1', 'الوحدة الثانية: المحبة والخلاص', 'العقيدة: رحلة الخلاص - طريق وإتمام الخلاص', 'Doctrine: The journey of salvation - The way and fulfilment of salvation'),
-    (8, 'RC6-T2-U2-L2', 'الوحدة الثانية: المحبة والخلاص', 'المحفوظات: مزمور ٢٣ - بعض الآيات الذهبية', 'Memorisation: Psalm 23 - Some golden verses'),
-    (9, 'RC6-T2-U2-L3', 'الوحدة الثانية: المحبة والخلاص', 'العبادة: الصوم - السفينة المكسورة', 'Worship: Fasting - The broken ship'),
-    (10, 'RC6-T2-U2-L4', 'الوحدة الثانية: المحبة والخلاص', 'شخصيات كتابية: يُونانُ النَّبيُّ', 'Biblical figures: Jonah the prophet'),
-    (11, 'RC6-T2-U2-L5', 'الوحدة الثانية: المحبة والخلاص', 'شخصيات تاريخية: رحلة عبر الهولوغرام - القمص بيشوي كامل', 'Historical figures: A journey through the hologram - Hegumen Bishoy Kamel'),
-    (12, 'RC6-T2-U2-L6', 'الوحدة الثانية: المحبة والخلاص', 'القيم والأخلاق: حَيَاةُ الرِّضَا - الْبَابَا كِيرِلُّسَ السَّادِس', 'Values and ethics: A life of contentment - Pope Cyril VI'),
-    (13, 'RC6-T2-U3-L1', 'الوحدة الثالثة: القيامة والعطاء', 'العقيدة: رِحْلَةُ الْخَلَاصِ - فَرَحُ الْخَلَاصِ', 'Doctrine: The journey of salvation - The joy of salvation'),
-    (14, 'RC6-T2-U3-L2', 'الوحدة الثالثة: القيامة والعطاء', 'المحفوظات: بعض الآيات الذهبية', 'Memorisation: Some golden verses'),
-    (15, 'RC6-T2-U3-L3', 'الوحدة الثالثة: القيامة والعطاء', 'العبادة: الصلاة والصوم - سلطان السيد المسيح على الشياطين', 'Worship: Prayer and fasting - The authority of the Lord Christ over demons'),
-    (16, 'RC6-T2-U3-L4', 'الوحدة الثالثة: القيامة والعطاء', 'شخصيات كتابية: نحميا', 'Biblical figures: Nehemiah'),
-    (17, 'RC6-T2-U3-L5', 'الوحدة الثالثة: القيامة والعطاء', 'شخصيات تاريخية: نيقوديموس', 'Historical figures: Nicodemus'),
-    (18, 'RC6-T2-U3-L6', 'الوحدة الثالثة: القيامة والعطاء', 'القيم والأخلاق: التنافس في الخير - عملاق العطاء إبراهيم الجوهري', 'Values and ethics: Competing in doing good - The giant of giving, Ibrahim El-Gohary')
+    (1, 'MA6-T1-U1-L1', 'الوحدة الأولى: قابلية القسمة والعوامل والمضاعفات', 'قابلية القسمة', 'Divisibility'),
+    (2, 'MA6-T1-U1-L2', 'الوحدة الأولى: قابلية القسمة والعوامل والمضاعفات', 'تحليل العدد إلى عوامله الأولية', 'Prime factorisation'),
+    (3, 'MA6-T1-U1-L3', 'الوحدة الأولى: قابلية القسمة والعوامل والمضاعفات', 'كتابة تعبيرات عددية باستخدام ع.م.أ', 'Writing numerical expressions using the GCF'),
+    (4, 'MA6-T1-U1-L4', 'الوحدة الأولى: قابلية القسمة والعوامل والمضاعفات', 'تحليل المضاعف المشترك الأصغر', 'Analysing the least common multiple'),
+    (5, 'MA6-T1-U2-L1', 'الوحدة الثانية: الأعداد النسبية', 'استخدام خط الأعداد لوصف البيانات', 'Using a number line to describe data'),
+    (6, 'MA6-T1-U2-L2', 'الوحدة الثانية: الأعداد النسبية', 'استخدام خط الأعداد والرموز لمقارنة الأعداد', 'Using a number line and symbols to compare numbers'),
+    (7, 'MA6-T1-U2-L3', 'الوحدة الثانية: الأعداد النسبية', 'تحليل الأعداد النسبية باستخدام النماذج', 'Analysing rational numbers with models'),
+    (8, 'MA6-T1-U2-L4', 'الوحدة الثانية: الأعداد النسبية', 'مقارنة الأعداد النسبية وترتيبها', 'Comparing and ordering rational numbers'),
+    (9, 'MA6-T1-U2-L5', 'الوحدة الثانية: الأعداد النسبية', 'استكشاف القيمة المطلقة', 'Exploring absolute value'),
+    (10, 'MA6-T1-U2-L6', 'الوحدة الثانية: الأعداد النسبية', 'مقارنة القيم المطلقة', 'Comparing absolute values'),
+    (11, 'MA6-T1-U3-L1', 'الوحدة الثالثة: المقادير الجبرية', 'تكوين تعبيرات رياضية', 'Forming mathematical expressions'),
+    (12, 'MA6-T1-U3-L2', 'الوحدة الثالثة: المقادير الجبرية', 'تحليل التعبيرات الرياضية', 'Analysing mathematical expressions'),
+    (13, 'MA6-T1-U3-L3', 'الوحدة الثالثة: المقادير الجبرية', 'كتابة مقادير جبرية', 'Writing algebraic expressions'),
+    (14, 'MA6-T1-U3-L4', 'الوحدة الثالثة: المقادير الجبرية', 'ترتيب العمليات والأُسس', 'Order of operations and exponents'),
+    (15, 'MA6-T1-U3-L5', 'الوحدة الثالثة: المقادير الجبرية', 'إيجاد قيمة المقدار الجبري', 'Evaluating algebraic expressions'),
+    (16, 'MA6-T1-U3-L6', 'الوحدة الثالثة: المقادير الجبرية', 'تطبيقات على المقادير الجبرية', 'Applications of algebraic expressions'),
+    (17, 'MA6-T1-U3-L7', 'الوحدة الثالثة: المقادير الجبرية', 'تحديد المقادير الجبرية المتكافئة', 'Identifying equivalent algebraic expressions'),
+    (18, 'MA6-T1-U4-L1', 'الوحدة الرابعة: المعادلات والمتباينات', 'حل المعادلات الجبرية', 'Solving algebraic equations'),
+    (19, 'MA6-T1-U4-L2', 'الوحدة الرابعة: المعادلات والمتباينات', 'استكشاف المتباينات', 'Exploring inequalities'),
+    (20, 'MA6-T1-U4-L3', 'الوحدة الرابعة: المعادلات والمتباينات', 'حل المتباينات', 'Solving inequalities'),
+    (21, 'MA6-T1-U5-L1', 'الوحدة الخامسة: المتغيرات التابعة والمستقلة', 'العلاقة بين المتغير التابع والمتغير المستقل', 'The relationship between dependent and independent variables'),
+    (22, 'MA6-T1-U5-L2', 'الوحدة الخامسة: المتغيرات التابعة والمستقلة', 'تطبيقات على المتغيرات التابعة والمستقلة', 'Applications of dependent and independent variables'),
+    (23, 'MA6-T1-U5-L3', 'الوحدة الخامسة: المتغيرات التابعة والمستقلة', 'تحليل العلاقة بين المتغير التابع والمستقل', 'Analysing the relationship between dependent and independent variables'),
+    (24, 'MA6-T1-U5-L4', 'الوحدة الخامسة: المتغيرات التابعة والمستقلة', 'التمثيل البياني للمتغيرات التابعة والمستقلة', 'Graphing dependent and independent variables'),
+    (25, 'MA6-T1-U6-L1', 'الوحدة السادسة: توزيع البيانات', 'البيانات والأسئلة الإحصائية', 'Data and statistical questions'),
+    (26, 'MA6-T1-U6-L2', 'الوحدة السادسة: توزيع البيانات', 'استكشاف المدرج التكراري', 'Exploring histograms'),
+    (27, 'MA6-T1-U6-L3', 'الوحدة السادسة: توزيع البيانات', 'تمثيل البيانات بالمدرج التكراري', 'Representing data with histograms'),
+    (28, 'MA6-T1-U6-L4', 'الوحدة السادسة: توزيع البيانات', 'استكشاف المخطط الصندوقي', 'Exploring box plots'),
+    (29, 'MA6-T1-U6-L5', 'الوحدة السادسة: توزيع البيانات', 'تطبيقات على التمثيلات البيانية', 'Graph applications'),
+    (30, 'MA6-T1-U7-L1', 'الوحدة السابعة: مقاييس النزعة المركزية والانتشار', 'استكشاف توازن مجموعات البيانات', 'Exploring balance in data sets'),
+    (31, 'MA6-T1-U7-L2', 'الوحدة السابعة: مقاييس النزعة المركزية والانتشار', 'تفسير الوسط الحسابي', 'Interpreting the mean'),
+    (32, 'MA6-T1-U7-L3', 'الوحدة السابعة: مقاييس النزعة المركزية والانتشار', 'استكشاف الوسيط والمنوال والقيم المتطرفة', 'Exploring the median, mode and outliers'),
+    (33, 'MA6-T1-U7-L4', 'الوحدة السابعة: مقاييس النزعة المركزية والانتشار', 'استكشاف المدى', 'Exploring the range')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'math', 6, 6, 'Mathematics (الرياضيات), Primary 6, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term2/StudentBook/Math_AR_Prim6_TR2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MA6-T2-U8-L1', 'الوحدة الثامنة: عمليات على الكسور', 'نمذجة قسمة كسر اعتيادي على عدد صحيح والعكس', 'Modelling division of a fraction by a whole number and the reverse'),
+    (2, 'MA6-T2-U8-L2', 'الوحدة الثامنة: عمليات على الكسور', 'نمذجة قسمة كسر اعتيادي على كسر اعتيادي', 'Modelling division of a fraction by a fraction'),
+    (3, 'MA6-T2-U8-L3', 'الوحدة الثامنة: عمليات على الكسور', 'العلاقة بين ضرب وقسمة الكسور الاعتيادية', 'The relationship between multiplying and dividing fractions'),
+    (4, 'MA6-T2-U8-L4', 'الوحدة الثامنة: عمليات على الكسور', 'تحليل ضرب وقسمة الكسور', 'Analysing multiplication and division of fractions'),
+    (5, 'MA6-T2-U9-L1', 'الوحدة التاسعة: النسبة وتطبيقاتها', 'استكشاف النِّسبة والمُعَدّل في مواقف حياتية', 'Exploring ratio and rate in real-life situations'),
+    (6, 'MA6-T2-U9-L2', 'الوحدة التاسعة: النسبة وتطبيقاتها', 'تمثيل النِّسَبة', 'Representing ratios'),
+    (7, 'MA6-T2-U9-L3', 'الوحدة التاسعة: النسبة وتطبيقاتها', 'استكشاف النِّسَب المتكافئة', 'Exploring equivalent ratios'),
+    (8, 'MA6-T2-U9-L4', 'الوحدة التاسعة: النسبة وتطبيقاتها', 'تمثيل النِّسَب بالمخططات الشريطية', 'Representing ratios with bar models'),
+    (9, 'MA6-T2-U9-L5', 'الوحدة التاسعة: النسبة وتطبيقاتها', 'تحليل النِّسَب المتكافئة باستخدام خط الأعداد', 'Analysing equivalent ratios on a number line'),
+    (10, 'MA6-T2-U9-L6', 'الوحدة التاسعة: النسبة وتطبيقاتها', 'مقارنة النِّسَب وتحليلها', 'Comparing and analysing ratios'),
+    (11, 'MA6-T2-U10-L1', 'الوحدة العاشرة: معدل الوحدة والنسبة المئوية', 'استكشاف مُعَدَّل الوحدة', 'Exploring unit rate'),
+    (12, 'MA6-T2-U10-L2', 'الوحدة العاشرة: معدل الوحدة والنسبة المئوية', 'تحديد مُعَدَّل الوحدة', 'Finding the unit rate'),
+    (13, 'MA6-T2-U10-L3', 'الوحدة العاشرة: معدل الوحدة والنسبة المئوية', 'استخدام مُعَدَّل الوحدة', 'Using the unit rate'),
+    (14, 'MA6-T2-U10-L4', 'الوحدة العاشرة: معدل الوحدة والنسبة المئوية', 'استكشاف معامل التحويل', 'Exploring conversion factors'),
+    (15, 'MA6-T2-U10-L5', 'الوحدة العاشرة: معدل الوحدة والنسبة المئوية', 'استخدام معامل التحويل', 'Using conversion factors'),
+    (16, 'MA6-T2-U10-L6', 'الوحدة العاشرة: معدل الوحدة والنسبة المئوية', 'تطبيقات على معامل التحويل', 'Applications of conversion factors'),
+    (17, 'MA6-T2-U10-L7', 'الوحدة العاشرة: معدل الوحدة والنسبة المئوية', 'استكشاف النِّسَبة المئوية', 'Exploring percentages'),
+    (18, 'MA6-T2-U10-L8', 'الوحدة العاشرة: معدل الوحدة والنسبة المئوية', 'تحديد الجزء والكل والنسبة المئوية', 'Finding the part, the whole and the percentage'),
+    (19, 'MA6-T2-U10-L9', 'الوحدة العاشرة: معدل الوحدة والنسبة المئوية', 'استخدام النماذج لإيجاد الكل', 'Using models to find the whole'),
+    (20, 'MA6-T2-U10-L10', 'الوحدة العاشرة: معدل الوحدة والنسبة المئوية', 'استخدام النماذج لإيجاد النِّسَبة المئوية', 'Using models to find the percentage'),
+    (21, 'MA6-T2-U10-L11', 'الوحدة العاشرة: معدل الوحدة والنسبة المئوية', 'تطبيقات على النسبة المئوية', 'Percentage applications'),
+    (22, 'MA6-T2-U11-L1', 'الوحدة الحادية عشر: المستوى الإحداثي', 'استكشاف المستوى الإحداثي', 'Exploring the coordinate plane'),
+    (23, 'MA6-T2-U11-L2', 'الوحدة الحادية عشر: المستوى الإحداثي', 'تحليل المستوى الإحداثي', 'Analysing the coordinate plane'),
+    (24, 'MA6-T2-U11-L3', 'الوحدة الحادية عشر: المستوى الإحداثي', 'تحليل نقط في المستوى الإحداثي', 'Analysing points on the coordinate plane'),
+    (25, 'MA6-T2-U11-L4', 'الوحدة الحادية عشر: المستوى الإحداثي', 'استكشاف المسافة بين النقاط على خط أعداد', 'Exploring the distance between points on a number line'),
+    (26, 'MA6-T2-U11-L5', 'الوحدة الحادية عشر: المستوى الإحداثي', 'استكشاف المسافة بين النقاط على مستوى إحداثي', 'Exploring the distance between points on a coordinate plane'),
+    (27, 'MA6-T2-U11-L6', 'الوحدة الحادية عشر: المستوى الإحداثي', 'رسم أشكال هندسية على المستوى الإحداثي', 'Drawing shapes on the coordinate plane'),
+    (28, 'MA6-T2-U12-L1', 'الوحدة الثانية عشر: مساحة بعض المضلعات', 'مساحة متوازي الأضلاع', 'Area of a parallelogram'),
+    (29, 'MA6-T2-U12-L2', 'الوحدة الثانية عشر: مساحة بعض المضلعات', 'مساحة المثلث قائم الزاوية', 'Area of a right-angled triangle'),
+    (30, 'MA6-T2-U12-L3', 'الوحدة الثانية عشر: مساحة بعض المضلعات', 'مساحة المثلث حاد الزوايا والمثلث منفرج الزاوية', 'Area of acute and obtuse triangles'),
+    (31, 'MA6-T2-U12-L4', 'الوحدة الثانية عشر: مساحة بعض المضلعات', 'استكشاف مساحة شبه المنحرف', 'Exploring the area of a trapezium'),
+    (32, 'MA6-T2-U13-L1', 'الوحدة الثالثة عشر: مساحة السطح والحجم', 'مساحة سطح متوازي المستطيلات', 'Surface area of a cuboid'),
+    (33, 'MA6-T2-U13-L2', 'الوحدة الثالثة عشر: مساحة السطح والحجم', 'استكشاف مساحة سطح المنشور والهرم', 'Exploring the surface area of prisms and pyramids'),
+    (34, 'MA6-T2-U13-L3', 'الوحدة الثالثة عشر: مساحة السطح والحجم', 'تطبيقات حياتية على الحجم', 'Real-life applications of volume'),
+    (35, 'MA6-T2-U13-L4', 'الوحدة الثالثة عشر: مساحة السطح والحجم', 'حجم متوازي المستطيلات بنسب معلومة', 'Volume of a cuboid with given ratios')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'science', 6, 6, 'Science (العلوم), Primary 6, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SC6-T1-U1-L1', 'الفصل ١: شروط الاحتراق', 'الهواء واحتراق الأشياء', 'Air and burning'),
+    (2, 'SC6-T1-U1-L2', 'الفصل ١: شروط الاحتراق', 'دور الأكسجين', 'The role of oxygen'),
+    (3, 'SC6-T1-U1-L3', 'الفصل ١: شروط الاحتراق', 'الهواء بعد الاحتراق', 'Air after burning'),
+    (4, 'SC6-T1-U2-L1', 'الفصل ٢: التنفس', 'كيف يحدث التنفس؟', 'How does breathing happen?'),
+    (5, 'SC6-T1-U2-L2', 'الفصل ٢: التنفس', 'كيف تعمل الرئتان؟', 'How do the lungs work?'),
+    (6, 'SC6-T1-U3-L1', 'الفصل ٣: الهضم', 'أين يذهب الطعام؟', 'Where does food go?'),
+    (7, 'SC6-T1-U3-L2', 'الفصل ٣: الهضم', 'وظيفة اللعاب', 'The function of saliva'),
+    (8, 'SC6-T1-U3-L3', 'الفصل ٣: الهضم', 'كيف يتم الامتصاص؟', 'How does absorption happen?'),
+    (9, 'SC6-T1-U4-L1', 'الفصل ٤: الدورة الدموية والإخراج', 'القلب والدم', 'The heart and blood'),
+    (10, 'SC6-T1-U4-L2', 'الفصل ٤: الدورة الدموية والإخراج', 'كيف تعمل الكليتان؟', 'How do the kidneys work?'),
+    (11, 'SC6-T1-U4-L3', 'الفصل ٤: الدورة الدموية والإخراج', 'أعضاء مختلفة', 'Different organs'),
+    (12, 'SC6-T1-U5-L1', 'الفصل ٥: البناء الضوئي', 'ضوء الشمس والنشا', 'Sunlight and starch'),
+    (13, 'SC6-T1-U5-L2', 'الفصل ٥: البناء الضوئي', 'تبادل الغازات', 'Gas exchange'),
+    (14, 'SC6-T1-U6-L1', 'الفصل ٦: انتقال الماء في النبات', 'النتح', 'Transpiration'),
+    (15, 'SC6-T1-U6-L2', 'الفصل ٦: انتقال الماء في النبات', 'مسار الماء', 'The path of water'),
+    (16, 'SC6-T1-U7-L1', 'الفصل ٧: السلسلة الغذائية', 'السلسلة الغذائية', 'The food chain'),
+    (17, 'SC6-T1-U7-L2', 'الفصل ٧: السلسلة الغذائية', 'الكائنات الحية والماء والهواء', 'Living things, water and air'),
+    (18, 'SC6-T1-U8-L1', 'الفصل ٨: السلاسل الغذائية في مصر', 'السلاسل الغذائية في الصحراء ونهر النيل', 'Food chains in the desert and the Nile'),
+    (19, 'SC6-T1-U9-L1', 'الفصل ٩: خصائص المحاليل', 'تصنيف المحاليل', 'Classifying solutions'),
+    (20, 'SC6-T1-U9-L2', 'الفصل ٩: خصائص المحاليل', 'ما الذي يذوب في المحاليل؟', 'What is dissolved in solutions?'),
+    (21, 'SC6-T1-U10-L1', 'الفصل ١٠: تفاعل المحاليل مع الفلزات', 'المحاليل المائية والفلزات', 'Aqueous solutions and metals'),
+    (22, 'SC6-T1-U10-L2', 'الفصل ١٠: تفاعل المحاليل مع الفلزات', 'ماذا يتبقى بعد التبخير؟', 'What is left after evaporation?')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'science', 6, 6, 'Science (العلوم), Primary 6, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term2/StudentBook/Science_AR_prim6_TR2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SC6-T2-U3-L1', 'الوحدة الثالثة: الماء والطقس والمناخ', 'انتقال الطاقة خلال دورة الماء', 'Energy transfer through the water cycle'),
+    (2, 'SC6-T2-U3-L2', 'الوحدة الثالثة: الماء والطقس والمناخ', 'الحرارة وتغيرات الطقس', 'Heat and weather changes'),
+    (3, 'SC6-T2-U4-L1', 'الوحدة الرابعة: التكيف مع التغيّرات', 'التكيّف من أجل البقاء', 'Adaptation for survival'),
+    (4, 'SC6-T2-U4-L2', 'الوحدة الرابعة: التكيف مع التغيّرات', 'التربة والتغيّر البيئي', 'Soil and environmental change')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'social-studies', 6, 6, 'Social Studies (الدراسات الاجتماعية), Primary 6, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Social_Studies_Primary6_T1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SS6-T1-U1-L1', 'الوحدة الأولى: وطننا العربي (خصائص وتحديات)', 'وطننا العربي (الموقع - الأهمية)', 'Our Arab homeland (location and importance)'),
+    (2, 'SS6-T1-U1-L2', 'الوحدة الأولى: وطننا العربي (خصائص وتحديات)', 'تضاريس وطننا العربي', 'The landforms of our Arab homeland'),
+    (3, 'SS6-T1-U1-L3', 'الوحدة الأولى: وطننا العربي (خصائص وتحديات)', 'وطننا العربي (المناخ - النبات الطبيعي)', 'Our Arab homeland (climate and natural vegetation)'),
+    (4, 'SS6-T1-U1-L4', 'الوحدة الأولى: وطننا العربي (خصائص وتحديات)', 'التحديات البيئية في وطننا العربي', 'Environmental challenges in our Arab homeland'),
+    (5, 'SS6-T1-U2-L1', 'الوحدة الثانية: الدولة الإسلامية من النشأة إلى العالمية', 'شبه الجزيرة العربية (قبل وبعد ظهور الإسلام)', 'The Arabian Peninsula (before and after the rise of Islam)'),
+    (6, 'SS6-T1-U2-L2', 'الوحدة الثانية: الدولة الإسلامية من النشأة إلى العالمية', 'الهجرة وعالمية الدعوة', 'The Hijra and the spread of the call worldwide'),
+    (7, 'SS6-T1-U2-L3', 'الوحدة الثانية: الدولة الإسلامية من النشأة إلى العالمية', 'إنجازات الخلفاء الراشدين (رضي الله عنهم)', 'Achievements of the Rightly Guided Caliphs (may God be pleased with them)'),
+    (8, 'SS6-T1-U2-L4', 'الوحدة الثانية: الدولة الإسلامية من النشأة إلى العالمية', 'الدولة الإسلامية (الأمويون - العباسيون)', 'The Islamic state (Umayyads and Abbasids)'),
+    (9, 'SS6-T1-U3-L1', 'الوحدة الثالثة: وطننا العربي والتنمية الاقتصادية', 'النشاط الزراعي في وطننا العربي', 'Agriculture in our Arab homeland'),
+    (10, 'SS6-T1-U3-L2', 'الوحدة الثالثة: وطننا العربي والتنمية الاقتصادية', 'الثروة الحيوانية والسمكية في وطننا العربي', 'Livestock and fisheries in our Arab homeland'),
+    (11, 'SS6-T1-U3-L3', 'الوحدة الثالثة: وطننا العربي والتنمية الاقتصادية', 'المعادن ومصادر الطاقة في وطننا العربي', 'Minerals and energy sources in our Arab homeland'),
+    (12, 'SS6-T1-U3-L4', 'الوحدة الثالثة: وطننا العربي والتنمية الاقتصادية', 'النشاط السياحي في وطننا العربي', 'Tourism in our Arab homeland')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'social-studies', 6, 6, 'Social Studies (الدراسات الاجتماعية), Primary 6, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term2/StudentBook/DERASAT_6prim_T2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SS6-T2-U1-L1', 'الوحدة الأولى: السكان والأنشطة الاقتصادية في الوطن العربي', 'السكان في وطننا العربي', 'Population in our Arab homeland'),
+    (2, 'SS6-T2-U1-L2', 'الوحدة الأولى: السكان والأنشطة الاقتصادية في الوطن العربي', 'الصناعة والتكنولوجيا في وطننا العربي', 'Industry and technology in our Arab homeland'),
+    (3, 'SS6-T2-U1-L3', 'الوحدة الأولى: السكان والأنشطة الاقتصادية في الوطن العربي', 'النقل والتجارة في وطننا العربي', 'Transport and trade in our Arab homeland'),
+    (4, 'SS6-T2-U1-L4', 'الوحدة الأولى: السكان والأنشطة الاقتصادية في الوطن العربي', 'التكامل الاقتصادي في وطننا العربي', 'Economic integration in our Arab homeland'),
+    (5, 'SS6-T2-U2-L1', 'الوحدة الثانية: الحضارة الإسلامية: صفحات من الإبداع والريادة', 'مصر والدول المستقلة', 'Egypt and the independent states'),
+    (6, 'SS6-T2-U2-L2', 'الوحدة الثانية: الحضارة الإسلامية: صفحات من الإبداع والريادة', 'أخطار هددت الدولة الإسلامية', 'Dangers that threatened the Islamic state'),
+    (7, 'SS6-T2-U2-L3', 'الوحدة الثانية: الحضارة الإسلامية: صفحات من الإبداع والريادة', 'مظاهر الحياة في الحضارة الإسلامية', 'Aspects of life in Islamic civilisation'),
+    (8, 'SS6-T2-U2-L4', 'الوحدة الثانية: الحضارة الإسلامية: صفحات من الإبداع والريادة', 'العلوم والفنون في الحضارة الإسلامية', 'Sciences and arts in Islamic civilisation'),
+    (9, 'SS6-T2-U3-L1', 'الوحدة الثالثة: نحو بيئة عربية مستدامة', 'الاقتصاد الأخضر في الوطن العربي', 'The green economy in the Arab world'),
+    (10, 'SS6-T2-U3-L2', 'الوحدة الثالثة: نحو بيئة عربية مستدامة', 'التنمية المستدامة في الوطن العربي', 'Sustainable development in the Arab world'),
+    (11, 'SS6-T2-U3-L3', 'الوحدة الثالثة: نحو بيئة عربية مستدامة', 'قضايا عربية معاصرة', 'Contemporary Arab issues'),
+    (12, 'SS6-T2-U3-L4', 'الوحدة الثالثة: نحو بيئة عربية مستدامة', 'قدوات عربية', 'Arab role models')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-islamic', 6, 6, 'Islamic Religious Education (التربية الإسلامية), Primary 6, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Islamic_Education_Primary6_T1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RI6-T1-U1-L1', 'الوحدة الأولى: الرحمة والرفق', 'الإيمان باليوم الآخر', '[Doctrine] Belief in the Last Day'),
+    (2, 'RI6-T1-U1-L2', 'الوحدة الأولى: الرحمة والرفق', 'سورة المعارج (تلاوة وحفظ وتفسير)', '[Quran and tafsir] Surat Al-Ma''arij (recitation, memorisation and explanation)'),
+    (3, 'RI6-T1-U1-L3', 'الوحدة الأولى: الرحمة والرفق', 'ورتل القرآن ترتيلًا: أحكام الاستعاذة والبسملة', '[Quran and tafsir] Recite the Quran with tartil: Rules of isti''adha and basmala'),
+    (4, 'RI6-T1-U1-L4', 'الوحدة الأولى: الرحمة والرفق', 'الحج', '[Acts of worship] Hajj'),
+    (5, 'RI6-T1-U1-L5', 'الوحدة الأولى: الرحمة والرفق', 'غزوة حنين', '[Seerah and figures] The Battle of Hunayn'),
+    (6, 'RI6-T1-U1-L6', 'الوحدة الأولى: الرحمة والرفق', 'الصحابي الجليل أبو هريرة', '[Seerah and figures] The noble companion Abu Hurayrah'),
+    (7, 'RI6-T1-U1-L7', 'الوحدة الأولى: الرحمة والرفق', 'الرفق بالحيوان', '[Values and morals] Kindness to animals'),
+    (8, 'RI6-T1-U2-L1', 'الوحدة الثانية: الأخوة في الدين', 'الإيمان بالبعث والنشور', '[Doctrine] Belief in the resurrection'),
+    (9, 'RI6-T1-U2-L2', 'الوحدة الثانية: الأخوة في الدين', 'سورة الحاقة (تلاوة وحفظ وتفسير)', '[Quran and tafsir] Surat Al-Haqqah (recitation, memorisation and explanation)'),
+    (10, 'RI6-T1-U2-L3', 'الوحدة الثانية: الأخوة في الدين', 'ورتل القرآن ترتيلًا: (أحكام الميم الساكنة)', '[Quran and tafsir] Recite the Quran with tartil: Rules of the silent mim'),
+    (11, 'RI6-T1-U2-L4', 'الوحدة الثانية: الأخوة في الدين', 'أركان الحج', '[Acts of worship] The pillars of Hajj'),
+    (12, 'RI6-T1-U2-L5', 'الوحدة الثانية: الأخوة في الدين', 'حصار الطائف', '[Seerah and figures] The siege of Ta''if'),
+    (13, 'RI6-T1-U2-L6', 'الوحدة الثانية: الأخوة في الدين', 'الإمام أبو حنيفة النعمان', '[Seerah and figures] Imam Abu Hanifa An-Nu''man'),
+    (14, 'RI6-T1-U2-L7', 'الوحدة الثانية: الأخوة في الدين', 'الاجتهاد في العلم', '[Values and morals] Diligence in learning'),
+    (15, 'RI6-T1-U3-L1', 'الوحدة الثالثة: التقوى والعمل الصالح', 'الإيمان بالحساب والجزاء', '[Doctrine] Belief in the reckoning and reward'),
+    (16, 'RI6-T1-U3-L2', 'الوحدة الثالثة: التقوى والعمل الصالح', 'سورة القلم (تلاوة وحفظ وتفسير)', '[Quran and tafsir] Surat Al-Qalam (recitation, memorisation and explanation)'),
+    (17, 'RI6-T1-U3-L3', 'الوحدة الثالثة: التقوى والعمل الصالح', 'آداب الحج', '[Acts of worship] The manners of Hajj'),
+    (18, 'RI6-T1-U3-L4', 'الوحدة الثالثة: التقوى والعمل الصالح', 'غزوة تبوك', '[Seerah and figures] The Expedition to Tabuk'),
+    (19, 'RI6-T1-U3-L5', 'الوحدة الثالثة: التقوى والعمل الصالح', 'الإمام مالك بن أنس', '[Seerah and figures] Imam Malik ibn Anas'),
+    (20, 'RI6-T1-U3-L6', 'الوحدة الثالثة: التقوى والعمل الصالح', 'التقوى', '[Values and morals] Piety (taqwa)')
   ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-islamic', 6, 6, 'Islamic Religious Education (التربية الإسلامية), Primary 6, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term2/StudentBook/islamic_prim6_tr2.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
@@ -921,21 +3153,168 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (19, 'RI6-T2-U3-L5', 'الوحدة الثالثة: أثرُ العبادةِ في سلوكِ المسلمِ', 'الإمام أحمد بن حنبل رحمه الله', '[Seerah and figures] Imam Ahmad ibn Hanbal, may God have mercy on him'),
     (20, 'RI6-T2-U3-L6', 'الوحدة الثالثة: أثرُ العبادةِ في سلوكِ المسلمِ', 'التنافس في الخيرات', '[Values and morals] Competing in good deeds')
   ) as v(ordinal, code, strand, title, title_en);
-with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'social-studies', 6, 6, 'Social Studies (الدراسات الاجتماعية), Primary 6, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Social_Studies_Primary6_T1.pdf', 'current') returning id)
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 6, 6, 'Christian Religious Education (التربية المسيحية), Primary 6, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Christian_Education_Primary6_T1.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
-    (1, 'SS6-T1-U1-L1', 'الوحدة الأولى: وطننا العربي (خصائص وتحديات)', 'وطننا العربي (الموقع - الأهمية)', 'Our Arab homeland (location and importance)'),
-    (2, 'SS6-T1-U1-L2', 'الوحدة الأولى: وطننا العربي (خصائص وتحديات)', 'تضاريس وطننا العربي', 'The landforms of our Arab homeland'),
-    (3, 'SS6-T1-U1-L3', 'الوحدة الأولى: وطننا العربي (خصائص وتحديات)', 'وطننا العربي (المناخ - النبات الطبيعي)', 'Our Arab homeland (climate and natural vegetation)'),
-    (4, 'SS6-T1-U1-L4', 'الوحدة الأولى: وطننا العربي (خصائص وتحديات)', 'التحديات البيئية في وطننا العربي', 'Environmental challenges in our Arab homeland'),
-    (5, 'SS6-T1-U2-L1', 'الوحدة الثانية: الدولة الإسلامية من النشأة إلى العالمية', 'شبه الجزيرة العربية (قبل وبعد ظهور الإسلام)', 'The Arabian Peninsula (before and after the rise of Islam)'),
-    (6, 'SS6-T1-U2-L2', 'الوحدة الثانية: الدولة الإسلامية من النشأة إلى العالمية', 'الهجرة وعالمية الدعوة', 'The Hijra and the spread of the call worldwide'),
-    (7, 'SS6-T1-U2-L3', 'الوحدة الثانية: الدولة الإسلامية من النشأة إلى العالمية', 'إنجازات الخلفاء الراشدين (رضي الله عنهم)', 'Achievements of the Rightly Guided Caliphs (may God be pleased with them)'),
-    (8, 'SS6-T1-U2-L4', 'الوحدة الثانية: الدولة الإسلامية من النشأة إلى العالمية', 'الدولة الإسلامية (الأمويون - العباسيون)', 'The Islamic state (Umayyads and Abbasids)'),
-    (9, 'SS6-T1-U3-L1', 'الوحدة الثالثة: وطننا العربي والتنمية الاقتصادية', 'النشاط الزراعي في وطننا العربي', 'Agriculture in our Arab homeland'),
-    (10, 'SS6-T1-U3-L2', 'الوحدة الثالثة: وطننا العربي والتنمية الاقتصادية', 'الثروة الحيوانية والسمكية في وطننا العربي', 'Livestock and fisheries in our Arab homeland'),
-    (11, 'SS6-T1-U3-L3', 'الوحدة الثالثة: وطننا العربي والتنمية الاقتصادية', 'المعادن ومصادر الطاقة في وطننا العربي', 'Minerals and energy sources in our Arab homeland'),
-    (12, 'SS6-T1-U3-L4', 'الوحدة الثالثة: وطننا العربي والتنمية الاقتصادية', 'النشاط السياحي في وطننا العربي', 'Tourism in our Arab homeland')
+    (1, 'RC6-T1-U1-L1', 'الوحدة الأولى: الله في حياة قديسيه', 'العقيدة: الله واحد مثلث الأقانيم', 'Doctrine: One God in three persons'),
+    (2, 'RC6-T1-U1-L2', 'الوحدة الأولى: الله في حياة قديسيه', 'المحفوظات: (متى ٥ : ٤٢ - ٤٨) - بعض الآيات الذهبية', 'Memorisation: (Matthew 5:42-48) - Some golden verses'),
+    (3, 'RC6-T1-U1-L3', 'الوحدة الأولى: الله في حياة قديسيه', 'العبادة: قوة الصلاة والصوم', 'Worship: The power of prayer and fasting'),
+    (4, 'RC6-T1-U1-L4', 'الوحدة الأولى: الله في حياة قديسيه', 'شخصيات كتابية: حياة أليشع النبي', 'Biblical figures: The life of Elisha the prophet'),
+    (5, 'RC6-T1-U1-L5', 'الوحدة الأولى: الله في حياة قديسيه', 'شخصيات تاريخية: القديس مارمرقس الرسول (كاروز الديار المصرية)', 'Historical figures: Saint Mark the Apostle (preacher to the land of Egypt)'),
+    (6, 'RC6-T1-U1-L6', 'الوحدة الأولى: الله في حياة قديسيه', 'القيم والأخلاق: الرفق بالحيوان – حمار بلعام', 'Values and ethics: Kindness to animals - Balaam''s donkey'),
+    (7, 'RC6-T1-U2-L1', 'الوحدة الثانية: الصبر والاجتهاد', 'العقيدة: وحدة الكتاب المقدس', 'Doctrine: The unity of the Bible'),
+    (8, 'RC6-T1-U2-L2', 'الوحدة الثانية: الصبر والاجتهاد', 'المحفوظات: (متى ٦ : ١ - ٤) - (متى ٦ : ٥ - ٨) - بعض الآيات الذهبية', 'Memorisation: (Matthew 6:1-4) - (Matthew 6:5-8) - Some golden verses'),
+    (9, 'RC6-T1-U2-L3', 'الوحدة الثانية: الصبر والاجتهاد', 'العبادة: كيف نطلب في صلاتنا – عرس قانا الجليل', 'Worship: How we ask in our prayers - The wedding at Cana of Galilee'),
+    (10, 'RC6-T1-U2-L4', 'الوحدة الثانية: الصبر والاجتهاد', 'شخصيات كتابية: حياة إرميا النبي', 'Biblical figures: The life of Jeremiah the prophet'),
+    (11, 'RC6-T1-U2-L5', 'الوحدة الثانية: الصبر والاجتهاد', 'شخصيات تاريخية: سمعان الشيخ', 'Historical figures: Simeon the Elder'),
+    (12, 'RC6-T1-U2-L6', 'الوحدة الثانية: الصبر والاجتهاد', 'القيم والأخلاق: الاجتهاد في العلم – ديديموس', 'Values and ethics: Diligence in learning - Didymus'),
+    (13, 'RC6-T1-U3-L1', 'الوحدة الثالثة: سلطان الرب يسوع', 'العقيدة: سلطان الرب يسوع في الخلق – المولود أعمى', 'Doctrine: The Lord Jesus''s authority over creation - The man born blind'),
+    (14, 'RC6-T1-U3-L2', 'الوحدة الثالثة: سلطان الرب يسوع', 'المحفوظات: بعض الآيات الذهبية', 'Memorisation: Some golden verses'),
+    (15, 'RC6-T1-U3-L3', 'الوحدة الثالثة: سلطان الرب يسوع', 'العبادة: التوبة – أنسيمس', 'Worship: Repentance - Onesimus'),
+    (16, 'RC6-T1-U3-L4', 'الوحدة الثالثة: سلطان الرب يسوع', 'شخصيات كتابية: إشعياء النبي', 'Biblical figures: Isaiah the prophet'),
+    (17, 'RC6-T1-U3-L5', 'الوحدة الثالثة: سلطان الرب يسوع', 'شخصيات تاريخية: الإخوة – لعازر ومريم ومرثا', 'Historical figures: The siblings - Lazarus, Mary and Martha'),
+    (18, 'RC6-T1-U3-L6', 'الوحدة الثالثة: سلطان الرب يسوع', 'القيم والأخلاق: التقوى – الأنبا بيشوي', 'Values and ethics: Piety - Anba Bishoy')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 6, 6, 'Christian Religious Education (التربية المسيحية), Primary 6, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term2/StudentBook/CH_prim6_Tr2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RC6-T2-U1-L1', 'الوحدة الأولى: الإيمان وخدمة المجتمع', 'العقيدة: رِحْلَةُ الخَلَاصِ - الوَعْدُ بِالخَلَاص', 'Doctrine: The journey of salvation - The promise of salvation'),
+    (2, 'RC6-T2-U1-L2', 'الوحدة الأولى: الإيمان وخدمة المجتمع', 'المحفوظات: المزمور الأول - بعض الآيات الذهبية', 'Memorisation: Psalm 1 - Some golden verses'),
+    (3, 'RC6-T2-U1-L3', 'الوحدة الأولى: الإيمان وخدمة المجتمع', 'العبادة: التَّوْبَة - شاوُلُ الطَّرسُوسيُّ', 'Worship: Repentance - Saul of Tarsus'),
+    (4, 'RC6-T2-U1-L4', 'الوحدة الأولى: الإيمان وخدمة المجتمع', 'شخصيات كتابية: دانيالُ النَّبيُّ – الكِتابةُ على الحائِط', 'Biblical figures: Daniel the prophet - The writing on the wall'),
+    (5, 'RC6-T2-U1-L5', 'الوحدة الأولى: الإيمان وخدمة المجتمع', 'شخصيات تاريخية: يوحنا المعمدان', 'Historical figures: John the Baptist'),
+    (6, 'RC6-T2-U1-L6', 'الوحدة الأولى: الإيمان وخدمة المجتمع', 'القيم والأخلاق: المسيحية وَخِدْمَة المُجتَمَع', 'Values and ethics: Christianity and service to society'),
+    (7, 'RC6-T2-U2-L1', 'الوحدة الثانية: المحبة والخلاص', 'العقيدة: رحلة الخلاص - طريق وإتمام الخلاص', 'Doctrine: The journey of salvation - The way and fulfilment of salvation'),
+    (8, 'RC6-T2-U2-L2', 'الوحدة الثانية: المحبة والخلاص', 'المحفوظات: مزمور ٢٣ - بعض الآيات الذهبية', 'Memorisation: Psalm 23 - Some golden verses'),
+    (9, 'RC6-T2-U2-L3', 'الوحدة الثانية: المحبة والخلاص', 'العبادة: الصوم - السفينة المكسورة', 'Worship: Fasting - The broken ship'),
+    (10, 'RC6-T2-U2-L4', 'الوحدة الثانية: المحبة والخلاص', 'شخصيات كتابية: يُونانُ النَّبيُّ', 'Biblical figures: Jonah the prophet'),
+    (11, 'RC6-T2-U2-L5', 'الوحدة الثانية: المحبة والخلاص', 'شخصيات تاريخية: رحلة عبر الهولوغرام - القمص بيشوي كامل', 'Historical figures: A journey through the hologram - Hegumen Bishoy Kamel'),
+    (12, 'RC6-T2-U2-L6', 'الوحدة الثانية: المحبة والخلاص', 'القيم والأخلاق: حَيَاةُ الرِّضَا - الْبَابَا كِيرِلُّسَ السَّادِس', 'Values and ethics: A life of contentment - Pope Cyril VI'),
+    (13, 'RC6-T2-U3-L1', 'الوحدة الثالثة: القيامة والعطاء', 'العقيدة: رِحْلَةُ الْخَلَاصِ - فَرَحُ الْخَلَاصِ', 'Doctrine: The journey of salvation - The joy of salvation'),
+    (14, 'RC6-T2-U3-L2', 'الوحدة الثالثة: القيامة والعطاء', 'المحفوظات: بعض الآيات الذهبية', 'Memorisation: Some golden verses'),
+    (15, 'RC6-T2-U3-L3', 'الوحدة الثالثة: القيامة والعطاء', 'العبادة: الصلاة والصوم - سلطان السيد المسيح على الشياطين', 'Worship: Prayer and fasting - The authority of the Lord Christ over demons'),
+    (16, 'RC6-T2-U3-L4', 'الوحدة الثالثة: القيامة والعطاء', 'شخصيات كتابية: نحميا', 'Biblical figures: Nehemiah'),
+    (17, 'RC6-T2-U3-L5', 'الوحدة الثالثة: القيامة والعطاء', 'شخصيات تاريخية: نيقوديموس', 'Historical figures: Nicodemus'),
+    (18, 'RC6-T2-U3-L6', 'الوحدة الثالثة: القيامة والعطاء', 'القيم والأخلاق: التنافس في الخير - عملاق العطاء إبراهيم الجوهري', 'Values and ethics: Competing in doing good - The giant of giving, Ibrahim El-Gohary')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'english', 6, 6, 'English Language (اللغة الإنجليزية), Primary 6, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/English_Primary6_T1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN6-T1-U1-V', 'Unit 1: Amazing places in Egypt', 'Vocabulary: places and activities in Egypt', NULL),
+    (2, 'EN6-T1-U1-G', 'Unit 1: Amazing places in Egypt', 'Grammar: present simple', NULL),
+    (3, 'EN6-T1-U1-P', 'Unit 1: Amazing places in Egypt', 'Phonics: the sound /er/', NULL),
+    (4, 'EN6-T1-U1-R', 'Unit 1: Amazing places in Egypt', 'Reading: key information in cultural, personal and factual texts', NULL),
+    (5, 'EN6-T1-U1-W', 'Unit 1: Amazing places in Egypt', 'Writing: informal email about a typical school day', NULL),
+    (6, 'EN6-T1-U2-V', 'Unit 2: Our Nature', 'Vocabulary: plants, animals and habitats', NULL),
+    (7, 'EN6-T1-U2-G', 'Unit 2: Our Nature', 'Grammar: present continuous tense', NULL),
+    (8, 'EN6-T1-U2-P', 'Unit 2: Our Nature', 'Phonics: the sounds /e/ and /i/', NULL),
+    (9, 'EN6-T1-U2-R', 'Unit 2: Our Nature', 'Reading: informational text about plants and weather in Egypt', NULL),
+    (10, 'EN6-T1-U2-W', 'Unit 2: Our Nature', 'Writing: a narrative story', NULL),
+    (11, 'EN6-T1-U3-V', 'Unit 3: Community Builders', 'Vocabulary: community jobs', NULL),
+    (12, 'EN6-T1-U3-G', 'Unit 3: Community Builders', 'Grammar: modal verbs: can, can''t, able to', NULL),
+    (13, 'EN6-T1-U3-P', 'Unit 3: Community Builders', 'Phonics: two- and three-syllable words', NULL),
+    (14, 'EN6-T1-U3-R', 'Unit 3: Community Builders', 'Reading: story on helping others; biography of an Egyptian hero', NULL),
+    (15, 'EN6-T1-U3-W', 'Unit 3: Community Builders', 'Writing: biography of a famous Egyptian; proposing solutions', NULL),
+    (16, 'EN6-T1-U4-V', 'Unit 4: Resources Around Us', 'Vocabulary: materials, energy and the environment', NULL),
+    (17, 'EN6-T1-U4-G', 'Unit 4: Resources Around Us', 'Grammar: modal verbs: should / shouldn''t, must / mustn''t', NULL),
+    (18, 'EN6-T1-U4-P', 'Unit 4: Resources Around Us', 'Phonics: short and long oo', NULL),
+    (19, 'EN6-T1-U4-R', 'Unit 4: Resources Around Us', 'Reading: informational texts on energy, materials and environmental projects', NULL),
+    (20, 'EN6-T1-U4-W', 'Unit 4: Resources Around Us', 'Writing: a story about a visit to a tourist place', NULL),
+    (21, 'EN6-T1-U5-V', 'Unit 5: Made in Egypt', 'Vocabulary: travel, museums and national projects', NULL),
+    (22, 'EN6-T1-U5-G', 'Unit 5: Made in Egypt', 'Grammar: past simple tense', NULL),
+    (23, 'EN6-T1-U5-P', 'Unit 5: Made in Egypt', 'Phonics: past tense endings /d/, /t/, /id/', NULL),
+    (24, 'EN6-T1-U5-R', 'Unit 5: Made in Egypt', 'Reading: informational text on Egypt''s projects; story about teamwork', NULL),
+    (25, 'EN6-T1-U5-W', 'Unit 5: Made in Egypt', 'Writing: opinion paragraphs; story elements', NULL),
+    (26, 'EN6-T1-U6-V', 'Unit 6: Water Savers', 'Vocabulary: water and leaks at home', NULL),
+    (27, 'EN6-T1-U6-R', 'Unit 6: Water Savers', 'Reading: characters, setting, key events and theme in a short story', NULL),
+    (28, 'EN6-T1-U6-W', 'Unit 6: Water Savers', 'Writing: a poster or paragraph using story details', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'english', 6, 6, 'English Language (اللغة الإنجليزية), Primary 6, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term2/StudentBook/English_Prim6_Tr2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN6-T2-U1-V', 'Unit 1: Celebrating Creativity', 'Vocabulary: art and museums', NULL),
+    (2, 'EN6-T2-U1-G', 'Unit 1: Celebrating Creativity', 'Grammar: conjunction pairs (either / or, both / and, neither / nor)', NULL),
+    (3, 'EN6-T2-U1-P', 'Unit 1: Celebrating Creativity', 'Phonics: word syllables', NULL),
+    (4, 'EN6-T2-U1-R', 'Unit 1: Celebrating Creativity', 'Reading: texts about galleries, studios and artists; sequencing events', NULL),
+    (5, 'EN6-T2-U1-W', 'Unit 1: Celebrating Creativity', 'Writing: short paragraphs about creating artwork', NULL),
+    (6, 'EN6-T2-U2-V', 'Unit 2: Wonderful Inventions', 'Vocabulary: inventions and tools', NULL),
+    (7, 'EN6-T2-U2-G', 'Unit 2: Wonderful Inventions', 'Grammar: relative pronouns (who, which, that, whose)', NULL),
+    (8, 'EN6-T2-U2-R', 'Unit 2: Wonderful Inventions', 'Reading: main ideas and event order; prefixes re-, un-', NULL),
+    (9, 'EN6-T2-U2-W', 'Unit 2: Wonderful Inventions', 'Writing: describing an invention and its purpose', NULL),
+    (10, 'EN6-T2-U3-V', 'Unit 3: Hidden Gems of Egypt', 'Vocabulary: archaeology and ancient sites', NULL),
+    (11, 'EN6-T2-U3-G', 'Unit 3: Hidden Gems of Egypt', 'Grammar: present perfect: affirmative, negative and questions', NULL),
+    (12, 'EN6-T2-U3-R', 'Unit 3: Hidden Gems of Egypt', 'Reading: archaeology texts: main ideas and simple inferences', NULL),
+    (13, 'EN6-T2-U3-W', 'Unit 3: Hidden Gems of Egypt', 'Writing: short paragraphs about historical places', NULL),
+    (14, 'EN6-T2-U4-V', 'Unit 4: Egypt on The Move', 'Vocabulary: industry, roads and construction', NULL),
+    (15, 'EN6-T2-U4-G', 'Unit 4: Egypt on The Move', 'Grammar: used to / didn''t use to', NULL),
+    (16, 'EN6-T2-U4-R', 'Unit 4: Egypt on The Move', 'Reading: texts on cities, roads and industries; prefixes and suffixes', NULL),
+    (17, 'EN6-T2-U4-W', 'Unit 4: Egypt on The Move', 'Writing: paragraphs comparing past and present', NULL),
+    (18, 'EN6-T2-U5-V', 'Unit 5: Safe and Smart Transportation from Egypt''s Future', 'Vocabulary: modern and future transport', NULL),
+    (19, 'EN6-T2-U5-G', 'Unit 5: Safe and Smart Transportation from Egypt''s Future', 'Grammar: first conditional', NULL),
+    (20, 'EN6-T2-U5-R', 'Unit 5: Safe and Smart Transportation from Egypt''s Future', 'Reading: main ideas, details and inferences about future transport', NULL),
+    (21, 'EN6-T2-U5-W', 'Unit 5: Safe and Smart Transportation from Egypt''s Future', 'Writing: emails and short articles about future transport', NULL),
+    (22, 'EN6-T2-U6-V', 'Unit 6: Story Time: The Library That Time Forgot', 'Vocabulary: words from the story: an old library', NULL),
+    (23, 'EN6-T2-U6-G', 'Unit 6: Story Time: The Library That Time Forgot', 'Grammar: past simple and past continuous', NULL),
+    (24, 'EN6-T2-U6-R', 'Unit 6: Story Time: The Library That Time Forgot', 'Reading: characters, setting, events and story sequence', NULL),
+    (25, 'EN6-T2-U6-W', 'Unit 6: Story Time: The Library That Time Forgot', 'Writing: a paragraph about the story', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'ict', 6, 6, 'Information and Communication Technology (تكنولوجيا المعلومات والاتصالات), Primary 6, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/ICT_ARABIC_Prim6_TR1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'IC6-T1-U1-L1', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'شبكات الكمبيوتر', 'Computer networks'),
+    (2, 'IC6-T1-U1-L2', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'التكنولوجيا المستقبلية', 'Future technology'),
+    (3, 'IC6-T1-U1-L3', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'التكنولوجيا المتطورة لذوي الاحتياجات الخاصة', 'Advanced technology for people with special needs'),
+    (4, 'IC6-T1-U1-L4', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'أدوات البحث الرقمي', 'Digital research tools'),
+    (5, 'IC6-T1-U1-L5', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'كيف تعمل أنظمة تشغيل الأجهزة', 'How device operating systems work'),
+    (6, 'IC6-T1-U1-L6', 'الوحدة الأولى: دور تكنولوجيا المعلومات في حياتنا', 'أنا مصمم مواقع إنترنت', 'I am a website designer'),
+    (7, 'IC6-T1-U2-L1', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'عالم الألعاب الإلكترونية: متعة وأمان', 'The world of video games: fun and safety'),
+    (8, 'IC6-T1-U2-L2', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'حماية بياناتي الرقمية', 'Protecting my digital data'),
+    (9, 'IC6-T1-U2-L3', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'كن بطل الأمن السيبراني', 'Be a cybersecurity hero'),
+    (10, 'IC6-T1-U2-L4', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'التداول المالي', 'Financial transactions'),
+    (11, 'IC6-T1-U2-L5', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'الحوسبة السحابية', 'Cloud computing'),
+    (12, 'IC6-T1-U2-L6', 'الوحدة الثانية: احتياطات الأمن والسلامة الرقمية', 'تطبيقات التخزين السحابي', 'Cloud storage applications')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'ict', 6, 6, 'Information and Communication Technology (تكنولوجيا المعلومات والاتصالات), Primary 6, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Primary/Primary6/Term2/StudentBook/ICT_AR_Prim6_TR2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'IC6-T2-U3-L1', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'الذكاء الاصطناعي وأخلاقيات استخدامه', 'Artificial intelligence and the ethics of using it'),
+    (2, 'IC6-T2-U3-L2', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'التسوق والاستثمار عبر الإنترنت: كيف نختار الأفضل؟', 'Shopping and investing online: how do we choose the best?'),
+    (3, 'IC6-T2-U3-L3', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'التواصل الرقمي', 'Digital communication'),
+    (4, 'IC6-T2-U3-L4', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'مؤتمرات الفيديو', 'Video conferencing'),
+    (5, 'IC6-T2-U3-L5', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'لغات البرمجة وحل المشكلات الرقمية', 'Programming languages and solving digital problems'),
+    (6, 'IC6-T2-U3-L6', 'الوحدة الثالثة: المواطن الرقمي في عالم الإنترنت', 'تحرير الصور', 'Image editing'),
+    (7, 'IC6-T2-U4-L1', 'الوحدة الرابعة: مشروعي الرقمي', 'دور تكنولوجيا المعلومات في تحسين حياتنا', 'The role of information technology in improving our lives'),
+    (8, 'IC6-T2-U4-L2', 'الوحدة الرابعة: مشروعي الرقمي', 'التعامل مع أنظمة التشغيل وتطبيقات الكمبيوتر', 'Working with operating systems and computer applications'),
+    (9, 'IC6-T2-U4-L3', 'الوحدة الرابعة: مشروعي الرقمي', 'إعداد التقارير ومشاركتها', 'Preparing and sharing reports'),
+    (10, 'IC6-T2-U4-L4', 'الوحدة الرابعة: مشروعي الرقمي', 'إنشاء عروض تقديمية', 'Creating presentations'),
+    (11, 'IC6-T2-U4-L5', 'الوحدة الرابعة: مشروعي الرقمي', 'قواعد البيانات باستخدام Excel', 'Databases using Excel'),
+    (12, 'IC6-T2-U4-L6', 'الوحدة الرابعة: مشروعي الرقمي', 'المخططات الانسيابية (SmartArt)', 'Flowcharts (SmartArt)')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'arabic', 7, 7, 'Arabic Language (اللغة العربية), Preparatory 1, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Arabic_Prep1_T1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'AR7-T1-U1-L1', 'الوحدة الأولى: أنا مصري', 'مصر مهد العلم للدكتور: «أحمد زويل»', 'Egypt, cradle of science, by Dr Ahmed Zewail (listening text)'),
+    (2, 'AR7-T1-U1-L2-R', 'الوحدة الأولى: أنا مصري', 'أسطورة مصرية: البطل أحمد منسي', 'An Egyptian legend, the hero Ahmed Mansi (reading)'),
+    (3, 'AR7-T1-U1-L2-G', 'الوحدة الأولى: أنا مصري', 'الفعل اللازم والفعل المتعدي', 'Intransitive and transitive verbs (grammar)'),
+    (4, 'AR7-T1-U1-L2-S', 'الوحدة الأولى: أنا مصري', 'كتابة الهمزة على الألف', 'Writing hamza on alif (spelling)'),
+    (5, 'AR7-T1-U1-L2-W', 'الوحدة الأولى: أنا مصري', 'كتابة السيرة الذاتية', 'An autobiography (writing)'),
+    (6, 'AR7-T1-U1-L3-R', 'الوحدة الأولى: أنا مصري', 'رسالة إلى المرأة المصرية (نعمات أحمد فؤاد)', 'A message to the Egyptian woman (Neamat Ahmed Fouad) (reading)'),
+    (7, 'AR7-T1-U1-L3-G', 'الوحدة الأولى: أنا مصري', 'الفعل المجرد والفعل المزيد', 'Base and augmented verbs (grammar)'),
+    (8, 'AR7-T1-U1-L4', 'الوحدة الأولى: أنا مصري', 'وجه الوطن (فاروق جويدة)', 'The face of the homeland (Farouk Gouida) (poem)'),
+    (9, 'AR7-T1-U2-L1', 'الوحدة الثانية: أصنع مستقبلي', 'تاريخنا... أساس لمستقبلنا (المتحف المصري الكبير)', 'Our history, a foundation for our future (the Grand Egyptian Museum) (listening text)'),
+    (10, 'AR7-T1-U2-L2-R', 'الوحدة الثانية: أصنع مستقبلي', 'أشياء صنعت مني كاتبًا (العقاد)', 'Things that made me a writer (al-Aqqad) (reading)'),
+    (11, 'AR7-T1-U2-L2-G', 'الوحدة الثانية: أصنع مستقبلي', 'أنواع الفعل الصحيح', 'Types of sound verb (grammar)'),
+    (12, 'AR7-T1-U2-L2-S', 'الوحدة الثانية: أصنع مستقبلي', 'كتابة الهمزة على الواو', 'Writing hamza on waw (spelling)'),
+    (13, 'AR7-T1-U2-L2-W', 'الوحدة الثانية: أصنع مستقبلي', 'كتابة السيرة الغيرية', 'A biography (writing)'),
+    (14, 'AR7-T1-U2-L3-R', 'الوحدة الثانية: أصنع مستقبلي', 'بطولات مصرية: محمد صلاح – علي فرج – أحمد الجندي', 'Egyptian champions: Mohamed Salah, Ali Farag, Ahmed El-Gendy (reading)'),
+    (15, 'AR7-T1-U2-L3-G', 'الوحدة الثانية: أصنع مستقبلي', 'أنواع الفعل المعتل', 'Types of weak verb (grammar)'),
+    (16, 'AR7-T1-U2-L4', 'الوحدة الثانية: أصنع مستقبلي', 'شباب اليوم.. صناع الغد (إبراهيم ناجي)', 'Today''s youth, makers of tomorrow (Ibrahim Nagi) (poem)'),
+    (17, 'AR7-T1-U3-L1', 'الوحدة الثالثة: مواقف إنسانية', 'دروس من الحياة', 'Lessons from life (listening text)'),
+    (18, 'AR7-T1-U3-L2-R', 'الوحدة الثالثة: مواقف إنسانية', 'رحمة تداوي وعلم يضيء: ابن النفيس', 'Mercy that heals and knowledge that lights the way: Ibn al-Nafis (reading)'),
+    (19, 'AR7-T1-U3-L2-G', 'الوحدة الثالثة: مواقف إنسانية', 'ظن وأخواتها', 'Zanna and its sisters (grammar)'),
+    (20, 'AR7-T1-U3-L2-S', 'الوحدة الثالثة: مواقف إنسانية', 'كتابة الهمزة على الياء', 'Writing hamza on yaa (spelling)'),
+    (21, 'AR7-T1-U3-L3-R', 'الوحدة الثالثة: مواقف إنسانية', 'إنسان في عصر التكنولوجيا', 'A human in the age of technology (reading)'),
+    (22, 'AR7-T1-U3-L4', 'الوحدة الثالثة: مواقف إنسانية', 'دعاء شاعرة (جليلة رضا)', 'A poet''s prayer (Galila Reda) (poem)')
   ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'arabic', 7, 7, 'Arabic Language (اللغة العربية), Preparatory 1, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term2/StudentBook/Arabic_Prep1_SB_T2.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
@@ -962,27 +3341,127 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (20, 'AR7-T2-U3-L3-R', 'الوحدة الثالثة: عالمي الرقمي', 'تعلمت من وقت الفراغ', 'I Learned from Free Time (reading, by al-Aqqad)'),
     (21, 'AR7-T2-U3-L4', 'الوحدة الثالثة: عالمي الرقمي', 'العلم في الظلمات نور', 'Knowledge Is Light in the Darkness (poetic text, by Maruf al-Rusafi)')
   ) as v(ordinal, code, strand, title, title_en);
-with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 7, 7, 'Christian Religious Education (التربية المسيحية), Preparatory 1, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term2/StudentBook/CH_PE1_T2.pdf', 'current') returning id)
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'math', 7, 7, 'Mathematics (الرياضيات), Preparatory 1, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Math_Prep1_T1.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
-    (1, 'RC7-T2-U1-L1', 'الوحدة الأولى: نبوات وشخصيات', 'العقيدة: نُبُوَّاتٌ عن السَّيِّدِ المَسِيحِ في العَهْدِ القَدِيمِ', 'Doctrine: Prophecies about the Lord Christ in the Old Testament'),
-    (2, 'RC7-T2-U1-L2', 'الوحدة الأولى: نبوات وشخصيات', 'المحفوظات: بعض النبوات - بعض الآيات الذهبية', 'Memorisation: Some prophecies - Some golden verses'),
-    (3, 'RC7-T2-U1-L3', 'الوحدة الأولى: نبوات وشخصيات', 'العبادة: رموز السيد المسيح في العهد القديم : (١) الشخصيات', 'Worship: Symbols of the Lord Christ in the Old Testament: (1) Persons'),
-    (4, 'RC7-T2-U1-L4', 'الوحدة الأولى: نبوات وشخصيات', 'شخصيات كتابية: الآباء إبراهيم و إسحاق', 'Biblical figures: The patriarchs Abraham and Isaac'),
-    (5, 'RC7-T2-U1-L5', 'الوحدة الأولى: نبوات وشخصيات', 'شخصيات تاريخية: بُطْرُسُ الرَّسُول', 'Historical figures: Peter the Apostle'),
-    (6, 'RC7-T2-U1-L6', 'الوحدة الأولى: نبوات وشخصيات', 'القيم والأخلاق: الحلم وتجنب الغضب في حياة وتعاليم السيد المسيح', 'Values and ethics: Forbearance and avoiding anger in the life and teachings of the Lord Christ'),
-    (7, 'RC7-T2-U2-L1', 'الوحدة الثانية: أسس الإيمان: النبوة والقدوة', 'العقيدة: مِنَ المِيلادِ إلَى البِشَارَةِ', 'Doctrine: From the Nativity to the preaching'),
-    (8, 'RC7-T2-U2-L2', 'الوحدة الثانية: أسس الإيمان: النبوة والقدوة', 'المحفوظات: بعض الآيات الذهبية', 'Memorisation: Some golden verses'),
-    (9, 'RC7-T2-U2-L3', 'الوحدة الثانية: أسس الإيمان: النبوة والقدوة', 'العبادة: رموز السيد المسيح في العهد القديم', 'Worship: Symbols of the Lord Christ in the Old Testament'),
-    (10, 'RC7-T2-U2-L4', 'الوحدة الثانية: أسس الإيمان: النبوة والقدوة', 'شخصيات كتابية: أبينا يَعقوب', 'Biblical figures: Our father Jacob'),
-    (11, 'RC7-T2-U2-L5', 'الوحدة الثانية: أسس الإيمان: النبوة والقدوة', 'شخصيات تاريخية: بولس الرسول', 'Historical figures: Paul the Apostle'),
-    (12, 'RC7-T2-U2-L6', 'الوحدة الثانية: أسس الإيمان: النبوة والقدوة', 'القيم والأخلاق: التوكل والتواكل : حياةُ القِدِّيسِ أَرسانِيُوس', 'Values and ethics: Trust (in God) versus passive dependence: The life of Saint Arsenius'),
-    (13, 'RC7-T2-U3-L1', 'الوحدة الثالثة: التوبة وخوف الله', 'العقيدة: الميلاد والتجسّد', 'Doctrine: The Nativity and the Incarnation'),
-    (14, 'RC7-T2-U3-L2', 'الوحدة الثالثة: التوبة وخوف الله', 'المحفوظات: ( أمثال ٣ – ٣ : ١٠ ) - بعض الآيات الذهبية', 'Memorisation: (Proverbs 3:3-10, as printed ''٣ – ٣ : ١٠'') - Some golden verses'),
-    (15, 'RC7-T2-U3-L3', 'الوحدة الثالثة: التوبة وخوف الله', 'العبادة: التوبة في تعاليم السيد المسيح', 'Worship: Repentance in the teachings of the Lord Christ'),
-    (16, 'RC7-T2-U3-L4', 'الوحدة الثالثة: التوبة وخوف الله', 'شخصيات كتابية: يُوسُفَ ابْنُ يَعْقُوبَ', 'Biblical figures: Joseph son of Jacob'),
-    (17, 'RC7-T2-U3-L5', 'الوحدة الثالثة: التوبة وخوف الله', 'شخصيات تاريخية: مار مرقس ومدرسة الإسكندريّة', 'Historical figures: Saint Mark and the School of Alexandria'),
-    (18, 'RC7-T2-U3-L6', 'الوحدة الثالثة: التوبة وخوف الله', 'القيم والأخلاق: مُرَاقَبَةُ اللهِ لِلسُّلُوك – القِدِّيسُ مَكَارِيُوسُ الكَبِير', 'Values and ethics: God watching over our conduct - Saint Macarius the Great')
+    (1, 'MA7-T1-U1-L1', 'الوحدة 1: الأعداد والعمليات عليها', 'التناسب', 'Proportion'),
+    (2, 'MA7-T1-U1-L2', 'الوحدة 1: الأعداد والعمليات عليها', 'تطبيقات النسبة والتناسب', 'Applications of ratio and proportion'),
+    (3, 'MA7-T1-U1-L3', 'الوحدة 1: الأعداد والعمليات عليها', 'المجموعات والعمليات عليها', 'Sets and operations on sets'),
+    (4, 'MA7-T1-U1-L4', 'الوحدة 1: الأعداد والعمليات عليها', 'العمليات على الأعداد الصحيحة', 'Operations on integers'),
+    (5, 'MA7-T1-U1-L5', 'الوحدة 1: الأعداد والعمليات عليها', 'العمليات على الأعداد النسبية', 'Operations on rational numbers'),
+    (6, 'MA7-T1-U2-L1', 'الوحدة 2: الجبر', 'التعبيرات والصيغ الرياضية', 'Expressions and formulas'),
+    (7, 'MA7-T1-U2-L2', 'الوحدة 2: الجبر', 'المعادلات الخطية', 'Linear equations'),
+    (8, 'MA7-T1-U3-L1', 'الوحدة 3: الإحصاء', 'تنظيم البيانات', 'Organising data'),
+    (9, 'MA7-T1-U3-L2', 'الوحدة 3: الإحصاء', 'الوسط الحسابى', 'The mean'),
+    (10, 'MA7-T1-U3-L3', 'الوحدة 3: الإحصاء', 'القطاعات الدائرية', 'Pie charts'),
+    (11, 'MA7-T1-U4-L1', 'الوحدة 4: الهندسة والقياس', 'أنواع الزوايا والعلاقات بين الزوايا', 'Types of angles and angle relationships'),
+    (12, 'MA7-T1-U4-L2', 'الوحدة 4: الهندسة والقياس', 'التوازى', 'Parallelism'),
+    (13, 'MA7-T1-U4-L3', 'الوحدة 4: الهندسة والقياس', 'المثلث', 'The triangle'),
+    (14, 'MA7-T1-U4-L4', 'الوحدة 4: الهندسة والقياس', 'الأشكال الرباعية', 'Quadrilaterals'),
+    (15, 'MA7-T1-U4-L5', 'الوحدة 4: الهندسة والقياس', 'المضلعات', 'Polygons'),
+    (16, 'MA7-T1-U4-L6', 'الوحدة 4: الهندسة والقياس', 'الإحداثيات', 'Coordinates')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'math', 7, 7, 'Mathematics (الرياضيات), Preparatory 1, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term2/StudentBook/Math_AR_prp1_TR2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MA7-T2-U1-L1', 'الوحدة 1: القوى والأسس والجذور', 'القوى والأسس', 'Powers and exponents'),
+    (2, 'MA7-T2-U1-L2', 'الوحدة 1: القوى والأسس والجذور', 'الصيغة العلمية', 'Scientific notation'),
+    (3, 'MA7-T2-U1-L3', 'الوحدة 1: القوى والأسس والجذور', 'الجذور التربيعية والجذور التكعيبية', 'Square roots and cube roots'),
+    (4, 'MA7-T2-U2-L1', 'الوحدة 2: الجبر', 'المتباينات', 'Inequalities'),
+    (5, 'MA7-T2-U2-L2', 'الوحدة 2: الجبر', 'ضرب حد جبرى فى حد جبرى أو مقدار جبرى', 'Multiplying a monomial by a monomial or polynomial'),
+    (6, 'MA7-T2-U2-L3', 'الوحدة 2: الجبر', 'ضرب المقادير الجبرية', 'Multiplying algebraic expressions'),
+    (7, 'MA7-T2-U2-L4', 'الوحدة 2: الجبر', 'قسمة حد جبرى أو مقدار جبرى على حد جبرى', 'Dividing a monomial or polynomial by a monomial'),
+    (8, 'MA7-T2-U2-L5', 'الوحدة 2: الجبر', 'قسمة المقادير الجبرية', 'Dividing algebraic expressions'),
+    (9, 'MA7-T2-U3-L1', 'الوحدة 3: الهندسة والقياس', 'المساحات', 'Areas'),
+    (10, 'MA7-T2-U3-L2', 'الوحدة 3: الهندسة والقياس', 'الإنشاءات الهندسية', 'Geometric constructions'),
+    (11, 'MA7-T2-U3-L3', 'الوحدة 3: الهندسة والقياس', 'التحويلات الهندسية', 'Geometric transformations'),
+    (12, 'MA7-T2-U3-L4', 'الوحدة 3: الهندسة والقياس', 'تركيب التحويلات الهندسية', 'Composition of geometric transformations'),
+    (13, 'MA7-T2-U4-L1', 'الوحدة 4: الاحتمالات', 'التجربة العشوائية - فضاء العينة - الأحداث', 'Random experiment, sample space, events'),
+    (14, 'MA7-T2-U4-L2', 'الوحدة 4: الاحتمالات', 'الاحتمال النظرى والاحتمال التجريبى', 'Theoretical and experimental probability')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'science', 7, 7, 'Science (العلوم), Preparatory 1, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_Prep1_T1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SC7-T1-U1-L1', 'الوحدة 1: المادة', 'تركيب الذرة', 'Structure of the atom'),
+    (2, 'SC7-T1-U1-L2', 'الوحدة 1: المادة', 'الجدول الدورى لتصنيف العناصر', 'The periodic table for classifying elements'),
+    (3, 'SC7-T1-U1-L3', 'الوحدة 1: المادة', 'المادة وخصائصها', 'Matter and its properties'),
+    (4, 'SC7-T1-U1-L4', 'الوحدة 1: المادة', 'الروابط الكيميائية', 'Chemical bonds'),
+    (5, 'SC7-T1-U2-L1', 'الوحدة 2: مجالات القوى', 'القوى الكهربية', 'Electric forces'),
+    (6, 'SC7-T1-U2-L2', 'الوحدة 2: مجالات القوى', 'القوى المغناطيسية', 'Magnetic forces'),
+    (7, 'SC7-T1-U2-L3', 'الوحدة 2: مجالات القوى', 'قوى الجاذبية', 'Gravitational forces'),
+    (8, 'SC7-T1-U3-L1', 'الوحدة 3: الكائنات الحية تركيبها وعملياتها', 'الخلايا والحياة', 'Cells and life'),
+    (9, 'SC7-T1-U3-L2', 'الوحدة 3: الكائنات الحية تركيبها وعملياتها', 'الصفات العامة للكائنات الحية', 'General characteristics of living things'),
+    (10, 'SC7-T1-U3-L3', 'الوحدة 3: الكائنات الحية تركيبها وعملياتها', 'الميكروبات', 'Microbes'),
+    (11, 'SC7-T1-U4-L1', 'الوحدة 4: نظام (الأرض - الشمس - القمر)', 'الأرض والنظام الشمسى', 'Earth and the solar system'),
+    (12, 'SC7-T1-U4-L2', 'الوحدة 4: نظام (الأرض - الشمس - القمر)', 'خسوف القمر', 'Lunar eclipse')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'science', 7, 7, 'Science (العلوم), Preparatory 1, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term2/StudentBook/Science_AR_Prp1_TR2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SC7-T2-U1-L1', 'الوحدة 1: المواد الكيميائية', 'الفلزات واللافلزات', 'Metals and non-metals'),
+    (2, 'SC7-T2-U1-L2', 'الوحدة 1: المواد الكيميائية', 'الأحماض والقلويات', 'Acids and alkalis'),
+    (3, 'SC7-T2-U1-L3', 'الوحدة 1: المواد الكيميائية', 'الأدلة الكيميائية والأملاح', 'Chemical indicators and salts'),
+    (4, 'SC7-T2-U2-L1', 'الوحدة 2: الطاقة وتطبيقاتها', 'طاقة الوضع', 'Potential energy'),
+    (5, 'SC7-T2-U2-L2', 'الوحدة 2: الطاقة وتطبيقاتها', 'طاقة الحركة', 'Kinetic energy'),
+    (6, 'SC7-T2-U3-L1', 'الوحدة 3: البيئة والوراثة', 'العلاقات الغذائية فى الجماعات الحيوية', 'Feeding relationships in biological communities'),
+    (7, 'SC7-T2-U3-L2', 'الوحدة 3: البيئة والوراثة', 'الصفات الوراثية والطفرات', 'Inherited traits and mutations'),
+    (8, 'SC7-T2-U4-L1', 'الوحدة 4: دورات الطبيعة', 'دورة الماء', 'The water cycle'),
+    (9, 'SC7-T2-U4-L2', 'الوحدة 4: دورات الطبيعة', 'دورة الصخور', 'The rock cycle')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'social-studies', 7, 7, 'Social Studies (الدراسات الاجتماعية), Preparatory 1, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Social_Studies_Prep1_T1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SS7-T1-U1-L1', 'الوحدة الأولى: الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة', 'قارة إفريقيا (الموقع والكشوف الجغرافية)', 'The continent of Africa (location and geographical discoveries)'),
+    (2, 'SS7-T1-U1-L2', 'الوحدة الأولى: الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة', 'مظاهر سطح قارة إفريقيا', 'Landforms of Africa'),
+    (3, 'SS7-T1-U1-L3', 'الوحدة الأولى: الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة', 'نهر النيل والحضارات القديمة في إفريقيا', 'The Nile and ancient civilisations in Africa'),
+    (4, 'SS7-T1-U2-L1', 'الوحدة الثانية: الحضارة المصرية القديمة وعلاقتها بحضارات إفريقيا', 'عصر الدولة القديمة (عصر بناة الأهرام)', 'The Old Kingdom (age of the pyramid builders)'),
+    (5, 'SS7-T1-U2-L2', 'الوحدة الثانية: الحضارة المصرية القديمة وعلاقتها بحضارات إفريقيا', 'عصر الدولة الوسطى (عصر الرخاء الاقتصادي)', 'The Middle Kingdom (age of economic prosperity)'),
+    (6, 'SS7-T1-U2-L3', 'الوحدة الثانية: الحضارة المصرية القديمة وعلاقتها بحضارات إفريقيا', 'عصر الدولة الحديثة (عصر المجد الحربي)', 'The New Kingdom (age of military glory)'),
+    (7, 'SS7-T1-U3-L1', 'الوحدة الثالثة: النظم البيئية في قارة إفريقيا', 'نظم الغابات في إفريقيا (الغابات المدارية المطيرة وغابات البحر المتوسط)', 'Forest systems in Africa (tropical rainforests and Mediterranean forests)'),
+    (8, 'SS7-T1-U3-L2', 'الوحدة الثالثة: النظم البيئية في قارة إفريقيا', 'نظم الحشائش (الحارة والمعتدلة) والصحاري الحارة في إفريقيا', 'Grasslands (hot and temperate) and hot deserts in Africa'),
+    (9, 'SS7-T1-U3-L3', 'الوحدة الثالثة: النظم البيئية في قارة إفريقيا', 'النظم البيئية المائية في إفريقيا', 'Aquatic ecosystems in Africa'),
+    (10, 'SS7-T1-U4-L1', 'الوحدة الرابعة: علاقة مصر بإفريقيا خلال العصور الوسطى', 'انتشار الإسلام في إفريقيا', 'The spread of Islam in Africa'),
+    (11, 'SS7-T1-U4-L2', 'الوحدة الرابعة: علاقة مصر بإفريقيا خلال العصور الوسطى', 'دور مصر الحضاري في قارة إفريقيا', 'Egypt''s civilising role in Africa')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'social-studies', 7, 7, 'Social Studies (الدراسات الاجتماعية), Preparatory 1, Term 2', 2, NULL, 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term2/StudentBook/Social_prp1_Tr2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SS7-T2-U1-L1', 'الوحدة الأولى: سكان قارة إفريقيا', 'نمو وتوزيع سكان قارة إفريقيا', 'Growth and Distribution of the Population of the African Continent'),
+    (2, 'SS7-T2-U1-L2', 'الوحدة الأولى: سكان قارة إفريقيا', 'خصائص سكان قارة إفريقيا', 'Characteristics of the Population of the African Continent'),
+    (3, 'SS7-T2-U2-L1', 'الوحدة الثانية: علاقة مصر بإفريقيا في عهد محمد علي وخلفائه', 'الدور الحضاري لمصر في قارة إفريقيا في عهد محمد علي', 'Egypt''s Civilizational Role in the African Continent in the Era of Muhammad Ali'),
+    (4, 'SS7-T2-U2-L2', 'الوحدة الثانية: علاقة مصر بإفريقيا في عهد محمد علي وخلفائه', 'الدور الحضاري لمصر في قارة إفريقيا في عهد خلفاء محمد علي', 'Egypt''s Civilizational Role in the African Continent in the Era of Muhammad Ali''s Successors'),
+    (5, 'SS7-T2-U3-L1', 'الوحدة الثالثة: الأنشطة الاقتصادية ودورها في التنمية المستدامة بإفريقيا', 'الزراعة والثروة الحيوانية والسمكية في إفريقيا', 'Agriculture, Livestock and Fisheries in Africa'),
+    (6, 'SS7-T2-U3-L2', 'الوحدة الثالثة: الأنشطة الاقتصادية ودورها في التنمية المستدامة بإفريقيا', 'التعدين والطاقة والصناعة في إفريقيا', 'Mining, Energy and Industry in Africa'),
+    (7, 'SS7-T2-U3-L3', 'الوحدة الثالثة: الأنشطة الاقتصادية ودورها في التنمية المستدامة بإفريقيا', 'السياحة ومواقع التراث العالمي في إفريقيا', 'Tourism and World Heritage Sites in Africa'),
+    (8, 'SS7-T2-U3-L4', 'الوحدة الثالثة: الأنشطة الاقتصادية ودورها في التنمية المستدامة بإفريقيا', 'النقل والتجارة في إفريقيا', 'Transport and Trade in Africa'),
+    (9, 'SS7-T2-U4-L1', 'الوحدة الرابعة: استعمار إفريقيا ودور مصر الداعم لحركات التحرر', 'التوسع الاستعماري الأوروبي في إفريقيا', 'European Colonial Expansion in Africa'),
+    (10, 'SS7-T2-U4-L2', 'الوحدة الرابعة: استعمار إفريقيا ودور مصر الداعم لحركات التحرر', 'إفريقيا من الاستعمار إلى التحرر', 'Africa from Colonialism to Liberation'),
+    (11, 'SS7-T2-U4-L3', 'الوحدة الرابعة: استعمار إفريقيا ودور مصر الداعم لحركات التحرر', 'مصر والمنظمات الإقليمية في إفريقيا', 'Egypt and Regional Organizations in Africa')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-islamic', 7, 7, 'Islamic Religious Education (التربية الإسلامية), Preparatory 1, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Islamic_Education_Prep1_T1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RI7-T1-U1-L1', 'الوحدة الأولى: الإسلام دين الرحمة والسلام', 'العقيدة: من أسماء الله الحسنى (المغيث)', 'Doctrine: From the Beautiful Names of God (Al-Mughith, the Helper)'),
+    (2, 'RI7-T1-U1-L2', 'الوحدة الأولى: الإسلام دين الرحمة والسلام', 'القرآن والتفسير: سورة التحريم (الآيات من ١-٥) تلاوة وحفظ وتفسير', 'Quran and tafsir: Surat At-Tahrim (verses 1-5): recitation, memorisation and explanation'),
+    (3, 'RI7-T1-U1-L3', 'الوحدة الأولى: الإسلام دين الرحمة والسلام', 'من أحكام التجويد: علم التجويد وأهميته', 'From the rules of tajweed: The science of tajweed and its importance'),
+    (4, 'RI7-T1-U1-L4', 'الوحدة الأولى: الإسلام دين الرحمة والسلام', 'العبادات: صلاة الجنازة', 'Acts of worship: The funeral prayer'),
+    (5, 'RI7-T1-U1-L5', 'الوحدة الأولى: الإسلام دين الرحمة والسلام', 'السير والشخصيات: قصة الرسول ﷺ مع الوحي', 'Seerah and figures: The story of the Messenger (peace be upon him) and the revelation'),
+    (6, 'RI7-T1-U1-L6', 'الوحدة الأولى: الإسلام دين الرحمة والسلام', 'قصة نبي الله يوسف عليه السلام في قصر العزيز', '[Seerah and figures] The story of the Prophet Yusuf (peace be upon him) in the palace of the Aziz'),
+    (7, 'RI7-T1-U1-L7', 'الوحدة الأولى: الإسلام دين الرحمة والسلام', 'القيم والأخلاق: الإسلام دين الرحمة والسلام', 'Values and morals: Islam, the religion of mercy and peace'),
+    (8, 'RI7-T1-U2-L1', 'الوحدة الثانية: الحفاظ على البيئة والنظافة', 'العقيدة: من أسماء الله الحسنى (الكريم)', 'Doctrine: From the Beautiful Names of God (Al-Karim, the Generous)'),
+    (9, 'RI7-T1-U2-L2', 'الوحدة الثانية: الحفاظ على البيئة والنظافة', 'القرآن والتفسير: سورة التحريم (الآيات ٦-١٢) تلاوة وحفظ وتفسير', 'Quran and tafsir: Surat At-Tahrim (verses 6-12): recitation, memorisation and explanation'),
+    (10, 'RI7-T1-U2-L3', 'الوحدة الثانية: الحفاظ على البيئة والنظافة', 'من أحكام التجويد: الحروف الحلقية', 'From the rules of tajweed: The throat letters'),
+    (11, 'RI7-T1-U2-L4', 'الوحدة الثانية: الحفاظ على البيئة والنظافة', 'العبادات: رخص الإسلام في الطهارة', 'Acts of worship: Islam''s concessions in purification'),
+    (12, 'RI7-T1-U2-L5', 'الوحدة الثانية: الحفاظ على البيئة والنظافة', 'السير والشخصيات: بيعتا العقبة الأولى والثانية', 'Seerah and figures: The first and second pledges of Aqabah'),
+    (13, 'RI7-T1-U2-L6', 'الوحدة الثانية: الحفاظ على البيئة والنظافة', 'نبي الله أيوب عليه السلام', '[Seerah and figures] The Prophet Ayyub (peace be upon him)'),
+    (14, 'RI7-T1-U2-L7', 'الوحدة الثانية: الحفاظ على البيئة والنظافة', 'القيم والأخلاق: منهج الإسلام في الحفاظ على البيئة', 'Values and morals: Islam''s approach to protecting the environment'),
+    (15, 'RI7-T1-U3-L1', 'الوحدة الثالثة: من الآداب الإسلامية', 'العقيدة: من أسماء الله الحسنى (الحكيم)', 'Doctrine: From the Beautiful Names of God (Al-Hakim, the Wise)'),
+    (16, 'RI7-T1-U3-L2', 'الوحدة الثالثة: من الآداب الإسلامية', 'القرآن والتفسير: سورة الطلاق (الآيات من ١-٧) تلاوة وحفظ وتفسير', 'Quran and tafsir: Surat At-Talaq (verses 1-7): recitation, memorisation and explanation'),
+    (17, 'RI7-T1-U3-L3', 'الوحدة الثالثة: من الآداب الإسلامية', 'من أحكام التجويد: مخارج الحروف من اللسان', 'From the rules of tajweed: Points of articulation of letters from the tongue'),
+    (18, 'RI7-T1-U3-L4', 'الوحدة الثالثة: من الآداب الإسلامية', 'العبادات: من أحكام الصلاة', 'Acts of worship: Some rules of prayer'),
+    (19, 'RI7-T1-U3-L5', 'الوحدة الثالثة: من الآداب الإسلامية', 'السير والشخصيات: منهج الرسول ﷺ في بناء الدولة الإسلامية', 'Seerah and figures: The Messenger''s (peace be upon him) approach to building the Islamic state'),
+    (20, 'RI7-T1-U3-L6', 'الوحدة الثالثة: من الآداب الإسلامية', 'قصة أصحاب الكهف', '[Seerah and figures] The story of the People of the Cave'),
+    (21, 'RI7-T1-U3-L7', 'الوحدة الثالثة: من الآداب الإسلامية', 'القيم والأخلاق: من الآداب الإسلامية', 'Values and morals: Some Islamic manners')
   ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-islamic', 7, 7, 'Islamic Religious Education (التربية الإسلامية), Preparatory 1, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term2/StudentBook/Islamic_prp1_Tr2.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
@@ -1009,22 +3488,160 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (20, 'RI7-T2-U3-L6', 'الوحدة الثالثة: الإيمانُ ومراقبةُ اللَّهِ (تعالَى)', 'قادة الفتح العظام من الصحابة', '[Seerah and figures] The great leaders of the conquests among the Companions'),
     (21, 'RI7-T2-U3-L7', 'الوحدة الثالثة: الإيمانُ ومراقبةُ اللَّهِ (تعالَى)', 'القيم والأخلاق: مراقبة الله (تعالى)', 'Values and morals: Being mindful that God (the Exalted) is watching')
   ) as v(ordinal, code, strand, title, title_en);
-with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'social-studies', 7, 7, 'Social Studies (الدراسات الاجتماعية), Preparatory 1, Term 2', 2, NULL, 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term2/StudentBook/Social_prp1_Tr2.pdf', 'current') returning id)
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 7, 7, 'Christian Religious Education (التربية المسيحية), Preparatory 1, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Christian_Education_Prep1_T1.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
-    (1, 'SS7-T2-U1-L1', 'الوحدة الأولى: سكان قارة إفريقيا', 'نمو وتوزيع سكان قارة إفريقيا', 'Growth and Distribution of the Population of the African Continent'),
-    (2, 'SS7-T2-U1-L2', 'الوحدة الأولى: سكان قارة إفريقيا', 'خصائص سكان قارة إفريقيا', 'Characteristics of the Population of the African Continent'),
-    (3, 'SS7-T2-U2-L1', 'الوحدة الثانية: علاقة مصر بإفريقيا في عهد محمد علي وخلفائه', 'الدور الحضاري لمصر في قارة إفريقيا في عهد محمد علي', 'Egypt''s Civilizational Role in the African Continent in the Era of Muhammad Ali'),
-    (4, 'SS7-T2-U2-L2', 'الوحدة الثانية: علاقة مصر بإفريقيا في عهد محمد علي وخلفائه', 'الدور الحضاري لمصر في قارة إفريقيا في عهد خلفاء محمد علي', 'Egypt''s Civilizational Role in the African Continent in the Era of Muhammad Ali''s Successors'),
-    (5, 'SS7-T2-U3-L1', 'الوحدة الثالثة: الأنشطة الاقتصادية ودورها في التنمية المستدامة بإفريقيا', 'الزراعة والثروة الحيوانية والسمكية في إفريقيا', 'Agriculture, Livestock and Fisheries in Africa'),
-    (6, 'SS7-T2-U3-L2', 'الوحدة الثالثة: الأنشطة الاقتصادية ودورها في التنمية المستدامة بإفريقيا', 'التعدين والطاقة والصناعة في إفريقيا', 'Mining, Energy and Industry in Africa'),
-    (7, 'SS7-T2-U3-L3', 'الوحدة الثالثة: الأنشطة الاقتصادية ودورها في التنمية المستدامة بإفريقيا', 'السياحة ومواقع التراث العالمي في إفريقيا', 'Tourism and World Heritage Sites in Africa'),
-    (8, 'SS7-T2-U3-L4', 'الوحدة الثالثة: الأنشطة الاقتصادية ودورها في التنمية المستدامة بإفريقيا', 'النقل والتجارة في إفريقيا', 'Transport and Trade in Africa'),
-    (9, 'SS7-T2-U4-L1', 'الوحدة الرابعة: استعمار إفريقيا ودور مصر الداعم لحركات التحرر', 'التوسع الاستعماري الأوروبي في إفريقيا', 'European Colonial Expansion in Africa'),
-    (10, 'SS7-T2-U4-L2', 'الوحدة الرابعة: استعمار إفريقيا ودور مصر الداعم لحركات التحرر', 'إفريقيا من الاستعمار إلى التحرر', 'Africa from Colonialism to Liberation'),
-    (11, 'SS7-T2-U4-L3', 'الوحدة الرابعة: استعمار إفريقيا ودور مصر الداعم لحركات التحرر', 'مصر والمنظمات الإقليمية في إفريقيا', 'Egypt and Regional Organizations in Africa')
+    (1, 'RC7-T1-U1-L1', 'الوحدة الأولى: الكتاب المقدس ورحلة الخلاص', 'العقيدة: الكتاب المقدس من التكوين إلى الرؤيا قصة واحدة', 'Doctrine: The Bible from Genesis to Revelation is one story'),
+    (2, 'RC7-T1-U1-L2', 'الوحدة الأولى: الكتاب المقدس ورحلة الخلاص', 'المحفوظات: (متى ٦ : ١٤ - ١٨) - بعض الآيات الذهبية', 'Memorisation: (Matthew 6:14-18) - Some golden verses'),
+    (3, 'RC7-T1-U1-L3', 'الوحدة الأولى: الكتاب المقدس ورحلة الخلاص', 'العبادة: الصوم في حياة رجال الله', 'Worship: Fasting in the lives of the people of God'),
+    (4, 'RC7-T1-U1-L4', 'الوحدة الأولى: الكتاب المقدس ورحلة الخلاص', 'شخصيات كتابية: آدم وأولاده – الخليقة والسقوط', 'Biblical figures: Adam and his children - Creation and the Fall'),
+    (5, 'RC7-T1-U1-L5', 'الوحدة الأولى: الكتاب المقدس ورحلة الخلاص', 'شخصيات تاريخية: تلاميذ السيد المسيح – نشأة كنيسة العهد الجديد', 'Historical figures: The disciples of the Lord Christ - The birth of the New Testament Church'),
+    (6, 'RC7-T1-U1-L6', 'الوحدة الأولى: الكتاب المقدس ورحلة الخلاص', 'القيم والأخلاق: الرحمة (لو ٧ : ٤٩)', 'Values and ethics: Mercy (Luke 7:49)'),
+    (7, 'RC7-T1-U2-L1', 'الوحدة الثانية: بعض ملامح الإيمان المسيحي', 'العقيدة: الثالوث في الكتاب المقدس', 'Doctrine: The Trinity in the Bible'),
+    (8, 'RC7-T1-U2-L2', 'الوحدة الثانية: بعض ملامح الإيمان المسيحي', 'المحفوظات: (متى ٦ : ١٩ - ٢١) - بعض الآيات الذهبية', 'Memorisation: (Matthew 6:19-21) - Some golden verses'),
+    (9, 'RC7-T1-U2-L3', 'الوحدة الثانية: بعض ملامح الإيمان المسيحي', 'العبادة: التوبة – الأنبا موسى الأسود', 'Worship: Repentance - Anba Moses the Black'),
+    (10, 'RC7-T1-U2-L4', 'الوحدة الثانية: بعض ملامح الإيمان المسيحي', 'شخصيات كتابية: نوح وأولاده – الطوفان والبرج', 'Biblical figures: Noah and his children - The Flood and the Tower'),
+    (11, 'RC7-T1-U2-L5', 'الوحدة الثانية: بعض ملامح الإيمان المسيحي', 'شخصيات تاريخية: استفانوس وعصر الرسل', 'Historical figures: Stephen and the age of the Apostles'),
+    (12, 'RC7-T1-U2-L6', 'الوحدة الثانية: بعض ملامح الإيمان المسيحي', 'القيم والأخلاق: المروءة والإيثار', 'Values and ethics: Chivalry and selflessness'),
+    (13, 'RC7-T1-U3-L1', 'الوحدة الثالثة: التواضع والفداء', 'العقيدة: الرب يسوع الفادي المخلص', 'Doctrine: The Lord Jesus, Redeemer and Saviour'),
+    (14, 'RC7-T1-U3-L2', 'الوحدة الثالثة: التواضع والفداء', 'المحفوظات: (متى ٦ : ٢٢ - ٢٤) - بعض الآيات الذهبية', 'Memorisation: (Matthew 6:22-24) - Some golden verses'),
+    (15, 'RC7-T1-U3-L3', 'الوحدة الثالثة: التواضع والفداء', 'العبادة: الكنيسة بيت الله', 'Worship: The church is the house of God'),
+    (16, 'RC7-T1-U3-L4', 'الوحدة الثالثة: التواضع والفداء', 'شخصيات كتابية: أيوب البار', 'Biblical figures: Job the righteous'),
+    (17, 'RC7-T1-U3-L5', 'الوحدة الثالثة: التواضع والفداء', 'شخصيات تاريخية: مجمع أورشليم', 'Historical figures: The Council of Jerusalem'),
+    (18, 'RC7-T1-U3-L6', 'الوحدة الثالثة: التواضع والفداء', 'القيم والأخلاق: التواضع في حياة السيد المسيح', 'Values and ethics: Humility in the life of the Lord Christ')
   ) as v(ordinal, code, strand, title, title_en);
-with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'arabic', 8, 8, 'Arabic Language (اللغة العربية), Preparatory 2, Term 1', 1, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/StudentBook/Arabic_Prep2_SB_T1.pdf', 'current') returning id)
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 7, 7, 'Christian Religious Education (التربية المسيحية), Preparatory 1, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term2/StudentBook/CH_PE1_T2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RC7-T2-U1-L1', 'الوحدة الأولى: نبوات وشخصيات', 'العقيدة: نُبُوَّاتٌ عن السَّيِّدِ المَسِيحِ في العَهْدِ القَدِيمِ', 'Doctrine: Prophecies about the Lord Christ in the Old Testament'),
+    (2, 'RC7-T2-U1-L2', 'الوحدة الأولى: نبوات وشخصيات', 'المحفوظات: بعض النبوات - بعض الآيات الذهبية', 'Memorisation: Some prophecies - Some golden verses'),
+    (3, 'RC7-T2-U1-L3', 'الوحدة الأولى: نبوات وشخصيات', 'العبادة: رموز السيد المسيح في العهد القديم : (١) الشخصيات', 'Worship: Symbols of the Lord Christ in the Old Testament: (1) Persons'),
+    (4, 'RC7-T2-U1-L4', 'الوحدة الأولى: نبوات وشخصيات', 'شخصيات كتابية: الآباء إبراهيم و إسحاق', 'Biblical figures: The patriarchs Abraham and Isaac'),
+    (5, 'RC7-T2-U1-L5', 'الوحدة الأولى: نبوات وشخصيات', 'شخصيات تاريخية: بُطْرُسُ الرَّسُول', 'Historical figures: Peter the Apostle'),
+    (6, 'RC7-T2-U1-L6', 'الوحدة الأولى: نبوات وشخصيات', 'القيم والأخلاق: الحلم وتجنب الغضب في حياة وتعاليم السيد المسيح', 'Values and ethics: Forbearance and avoiding anger in the life and teachings of the Lord Christ'),
+    (7, 'RC7-T2-U2-L1', 'الوحدة الثانية: أسس الإيمان: النبوة والقدوة', 'العقيدة: مِنَ المِيلادِ إلَى البِشَارَةِ', 'Doctrine: From the Nativity to the preaching'),
+    (8, 'RC7-T2-U2-L2', 'الوحدة الثانية: أسس الإيمان: النبوة والقدوة', 'المحفوظات: بعض الآيات الذهبية', 'Memorisation: Some golden verses'),
+    (9, 'RC7-T2-U2-L3', 'الوحدة الثانية: أسس الإيمان: النبوة والقدوة', 'العبادة: رموز السيد المسيح في العهد القديم', 'Worship: Symbols of the Lord Christ in the Old Testament'),
+    (10, 'RC7-T2-U2-L4', 'الوحدة الثانية: أسس الإيمان: النبوة والقدوة', 'شخصيات كتابية: أبينا يَعقوب', 'Biblical figures: Our father Jacob'),
+    (11, 'RC7-T2-U2-L5', 'الوحدة الثانية: أسس الإيمان: النبوة والقدوة', 'شخصيات تاريخية: بولس الرسول', 'Historical figures: Paul the Apostle'),
+    (12, 'RC7-T2-U2-L6', 'الوحدة الثانية: أسس الإيمان: النبوة والقدوة', 'القيم والأخلاق: التوكل والتواكل : حياةُ القِدِّيسِ أَرسانِيُوس', 'Values and ethics: Trust (in God) versus passive dependence: The life of Saint Arsenius'),
+    (13, 'RC7-T2-U3-L1', 'الوحدة الثالثة: التوبة وخوف الله', 'العقيدة: الميلاد والتجسّد', 'Doctrine: The Nativity and the Incarnation'),
+    (14, 'RC7-T2-U3-L2', 'الوحدة الثالثة: التوبة وخوف الله', 'المحفوظات: ( أمثال ٣ – ٣ : ١٠ ) - بعض الآيات الذهبية', 'Memorisation: (Proverbs 3:3-10, as printed ''٣ – ٣ : ١٠'') - Some golden verses'),
+    (15, 'RC7-T2-U3-L3', 'الوحدة الثالثة: التوبة وخوف الله', 'العبادة: التوبة في تعاليم السيد المسيح', 'Worship: Repentance in the teachings of the Lord Christ'),
+    (16, 'RC7-T2-U3-L4', 'الوحدة الثالثة: التوبة وخوف الله', 'شخصيات كتابية: يُوسُفَ ابْنُ يَعْقُوبَ', 'Biblical figures: Joseph son of Jacob'),
+    (17, 'RC7-T2-U3-L5', 'الوحدة الثالثة: التوبة وخوف الله', 'شخصيات تاريخية: مار مرقس ومدرسة الإسكندريّة', 'Historical figures: Saint Mark and the School of Alexandria'),
+    (18, 'RC7-T2-U3-L6', 'الوحدة الثالثة: التوبة وخوف الله', 'القيم والأخلاق: مُرَاقَبَةُ اللهِ لِلسُّلُوك – القِدِّيسُ مَكَارِيُوسُ الكَبِير', 'Values and ethics: God watching over our conduct - Saint Macarius the Great')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'english', 7, 7, 'English Language (اللغة الإنجليزية), Preparatory 1, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/English_Prep1_T1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN7-T1-U1-V', 'Unit 1: Life in a Digital World', 'Vocabulary: digital devices and the internet', NULL),
+    (2, 'EN7-T1-U1-G', 'Unit 1: Life in a Digital World', 'Grammar: adverbs of frequency with the present simple', NULL),
+    (3, 'EN7-T1-U1-R', 'Unit 1: Life in a Digital World', 'Reading: blog post on a digital day; text on digital devices', NULL),
+    (4, 'EN7-T1-U1-W', 'Unit 1: Life in a Digital World', 'Writing: email about a daily routine using technology', NULL),
+    (5, 'EN7-T1-U2-V', 'Unit 2: Learning to Learn', 'Vocabulary: learning styles and study skills', NULL),
+    (6, 'EN7-T1-U2-G', 'Unit 2: Learning to Learn', 'Grammar: present continuous; can / can''t for ability', NULL),
+    (7, 'EN7-T1-U2-R', 'Unit 2: Learning to Learn', 'Reading: study tips guide on different ways of learning', NULL),
+    (8, 'EN7-T1-U2-W', 'Unit 2: Learning to Learn', 'Writing: paragraph about a learning plan', NULL),
+    (9, 'EN7-T1-U3-V', 'Unit 3: Role Models', 'Vocabulary: heroes and personal qualities', NULL),
+    (10, 'EN7-T1-U3-G', 'Unit 3: Role Models', 'Grammar: past simple: regular and irregular', NULL),
+    (11, 'EN7-T1-U3-R', 'Unit 3: Role Models', 'Reading: biography of a role model', NULL),
+    (12, 'EN7-T1-U3-W', 'Unit 3: Role Models', 'Writing: biography of a role model students admire', NULL),
+    (13, 'EN7-T1-U4-V', 'Unit 4: Smart Choices', 'Vocabulary: decisions and consequences', NULL),
+    (14, 'EN7-T1-U4-G', 'Unit 4: Smart Choices', 'Grammar: first conditional; should / shouldn''t for advice', NULL),
+    (15, 'EN7-T1-U4-R', 'Unit 4: Smart Choices', 'Reading: short stories on choices and consequences', NULL),
+    (16, 'EN7-T1-U4-W', 'Unit 4: Smart Choices', 'Writing: if-sentences; blog post about a problem you faced', NULL),
+    (17, 'EN7-T1-U5-V', 'Unit 5: Future Dreams', 'Vocabulary: ambitions and careers', NULL),
+    (18, 'EN7-T1-U5-G', 'Unit 5: Future Dreams', 'Grammar: going to for future plans', NULL),
+    (19, 'EN7-T1-U5-R', 'Unit 5: Future Dreams', 'Reading: articles on professions; interviews with professionals', NULL),
+    (20, 'EN7-T1-U5-W', 'Unit 5: Future Dreams', 'Writing: review of a dream job description', NULL),
+    (21, 'EN7-T1-U6-V', 'Unit 6: Global Citizens', 'Vocabulary: citizenship, rights and duties', NULL),
+    (22, 'EN7-T1-U6-G', 'Unit 6: Global Citizens', 'Grammar: must / mustn''t; review of tenses', NULL),
+    (23, 'EN7-T1-U6-R', 'Unit 6: Global Citizens', 'Reading: article about global citizenship', NULL),
+    (24, 'EN7-T1-U6-W', 'Unit 6: Global Citizens', 'Writing: social media post about global citizenship', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'english', 7, 7, 'English Language (اللغة الإنجليزية), Preparatory 1, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term2/StudentBook/English_Prep1_Tr2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN7-T2-U7-V', 'Unit 7: Reviving the Spirit of Civilization', 'Vocabulary: heritage and monuments', NULL),
+    (2, 'EN7-T2-U7-G', 'Unit 7: Reviving the Spirit of Civilization', 'Grammar: modal verbs of necessity (must, have to, should)', NULL),
+    (3, 'EN7-T2-U7-R', 'Unit 7: Reviving the Spirit of Civilization', 'Reading: Egyptian heritage texts', NULL),
+    (4, 'EN7-T2-U7-W', 'Unit 7: Reviving the Spirit of Civilization', 'Writing: advice blog', NULL),
+    (5, 'EN7-T2-U8-V', 'Unit 8: Family Values and Roles', 'Vocabulary: family roles, chores and traditions', NULL),
+    (6, 'EN7-T2-U8-G', 'Unit 8: Family Values and Roles', 'Grammar: possessive adjectives and pronouns', NULL),
+    (7, 'EN7-T2-U8-R', 'Unit 8: Family Values and Roles', 'Reading: texts on family roles', NULL),
+    (8, 'EN7-T2-U8-W', 'Unit 8: Family Values and Roles', 'Writing: descriptive routines', NULL),
+    (9, 'EN7-T2-U9-V', 'Unit 9: Make It Yourself', 'Vocabulary: recipes and making things', NULL),
+    (10, 'EN7-T2-U9-G', 'Unit 9: Make It Yourself', 'Grammar: make versus do; possessive forms; sequence connectors', NULL),
+    (11, 'EN7-T2-U9-R', 'Unit 9: Make It Yourself', 'Reading: instructional texts', NULL),
+    (12, 'EN7-T2-U9-W', 'Unit 9: Make It Yourself', 'Writing: how-to steps', NULL),
+    (13, 'EN7-T2-U10-V', 'Unit 10: Helping Others', 'Vocabulary: charity and volunteering', NULL),
+    (14, 'EN7-T2-U10-G', 'Unit 10: Helping Others', 'Grammar: future simple (will / won''t): promises and plans', NULL),
+    (15, 'EN7-T2-U10-R', 'Unit 10: Helping Others', 'Reading: charity stories', NULL),
+    (16, 'EN7-T2-U10-W', 'Unit 10: Helping Others', 'Writing: diary entry', NULL),
+    (17, 'EN7-T2-U11-V', 'Unit 11: The Natural World', 'Vocabulary: landscapes, climate and species', NULL),
+    (18, 'EN7-T2-U11-G', 'Unit 11: The Natural World', 'Grammar: comparatives and superlatives', NULL),
+    (19, 'EN7-T2-U11-R', 'Unit 11: The Natural World', 'Reading: nature descriptions', NULL),
+    (20, 'EN7-T2-U11-W', 'Unit 11: The Natural World', 'Writing: descriptive paragraphs', NULL),
+    (21, 'EN7-T2-U12-V', 'Unit 12: I Will Be Responsible', 'Vocabulary: manners and responsibility', NULL),
+    (22, 'EN7-T2-U12-G', 'Unit 12: I Will Be Responsible', 'Grammar: quantifiers with countable and uncountable nouns', NULL),
+    (23, 'EN7-T2-U12-R', 'Unit 12: I Will Be Responsible', 'Reading: texts on responsibility', NULL),
+    (24, 'EN7-T2-U12-W', 'Unit 12: I Will Be Responsible', 'Writing: goal-setting', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'ict', 7, 7, 'Information and Communication Technology (تكنولوجيا المعلومات والاتصالات), Preparatory 1, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/ICT_ARABIC_Prp1_TR1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'IC7-T1-U1-L1', 'الفصل الأول: البرامج والتطبيقات الرقمية', 'التكنولوجيا الخضراء', 'Green technology'),
+    (2, 'IC7-T1-U1-L2', 'الفصل الأول: البرامج والتطبيقات الرقمية', 'التحول الرقمي وأهميته في حياتنا اليومية', 'Digital transformation and its importance in our daily lives'),
+    (3, 'IC7-T1-U1-L3', 'الفصل الأول: البرامج والتطبيقات الرقمية', 'أنظمة التشغيل', 'Operating systems'),
+    (4, 'IC7-T1-U1-L4', 'الفصل الأول: البرامج والتطبيقات الرقمية', 'تثبيت وإزالة البرامج والأجهزة الرقمية الملحقة', 'Installing and removing software and digital peripherals'),
+    (5, 'IC7-T1-U1-L5', 'الفصل الأول: البرامج والتطبيقات الرقمية', 'البريد الإلكتروني', 'Email'),
+    (6, 'IC7-T1-U1-L6', 'الفصل الأول: البرامج والتطبيقات الرقمية', 'الحوسبة السحابية', 'Cloud computing'),
+    (7, 'IC7-T1-U1-L7', 'الفصل الأول: البرامج والتطبيقات الرقمية', 'جوجل ميت وإدارة مشروعك', 'Google Meet and managing your project'),
+    (8, 'IC7-T1-U1-L8', 'الفصل الأول: البرامج والتطبيقات الرقمية', 'تصميم قواعد البيانات', 'Database design'),
+    (9, 'IC7-T1-U1-L9', 'الفصل الأول: البرامج والتطبيقات الرقمية', 'النماذج والاستعلامات', 'Forms and queries'),
+    (10, 'IC7-T1-U1-L10', 'الفصل الأول: البرامج والتطبيقات الرقمية', 'مشروعك الرقمي', 'Your digital project')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'ict', 7, 7, 'Information and Communication Technology (تكنولوجيا المعلومات والاتصالات), Preparatory 1, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term2/StudentBook/ICT_AR_prap1_TR2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'IC7-T2-U2-L1', 'الفصل الثاني: الذكاء الاصطناعي والبرمجة', 'تطبيقات الذكاء الاصطناعي', 'Applications of artificial intelligence'),
+    (2, 'IC7-T2-U2-L2', 'الفصل الثاني: الذكاء الاصطناعي والبرمجة', 'أجهزة الاستشعار (Sensors)', 'Sensors'),
+    (3, 'IC7-T2-U2-L3', 'الفصل الثاني: الذكاء الاصطناعي والبرمجة', 'الروبوت', 'Robots'),
+    (4, 'IC7-T2-U2-L4', 'الفصل الثاني: الذكاء الاصطناعي والبرمجة', 'برنامج سكراتش', 'Scratch'),
+    (5, 'IC7-T2-U2-L5', 'الفصل الثاني: الذكاء الاصطناعي والبرمجة', 'منطقة الكائنات (Sprites) في برنامج سكراتش', 'The sprites area in Scratch'),
+    (6, 'IC7-T2-U2-L6', 'الفصل الثاني: الذكاء الاصطناعي والبرمجة', 'مبادئ لغة البرمجة (البايثون)', 'Basics of the Python programming language'),
+    (7, 'IC7-T2-U2-L7', 'الفصل الثاني: الذكاء الاصطناعي والبرمجة', 'المتغيرات في لغة البايثون', 'Variables in Python')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'arabic', 8, 8, 'Arabic Language (اللغة العربية), Preparatory 2, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Arabic_language_prep2_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'AR8-T1-U1-L1', 'الوحدة الأولى: انتمائي قوتي', 'نص استماع: سيدة المقاومة المصرية «أمنة دهشان»', 'Listening text: Lady of the Egyptian resistance, Amna Dahshan'),
+    (2, 'AR8-T1-U1-L2-R', 'الوحدة الأولى: انتمائي قوتي', 'نص قراءة: العبور إلى المستقبل «حرب أكتوبر»', 'Reading text: Crossing to the future (the October War)'),
+    (3, 'AR8-T1-U1-L2-G', 'الوحدة الأولى: انتمائي قوتي', 'القواعد النحوية: المعرب والمبني من الأسماء والحروف', 'Grammar: declinable and indeclinable nouns and particles'),
+    (4, 'AR8-T1-U1-L2-S', 'الوحدة الأولى: انتمائي قوتي', 'القواعد الإملائية: الألف اللينة في الأسماء', 'Spelling: alif layyina in nouns'),
+    (5, 'AR8-T1-U1-L2-W', 'الوحدة الأولى: انتمائي قوتي', 'التعبير الكتابي: كتابة مقال وصف مكان', 'Writing: an essay describing a place'),
+    (6, 'AR8-T1-U1-L3-R', 'الوحدة الأولى: انتمائي قوتي', 'نص قراءة: من صقور الوطنية «محمد مبروك»', 'Reading text: A patriotic hero, Mohamed Mabrouk'),
+    (7, 'AR8-T1-U1-L3-G', 'الوحدة الأولى: انتمائي قوتي', 'القواعد النحوية: المعرب والمبني من الأفعال', 'Grammar: declinable and indeclinable verbs'),
+    (8, 'AR8-T1-U1-L3-S', 'الوحدة الأولى: انتمائي قوتي', 'القواعد الإملائية: الألف اللينة في الأفعال', 'Spelling: alif layyina in verbs'),
+    (9, 'AR8-T1-U1-L4', 'الوحدة الأولى: انتمائي قوتي', 'نص شعري: مصر التي في خاطري (أحمد رامي)', 'Poem: Egypt in my heart (Ahmed Rami)'),
+    (10, 'AR8-T1-U2-L1', 'الوحدة الثانية: بيئتي مسؤوليتي', 'نص استماع: أقدم وديعة في يد المصري', 'Listening text: The oldest trust in the Egyptian''s hands'),
+    (11, 'AR8-T1-U2-L2-R', 'الوحدة الثانية: بيئتي مسؤوليتي', 'نص قراءة: من أجل غد', 'Reading text: For the sake of tomorrow'),
+    (12, 'AR8-T1-U2-L2-G', 'الوحدة الثانية: بيئتي مسؤوليتي', 'القواعد النحوية: الضمائر البارزة والمستترة', 'Grammar: explicit and implicit pronouns'),
+    (13, 'AR8-T1-U2-L2-S', 'الوحدة الثانية: بيئتي مسؤوليتي', 'القواعد الإملائية: الألف اللينة في الحروف', 'Spelling: alif layyina in particles'),
+    (14, 'AR8-T1-U2-L2-W', 'الوحدة الثانية: بيئتي مسؤوليتي', 'التعبير الكتابي: كتابة الخطبة الإقناعية', 'Writing: a persuasive speech'),
+    (15, 'AR8-T1-U2-L3-R', 'الوحدة الثانية: بيئتي مسؤوليتي', 'نص قراءة: واحة مصرية صديقة للبيئة: مدينة الخارجة', 'Reading text: An eco-friendly Egyptian oasis, Kharga'),
+    (16, 'AR8-T1-U2-L3-G', 'الوحدة الثانية: بيئتي مسؤوليتي', 'القواعد النحوية: أسلوب الشرط «أدوات الشرط الجازمة»', 'Grammar: conditional sentences with jussive particles'),
+    (17, 'AR8-T1-U2-L4', 'الوحدة الثانية: بيئتي مسؤوليتي', 'نص شعري: ريفنا المصري (محمود غنيم)', 'Poem: Our Egyptian countryside (Mahmoud Ghoneim)'),
+    (18, 'AR8-T1-U3-L1', 'الوحدة الثالثة: علم وقيم', 'نص استماع: إنسان أم ظل إنسان؟', 'Listening text: A human or the shadow of a human?'),
+    (19, 'AR8-T1-U3-L2-R', 'الوحدة الثالثة: علم وقيم', 'نص قراءة: عندما يصبح العلم رسالة «الخوارزمي»', 'Reading text: When science becomes a mission (al-Khwarizmi)'),
+    (20, 'AR8-T1-U3-L2-G', 'الوحدة الثالثة: علم وقيم', 'القواعد النحوية: أسلوب الشرط «أدوات الشرط غير الجازمة»', 'Grammar: conditional sentences with non-jussive particles'),
+    (21, 'AR8-T1-U3-L2-S', 'الوحدة الثالثة: علم وقيم', 'القواعد الإملائية: التاء المربوطة والتاء المفتوحة والهاء', 'Spelling: taa marbuta, open taa, and haa'),
+    (22, 'AR8-T1-U3-L3-R', 'الوحدة الثالثة: علم وقيم', 'نص قراءة: القراءة حياة (أحمد أمين)', 'Reading text: Reading is life (Ahmed Amin)'),
+    (23, 'AR8-T1-U3-L3-G', 'الوحدة الثالثة: علم وقيم', 'القواعد النحوية: مراجعة على دروس النحو المقررة', 'Grammar: review of the term''s grammar lessons'),
+    (24, 'AR8-T1-U3-L4', 'الوحدة الثالثة: علم وقيم', 'نص شعري: الكد سبيل المعالي (الإمام الشافعي)', 'Poem: Toil is the path to glory (Imam al-Shafi''i)')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'arabic', 8, 8, 'Arabic Language (اللغة العربية), Preparatory 2, Term 1', 1, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/StudentBook/Arabic_Prep2_SB_T1.pdf', 'superseded') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (1, 'AR8-T1-U1-L1', 'الوحدة الأولى: انتمائي قوتي', 'نص استماع: سيدة المقاومة المصرية «أمنة دهشان»', 'Listening text: Lady of the Egyptian resistance, Amna Dahshan'),
@@ -1077,6 +3694,89 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (20, 'AR8-T2-U3-L3-R', 'الوحدة الثالثة: حقوقي وواجباتي', 'قيم الرياضة: ممارسة وتشجيعا', 'The Values of Sport: Practice and Support (reading)'),
     (21, 'AR8-T2-U3-L4', 'الوحدة الثالثة: حقوقي وواجباتي', 'أخي', 'My Brother (poetic text, by Ali Mahmoud Taha)')
   ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'math', 8, 8, 'Mathematics (الرياضيات), Preparatory 2, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Math_Ar_prep2_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MA8-T1-U1-L1', 'الوحدة 1: الأعداد والعمليات عليها', 'الأعداد الحقيقية', 'Real numbers'),
+    (2, 'MA8-T1-U1-L2', 'الوحدة 1: الأعداد والعمليات عليها', 'الفترات والعمليات عليها', 'Intervals and operations on them'),
+    (3, 'MA8-T1-U1-L3', 'الوحدة 1: الأعداد والعمليات عليها', 'العمليات على الأعداد الحقيقية', 'Operations on real numbers'),
+    (4, 'MA8-T1-U1-L4', 'الوحدة 1: الأعداد والعمليات عليها', 'قوانين الجذور التربيعية والتكعيبية', 'Laws of square and cube roots'),
+    (5, 'MA8-T1-U1-L5', 'الوحدة 1: الأعداد والعمليات عليها', 'قوانين الأسس فى الأعداد الحقيقية', 'Laws of exponents in real numbers'),
+    (6, 'MA8-T1-U2-L1', 'الوحدة 2: الجبر', 'التحليل بإخراج العامل المشترك الأكبر', 'Factorising by taking out the greatest common factor'),
+    (7, 'MA8-T1-U2-L2', 'الوحدة 2: الجبر', 'تحليل ثلاثية الحدود', 'Factorising trinomials'),
+    (8, 'MA8-T1-U2-L3', 'الوحدة 2: الجبر', 'تحليل الحالات الخاصة', 'Factorising special cases'),
+    (9, 'MA8-T1-U2-L4', 'الوحدة 2: الجبر', 'التحليل بالتقسيم', 'Factorising by grouping'),
+    (10, 'MA8-T1-U3-L1', 'الوحدة 3: الهندسة', 'التطابق', 'Congruence'),
+    (11, 'MA8-T1-U3-L2', 'الوحدة 3: الهندسة', 'نظرية فيثاغورس وعكسها', 'Pythagoras'' theorem and its converse'),
+    (12, 'MA8-T1-U3-L3', 'الوحدة 3: الهندسة', 'تطبيقات التوازى', 'Applications of parallelism'),
+    (13, 'MA8-T1-U3-L4', 'الوحدة 3: الهندسة', 'متوسطات المثلث', 'Medians of a triangle'),
+    (14, 'MA8-T1-U3-L5', 'الوحدة 3: الهندسة', 'المثلث المتساوى الساقين', 'The isosceles triangle'),
+    (15, 'MA8-T1-U3-L6', 'الوحدة 3: الهندسة', 'الزوايا الداخلة والخارجة للمضلعات', 'Interior and exterior angles of polygons'),
+    (16, 'MA8-T1-U4-L1', 'الوحدة 4: الإحصاء', 'الجدول التكرارى المتجمع الصاعد وتمثيله بيانيًا', 'The ascending cumulative frequency table and its graph'),
+    (17, 'MA8-T1-U4-L2', 'الوحدة 4: الإحصاء', 'مقاييس النزعة المركزية للجدول التكرارى ذى المجموعات', 'Measures of central tendency for grouped frequency tables')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'math', 8, 8, 'Mathematics (الرياضيات), Preparatory 2, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term2/StudentBook/Math_AR_prep2_Tr2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'MA8-T2-U1-L1', 'الوحدة 1: الأعداد والعمليات عليها', 'خواص التناسب', 'Properties of proportion'),
+    (2, 'MA8-T2-U1-L2', 'الوحدة 1: الأعداد والعمليات عليها', 'التناسب المتسلسل', 'Continued proportion'),
+    (3, 'MA8-T2-U2-L1', 'الوحدة 2: الجبر', 'حاصل الضرب الديكارتى', 'Cartesian product'),
+    (4, 'MA8-T2-U2-L2', 'الوحدة 2: الجبر', 'العلاقة والدالة', 'Relation and function'),
+    (5, 'MA8-T2-U2-L3', 'الوحدة 2: الجبر', 'الدالة الخطية', 'Linear function'),
+    (6, 'MA8-T2-U2-L4', 'الوحدة 2: الجبر', 'معادلات ومتباينات الدرجة الأولى فى متغير واحد', 'First-degree equations and inequalities in one variable'),
+    (7, 'MA8-T2-U3-L1', 'الوحدة 3: الهندسة', 'مسلَّمات التباين', 'Postulates of inequality'),
+    (8, 'MA8-T2-U3-L2', 'الوحدة 3: الهندسة', 'التباين فى المثلثات', 'Inequality in triangles'),
+    (9, 'MA8-T2-U3-L3', 'الوحدة 3: الهندسة', 'المساقط العمودية ونظرية إقليدس', 'Orthogonal projections and Euclid''s theorem'),
+    (10, 'MA8-T2-U3-L4', 'الوحدة 3: الهندسة', 'الدائرة', 'The circle'),
+    (11, 'MA8-T2-U3-L5', 'الوحدة 3: الهندسة', 'الأسطوانة الدائرية القائمة والمنشور القائم', 'The right circular cylinder and right prism'),
+    (12, 'MA8-T2-U3-L6', 'الوحدة 3: الهندسة', 'البعد بين نقطتين فى المستوى الإحداثى', 'Distance between two points in the coordinate plane'),
+    (13, 'MA8-T2-U3-L7', 'الوحدة 3: الهندسة', 'ميل الخط المستقيم', 'Slope of a straight line'),
+    (14, 'MA8-T2-U4-L1', 'الوحدة 4: الإحصاء والاحتمال', 'العينات', 'Samples'),
+    (15, 'MA8-T2-U4-L2', 'الوحدة 4: الإحصاء والاحتمال', 'الاحتمال - توقع الأحداث المستقبلية', 'Probability: predicting future events')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'science', 8, 8, 'Science (العلوم), Preparatory 2, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_Ar_prep2_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SC8-T1-U1-L1', 'الوحدة 1: المادة والطاقة', 'حالات المادة', 'States of matter'),
+    (2, 'SC8-T1-U1-L2', 'الوحدة 1: المادة والطاقة', 'تغير حالات المادة', 'Changes of state'),
+    (3, 'SC8-T1-U1-L3', 'الوحدة 1: المادة والطاقة', 'الطاقة الداخلية ودرجة الحرارة', 'Internal energy and temperature'),
+    (4, 'SC8-T1-U1-L4', 'الوحدة 1: المادة والطاقة', 'طرق انتقال الحرارة', 'Ways heat is transferred'),
+    (5, 'SC8-T1-U2-L1', 'الوحدة 2: المادة والتفاعلات الكيميائية', 'التفاعلات الكيميائية', 'Chemical reactions'),
+    (6, 'SC8-T1-U2-L2', 'الوحدة 2: المادة والتفاعلات الكيميائية', 'المعادلة الكيميائية', 'The chemical equation'),
+    (7, 'SC8-T1-U2-L3', 'الوحدة 2: المادة والتفاعلات الكيميائية', 'كيمياء التغذية', 'The chemistry of nutrition'),
+    (8, 'SC8-T1-U3-L1', 'الوحدة 3: تدفق الطاقة فى عمليتى البناء الضوئى والتنفس الخلوى', 'عملية البناء الضوئى', 'Photosynthesis'),
+    (9, 'SC8-T1-U3-L2', 'الوحدة 3: تدفق الطاقة فى عمليتى البناء الضوئى والتنفس الخلوى', 'عملية التنفس الخلوى', 'Cellular respiration'),
+    (10, 'SC8-T1-U4-L1', 'الوحدة 4: العمليات الچيولوچية', 'تغير سطح الأرض', 'Changes to the Earth''s surface'),
+    (11, 'SC8-T1-U4-L2', 'الوحدة 4: العمليات الچيولوچية', 'تكوين المعادن والتربة', 'Formation of minerals and soil')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'science', 8, 8, 'Science (العلوم), Preparatory 2, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term2/StudentBook/Science_AR_Prp2_Tr2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SC8-T2-U1-L1', 'الوحدة 1: الطاقة الحرارية وتغيرات المادة', 'التغيرات الحرارية المصاحبة للتغيرات الفيزيائية', 'Heat changes that accompany physical changes'),
+    (2, 'SC8-T2-U1-L2', 'الوحدة 1: الطاقة الحرارية وتغيرات المادة', 'التغيرات الحرارية المصاحبة للتغيرات الكيميائية', 'Heat changes that accompany chemical changes'),
+    (3, 'SC8-T2-U1-L3', 'الوحدة 1: الطاقة الحرارية وتغيرات المادة', 'الاحتراق والأكسدة والاختزال', 'Combustion, oxidation and reduction'),
+    (4, 'SC8-T2-U2-L1', 'الوحدة 2: القوى والحركة', 'قوانين نيوتن للحركة', 'Newton''s laws of motion'),
+    (5, 'SC8-T2-U2-L2', 'الوحدة 2: القوى والحركة', 'الروافع', 'Levers'),
+    (6, 'SC8-T2-U3-L1', 'الوحدة 3: التكاثر فى الكائنات الحية', 'الانقسام الخلوى', 'Cell division'),
+    (7, 'SC8-T2-U3-L2', 'الوحدة 3: التكاثر فى الكائنات الحية', 'التكاثر الزهرى', 'Flower reproduction'),
+    (8, 'SC8-T2-U4-L1', 'الوحدة 4: التغيرات الفيزيائية فى الغلاف الجوى', 'أثر الحرارة والضغط فى تشكل المناخ', 'The effect of heat and pressure on climate'),
+    (9, 'SC8-T2-U4-L2', 'الوحدة 4: التغيرات الفيزيائية فى الغلاف الجوى', 'الرياح والتنبؤات الجوية', 'Winds and weather forecasting')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'social-studies', 8, 8, 'Social Studies (الدراسات الاجتماعية), Preparatory 2, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Social_studies_prep2_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'SS8-T1-U1-L1', 'الوحدة الأولى: الملامح الطبيعية لقارتي آسيا وأوروبا', 'موقع ومظاهر سطح قارتي آسيا وأوروبا', 'Location and landforms of Asia and Europe'),
+    (2, 'SS8-T1-U1-L2', 'الوحدة الأولى: الملامح الطبيعية لقارتي آسيا وأوروبا', 'المعادن ومصادر الطاقة في قارتي آسيا وأوروبا', 'Minerals and energy sources in Asia and Europe'),
+    (3, 'SS8-T1-U2-L1', 'الوحدة الثانية: الحضارات القديمة في قارة آسيا وعلاقتها بمصر', 'نماذج للحضارات القديمة بالشرق الأدنى', 'Examples of ancient civilisations in the Near East'),
+    (4, 'SS8-T1-U2-L2', 'الوحدة الثانية: الحضارات القديمة في قارة آسيا وعلاقتها بمصر', 'نماذج لحضارات بلاد اليمن القديم', 'Examples of the civilisations of ancient Yemen'),
+    (5, 'SS8-T1-U2-L3', 'الوحدة الثانية: الحضارات القديمة في قارة آسيا وعلاقتها بمصر', 'نماذج للحضارات القديمة بالشرق الأقصى', 'Examples of ancient civilisations in the Far East'),
+    (6, 'SS8-T1-U2-L4', 'الوحدة الثانية: الحضارات القديمة في قارة آسيا وعلاقتها بمصر', 'الحضارة الإسلامية', 'Islamic civilisation'),
+    (7, 'SS8-T1-U3-L1', 'الوحدة الثالثة: النظم البيئية في قارتي آسيا وأوروبا', 'نظم الغابات في قارتي آسيا وأوروبا', 'Forest systems in Asia and Europe'),
+    (8, 'SS8-T1-U3-L2', 'الوحدة الثالثة: النظم البيئية في قارتي آسيا وأوروبا', 'نظم الحشائش ونظم الصحاري في قارتي آسيا وأوروبا', 'Grassland and desert systems in Asia and Europe'),
+    (9, 'SS8-T1-U3-L3', 'الوحدة الثالثة: النظم البيئية في قارتي آسيا وأوروبا', 'النظم البيئية المائية في قارتي آسيا وأوروبا', 'Aquatic ecosystems in Asia and Europe'),
+    (10, 'SS8-T1-U4-L1', 'الوحدة الرابعة: الحضارات القديمة في قارة أوروبا وعلاقتها بمصر', 'الحضارة اليونانية', 'Greek civilisation'),
+    (11, 'SS8-T1-U4-L2', 'الوحدة الرابعة: الحضارات القديمة في قارة أوروبا وعلاقتها بمصر', 'الحضارة الرومانية', 'Roman civilisation')
+  ) as v(ordinal, code, strand, title, title_en);
 with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'social-studies', 8, 8, 'Social Studies (الدراسات الاجتماعية), Preparatory 2, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term2/StudentBook/Social_prp2_T2.pdf', 'current') returning id)
 insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
 select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
@@ -1091,6 +3791,137 @@ select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
     (9, 'SS8-T2-U3-L4', 'الوحدة الثالثة: الأنشطة الاقتصادية في قارتي آسيا وأوروبا', 'بعض المنظمات الإقليمية في قارتي آسيا وأوروبا', 'Some Regional Organizations in the Continents of Asia and Europe'),
     (10, 'SS8-T2-U4-L1', 'الوحدة الرابعة: مصر من الحكم العثماني حتى الحملة الفرنسية', 'مصر تحت الحكم العثماني', 'Egypt under Ottoman Rule'),
     (11, 'SS8-T2-U4-L2', 'الوحدة الرابعة: مصر من الحكم العثماني حتى الحملة الفرنسية', 'الحملة الفرنسية على مصر', 'The French Campaign on Egypt')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-islamic', 8, 8, 'Islamic Religious Education (التربية الإسلامية), Preparatory 2, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Islamic_religion_prep2_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RI8-T1-U1-L1', 'الوحدة الأولى: بناء المجتمع المسلم', 'العقيدة: من أسماء الله (تعالى): الغني', 'Doctrine: From the names of God Almighty: Al-Ghani (the Self-Sufficient)'),
+    (2, 'RI8-T1-U1-L2', 'الوحدة الأولى: بناء المجتمع المسلم', 'القرآن والتفسير: سورة (المنافقون) تلاوة وحفظ وتفسير', 'Quran and tafsir: Surat Al-Munafiqun: recitation, memorisation and explanation'),
+    (3, 'RI8-T1-U1-L3', 'الوحدة الأولى: بناء المجتمع المسلم', 'من أحكام التجويد: التفخيم والترقيق', 'From the rules of tajweed: Heavy and light pronunciation (tafkhim and tarqiq)'),
+    (4, 'RI8-T1-U1-L4', 'الوحدة الأولى: بناء المجتمع المسلم', 'العبادات: يسر الإسلام في الصلاة', 'Acts of worship: The ease of Islam in prayer'),
+    (5, 'RI8-T1-U1-L5', 'الوحدة الأولى: بناء المجتمع المسلم', 'السير والشخصيات: أعمال الرسول ﷺ في المدينة', 'Seerah and figures: The Messenger''s (peace be upon him) works in Medina'),
+    (6, 'RI8-T1-U1-L6', 'الوحدة الأولى: بناء المجتمع المسلم', 'السيدة فاطمة الزهراء رضي الله عنها', '[Seerah and figures] Lady Fatimah Az-Zahra, may God be pleased with her'),
+    (7, 'RI8-T1-U1-L7', 'الوحدة الأولى: بناء المجتمع المسلم', 'القيم والأخلاق: المسلم مهذب النفس', 'Values and morals: A Muslim is well-mannered'),
+    (8, 'RI8-T1-U2-L1', 'الوحدة الثانية: العفة والسماحة', 'العقيدة: الإيمان بالقضاء والقدر', 'Doctrine: Belief in divine decree and destiny'),
+    (9, 'RI8-T1-U2-L2', 'الوحدة الثانية: العفة والسماحة', 'القرآن والتفسير: سورة (الجمعة) (الآيات: ١ – ٨) تلاوة وحفظ وتفسير', 'Quran and tafsir: Surat Al-Jumu''ah (verses 1-8): recitation, memorisation and explanation'),
+    (10, 'RI8-T1-U2-L3', 'الوحدة الثانية: العفة والسماحة', 'من أحكام التجويد: من أحكام النون الساكنة والتنوين (الإظهار والإدغام)', 'From the rules of tajweed: Rules of the silent nun and tanween (izhar and idgham)'),
+    (11, 'RI8-T1-U2-L4', 'الوحدة الثانية: العفة والسماحة', 'العبادات: الصلوات ذوات الأسباب', 'Acts of worship: Prayers said for a specific reason'),
+    (12, 'RI8-T1-U2-L5', 'الوحدة الثانية: العفة والسماحة', 'السير والشخصيات: المواطنة في مدينة الرسول ﷺ', 'Seerah and figures: Citizenship in the city of the Messenger (peace be upon him)'),
+    (13, 'RI8-T1-U2-L6', 'الوحدة الثانية: العفة والسماحة', 'أم المؤمنين عائشة بنت أبي بكر رضي الله عنها', '[Seerah and figures] Mother of the Believers Aisha bint Abi Bakr, may God be pleased with her'),
+    (14, 'RI8-T1-U2-L7', 'الوحدة الثانية: العفة والسماحة', 'القيم والأخلاق: المسلم عفيف اللسان', 'Values and morals: A Muslim is decent in speech'),
+    (15, 'RI8-T1-U3-L1', 'الوحدة الثالثة: التوحيد', 'العقيدة: التوحيد أساس الحرية', 'Doctrine: The oneness of God is the basis of freedom'),
+    (16, 'RI8-T1-U3-L2', 'الوحدة الثالثة: التوحيد', 'القرآن والتفسير: سورة (الجمعة) (الآيات: ٩ – ١١) تلاوة وحفظ وتفسير', 'Quran and tafsir: Surat Al-Jumu''ah (verses 9-11): recitation, memorisation and explanation'),
+    (17, 'RI8-T1-U3-L3', 'الوحدة الثالثة: التوحيد', 'من أحكام التجويد: من أحكام النون الساكنة والتنوين (الإقلاب والإخفاء)', 'From the rules of tajweed: Rules of the silent nun and tanween (iqlab and ikhfa)'),
+    (18, 'RI8-T1-U3-L4', 'الوحدة الثالثة: التوحيد', 'العبادات: من أحكام الصيام', 'Acts of worship: Some rules of fasting'),
+    (19, 'RI8-T1-U3-L5', 'الوحدة الثالثة: التوحيد', 'السير والشخصيات: أحداث السنتين السابعة والثامنة للهجرة', 'Seerah and figures: Events of the seventh and eighth years of the Hijra'),
+    (20, 'RI8-T1-U3-L6', 'الوحدة الثالثة: التوحيد', 'أم المؤمنين أم سلمة رضي الله عنها', '[Seerah and figures] Mother of the Believers Umm Salamah, may God be pleased with her'),
+    (21, 'RI8-T1-U3-L7', 'الوحدة الثالثة: التوحيد', 'القيم والأخلاق: المسلم متسامح مع الآخر', 'Values and morals: A Muslim is tolerant of others')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'religion-christian', 8, 8, 'Christian Religious Education (التربية المسيحية), Preparatory 2, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Cristian_religion_prep2_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'RC8-T1-U1-L1', 'الوحدة الأولى: عناية الله بنا', 'العقيدة: الختان والهيكل والمجوس', 'Doctrine: The circumcision, the temple and the Magi'),
+    (2, 'RC8-T1-U1-L2', 'الوحدة الأولى: عناية الله بنا', 'المحفوظات: (متى ٦ : ٢٥ - ٣٠) - بعض الآيات الذهبية', 'Memorisation: (Matthew 6:25-30) - Some golden verses'),
+    (3, 'RC8-T1-U1-L3', 'الوحدة الأولى: عناية الله بنا', 'العبادة: الكنيسة عبر الزمن', 'Worship: The Church through time'),
+    (4, 'RC8-T1-U1-L4', 'الوحدة الأولى: عناية الله بنا', 'شخصيات كتابية: موسى والخروج', 'Biblical figures: Moses and the Exodus'),
+    (5, 'RC8-T1-U1-L5', 'الوحدة الأولى: عناية الله بنا', 'شخصيات تاريخية: الاستشهاد في المسيحية', 'Historical figures: Martyrdom in Christianity'),
+    (6, 'RC8-T1-U1-L6', 'الوحدة الأولى: عناية الله بنا', 'القيم والأخلاق: تهذيب النفس', 'Values and ethics: Self-discipline'),
+    (7, 'RC8-T1-U2-L1', 'الوحدة الثانية: الإيمان والطاعة', 'العقيدة: الهروب إلى أرض مصر', 'Doctrine: The flight into Egypt'),
+    (8, 'RC8-T1-U2-L2', 'الوحدة الثانية: الإيمان والطاعة', 'المحفوظات: (متى ٦ : ٣٠ - ٣٤) - (متى ٧ : ١ - ٥) - بعض الآيات الذهبية', 'Memorisation: (Matthew 6:30-34) - (Matthew 7:1-5) - Some golden verses'),
+    (9, 'RC8-T1-U2-L3', 'الوحدة الثانية: الإيمان والطاعة', 'العبادة: توبة أغسطينوس', 'Worship: The repentance of Augustine'),
+    (10, 'RC8-T1-U2-L4', 'الوحدة الثانية: الإيمان والطاعة', 'شخصيات كتابية: يشوع والميراث', 'Biblical figures: Joshua and the inheritance'),
+    (11, 'RC8-T1-U2-L5', 'الوحدة الثانية: الإيمان والطاعة', 'شخصيات تاريخية: رحلة مع الشهداء', 'Historical figures: A journey with the martyrs'),
+    (12, 'RC8-T1-U2-L6', 'الوحدة الثانية: الإيمان والطاعة', 'القيم والأخلاق: عفة اللسان – أبيجايل', 'Values and ethics: Decent speech - Abigail'),
+    (13, 'RC8-T1-U3-L1', 'الوحدة الثالثة: الإيمان في مواجهة التحديات', 'العقيدة: من مصر إلى برية الأردن', 'Doctrine: From Egypt to the wilderness of Jordan'),
+    (14, 'RC8-T1-U3-L2', 'الوحدة الثالثة: الإيمان في مواجهة التحديات', 'المحفوظات: (متى ٧ : ٧ - ١٢) - بعض الآيات الذهبية', 'Memorisation: (Matthew 7:7-12) - Some golden verses'),
+    (15, 'RC8-T1-U3-L3', 'الوحدة الثالثة: الإيمان في مواجهة التحديات', 'العبادة: تكريس القلب وتحديات العصر', 'Worship: Devotion of the heart and the challenges of our age'),
+    (16, 'RC8-T1-U3-L4', 'الوحدة الثالثة: الإيمان في مواجهة التحديات', 'شخصيات كتابية: قضاة بني إسرائيل (قضاة ٣ – ٢١)', 'Biblical figures: The judges of Israel (Judges 3-21)'),
+    (17, 'RC8-T1-U3-L5', 'الوحدة الثالثة: الإيمان في مواجهة التحديات', 'شخصيات تاريخية: بطولات الشهداء', 'Historical figures: The heroism of the martyrs'),
+    (18, 'RC8-T1-U3-L6', 'الوحدة الثالثة: الإيمان في مواجهة التحديات', 'القيم والأخلاق: التسامح ونبذ العنف', 'Values and ethics: Tolerance and rejecting violence')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'english', 8, 8, 'English Language (اللغة الإنجليزية), Preparatory 2, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/English_language_prep2_t1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN8-T1-U1-V', 'Unit 1: Gen Alpha', 'Vocabulary: digital habits and social media', NULL),
+    (2, 'EN8-T1-U1-G', 'Unit 1: Gen Alpha', 'Grammar: present continuous tense', NULL),
+    (3, 'EN8-T1-U1-R', 'Unit 1: Gen Alpha', 'Reading: text and blog about Gen Alpha', NULL),
+    (4, 'EN8-T1-U1-W', 'Unit 1: Gen Alpha', 'Writing: blog post about a daily routine using technology', NULL),
+    (5, 'EN8-T1-U2-V', 'Unit 2: My Digital Footprint', 'Vocabulary: online privacy and identity', NULL),
+    (6, 'EN8-T1-U2-G', 'Unit 2: My Digital Footprint', 'Grammar: present simple passive with modal verbs', NULL),
+    (7, 'EN8-T1-U2-R', 'Unit 2: My Digital Footprint', 'Reading: key details, main ideas, synonyms, antonyms and prefixes', NULL),
+    (8, 'EN8-T1-U2-W', 'Unit 2: My Digital Footprint', 'Writing: tips to protect online privacy', NULL),
+    (9, 'EN8-T1-U3-V', 'Unit 3: Facing Challenges', 'Vocabulary: challenges and determination', NULL),
+    (10, 'EN8-T1-U3-G', 'Unit 3: Facing Challenges', 'Grammar: past simple and past continuous', NULL),
+    (11, 'EN8-T1-U3-R', 'Unit 3: Facing Challenges', 'Reading: motivational article on overcoming challenges', NULL),
+    (12, 'EN8-T1-U3-W', 'Unit 3: Facing Challenges', 'Writing: paragraph about a challenge you overcame', NULL),
+    (13, 'EN8-T1-U4-V', 'Unit 4: Art and Expression', 'Vocabulary: art and artists', NULL),
+    (14, 'EN8-T1-U4-G', 'Unit 4: Art and Expression', 'Grammar: cause, result and contrast connectors', NULL),
+    (15, 'EN8-T1-U4-R', 'Unit 4: Art and Expression', 'Reading: article and informational text about art and artists', NULL),
+    (16, 'EN8-T1-U4-W', 'Unit 4: Art and Expression', 'Writing: email about a kind of art you like', NULL),
+    (17, 'EN8-T1-U5-V', 'Unit 5: Around the World', 'Vocabulary: countries, cultures and landmarks', NULL),
+    (18, 'EN8-T1-U5-G', 'Unit 5: Around the World', 'Grammar: comparative and superlative adjectives', NULL),
+    (19, 'EN8-T1-U5-R', 'Unit 5: Around the World', 'Reading: texts about countries: fact versus opinion, inference', NULL),
+    (20, 'EN8-T1-U5-W', 'Unit 5: Around the World', 'Writing: social media post about a country to visit', NULL),
+    (21, 'EN8-T1-U6-V', 'Unit 6: Young Innovators', 'Vocabulary: invention and teamwork', NULL),
+    (22, 'EN8-T1-U6-G', 'Unit 6: Young Innovators', 'Grammar: conditionals: types 1 and 2', NULL),
+    (23, 'EN8-T1-U6-R', 'Unit 6: Young Innovators', 'Reading: article on turning ideas into impact; biography of an innovator', NULL),
+    (24, 'EN8-T1-U6-W', 'Unit 6: Young Innovators', 'Writing: biography of an inventor', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'english', 8, 8, 'English Language (اللغة الإنجليزية), Preparatory 2, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term2/StudentBook/English_prep2_Tr2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'EN8-T2-U7-V', 'Unit 7: My School Life', 'Vocabulary: school rules and organization', NULL),
+    (2, 'EN8-T2-U7-G', 'Unit 7: My School Life', 'Grammar: imperatives; should / shouldn''t for advice', NULL),
+    (3, 'EN8-T2-U7-R', 'Unit 7: My School Life', 'Reading: texts on school rules and staying organized', NULL),
+    (4, 'EN8-T2-U7-W', 'Unit 7: My School Life', 'Writing: school report about student life', NULL),
+    (5, 'EN8-T2-U8-V', 'Unit 8: Learn Smart, Learn Easy', 'Vocabulary: learning and concentration', NULL),
+    (6, 'EN8-T2-U8-G', 'Unit 8: Learn Smart, Learn Easy', 'Grammar: contrast connectors', NULL),
+    (7, 'EN8-T2-U8-R', 'Unit 8: Learn Smart, Learn Easy', 'Reading: texts on how games, stories and music help learning', NULL),
+    (8, 'EN8-T2-U8-W', 'Unit 8: Learn Smart, Learn Easy', 'Writing: study tips poster', NULL),
+    (9, 'EN8-T2-U9-V', 'Unit 9: Jobs & Skills', 'Vocabulary: careers and qualifications', NULL),
+    (10, 'EN8-T2-U9-G', 'Unit 9: Jobs & Skills', 'Grammar: cause and effect', NULL),
+    (11, 'EN8-T2-U9-R', 'Unit 9: Jobs & Skills', 'Reading: job profile; career advice article', NULL),
+    (12, 'EN8-T2-U9-W', 'Unit 9: Jobs & Skills', 'Writing: paragraph about a future job', NULL),
+    (13, 'EN8-T2-U10-V', 'Unit 10: Storytelling', 'Vocabulary: folktale words', NULL),
+    (14, 'EN8-T2-U10-G', 'Unit 10: Storytelling', 'Grammar: past perfect with time connectors (before, after, by the time)', NULL),
+    (15, 'EN8-T2-U10-R', 'Unit 10: Storytelling', 'Reading: short stories, folktales and fairy tales', NULL),
+    (16, 'EN8-T2-U10-W', 'Unit 10: Storytelling', 'Writing: drafting and completing story endings', NULL),
+    (17, 'EN8-T2-U11-V', 'Unit 11: Life in the Desert', 'Vocabulary: desert life and adaptation', NULL),
+    (18, 'EN8-T2-U11-G', 'Unit 11: Life in the Desert', 'Grammar: past simple and past continuous', NULL),
+    (19, 'EN8-T2-U11-R', 'Unit 11: Life in the Desert', 'Reading: texts on desert communities and wildlife adaptations', NULL),
+    (20, 'EN8-T2-U11-W', 'Unit 11: Life in the Desert', 'Writing: desert diary entry', NULL),
+    (21, 'EN8-T2-U12-V', 'Unit 12: Our Incredible Earth', 'Vocabulary: landscapes and the planet', NULL),
+    (22, 'EN8-T2-U12-G', 'Unit 12: Our Incredible Earth', 'Grammar: present perfect tense', NULL),
+    (23, 'EN8-T2-U12-R', 'Unit 12: Our Incredible Earth', 'Reading: facts about the Earth and the Amazon rainforest', NULL),
+    (24, 'EN8-T2-U12-W', 'Unit 12: Our Incredible Earth', 'Writing: poster about saving the Earth', NULL)
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'ict', 8, 8, 'Information and Communication Technology (تكنولوجيا المعلومات والاتصالات), Preparatory 2, Term 1', 1, '2026/2027', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/ICT_ARABIC_Prp2_TR1.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'IC8-T1-U1-L1', 'الوحدة الأولى: الذكاء الاصطناعي وحماية بياناتنا الرقمية', 'الأنظمة الذكية وتأثيرها على التغيرات المناخية', 'Smart systems and their impact on climate change'),
+    (2, 'IC8-T1-U1-L2', 'الوحدة الأولى: الذكاء الاصطناعي وحماية بياناتنا الرقمية', 'التهديدات السيبرانية المتقدمة', 'Advanced cyber threats'),
+    (3, 'IC8-T1-U1-L3', 'الوحدة الأولى: الذكاء الاصطناعي وحماية بياناتنا الرقمية', 'البيانات الضخمة', 'Big data'),
+    (4, 'IC8-T1-U1-L4', 'الوحدة الأولى: الذكاء الاصطناعي وحماية بياناتنا الرقمية', 'البيانات الضخمة وعلاقتها بالذكاء الاصطناعي', 'Big data and its relationship to artificial intelligence'),
+    (5, 'IC8-T1-U2-L1', 'الوحدة الثانية: تصميم وإنشاء مواقع الويب', 'مبادئ تصميم واجهات احترافية شيقة للمواقع الإلكترونية', 'Principles of designing attractive, professional website interfaces'),
+    (6, 'IC8-T1-U2-L2', 'الوحدة الثانية: تصميم وإنشاء مواقع الويب', 'تنسيق صفحات الويب', 'Web page formatting'),
+    (7, 'IC8-T1-U2-L3', 'الوحدة الثانية: تصميم وإنشاء مواقع الويب', 'مشروعي الرقمي لمدرستي', 'My digital project for my school'),
+    (8, 'IC8-T1-U2-L4', 'الوحدة الثانية: تصميم وإنشاء مواقع الويب', 'إنشاء موقعك الإلكتروني بمساعدة الذكاء الاصطناعي', 'Creating your website with the help of artificial intelligence')
+  ) as v(ordinal, code, strand, title, title_en);
+with s as (insert into public.syllabi (curriculum_code, subject_code, grade_min, grade_max, name, term, academic_year, source_url, edition_status) values ('eg-moe-textbooks', 'ict', 8, 8, 'Information and Communication Technology (تكنولوجيا المعلومات والاتصالات), Preparatory 2, Term 2', 2, '2025/2026', 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term2/StudentBook/ICT_Ar_2prep_T2.pdf', 'current') returning id)
+insert into public.topics (syllabus_id, ordinal, code, strand, title, title_en)
+select s.id, v.ordinal, v.code, v.strand, v.title, v.title_en from s, (values
+    (1, 'IC8-T2-U3-L1', 'الوحدة الثالثة: البرمجة والذكاء الاصطناعي', 'التطور التاريخي للذكاء الاصطناعي', 'The history of artificial intelligence'),
+    (2, 'IC8-T2-U3-L2', 'الوحدة الثالثة: البرمجة والذكاء الاصطناعي', 'كيف تفكر الآلات وتغير عالمنا؟', 'How do machines think and change our world?'),
+    (3, 'IC8-T2-U3-L3', 'الوحدة الثالثة: البرمجة والذكاء الاصطناعي', 'الذكاء الاصطناعي حولنا في كل مكان', 'Artificial intelligence is all around us'),
+    (4, 'IC8-T2-U3-L4', 'الوحدة الثالثة: البرمجة والذكاء الاصطناعي', 'الخلية العصبية الاصطناعية', 'The artificial neuron'),
+    (5, 'IC8-T2-U3-L5', 'الوحدة الثالثة: البرمجة والذكاء الاصطناعي', 'دور الخلية العصبية في الذكاء الاصطناعي', 'The role of the neuron in artificial intelligence'),
+    (6, 'IC8-T2-U3-L6', 'الوحدة الثالثة: البرمجة والذكاء الاصطناعي', 'مقدمة عن تحليل البيانات بلغة بايثون', 'Introduction to data analysis with Python'),
+    (7, 'IC8-T2-U4-L1', 'الوحدة الرابعة: لغة البايثون', 'تطبيق عملي على تحليل البيانات من ملف Excel', 'Practical data analysis from an Excel file'),
+    (8, 'IC8-T2-U4-L2', 'الوحدة الرابعة: لغة البايثون', 'الجمل الشرطية في لغة البايثون', 'Conditional statements in Python'),
+    (9, 'IC8-T2-U4-L3', 'الوحدة الرابعة: لغة البايثون', 'الحلقات التكرارية والدوال', 'Loops and functions'),
+    (10, 'IC8-T2-U4-L4', 'الوحدة الرابعة: لغة البايثون', 'هياكل البيانات (Data Structures) أو المجموعات (Collections)', 'Data structures and collections'),
+    (11, 'IC8-T2-U4-L5', 'الوحدة الرابعة: لغة البايثون', 'مقدمة في التشفير باستخدام لغة «بايثون»', 'Introduction to encryption using Python'),
+    (12, 'IC8-T2-U4-L6', 'الوحدة الرابعة: لغة البايثون', 'التشفير بلغة «بايثون»: كيف تحول الرسائل إلى أسرار باستخدام المعامل XOR؟', 'Encryption in Python: turning messages into secrets with the XOR operator')
   ) as v(ordinal, code, strand, title, title_en);
 
 insert into public.schools (slug, name, city, age_min, age_max, listed_curricula, source_url) values
@@ -1139,13 +3970,16 @@ insert into public.schools (slug, name, city, age_min, age_max, listed_curricula
   ('skills-cairo', 'SKILLS', 'Cairo', 3, 18, ARRAY['American', 'British', 'German']::text[], 'https://www.international-schools-database.com/in/cairo/skills-cairo'),
   ('westcliff-international-school-cairo', 'Westcliff International School', 'Cairo', 3, 18, ARRAY['British', 'American', 'Canadian']::text[], 'https://www.international-schools-database.com/in/cairo/westcliff-international-school-cairo');
 insert into public.school_systems (school_slug, system_code, basis) values
+  ('majesty-international-schools-cairo', 'british', 'directory_listing'),
   ('majesty-international-schools-cairo', 'american', 'directory_listing'),
   ('majesty-international-schools-cairo', 'national', 'mandatory_national'),
+  ('city-international-schools-cairo', 'british', 'directory_listing'),
   ('city-international-schools-cairo', 'american', 'directory_listing'),
   ('city-international-schools-cairo', 'national', 'mandatory_national'),
   ('cairo-american-college', 'ib', 'directory_listing'),
   ('cairo-american-college', 'american', 'directory_listing'),
   ('cairo-american-college', 'national', 'mandatory_national'),
+  ('the-international-school-of-elite-education-cairo', 'british', 'directory_listing'),
   ('the-international-school-of-elite-education-cairo', 'ib', 'directory_listing'),
   ('the-international-school-of-elite-education-cairo', 'american', 'directory_listing'),
   ('the-international-school-of-elite-education-cairo', 'national', 'mandatory_national'),
@@ -1163,6 +3997,7 @@ insert into public.school_systems (school_slug, system_code, basis) values
   ('hayah-international-academy-west-cairo', 'ib', 'directory_listing'),
   ('hayah-international-academy-west-cairo', 'american', 'directory_listing'),
   ('hayah-international-academy-west-cairo', 'national', 'mandatory_national'),
+  ('modern-education-schools-cairo', 'british', 'directory_listing'),
   ('modern-education-schools-cairo', 'american', 'directory_listing'),
   ('modern-education-schools-cairo', 'national', 'directory_listing'),
   ('bedayia-international-school-cairo', 'ib', 'directory_listing'),
@@ -1170,18 +4005,23 @@ insert into public.school_systems (school_slug, system_code, basis) values
   ('bedayia-international-school-cairo', 'national', 'mandatory_national'),
   ('global-paradigm-international-school-cairo', 'american', 'directory_listing'),
   ('global-paradigm-international-school-cairo', 'national', 'mandatory_national'),
+  ('modern-school-of-egypt-2000-cairo', 'british', 'directory_listing'),
   ('modern-school-of-egypt-2000-cairo', 'american', 'directory_listing'),
   ('modern-school-of-egypt-2000-cairo', 'french', 'directory_listing'),
   ('modern-school-of-egypt-2000-cairo', 'national', 'mandatory_national'),
+  ('nis-schools-cairo', 'british', 'directory_listing'),
   ('nis-schools-cairo', 'ib', 'directory_listing'),
   ('nis-schools-cairo', 'american', 'directory_listing'),
   ('nis-schools-cairo', 'french', 'directory_listing'),
   ('nis-schools-cairo', 'national', 'mandatory_national'),
+  ('silicon-valley-international-school-cairo', 'british', 'directory_listing'),
   ('silicon-valley-international-school-cairo', 'american', 'directory_listing'),
   ('silicon-valley-international-school-cairo', 'national', 'mandatory_national'),
   ('nefertari-international-school-cairo', 'ib', 'directory_listing'),
   ('nefertari-international-school-cairo', 'american', 'directory_listing'),
+  ('nefertari-international-school-cairo', 'british', 'directory_listing'),
   ('nefertari-international-school-cairo', 'national', 'mandatory_national'),
+  ('continental-palace-international-school-cairo', 'british', 'directory_listing'),
   ('continental-palace-international-school-cairo', 'american', 'directory_listing'),
   ('continental-palace-international-school-cairo', 'national', 'mandatory_national'),
   ('nile-international-college-cairo', 'ib', 'directory_listing'),
@@ -1189,43 +4029,54 @@ insert into public.school_systems (school_slug, system_code, basis) values
   ('nile-international-college-cairo', 'national', 'mandatory_national'),
   ('dwight-school-cairo', 'american', 'directory_listing'),
   ('dwight-school-cairo', 'national', 'mandatory_national'),
+  ('el-alsson-british-and-american-international-school-cairo', 'british', 'directory_listing'),
   ('el-alsson-british-and-american-international-school-cairo', 'ib', 'directory_listing'),
   ('el-alsson-british-and-american-international-school-cairo', 'american', 'directory_listing'),
   ('el-alsson-british-and-american-international-school-cairo', 'national', 'mandatory_national'),
+  ('the-international-school-of-choueifat-cairo', 'british', 'directory_listing'),
   ('the-international-school-of-choueifat-cairo', 'american', 'directory_listing'),
   ('the-international-school-of-choueifat-cairo', 'national', 'mandatory_national'),
+  ('st-fatima-school-cairo', 'british', 'directory_listing'),
   ('st-fatima-school-cairo', 'american', 'directory_listing'),
   ('st-fatima-school-cairo', 'national', 'mandatory_national'),
+  ('capital-international-schools-cairo', 'british', 'directory_listing'),
   ('capital-international-schools-cairo', 'american', 'directory_listing'),
   ('capital-international-schools-cairo', 'national', 'mandatory_national'),
+  ('modern-english-school-cairo', 'british', 'directory_listing'),
   ('modern-english-school-cairo', 'ib', 'directory_listing'),
   ('modern-english-school-cairo', 'american', 'directory_listing'),
   ('modern-english-school-cairo', 'national', 'mandatory_national'),
+  ('regent-international-school-west-cairo', 'british', 'directory_listing'),
   ('regent-international-school-west-cairo', 'american', 'directory_listing'),
   ('regent-international-school-west-cairo', 'national', 'mandatory_national'),
   ('new-generation-international-school-cairo', 'american', 'directory_listing'),
   ('new-generation-international-school-cairo', 'national', 'mandatory_national'),
+  ('the-international-school-of-choueifat-city-of-6-october-cairo', 'british', 'directory_listing'),
   ('the-international-school-of-choueifat-city-of-6-october-cairo', 'american', 'directory_listing'),
   ('the-international-school-of-choueifat-city-of-6-october-cairo', 'national', 'mandatory_national'),
   ('metropolitan-school-cairo', 'american', 'directory_listing'),
   ('metropolitan-school-cairo', 'national', 'mandatory_national'),
   ('dover-american-international-school-cairo', 'american', 'directory_listing'),
   ('dover-american-international-school-cairo', 'national', 'mandatory_national'),
+  ('leaders-international-college-cairo', 'british', 'directory_listing'),
   ('leaders-international-college-cairo', 'ib', 'directory_listing'),
   ('leaders-international-college-cairo', 'american', 'directory_listing'),
   ('leaders-international-college-cairo', 'national', 'mandatory_national'),
   ('sama-american-school-cairo', 'american', 'directory_listing'),
   ('sama-american-school-cairo', 'national', 'mandatory_national'),
+  ('narmer-international-college-cairo', 'british', 'directory_listing'),
   ('narmer-international-college-cairo', 'ib', 'directory_listing'),
   ('narmer-international-college-cairo', 'american', 'directory_listing'),
   ('narmer-international-college-cairo', 'national', 'mandatory_national'),
   ('carleton-college-cairo', 'ib', 'directory_listing'),
   ('carleton-college-cairo', 'american', 'directory_listing'),
   ('carleton-college-cairo', 'national', 'mandatory_national'),
+  ('stanford-international-school-cairo', 'british', 'directory_listing'),
   ('stanford-international-school-cairo', 'american', 'directory_listing'),
   ('stanford-international-school-cairo', 'national', 'mandatory_national'),
   ('american-school-beverly-hills-cairo', 'american', 'directory_listing'),
   ('american-school-beverly-hills-cairo', 'national', 'mandatory_national'),
+  ('manor-house-school-october-language-cairo', 'british', 'directory_listing'),
   ('manor-house-school-october-language-cairo', 'american', 'directory_listing'),
   ('manor-house-school-october-language-cairo', 'national', 'mandatory_national'),
   ('american-international-school-in-egypt-cairo', 'ib', 'directory_listing'),
@@ -1245,7 +4096,9 @@ insert into public.school_systems (school_slug, system_code, basis) values
   ('the-international-school-of-egypt-cairo', 'american', 'directory_listing'),
   ('the-international-school-of-egypt-cairo', 'national', 'mandatory_national'),
   ('skills-cairo', 'american', 'directory_listing'),
+  ('skills-cairo', 'british', 'directory_listing'),
   ('skills-cairo', 'national', 'mandatory_national'),
+  ('westcliff-international-school-cairo', 'british', 'directory_listing'),
   ('westcliff-international-school-cairo', 'american', 'directory_listing'),
   ('westcliff-international-school-cairo', 'national', 'mandatory_national');
 commit;
