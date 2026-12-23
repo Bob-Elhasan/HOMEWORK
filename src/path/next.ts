@@ -1,7 +1,7 @@
 // Picks what a child does next, and says why.
 // Rules: docs/design/learning-paths.md, section 6. Pure functions.
 
-import { daysBetween, isSolid, NEW, type Skill } from './skills.ts';
+import { daysBetween, type Skill } from './skills.ts';
 
 /** How long a half-finished lesson waits before the path moves on. */
 const CARRY_ON_DAYS = 7;
@@ -10,8 +10,7 @@ const MAX_REPAIRS = 2;
 
 export interface PathLesson {
   id: string;
-  grade: number;
-  /** Skills it teaches. */
+  /** Skills it teaches or uses. */
   skills: string[];
   /** Skills it relies on, from earlier lessons. */
   needs: string[];
@@ -26,8 +25,8 @@ export interface PathInput {
   open?: { lessonId: string; on: string };
   /** What the class is on, if the family said. */
   classLesson?: string;
-  /** Spare questions this child has never seen, per skill. */
-  fresh: Map<string, number>;
+  /** Skills with a spare question to ask today. */
+  askable: Set<string>;
   grade: number;
   today: string;
 }
@@ -36,7 +35,7 @@ export interface PathInput {
 export type MainReason = 'carry_on' | 'class_topic' | 'next_on_path';
 export type RepairReason = 'still_learning' | 'slipped' | 'not_seen_yet';
 
-/** One fresh question if there is one, else the lesson that teaches the skill. */
+/** One spare question if there is one, else the lesson that teaches the skill. */
 export interface Repair {
   skill: string;
   reason: RepairReason;
@@ -45,12 +44,10 @@ export interface Repair {
 }
 
 export interface Plan {
-  /** Skills to check with one fresh question each. */
+  /** Skills to check with one spare question each. */
   warmUp: string[];
   repairs: Repair[];
   main?: { lessonId: string; reason: MainReason };
-  /** Every skill in the main lesson is already solid: offer to move on. Never skip silently. */
-  mayMoveOn: boolean;
   /** Skills where repeating isn't working. Suggest a grown-up or teacher. */
   askForHelp: string[];
 }
@@ -66,29 +63,29 @@ function pickMain(input: PathInput): Plan['main'] {
   if (classLesson && known(classLesson) && !finished.has(classLesson)) return { lessonId: classLesson, reason: 'class_topic' };
   const left = lessons.filter((l) => !finished.has(l.id));
   // A need counts as missing only when we have seen the child struggle with it.
-  const ready = left.find((l) => l.needs.every((n) => !skills.has(n) || isSolid(skills.get(n))));
+  const ready = left.find((l) => !l.needs.some((n) => skills.get(n)?.shaky));
   const next = ready ?? left[0];
   return next && { lessonId: next.id, reason: 'next_on_path' };
 }
 
 function repairsFor(main: PathLesson, input: PathInput): Repair[] {
-  const { lessons, skills, fresh, finished } = input;
+  const { lessons, skills, askable, finished, today } = input;
   return main.needs
-    .flatMap((skill): Repair[] => {
-      const { state, stuck } = skills.get(skill) ?? NEW;
-      if (state === 'can_do' || state === 'stayed' || stuck) return [];
-      const reason = state === 'slipped' ? 'slipped' : state === 'learning' ? 'still_learning' : 'not_seen_yet';
-      if ((fresh.get(skill) ?? 0) > 0) return [{ skill, reason, with: 'question' }];
-      const teacher = lessons.find((l) => l.id !== main.id && l.skills.includes(skill));
-      // Nothing to repair it with, or a skill we never saw in a lesson they finished: carry on.
-      if (!teacher || (state === 'new' && finished.has(teacher.id))) return [];
-      return [{ skill, reason, with: 'lesson', lessonId: teacher.id }];
+    .flatMap((id): Repair[] => {
+      const skill = skills.get(id);
+      // Fine as it is, resting, or already worked on today.
+      if (skill && (!skill.shaky || skill.stuck || skill.last === today)) return [];
+      const reason = !skill ? 'not_seen_yet' : skill.state === 'slipped' ? 'slipped' : 'still_learning';
+      if (askable.has(id)) return [{ skill: id, reason, with: 'question' }];
+      // Replaying a finished lesson proves nothing, so it is never the repair.
+      const teacher = lessons.find((l) => l.id !== main.id && l.skills.includes(id));
+      return teacher && !finished.has(teacher.id) ? [{ skill: id, reason, with: 'lesson', lessonId: teacher.id }] : [];
     })
     .slice(0, MAX_REPAIRS);
 }
 
 export function planSession(input: PathInput): Plan {
-  const { lessons, skills, fresh, today, grade } = input;
+  const { lessons, skills, askable, today, grade } = input;
   const main = pickMain(input);
   const lesson = lessons.find((l) => l.id === main?.lessonId);
   // Someone part way through a lesson goes straight back to it.
@@ -96,7 +93,7 @@ export function planSession(input: PathInput): Plan {
   const repaired = new Set(repairs.map((r) => r.skill));
 
   const warmUp = [...skills]
-    .filter(([id, s]) => s.due !== undefined && s.due <= today && !repaired.has(id) && (fresh.get(id) ?? 0) > 0)
+    .filter(([id, s]) => s.due !== undefined && s.due <= today && !repaired.has(id) && askable.has(id))
     // Slipped first, then whichever has waited longest.
     .sort(([, a], [, b]) => Number(b.state === 'slipped') - Number(a.state === 'slipped') || a.due!.localeCompare(b.due!))
     .slice(0, warmUps(grade))
@@ -106,7 +103,6 @@ export function planSession(input: PathInput): Plan {
     warmUp,
     repairs,
     main,
-    mayMoveOn: main?.reason !== 'carry_on' && !!lesson && lesson.skills.length > 0 && lesson.skills.every((s) => isSolid(skills.get(s))),
     askForHelp: [...skills].filter(([, s]) => s.stuck).map(([id]) => id),
   };
 }

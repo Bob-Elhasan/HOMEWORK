@@ -6,6 +6,7 @@
 // parent sees an ordinary short session (docs/safety/distress-script.md, 5).
 
 import { recap, solvedAlone, type LessonState, type Recap, type StepLog } from './engine.ts';
+import { kindOf } from '../path/skills.ts';
 import type { GuidedLesson } from './types.ts';
 
 export interface SavedRun {
@@ -31,6 +32,8 @@ export interface LessonProgress {
 export interface Progress {
   version: 1;
   lessons: Record<string, LessonProgress>;
+  /** The lesson that matches what the class is on, if a parent said. */
+  classLesson?: string;
 }
 
 export const EMPTY: Progress = { version: 1, lessons: {} };
@@ -59,10 +62,15 @@ export function dropOpen(p: Progress, lessonId: string): Progress {
   return put(p, lessonId, { finished, reviews });
 }
 
-/** Saves one spare question once it is solved. */
+export function setClassLesson(p: Progress, lessonId: string | undefined): Progress {
+  const { classLesson: _, ...rest } = p;
+  return lessonId ? { ...rest, classLesson: lessonId } : rest;
+}
+
+/** Saves one spare question: solved, or not solved after every hint. Stopping earlier says nothing. */
 export function recordReview(p: Progress, lessonId: string, row: StepLog, today: string): Progress {
   const old = at(p, lessonId);
-  if (!row.solved) return p;
+  if (kindOf(row) === 'open') return p;
   return put(p, lessonId, { ...old, reviews: [...old.reviews, { on: today, log: [row] }].slice(-RECENT_REVIEWS) });
 }
 
@@ -122,7 +130,8 @@ export function parseProgress(text: string | null): Progress {
     const open = readOpen(row.open);
     lessons[id] = open ? { open, finished, reviews } : { finished, reviews };
   }
-  return { version: 1, lessons };
+  const all: Progress = { version: 1, lessons };
+  return typeof data.classLesson === 'string' ? setClassLesson(all, data.classLesson) : all;
 }
 
 export interface LessonSummary {

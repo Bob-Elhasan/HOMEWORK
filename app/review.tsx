@@ -9,6 +9,7 @@ import { LESSONS } from '../src/lesson/lessons';
 import { buildReview, planToday } from '../src/lesson/plan';
 import { recordReview } from '../src/lesson/progress';
 import { getProgress, today, updateProgress } from '../src/lesson/progress-store';
+import { kindOf } from '../src/path/skills';
 import { Button } from '../src/ui/Button';
 import { LessonScreen } from '../src/ui/LessonScreen';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
@@ -17,17 +18,18 @@ export default function ReviewRoute() {
   // Built once, so answering a question doesn't change the list underneath it.
   const [review] = useState(() => {
     const due = planToday(LESSONS, getProgress(), today()).review;
-    return due.length > 0 ? buildReview(due, getProgress()) : null;
+    return due.length > 0 ? buildReview(due) : null;
   });
   const [saved] = useState(() => new Set<number>());
   if (!review) return <Redirect href="/" />;
   const { lesson, from } = review;
 
-  // Each question is saved as soon as it is solved, so leaving early loses nothing.
+  // Each question is saved as soon as it is solved or out of hints, so leaving early loses nothing.
   const save = (s: LessonState) => {
-    if (s.phase !== 'won' || s.index < 0 || saved.has(s.index)) return;
+    const row = s.log[s.index];
+    if ((s.phase !== 'question' && s.phase !== 'won') || !row || kindOf(row) === 'open' || saved.has(s.index)) return;
     saved.add(s.index);
-    updateProgress((p) => recordReview(p, from[s.index], s.log[s.index], today()));
+    updateProgress((p) => recordReview(p, from[s.index], row, today()));
   };
   return (
     <LessonScreen

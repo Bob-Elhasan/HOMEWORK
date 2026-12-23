@@ -1,71 +1,122 @@
-// Decides what the Today screen offers: the next lesson, and a few questions
-// from older lessons. Kept in one place because the learning path design will
-// replace these simple rules.
+// Joins the lessons and saved progress to the learning path (src/path/), and
+// packs what it picks into what the Today screen shows.
 
-import { solvedAlone } from './engine.ts';
-import { freshReviews, openRun, type LessonProgress, type Progress } from './progress.ts';
+import { planSession, type MainReason } from '../path/next.ts';
+import { daysBetween, kindOf, RULES, skillsFrom, type Skill, type Try } from '../path/skills.ts';
+import type { StepLog } from './engine.ts';
+import { freshReviews, openRun, type Progress } from './progress.ts';
 import type { GuidedLesson, GuidedStep } from './types.ts';
 
-/** Days until a lesson comes back. The gap grows with each new question solved alone. */
-const GAPS = [2, 7, 21, 60];
-const REVIEW_SIZE = 3;
-const DAY_MS = 86_400_000;
+// Until onboarding asks the child's grade.
+export const GRADE = 5;
 
-export interface TodayPlan {
-  /** The lesson to carry on, or else the first one not finished yet. */
-  next?: GuidedLesson;
-  finishedToday: boolean;
-  /** Lessons due for a spare question, the longest overdue first. */
-  review: GuidedLesson[];
+/** One spare question, and the lesson it belongs to. */
+export interface Spare {
+  lesson: GuidedLesson;
+  step: GuidedStep;
 }
 
-/** Days left until the review. Zero or less means it is due. */
-function daysLeft(row: LessonProgress, today: string): number {
-  const last = [row.finished.at(-1)!.on, row.reviews.at(-1)?.on ?? ''].sort().at(-1)!;
-  const fresh = freshReviews(row);
-  const streak = fresh.length - 1 - fresh.findLastIndex((r) => !solvedAlone(r.log[0]));
-  const gap = GAPS[Math.min(streak, GAPS.length - 1)];
-  return gap - (Date.parse(today) - Date.parse(last)) / DAY_MS;
+export interface TodayPlan {
+  next?: GuidedLesson;
+  /** `helps_with`: it teaches something the lesson in `helpsWith` needs. */
+  reason?: MainReason | 'helps_with';
+  helpsWith?: GuidedLesson;
+  finishedToday: boolean;
+  /** Spare questions to ask today: gaps the next lesson needs first, then older skills. */
+  review: Spare[];
+  /** In a parent's words: where more of the same isn't helping. */
+  askForHelp: string[];
+}
+
+/** Everything the log shows about each skill. Replays and repeated questions are left out. */
+export function skillsOf(lessons: GuidedLesson[], p: Progress): Map<string, Skill> {
+  const toTry = (steps: GuidedStep[], row: StepLog, on: string): Try[] => {
+    const step = steps.find((s) => s.id === row.id);
+    return step?.skill ? [{ skill: step.skill, on, kind: kindOf(row), pickOne: step.answer.type === 'choice' }] : [];
+  };
+  const rows = lessons.flatMap((l) => (p.lessons[l.id] ? [{ guided: l.guided, row: p.lessons[l.id] }] : []));
+  return skillsFrom([
+    // Spare questions come before the day's lesson.
+    ...rows.flatMap(({ guided, row }) => freshReviews(row).flatMap((r) => toTry(guided.reviews, r.log[0], r.on))),
+    ...rows.flatMap(({ guided, row }) => {
+      const first = row.finished[0] ?? row.open;
+      return first ? first.log.flatMap((r) => toTry(guided.steps, r, first.on)) : [];
+    }),
+  ]);
+}
+
+/**
+ * The spare question to ask for a skill today. New ones first. Once they are all
+ * seen, one comes back after a rest: good practice, though it proves nothing.
+ */
+function spareFor(skill: string, lessons: GuidedLesson[], p: Progress, today: string): Spare | undefined {
+  const spares = lessons.flatMap((lesson) => {
+    const seen = p.lessons[lesson.id]?.reviews ?? [];
+    return lesson.guided.reviews
+      .filter((step) => step.skill === skill)
+      .map((step) => ({ spare: { lesson, step }, days: seen.filter((r) => r.log[0].id === step.id).map((r) => r.on) }));
+  });
+  const unseen = spares.find((s) => s.days.length === 0);
+  if (unseen) return unseen.spare;
+  if (!spares.length) return undefined;
+  const [oldest] = [...spares].sort((a, b) => a.days.at(-1)!.localeCompare(b.days.at(-1)!));
+  const days = spares.flatMap((s) => s.days).sort();
+  const rest = RULES.checkAfter[Math.min(days.length, RULES.checkAfter.length - 1)];
+  return daysBetween(days.at(-1)!, today) >= rest ? oldest.spare : undefined;
 }
 
 export function planToday(lessons: GuidedLesson[], p: Progress, today: string): TodayPlan {
-  const finished = (l: GuidedLesson) => !!p.lessons[l.id]?.finished.length;
-  const open = lessons
-    .flatMap((lesson) => {
-      const run = openRun(p, lesson);
-      return run ? [{ lesson, on: run.on }] : [];
+  const find = (id: string | undefined) => lessons.find((l) => l.id === id);
+  const spares = new Map(
+    [...new Set(lessons.flatMap((l) => l.skills))].flatMap((skill) => {
+      const spare = spareFor(skill, lessons, p, today);
+      return spare ? [[skill, spare] as const] : [];
+    }),
+  );
+  const [open] = lessons
+    .flatMap((l) => {
+      const run = openRun(p, l);
+      return run ? [{ lessonId: l.id, on: run.on }] : [];
     })
     .sort((a, b) => b.on.localeCompare(a.on));
+
+  const plan = planSession({
+    lessons,
+    skills: skillsOf(lessons, p),
+    finished: new Set(lessons.filter((l) => p.lessons[l.id]?.finished.length).map((l) => l.id)),
+    open,
+    classLesson: p.classLesson,
+    askable: new Set(spares.keys()),
+    grade: GRADE,
+    today,
+  });
+
+  const main = find(plan.main?.lessonId);
+  const first = find(plan.repairs.find((r) => r.with === 'lesson')?.lessonId);
+  const ask = [...plan.repairs.filter((r) => r.with === 'question').map((r) => r.skill), ...plan.warmUp];
   return {
-    next: open[0]?.lesson ?? lessons.find((l) => !finished(l)),
+    next: first ?? main,
+    reason: first ? 'helps_with' : plan.main?.reason,
+    helpsWith: first && main,
     finishedToday: lessons.some((l) => p.lessons[l.id]?.finished.some((r) => r.on === today)),
-    review: lessons
-      .filter((l) => finished(l) && l.guided.reviews.length > 0)
-      .map((lesson) => ({ lesson, left: daysLeft(p.lessons[lesson.id], today) }))
-      .filter(({ left }) => left <= 0)
-      .sort((a, b) => a.left - b.left)
-      .slice(0, REVIEW_SIZE)
-      .map(({ lesson }) => lesson),
+    review: ask.map((skill) => spares.get(skill)!),
+    askForHelp: plan.askForHelp.flatMap((skill) => {
+      const steps = lessons.flatMap((l) => [...l.guided.reviews, ...l.guided.steps]);
+      return steps.find((s) => s.skill === skill)?.practise ?? [];
+    }),
   };
 }
 
-/** The spare question after the one asked last time. */
-function nextSpare(lesson: GuidedLesson, p: Progress): GuidedStep {
-  const { reviews } = lesson.guided;
-  const last = p.lessons[lesson.id]?.reviews.at(-1)?.log[0].id;
-  return reviews[(reviews.findIndex((r) => r.id === last) + 1) % reviews.length];
-}
-
-/** Packs one spare question from each lesson into a short lesson of its own. */
-export function buildReview(lessons: GuidedLesson[], p: Progress): { lesson: GuidedLesson; from: string[] } {
-  const parts = lessons.map((lesson) => ({ lesson, step: nextSpare(lesson, p) }));
-  const steps = parts.map(({ lesson, step: { answer, ...step } }): GuidedStep => ({
+/** Packs the spare questions into a short lesson of their own. */
+export function buildReview(spares: Spare[]): { lesson: GuidedLesson; from: string[] } {
+  const steps = spares.map(({ lesson, step: { answer, ...step } }): GuidedStep => ({
     ...step,
     answer: answer.type === 'choice' ? answer : { ...answer, question_id: `${lesson.id}/${answer.question_id}` },
   }));
+  const lessons = [...new Set(spares.map((s) => s.lesson))];
   return {
     // Which lesson each step came from.
-    from: lessons.map((l) => l.id),
+    from: spares.map((s) => s.lesson.id),
     lesson: {
       ...lessons[0],
       id: 'review',

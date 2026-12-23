@@ -53,6 +53,11 @@ test('one miss asks again; two on one day means it slipped', () => {
   assert.equal(s(...base, t(7, 'missed'), t(7, 'missed'), t(9, 'alone'), t(9, 'alone')).state, 'can_do');
 });
 
+test('right answers that could be guesses are not a struggle', () => {
+  const guesses = s(...[0, 2, 4, 6].map((d) => t(d, 'alone', true)));
+  assert.deepEqual([guesses.state, guesses.shaky, guesses.stuck], ['learning', false, false]);
+});
+
 test('a skill that will not stick rests instead of repeating', () => {
   const three = s(t(0, 'helped'), t(2, 'helped'), t(4, 'missed'));
   assert.deepEqual([three.stuck, three.due], [true, addDays(D, 4 + RULES.restDays)]);
@@ -63,20 +68,20 @@ test('a skill that will not stick rests instead of repeating', () => {
 // ---------------------------------------------------------------------------
 
 const lessons: PathLesson[] = [
-  { id: 'equal', grade: 4, skills: ['equal'], needs: [] },
-  { id: 'area', grade: 4, skills: ['area'], needs: [] },
-  { id: 'add', grade: 5, skills: ['add'], needs: ['equal'] },
-  { id: 'multiply', grade: 5, skills: ['multiply'], needs: ['add'] },
+  { id: 'equal', skills: ['equal'], needs: [] },
+  { id: 'area', skills: ['area'], needs: [] },
+  { id: 'add', skills: ['add'], needs: ['equal'] },
+  { id: 'multiply', skills: ['multiply'], needs: ['add'] },
 ];
-const spare = (n: number) => new Map(lessons.flatMap((l) => l.skills).map((id) => [id, n]));
+const ALL = new Set(lessons.flatMap((l) => l.skills));
 const input = (over: Partial<PathInput>): PathInput => ({
-  lessons, skills: new Map(), finished: new Set(), fresh: spare(5), grade: 5, today: D, ...over,
+  lessons, skills: new Map(), finished: new Set(), askable: ALL, grade: 5, today: D, ...over,
 });
 const solid = (id: string) => [t(0, 'alone', false, id), t(0, 'alone', false, id)];
 
 test('a new child starts at the start of the path', () => {
   assert.deepEqual(planSession(input({})), {
-    warmUp: [], repairs: [], main: { lessonId: 'equal', reason: 'next_on_path' }, mayMoveOn: false, askForHelp: [],
+    warmUp: [], repairs: [], main: { lessonId: 'equal', reason: 'next_on_path' }, askForHelp: [],
   });
 });
 
@@ -87,9 +92,20 @@ test('a lesson left half way comes first, for a week', () => {
 });
 
 test('the class topic stays, with the gap repaired beside it', () => {
-  const plan = planSession(input({ classLesson: 'add', skills: skillsFrom([t(0, 'missed', false, 'equal')]) }));
+  const plan = planSession(input({ classLesson: 'add', skills: skillsFrom([t(-1, 'missed', false, 'equal')]) }));
   assert.deepEqual(plan.main, { lessonId: 'add', reason: 'class_topic' });
   assert.deepEqual(plan.repairs, [{ skill: 'equal', reason: 'still_learning', with: 'question' }]);
+});
+
+test('a repair is asked once a day, and only after a real struggle', () => {
+  const on = (day: number, kind: Kind) => planSession(input({ classLesson: 'add', skills: skillsFrom([t(day, kind, false, 'equal')]) })).repairs;
+  assert.deepEqual([on(0, 'missed'), on(-1, 'alone')], [[], []]);
+});
+
+test('the path tries lessons that do not rest on a shaky skill first', () => {
+  const over = { skills: skillsFrom([t(-1, 'helped', false, 'equal')]), finished: new Set(['equal']) };
+  assert.equal(planSession(input(over)).main?.lessonId, 'area');
+  assert.equal(planSession(input({ ...over, finished: new Set(['equal', 'area']) })).main?.lessonId, 'multiply');
 });
 
 test('an earlier skill never seen gets one question, not an assumption', () => {
@@ -97,8 +113,9 @@ test('an earlier skill never seen gets one question, not an assumption', () => {
 });
 
 test('with no spare questions, repair goes back to the lesson that teaches it', () => {
-  const plan = planSession(input({ classLesson: 'add', fresh: spare(0), skills: skillsFrom([t(0, 'missed', false, 'equal')]) }));
-  assert.deepEqual(plan.repairs, [{ skill: 'equal', reason: 'still_learning', with: 'lesson', lessonId: 'equal' }]);
+  const over = { classLesson: 'add', askable: new Set<string>(), skills: skillsFrom([t(-1, 'missed', false, 'equal')]) };
+  assert.deepEqual(planSession(input(over)).repairs, [{ skill: 'equal', reason: 'still_learning', with: 'lesson', lessonId: 'equal' }]);
+  assert.deepEqual(planSession(input({ ...over, finished: new Set(['equal']) })).repairs, [], 'a replay is no repair');
 });
 
 test('warm-up fits the age, puts slipped skills first, and only asks fresh questions', () => {
@@ -106,23 +123,18 @@ test('warm-up fits the age, puts slipped skills first, and only asks fresh quest
     ...solid('equal'), ...solid('area'), ...solid('multiply'),
     t(2, 'missed', false, 'multiply'), t(2, 'missed', false, 'multiply'),
   ]);
-  const plan = (grade: number, fresh = spare(5)) =>
-    planSession(input({ skills, grade, fresh, finished: new Set(['equal', 'area', 'multiply']), today: addDays(D, 5) })).warmUp;
+  const plan = (grade: number, askable = ALL) =>
+    planSession(input({ skills, grade, askable, finished: new Set(['equal', 'area', 'multiply']), today: addDays(D, 5) })).warmUp;
   assert.deepEqual(plan(3), ['multiply']);
   assert.deepEqual(plan(5), ['multiply', 'equal']);
   assert.deepEqual(plan(7), ['multiply', 'equal', 'area']);
-  assert.deepEqual(plan(7, spare(0)), []);
+  assert.deepEqual(plan(7, new Set()), []);
 });
 
 test('a stuck skill is not repaired again: it asks for a grown-up', () => {
   const skills = skillsFrom([0, 2, 4].map((d) => t(d, 'missed', false, 'equal')));
   const plan = planSession(input({ classLesson: 'add', skills, today: addDays(D, 5) }));
   assert.deepEqual([plan.repairs, plan.askForHelp, plan.main?.lessonId], [[], ['equal'], 'add']);
-});
-
-test('moving on is offered, never done silently', () => {
-  const plan = planSession(input({ skills: skillsFrom(solid('equal')) }));
-  assert.deepEqual([plan.main?.lessonId, plan.mayMoveOn], ['equal', true]);
 });
 
 test('nothing left to teach still leaves the checks', () => {
@@ -159,7 +171,7 @@ function simulate(child: { start: number; gain: number; gap?: string }, seed: nu
       chance.set(skill, p + (0.98 - p) * child.gain);
       asked.set(skill, (asked.get(skill) ?? 0) + 1);
     };
-    const plan = planSession(input({ skills: skillsFrom(log), finished, fresh: spare(99), today: addDays(D, d) }));
+    const plan = planSession(input({ skills: skillsFrom(log), finished, askable: ALL, today: addDays(D, d) }));
     plan.warmUp.forEach(ask);
     plan.repairs.forEach((r) => { repairs += 1; ask(r.skill); });
     assert.ok(plan.main || finished.size === lessons.length, 'there is always something to learn');

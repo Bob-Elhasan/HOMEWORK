@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LESSONS } from '../src/lesson/lessons';
-import { parentSummary, type LessonSummary } from '../src/lesson/progress';
-import { eraseProgress, useProgress } from '../src/lesson/progress-store';
+import { planToday } from '../src/lesson/plan';
+import { parentSummary, setClassLesson, type LessonSummary } from '../src/lesson/progress';
+import { eraseProgress, updateProgress, useProgress, useToday } from '../src/lesson/progress-store';
 import { Button } from '../src/ui/Button';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
 
@@ -14,7 +15,9 @@ export default function ParentsScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const summary = parentSummary(LESSONS, useProgress());
+  const progress = useProgress();
+  const summary = parentSummary(LESSONS, progress);
+  const plan = planToday(LESSONS, progress, useToday());
   const [erasing, setErasing] = useState(false);
   const home = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const erase = () => {
@@ -44,11 +47,30 @@ export default function ParentsScreen() {
               ))}
             </View>
           )}
-          {summary.lessons.map((l) => (
-            <LessonRow key={l.lesson.id} row={l} />
-          ))}
         </>
       )}
+      {plan.askForHelp.length > 0 && (
+        <View style={styles.section}>
+          <Text style={styles.heading} accessibilityRole="header">{t('parents.help')}</Text>
+          {plan.askForHelp.map((p) => (
+            <Text key={p} style={styles.line}>{p[0].toUpperCase() + p.slice(1)}</Text>
+          ))}
+          <Text style={styles.note}>{t('parents.helpWhy')}</Text>
+        </View>
+      )}
+      {plan.next && plan.reason && (
+        <View style={styles.section}>
+          <Text style={styles.heading} accessibilityRole="header">{t('parents.next')}</Text>
+          <Text style={styles.line}>
+            {plan.next.guided.topic}. {t(`parents.why.${plan.reason}`, { topic: plan.helpsWith?.guided.topic })}
+          </Text>
+          {plan.review.length > 0 && <Text style={styles.line}>{t('parents.reviewFirst', { count: plan.review.length })}</Text>}
+        </View>
+      )}
+      <ClassTopic chosen={progress.classLesson} />
+      {summary.lessons.map((l) => (
+        <LessonRow key={l.lesson.id} row={l} />
+      ))}
       <Text style={styles.note}>{t('parents.privacy')}</Text>
       <Button kind="primary" label={t('recap.home')} onPress={home} />
       {summary.lessons.length > 0 && !erasing && <Button kind="quiet" label={t('parents.erase')} onPress={() => setErasing(true)} />}
@@ -59,6 +81,30 @@ export default function ParentsScreen() {
         </>
       )}
     </ScrollView>
+  );
+}
+
+function ClassTopic({ chosen }: { chosen: string | undefined }) {
+  const { t } = useTranslation();
+  const choices = [{ id: undefined, topic: t('parents.classNone') }, ...LESSONS.map((l) => ({ id: l.id, topic: l.guided.topic }))];
+  return (
+    <View style={styles.section}>
+      <Text style={styles.heading} accessibilityRole="header">{t('parents.class')}</Text>
+      <Text style={styles.note}>{t('parents.classWhy')}</Text>
+      <View accessibilityRole="radiogroup" style={styles.choices}>
+        {choices.map(({ id, topic }) => (
+          <Pressable
+            key={topic}
+            accessibilityRole="radio"
+            aria-checked={chosen === id}
+            onPress={() => updateProgress((p) => setClassLesson(p, id))}
+            style={[styles.choice, chosen === id && styles.chosen]}
+          >
+            <Text style={styles.line}>{topic}</Text>
+          </Pressable>
+        ))}
+      </View>
+    </View>
   );
 }
 
@@ -92,6 +138,9 @@ const styles = StyleSheet.create({
   title: { fontFamily: font.title, fontSize: 34, lineHeight: 42, color: color.ink },
   top: { gap: 4, backgroundColor: color.sand, borderRadius: 20, padding: 16 },
   section: { gap: 6 },
+  choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  choice: { minHeight: 48, justifyContent: 'center', borderWidth: 2, borderColor: color.line, borderRadius: 16, paddingHorizontal: 14 },
+  chosen: { borderColor: color.ink, backgroundColor: color.sand },
   heading: { fontFamily: font.title, fontSize: 21, lineHeight: 27, color: color.ink },
   line: { fontFamily: font.body, fontSize: 16, lineHeight: 23, color: color.ink },
   lesson: { gap: 4, borderWidth: 2, borderColor: color.line, borderRadius: 20, padding: 16 },

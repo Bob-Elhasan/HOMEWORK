@@ -7,7 +7,6 @@ import { checkLeak } from '../../../supabase/functions/_shared/tutor/leak-filter
 import { parseNumericKey } from '../../../supabase/functions/_shared/tutor/numbers.ts';
 import { answerChoice, answerText, askHint, currentStep, goOn, startLesson, startReview, type LessonState } from '../engine.ts';
 import { buildReview } from '../plan.ts';
-import { EMPTY } from '../progress.ts';
 import type { FractionBar, GuidedLesson, GuidedStep } from '../types.ts';
 import { FILES, LESSONS } from './all-lessons.ts';
 
@@ -130,7 +129,7 @@ for (const l of LESSONS) {
 test('review questions can be played together, whichever lessons they come from', () => {
   for (let i = 0; i < LESSONS.length; i++) {
     const some = [0, 3, 7].map((n) => LESSONS[(i + n) % LESSONS.length]);
-    const first = buildReview(some, EMPTY).lesson;
+    const first = buildReview(some.map((lesson) => ({ lesson, step: lesson.guided.reviews[i % lesson.guided.reviews.length] }))).lesson;
     for (const line of playThrough(first, startReview(first))) assert.doesNotMatch(line, SAFE_LINE);
   }
 });

@@ -33,17 +33,19 @@ export interface Try {
   pickOne: boolean;
 }
 
-export type State = 'new' | 'learning' | 'can_do' | 'stayed' | 'slipped';
+export type State = 'learning' | 'can_do' | 'stayed' | 'slipped';
 
 export interface Skill {
   state: State;
   /** Bring it back on or after this day. Absent once every check is passed. */
   due?: string;
+  /** The day of the latest try. */
+  last: string;
+  /** Not there yet, and the latest try needed help. Worth a repair before building on it. */
+  shaky: boolean;
   /** Repeating isn't working. Explain another way, step back, or ask a grown-up. */
   stuck: boolean;
 }
-
-export const NEW: Skill = { state: 'new', stuck: false };
 
 interface Counts {
   hints: number;
@@ -64,7 +66,7 @@ export const daysBetween = (from: string, to: string) => Math.round((Date.parse(
 
 /** One skill's tries, oldest first. */
 function follow(tries: Try[]): Skill {
-  let state: State = 'new';
+  let state: State = 'learning';
   let due: string | undefined;
   let row: Try[] = [];
   let sinceCanDo = '';
@@ -104,7 +106,6 @@ function follow(tries: Try[]): Skill {
       continue;
     }
 
-    if (state === 'new') state = 'learning';
     count += 1;
     days.add(t.on);
     row = t.kind === 'alone' ? [...row, t] : [];
@@ -118,9 +119,11 @@ function follow(tries: Try[]): Skill {
     }
   }
 
-  const stuck = (state === 'learning' || state === 'slipped') && (days.size >= RULES.stuckDays || count >= RULES.stuckTries);
-  if (stuck) due = addDays(tries.at(-1)!.on, RULES.restDays);
-  return { state, due, stuck };
+  const last = tries.at(-1)!.on;
+  const shaky = (state === 'learning' || state === 'slipped') && row.length === 0;
+  const stuck = shaky && (days.size >= RULES.stuckDays || count >= RULES.stuckTries);
+  if (stuck) due = addDays(last, RULES.restDays);
+  return { state, due, last, shaky, stuck };
 }
 
 /** Every skill with evidence. Tries on the same day keep the order they came in. */
@@ -132,5 +135,3 @@ export function skillsFrom(tries: Try[]): Map<string, Skill> {
   }
   return new Map([...bySkill].map(([id, list]) => [id, follow(list)]));
 }
-
-export const isSolid = (s: Skill | undefined) => s?.state === 'can_do' || s?.state === 'stayed';

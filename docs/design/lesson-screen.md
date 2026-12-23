@@ -18,11 +18,10 @@ A lesson file can carry a `guided` section: the steps, Eko's lines, three hints 
 It reuses the tutor brain's safety, intent, number and leak rules from `supabase/functions/_shared/tutor/`.
 
 ## Today and the review
-- Today offers one next lesson: the one left open, or else the first one not finished. After a lesson it says stopping is fine. There are no streaks.
-- A finished lesson comes back for one new question after 2 days, then 7, 21 and 60. Solving it alone widens the gap. A miss brings it back in 2 days. At most three questions a day.
-- Each lesson has two spare questions (`guided.review_questions`, played by `guided.reviews`). Once both are used they repeat, and a repeat doesn't widen the gap.
-- `skills` says what a lesson teaches, `needs` what comes before it, and a step's `skill` which topic it practises. The learning path will use these. Until then the order is the list in `lessons.ts`.
-- These rules are a simple stand-in for the learning path design, which will replace `plan.ts`.
+- What Today offers follows the [learning path rules](learning-paths.md) (sections 4 to 6 and 12): the lesson left open, then the class topic a parent picked, then the next one that doesn't rest on a shaky skill. After a lesson it says stopping is fine. There are no streaks.
+- Before the lesson come up to two spare questions on skills it needs, then up to two on older skills due for a check, 2, 7, 21 and 60 days after the child could do them alone.
+- Each lesson has two spare questions (`guided.review_questions`, played by `guided.reviews`). Once both are used one returns after a rest, as practice only.
+- `skills` says what a lesson teaches, `needs` what comes before it, and a step's `skill` which topic it practises. Between lessons that are equally ready, the order is the list in `lessons.ts`.
 
 ## Rules it keeps
 - The homework answer is typed, never offered as a choice, and never said by Eko before the child gets it. `npm run test:lesson` checks every lesson file for this, and works out every answer a second way.
