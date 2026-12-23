@@ -1,0 +1,558 @@
+{
+  "id": "ma.g5.fractions.subtract-unlike",
+  "curriculum": "alsson-us-ccss-ngss",
+  "subject": "math",
+  "grade": 5,
+  "status": "draft",
+  "learning_objectives": [
+    {
+      "text": "Subtract fractions with unlike denominators and check the result by adding back.",
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NF.A.1",
+        "CCSS.MATH.CONTENT.5.NF.A.2"
+      ]
+    }
+  ],
+  "skills": [
+    "ma.g5.fractions.subtract-unlike",
+    "ma.g5.fractions.common-denominator",
+    "ma.g4.fractions.equivalent"
+  ],
+  "needs": [
+    "ma.g5.fractions.common-denominator",
+    "ma.g4.fractions.equivalent"
+  ],
+  "explain": "You can only take pieces away from pieces of the same size. Cut both amounts into a size that fits both, then take away.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "A jug is 3/4 full of juice. The family drinks 1/3 of a full jug. What fraction of the jug is left?",
+      "rubric": [
+        "Finds a piece size that fits fourths and thirds.",
+        "Rewrites both and subtracts the pieces."
+      ],
+      "answer_key": "5/12",
+      "hints": [
+        "Start with the orange pieces, then cover up as many as the family drank.",
+        "All the pieces are twelfths, so the bottom number stays.",
+        "You have 9 twelfths. Take 4 twelfths away, and keep calling them twelfths."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Take the tops away and take the bottoms away, so 3/4 - 1/3 = 2/1.",
+      "exposing_question": "Could you have 2 whole jugs left if you started with less than 1?"
+    }
+  ],
+  "explain_back": "In your own words, explain how you know 5/12 of the jug is a sensible answer.",
+  "guided": {
+    "topic": "Taking fractions away",
+    "opening": {
+      "say": "Quick guess first: is more than half a jug left, or less than half?",
+      "bars": [
+        {
+          "label": "3/4",
+          "parts": 4,
+          "fills": [
+            3
+          ]
+        },
+        {
+          "label": "1/3",
+          "parts": 3,
+          "fills": [
+            0,
+            1
+          ]
+        }
+      ],
+      "options": [
+        {
+          "text": "More than half",
+          "reply": "Okay, keep that guess in your pocket. We'll check it at the end."
+        },
+        {
+          "text": "Less than half",
+          "reply": "Okay, keep that guess in your pocket. We'll check it at the end."
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. Look at the bars, they'll help us."
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "trap",
+        "skill": "ma.g5.fractions.subtract-unlike",
+        "figured_out": "You can't take away the tops and the bottoms",
+        "practise": "why taking away the tops and the bottoms doesn't work",
+        "say": "A friend takes the tops away and the bottoms away and gets 2/1. That means 2 whole jugs left. Can that be right?",
+        "bars": [
+          {
+            "label": "3/4",
+            "parts": 4,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "1/3",
+            "parts": 3,
+            "fills": [
+              0,
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Yes, it can",
+              "match": [
+                "yes",
+                "yeah",
+                "it can",
+                "right",
+                "correct"
+              ]
+            },
+            {
+              "text": "No, there wasn't even 1 full jug",
+              "correct": true,
+              "match": [
+                "no",
+                "nope",
+                "cant",
+                "cannot",
+                "wrong",
+                "not right",
+                "too much",
+                "too many",
+                "too big"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "How full was the jug at the start?",
+          "The jug started less than full. Then the family drank some.",
+          "We started with less than 1 jug and took some away. Can we end with 2?"
+        ],
+        "win": "Good checking. Taking away can only leave us with less."
+      },
+      {
+        "id": "common",
+        "skill": "ma.g5.fractions.common-denominator",
+        "figured_out": "How to find a piece size that fits both",
+        "practise": "finding a number both bottoms divide into",
+        "say": "We need pieces of the same size. What number can both 4 and 3 divide into?",
+        "bars": [
+          {
+            "label": "3/4",
+            "parts": 4,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "1/3",
+            "parts": 3,
+            "fills": [
+              0,
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "7",
+              "match": [
+                "seven"
+              ]
+            },
+            {
+              "text": "9",
+              "match": [
+                "nine"
+              ]
+            },
+            {
+              "text": "12",
+              "correct": true,
+              "match": [
+                "twelfths",
+                "twelve"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Count in 4s, then count in 3s. Which number shows up in both?",
+          "Try each choice. Does it split into 4 equal groups?",
+          "Now check the same choice for 3 equal groups. Only one number does both."
+        ],
+        "win": "Twelve works for both. Now the bars are cut into twelfths.",
+        "win_bars": [
+          {
+            "label": "3/4",
+            "parts": 12,
+            "fills": [
+              9
+            ]
+          },
+          {
+            "label": "1/3",
+            "parts": 12,
+            "fills": [
+              0,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fourths",
+        "skill": "ma.g4.fractions.equivalent",
+        "figured_out": "3/4 is the same amount as 9/12",
+        "practise": "rewriting a fraction with smaller pieces",
+        "say": "Look at the orange bar. 3/4 is how many twelfths?",
+        "bars": [
+          {
+            "label": "3/4",
+            "parts": 12,
+            "fills": [
+              9
+            ]
+          },
+          {
+            "label": "1/3",
+            "parts": 12,
+            "fills": [
+              0,
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "3",
+              "match": [
+                "three"
+              ]
+            },
+            {
+              "text": "8",
+              "match": [
+                "eight"
+              ]
+            },
+            {
+              "text": "9",
+              "correct": true,
+              "match": [
+                "nine"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Count the coloured pieces on the orange bar.",
+          "Each fourth got cut into 3 small pieces. The jug had 3 fourths.",
+          "1 fourth is 3 twelfths. So 3 fourths is 3 and 3 and 3."
+        ],
+        "win": "Yes, 9 twelfths."
+      },
+      {
+        "id": "thirds",
+        "skill": "ma.g4.fractions.equivalent",
+        "figured_out": "1/3 is the same amount as 4/12",
+        "practise": "rewriting a fraction with smaller pieces",
+        "say": "And the teal bar. 1/3 is how many twelfths?",
+        "bars": [
+          {
+            "label": "3/4",
+            "parts": 12,
+            "fills": [
+              9
+            ]
+          },
+          {
+            "label": "1/3",
+            "parts": 12,
+            "fills": [
+              0,
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "1",
+              "match": [
+                "one"
+              ]
+            },
+            {
+              "text": "3",
+              "match": [
+                "three"
+              ]
+            },
+            {
+              "text": "4",
+              "correct": true,
+              "match": [
+                "four"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Count the coloured pieces on the teal bar.",
+          "Share 12 small pieces into 3 equal groups. How many in one group?",
+          "Count in 4s to reach 12. How many jumps did you make, and how big was each jump?"
+        ],
+        "win": "Right, 4 twelfths. Now both bars use the same piece."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g5.fractions.subtract-unlike",
+        "figured_out": "The homework answer",
+        "practise": "taking away once the pieces match",
+        "say": "The pieces match now. So what fraction of the jug is left?",
+        "bars": [
+          {
+            "label": "3/4",
+            "parts": 12,
+            "fills": [
+              9
+            ]
+          },
+          {
+            "label": "1/3",
+            "parts": 12,
+            "fills": [
+              0,
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "type": "fraction",
+          "question_id": "q1",
+          "replies": {
+            "2/1": "That's 2 whole jugs. Did we even start with 1?",
+            "13/12": "That's adding. The family drank some, so should there be more juice or less?"
+          }
+        },
+        "hints": [
+          "Start with the orange pieces, then cover up as many as the family drank.",
+          "All the pieces are twelfths, so the bottom number stays.",
+          "You have 9 twelfths. Take 4 twelfths away, and keep calling them twelfths."
+        ],
+        "win": "You got it! 5/12. That's a bit less than half a jug.",
+        "win_bars": [
+          {
+            "label": "Left",
+            "parts": 12,
+            "fills": [
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "id": "check",
+        "skill": "ma.g5.fractions.subtract-unlike",
+        "figured_out": "How to check a take away answer",
+        "practise": "checking by adding back",
+        "say": "Last one, and it matters most. How can you check 5/12 without asking anyone?",
+        "bars": [
+          {
+            "label": "Left",
+            "parts": 12,
+            "fills": [
+              5
+            ]
+          },
+          {
+            "label": "Drunk",
+            "parts": 12,
+            "fills": [
+              0,
+              4
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Do the same sum again, faster.",
+              "match": [
+                "again",
+                "faster"
+              ]
+            },
+            {
+              "text": "Add 1/3 back and see if you get 3/4.",
+              "correct": true,
+              "match": [
+                "add",
+                "add it back",
+                "add back",
+                "put it back"
+              ]
+            },
+            {
+              "text": "See if the numbers look neat.",
+              "match": [
+                "neat",
+                "looks"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "If you pour the juice back in, how full should the jug be?",
+          "Taking away and adding undo each other.",
+          "5 twelfths and 4 twelfths together. Is that what we started with?"
+        ],
+        "win": "That's a check you can use on any homework. Now write it in your notebook in your own words."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g5.fractions.subtract-unlike",
+        "figured_out": "Taking fractions away",
+        "practise": "taking away fractions with different pieces",
+        "say": "This one is about \"Taking fractions away\". What do you get?",
+        "bars": [
+          {
+            "label": "4/5",
+            "parts": 5,
+            "fills": [
+              4
+            ]
+          },
+          {
+            "label": "1/2",
+            "parts": 2,
+            "fills": [
+              0,
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "fraction",
+          "question_id": "q2",
+          "replies": {
+            "3/3": "That's a whole metre. Did we even start with that much?",
+            "13/10": "That's adding. Nada cut some off, so is there more rope or less?"
+          }
+        },
+        "hints": [
+          "What number can both 5 and 2 divide into?",
+          "Cut both into tenths. 4/5 is 8 tenths. How many tenths is 1/2?",
+          "Take 5 tenths away from 8 tenths, and keep calling them tenths."
+        ],
+        "win": "Yes, 3/10 of a metre.",
+        "win_bars": [
+          {
+            "label": "Left",
+            "parts": 10,
+            "fills": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g5.fractions.subtract-unlike",
+        "figured_out": "Taking fractions away",
+        "practise": "taking away fractions with different pieces",
+        "say": "This one is about \"Taking fractions away\". What do you get?",
+        "bars": [
+          {
+            "label": "5/6",
+            "parts": 6,
+            "fills": [
+              5
+            ]
+          },
+          {
+            "label": "1/4",
+            "parts": 4,
+            "fills": [
+              0,
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "fraction",
+          "question_id": "q3",
+          "replies": {
+            "4/2": "That's 2 whole bags. Did we even start with 1?",
+            "13/12": "That's adding. Farida cooked some, so is there more rice or less?"
+          }
+        },
+        "hints": [
+          "What number can both 6 and 4 divide into?",
+          "Cut both into twelfths. 5/6 is 10 twelfths. How many twelfths is 1/4?",
+          "Take 3 twelfths away from 10 twelfths, and keep calling them twelfths."
+        ],
+        "win": "Yes, 7/12 of a bag.",
+        "win_bars": [
+          {
+            "label": "Left",
+            "parts": 12,
+            "fills": [
+              7
+            ]
+          }
+        ]
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Nada has 4/5 of a metre of rope and cuts off 1/2 of a metre. What fraction of a metre is left?",
+        "rubric": [
+          "Rewrites both as tenths and subtracts."
+        ],
+        "answer_key": "3/10",
+        "hints": [
+          "What number can both 5 and 2 divide into?",
+          "Cut both into tenths. 4/5 is 8 tenths. How many tenths is 1/2?",
+          "Take 5 tenths away from 8 tenths, and keep calling them tenths."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Farida has 5/6 of a bag of rice and cooks 1/4 of a bag. What fraction of a bag is left?",
+        "rubric": [
+          "Rewrites both as twelfths and subtracts."
+        ],
+        "answer_key": "7/12",
+        "hints": [
+          "What number can both 6 and 4 divide into?",
+          "Cut both into twelfths. 5/6 is 10 twelfths. How many twelfths is 1/4?",
+          "Take 3 twelfths away from 10 twelfths, and keep calling them twelfths."
+        ]
+      }
+    ]
+  }
+}

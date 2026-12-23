@@ -1,0 +1,488 @@
+{
+  "id": "ma.g4.fractions.equivalent",
+  "curriculum": "alsson-us-ccss-ngss",
+  "subject": "math",
+  "grade": 4,
+  "status": "draft",
+  "learning_objectives": [
+    {
+      "text": "Explain why two fractions name the same amount, and find an equivalent fraction.",
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.4.NF.A.1"
+      ]
+    }
+  ],
+  "skills": [
+    "ma.g4.fractions.equivalent"
+  ],
+  "needs": [],
+  "explain": "Two fractions are equal when they cover the same amount. Cutting every piece in the same way gives more pieces of a smaller size, but the amount does not change.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Omar colours 3/4 of a paper strip. Nour's strip is the same length, cut into 8 equal pieces. How many pieces should Nour colour to match?",
+      "rubric": [
+        "Sees that Nour's pieces are half the size of Omar's.",
+        "Swaps each of the 3 pieces for 2 smaller ones."
+      ],
+      "answer_key": "6",
+      "hints": [
+        "Go one big piece at a time, and swap each one.",
+        "The first big piece makes 2. The second makes it 4. One more to go.",
+        "Count in 2s, once for each of Omar's 3 pieces."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Matching a fraction means colouring the same number of pieces.",
+      "exposing_question": "If the pieces are smaller, would the same number of them reach as far?"
+    }
+  ],
+  "explain_back": "In your own words, explain why 3/4 and 6/8 are the same amount.",
+  "guided": {
+    "topic": "Same amount, smaller pieces",
+    "opening": {
+      "say": "Quick guess first: will Nour colour more pieces than Omar, or fewer?",
+      "bars": [
+        {
+          "label": "Omar",
+          "parts": 4,
+          "fills": [
+            3
+          ]
+        },
+        {
+          "label": "Nour",
+          "parts": 8,
+          "fills": []
+        }
+      ],
+      "options": [
+        {
+          "text": "More pieces",
+          "reply": "Okay, keep that guess in your pocket. We'll check it."
+        },
+        {
+          "text": "Fewer pieces",
+          "reply": "Okay, let's test that. Look at how wide each piece is."
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. Look at the strips, they'll help us."
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "size",
+        "figured_out": "More cuts make smaller pieces",
+        "practise": "seeing that more cuts make smaller pieces",
+        "say": "Look at one piece from each strip. Whose piece is bigger?",
+        "bars": [
+          {
+            "label": "Omar",
+            "parts": 4,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Nour",
+            "parts": 8,
+            "fills": []
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Omar's",
+              "correct": true,
+              "match": [
+                "omar"
+              ]
+            },
+            {
+              "text": "Nour's",
+              "match": [
+                "nour"
+              ]
+            },
+            {
+              "text": "They match",
+              "match": [
+                "same",
+                "equal"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Put your finger on one piece of each strip. Which one is wider?",
+          "One strip is cut into 4 pieces, the other into 8. Which one has more cuts?",
+          "More cuts make smaller pieces. So whose pieces are bigger?"
+        ],
+        "win": "Right. Fewer cuts, bigger pieces."
+      },
+      {
+        "id": "fit",
+        "skill": "ma.g4.fractions.equivalent",
+        "figured_out": "2 small pieces fill 1 big piece",
+        "practise": "finding how many small pieces fill a big one",
+        "say": "How many of Nour's pieces fit inside one of Omar's?",
+        "bars": [
+          {
+            "label": "Omar",
+            "parts": 4,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Nour",
+            "parts": 8,
+            "fills": []
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "2",
+              "correct": true,
+              "match": [
+                "two"
+              ]
+            },
+            {
+              "text": "3",
+              "match": [
+                "three"
+              ]
+            },
+            {
+              "text": "4",
+              "match": [
+                "four"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Pick one of Omar's pieces and look straight down at Nour's strip.",
+          "The strips are the same length. One has 4 pieces and one has 8.",
+          "Share 8 small pieces between 4 big ones. How many does each big one get?"
+        ],
+        "win": "Yes. 2 small pieces fill 1 big piece."
+      },
+      {
+        "id": "swap",
+        "skill": "ma.g4.fractions.equivalent",
+        "figured_out": "How to swap big pieces for small ones",
+        "practise": "swapping every big piece for smaller ones",
+        "say": "Omar coloured 3 big pieces. How do we find Nour's number?",
+        "bars": [
+          {
+            "label": "Omar",
+            "parts": 4,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Nour",
+            "parts": 8,
+            "fills": []
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Use 3 again",
+              "match": [
+                "use three",
+                "the same",
+                "same number"
+              ]
+            },
+            {
+              "text": "Add 2 to 3",
+              "match": [
+                "add",
+                "add two"
+              ]
+            },
+            {
+              "text": "Swap each big piece for 2 small ones",
+              "correct": true,
+              "match": [
+                "swap",
+                "two for each",
+                "2 for each",
+                "times 2",
+                "double",
+                "multiply"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "What did we just find out about 1 big piece?",
+          "If 1 big piece is worth 2 small ones, what is the next big piece worth?",
+          "It works the same way for every big piece. So what do we do with all 3?"
+        ],
+        "win": "That's it. Every big piece turns into 2 small ones."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g4.fractions.equivalent",
+        "figured_out": "The homework answer",
+        "practise": "finding the matching number of pieces",
+        "say": "Now try it. How many pieces should Nour colour?",
+        "bars": [
+          {
+            "label": "Omar",
+            "parts": 4,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Nour",
+            "parts": 8,
+            "fills": []
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "pieces",
+          "replies": {
+            "2": "That's enough for 1 big piece. How many big pieces did Omar colour?",
+            "3": "Omar coloured 3, but Nour's pieces are smaller. Would 3 of them reach as far?",
+            "5": "That's 3 and 2 added together. Try swapping each big piece for 2 small ones."
+          }
+        },
+        "hints": [
+          "Go one big piece at a time, and swap each one.",
+          "The first big piece makes 2. The second makes it 4. One more to go.",
+          "Count in 2s, once for each of Omar's 3 pieces."
+        ],
+        "win": "You got it! 6 pieces. So 3/4 and 6/8 are the same amount.",
+        "win_bars": [
+          {
+            "label": "Omar",
+            "parts": 4,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Nour",
+            "parts": 8,
+            "fills": [
+              0,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why",
+        "skill": "ma.g4.fractions.equivalent",
+        "figured_out": "Why both strips match",
+        "practise": "explaining why two fractions can be equal",
+        "say": "Last one, and it matters most. Why are 3/4 and 6/8 the same amount?",
+        "bars": [
+          {
+            "label": "Omar",
+            "parts": 4,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Nour",
+            "parts": 8,
+            "fills": [
+              0,
+              6
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "6 and 8 are bigger numbers.",
+              "match": [
+                "bigger",
+                "bigger numbers"
+              ]
+            },
+            {
+              "text": "Same length, just cut into smaller pieces.",
+              "correct": true,
+              "match": [
+                "same length",
+                "smaller pieces",
+                "same amount",
+                "cut"
+              ]
+            },
+            {
+              "text": "It only works with 4 and 8.",
+              "match": [
+                "only",
+                "only works"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Look at where the colour stops on each strip.",
+          "We cut every piece in 2. Did that add any paper?",
+          "More pieces, but each one is smaller. What stayed the same?"
+        ],
+        "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g4.fractions.equivalent",
+        "figured_out": "Same amount, smaller pieces",
+        "practise": "finding matching fractions",
+        "say": "This one is about \"Same amount, smaller pieces\". What do you get?",
+        "bars": [
+          {
+            "label": "Sara",
+            "parts": 3,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "Ali",
+            "parts": 6,
+            "fills": []
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "unit": "pieces",
+          "replies": {
+            "2": "Sara coloured 2, but Ali's pieces are smaller. Would 2 of them reach as far?"
+          }
+        },
+        "hints": [
+          "How many of Ali's pieces fit inside one of Sara's?",
+          "One strip has 3 pieces and the other has 6. So each big piece holds 2 small ones.",
+          "Swap each of Sara's 2 coloured pieces for 2 small ones, then count."
+        ],
+        "win": "Yes, 4 pieces. 2/3 and 4/6 are the same amount.",
+        "win_bars": [
+          {
+            "label": "Sara",
+            "parts": 3,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "Ali",
+            "parts": 6,
+            "fills": [
+              0,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g4.fractions.equivalent",
+        "figured_out": "Same amount, smaller pieces",
+        "practise": "finding matching fractions",
+        "say": "This one is about \"Same amount, smaller pieces\". What do you get?",
+        "bars": [
+          {
+            "label": "Lina",
+            "parts": 2,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Adam",
+            "parts": 10,
+            "fills": []
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "unit": "pieces",
+          "replies": {
+            "1": "Lina coloured 1, but Adam's pieces are much smaller. Would 1 of them reach as far?"
+          }
+        },
+        "hints": [
+          "How many of Adam's pieces fit inside one of Lina's?",
+          "Lina coloured half of the length. Adam needs half of the length too.",
+          "Share 10 pieces into 2 equal groups. How many are in one group?"
+        ],
+        "win": "Yes, 5 pieces. 1/2 and 5/10 are the same amount.",
+        "win_bars": [
+          {
+            "label": "Lina",
+            "parts": 2,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Adam",
+            "parts": 10,
+            "fills": [
+              0,
+              5
+            ]
+          }
+        ]
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Sara colours 2/3 of a strip. Ali's strip is the same length, cut into 6 equal pieces. How many pieces should Ali colour to match?",
+        "rubric": [
+          "Finds that 2 small pieces fill 1 big piece.",
+          "Swaps both coloured pieces."
+        ],
+        "answer_key": "4",
+        "hints": [
+          "How many of Ali's pieces fit inside one of Sara's?",
+          "One strip has 3 pieces and the other has 6. So each big piece holds 2 small ones.",
+          "Swap each of Sara's 2 coloured pieces for 2 small ones, then count."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Lina colours 1/2 of a strip. Adam's strip is the same length, cut into 10 equal pieces. How many pieces should Adam colour to match?",
+        "rubric": [
+          "Splits the 10 pieces into 2 equal groups."
+        ],
+        "answer_key": "5",
+        "hints": [
+          "How many of Adam's pieces fit inside one of Lina's?",
+          "Lina coloured half of the length. Adam needs half of the length too.",
+          "Share 10 pieces into 2 equal groups. How many are in one group?"
+        ]
+      }
+    ]
+  }
+}

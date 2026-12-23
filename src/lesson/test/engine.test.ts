@@ -1,16 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
 import { checkLeak } from '../../../supabase/functions/_shared/tutor/leak-filter.ts';
 import { answerChoice, answerText, askForAnswer, askHint, currentStep, goOn, recap, startLesson, type LessonState } from '../engine.ts';
+import { LESSONS } from './all-lessons.ts';
 import { spoken } from '../spoken.ts';
 import type { GuidedLesson } from '../types.ts';
 
-const lessons = readdirSync('content', { recursive: true, encoding: 'utf8' })
-  .filter((f) => f.endsWith('.json') && f !== 'schema.json')
-  .map((f) => JSON.parse(readFileSync(`content/${f}`, 'utf8')) as GuidedLesson)
-  .filter((l) => l.guided);
-const lesson = lessons.find((l) => l.id === 'ma.g5.fractions.add-unlike')!;
+const lesson = LESSONS.find((l) => l.id === 'ma.g5.fractions.add-unlike')!;
 
 const begin = () => goOn(lesson, answerChoice(lesson, startLesson(lesson), 0));
 function solve(l: GuidedLesson, s: LessonState): LessonState {
@@ -23,32 +19,6 @@ function reach(id: string): LessonState {
   let s = begin();
   while (currentStep(lesson, s).id !== id) s = goOn(lesson, solve(lesson, s));
   return s;
-}
-
-for (const l of lessons) {
-  test(`${l.id}: well formed, and nothing on screen gives the answer away early`, () => {
-    const answered = l.guided.steps.findIndex((s) => s.answer.type === 'fraction');
-    assert.ok(answered >= 0, 'a step must ask for the homework answer');
-    const step = l.guided.steps[answered].answer as { type: 'fraction'; question_id: string };
-    const key = l.questions.find((q) => q.id === step.question_id)!.answer_key;
-    const lines = [l.guided.opening.say, ...l.guided.opening.options.flatMap((o) => [o.text, o.reply])];
-    const bars = [...l.guided.opening.bars];
-    l.guided.steps.forEach((s, i) => {
-      assert.equal(s.hints.length, 3, `${s.id} needs three hints`);
-      if (s.answer.type === 'choice') assert.equal(s.answer.options.filter((o) => o.correct).length, 1, `${s.id} needs one right option`);
-      if (i > answered) return;
-      lines.push(s.say, ...s.hints, s.practise);
-      bars.push(...s.bars);
-      if (s.answer.type === 'choice') lines.push(...s.answer.options.map((o) => o.text));
-      else lines.push(...Object.values(s.answer.replies ?? {}));
-      if (i < answered) {
-        lines.push(s.win);
-        bars.push(...(s.win_bars ?? []));
-      }
-    });
-    for (const line of lines) assert.equal(checkLeak(line, key).leaked, false, line);
-    for (const b of bars) assert.equal(checkLeak(`${b.label} ${b.fills.reduce((a, n) => a + n, 0)}/${b.parts}`, key).leaked, false, b.label);
-  });
 }
 
 test('a clean run solves every step alone', () => {

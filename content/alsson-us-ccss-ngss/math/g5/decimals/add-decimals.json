@@ -1,0 +1,510 @@
+{
+  "id": "ma.g5.decimals.add",
+  "curriculum": "alsson-us-ccss-ngss",
+  "subject": "math",
+  "grade": 5,
+  "status": "draft",
+  "learning_objectives": [
+    {
+      "text": "Add decimals with different numbers of places by matching tenths with tenths.",
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NBT.B.7"
+      ]
+    }
+  ],
+  "skills": [
+    "ma.g5.decimals.add",
+    "ma.g5.decimals.tenths-hundredths"
+  ],
+  "needs": [
+    "ma.g4.fractions.add-like",
+    "ma.g4.fractions.equivalent"
+  ],
+  "explain": "The first place after the point counts tenths and the second counts hundredths. Write both numbers in hundredths and the pieces match, just like fractions.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Hana walks 0.3 of a kilometre to the shop, then 0.25 of a kilometre to school. How many kilometres is that altogether?",
+      "rubric": [
+        "Rewrites 0.3 as 30 hundredths.",
+        "Adds hundredths to hundredths."
+      ],
+      "answer_key": "0.55",
+      "hints": [
+        "Write 0.30 and 0.25 under each other, with the points lined up.",
+        "Think of it as 30 hundredths and 25 hundredths.",
+        "Put 30 and 25 together, then write that many hundredths after the point."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "0.3 + 0.25 is 0.28, because 3 and 25 make 28.",
+      "exposing_question": "Can the whole walk be shorter than its first part?"
+    }
+  ],
+  "explain_back": "In your own words, explain why 0.3 is bigger than 0.25.",
+  "guided": {
+    "topic": "Adding decimals",
+    "opening": {
+      "say": "Quick guess first: is the whole walk more than half a kilometre, or less than half?",
+      "bars": [
+        {
+          "label": "0.3",
+          "parts": 10,
+          "fills": [
+            3
+          ]
+        },
+        {
+          "label": "0.25",
+          "parts": 100,
+          "fills": [
+            0,
+            25
+          ]
+        }
+      ],
+      "options": [
+        {
+          "text": "More than half",
+          "reply": "Okay, keep that guess in your pocket. We'll check it."
+        },
+        {
+          "text": "Less than half",
+          "reply": "Okay, keep that guess in your pocket. We'll check it."
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. Look at the bars. Each one is a whole kilometre."
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "bigger",
+        "skill": "ma.g5.decimals.tenths-hundredths",
+        "figured_out": "0.3 is more than 0.25",
+        "practise": "comparing tenths with hundredths",
+        "say": "Which walk is longer, 0.3 or 0.25?",
+        "bars": [
+          {
+            "label": "0.3",
+            "parts": 10,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "0.25",
+            "parts": 100,
+            "fills": [
+              0,
+              25
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "0.3",
+              "correct": true,
+              "match": [
+                "point three",
+                "the first",
+                "shop",
+                "orange"
+              ]
+            },
+            {
+              "text": "0.25",
+              "match": [
+                "point two five",
+                "the second",
+                "school",
+                "teal"
+              ]
+            },
+            {
+              "text": "The same",
+              "match": [
+                "same",
+                "equal"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Look at where the colour stops on each bar.",
+          "0.3 is 3 tenths. 0.25 is only 2 tenths and a bit.",
+          "Compare the tenths first: 3 tenths or 2 tenths?"
+        ],
+        "win": "Right. More digits doesn't mean a bigger number."
+      },
+      {
+        "id": "trap",
+        "skill": "ma.g5.decimals.tenths-hundredths",
+        "figured_out": "You can't mix tenths with hundredths",
+        "practise": "why tenths and hundredths need matching",
+        "say": "A friend adds 3 and 25 and gets 0.28. That's shorter than the walk to the shop. Can that be right?",
+        "bars": [
+          {
+            "label": "0.3",
+            "parts": 10,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "0.25",
+            "parts": 100,
+            "fills": [
+              0,
+              25
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Yes, it can",
+              "match": [
+                "yes",
+                "yeah",
+                "it can",
+                "right",
+                "correct"
+              ]
+            },
+            {
+              "text": "No, it's too short",
+              "correct": true,
+              "match": [
+                "no",
+                "nope",
+                "cant",
+                "cannot",
+                "wrong",
+                "not right",
+                "too short",
+                "too small"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "How far is it just to the shop?",
+          "Hana walked 0.3 and then kept walking.",
+          "The total has to be more than 0.3. Is 0.28 more?"
+        ],
+        "win": "Good checking. The 3 counts tenths and the 25 counts hundredths, so they need to match first."
+      },
+      {
+        "id": "hundredths",
+        "skill": "ma.g5.decimals.tenths-hundredths",
+        "figured_out": "0.3 is the same amount as 0.30",
+        "practise": "writing tenths as hundredths",
+        "say": "How do we write 0.3 in hundredths?",
+        "bars": [
+          {
+            "label": "0.3",
+            "parts": 10,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "0.25",
+            "parts": 100,
+            "fills": [
+              0,
+              25
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "0.03",
+              "match": [
+                "point zero three"
+              ]
+            },
+            {
+              "text": "0.30",
+              "correct": true,
+              "match": [
+                "point three zero",
+                "30 hundredths",
+                "thirty hundredths"
+              ]
+            },
+            {
+              "text": "3.00",
+              "match": [
+                "three"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Cut every tenth into 10 small pieces. How many pieces do 3 tenths make?",
+          "3 tenths is 30 small pieces out of 100.",
+          "The new number has to stay the same size as 0.3. Only one choice does."
+        ],
+        "win": "Yes. 0.30 is 30 hundredths, and it covers the same length.",
+        "win_bars": [
+          {
+            "label": "0.3",
+            "parts": 100,
+            "fills": [
+              30
+            ]
+          },
+          {
+            "label": "0.25",
+            "parts": 100,
+            "fills": [
+              0,
+              25
+            ]
+          }
+        ]
+      },
+      {
+        "id": "final",
+        "skill": "ma.g5.decimals.add",
+        "figured_out": "The homework answer",
+        "practise": "adding tenths and hundredths",
+        "say": "Now both are in hundredths. How many kilometres altogether?",
+        "bars": [
+          {
+            "label": "0.3",
+            "parts": 100,
+            "fills": [
+              30
+            ]
+          },
+          {
+            "label": "0.25",
+            "parts": 100,
+            "fills": [
+              0,
+              25
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "km",
+          "replies": {
+            "55": "Your digits look careful, but that's a very long walk. Where does the point go?",
+            "0.28": "That's the trap from before. Is 0.28 even as far as the shop?",
+            "5.5": "Your digits look careful, but the walk is less than 1 kilometre. Where does the point go?"
+          }
+        },
+        "hints": [
+          "Write 0.30 and 0.25 under each other, with the points lined up.",
+          "Think of it as 30 hundredths and 25 hundredths.",
+          "Put 30 and 25 together, then write that many hundredths after the point."
+        ],
+        "win": "You got it! 0.55. That's just over half a kilometre.",
+        "win_bars": [
+          {
+            "label": "Total",
+            "parts": 100,
+            "fills": [
+              30,
+              25
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why",
+        "skill": "ma.g5.decimals.add",
+        "figured_out": "Why we line up the points",
+        "practise": "explaining why the points line up",
+        "say": "Last one, and it matters most. Why do we line up the points before we add?",
+        "bars": [
+          {
+            "label": "Total",
+            "parts": 100,
+            "fills": [
+              30,
+              25
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "So the longer number goes on top.",
+              "match": [
+                "longer",
+                "on top"
+              ]
+            },
+            {
+              "text": "It looks neater.",
+              "match": [
+                "neater",
+                "neat",
+                "tidy"
+              ]
+            },
+            {
+              "text": "So we add tenths to tenths and hundredths to hundredths.",
+              "correct": true,
+              "match": [
+                "tenths",
+                "same size",
+                "match",
+                "tenths to tenths"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "What went wrong when the friend added 3 and 25?",
+          "The place after the point tells you the size of the piece.",
+          "Just like fractions, you can only count pieces of the same size together."
+        ],
+        "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g5.decimals.add",
+        "figured_out": "Adding decimals",
+        "practise": "adding tenths and hundredths",
+        "say": "This one is about \"Adding decimals\". What do you get?",
+        "bars": [
+          {
+            "label": "Bag",
+            "parts": 10,
+            "fills": [
+              6
+            ]
+          },
+          {
+            "label": "Book",
+            "parts": 100,
+            "fills": [
+              0,
+              12
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "unit": "kg",
+          "replies": {
+            "72": "Your digits look careful, but that's very heavy. Where does the point go?",
+            "0.18": "That's lighter than the bag on its own. The 6 counts tenths and the 12 counts hundredths."
+          }
+        },
+        "hints": [
+          "How do you write 0.6 in hundredths?",
+          "0.6 is 60 hundredths. The book is 12 hundredths.",
+          "Put 60 and 12 together, then write that many hundredths after the point."
+        ],
+        "win": "Yes, 0.72 of a kilogram.",
+        "win_bars": [
+          {
+            "label": "Total",
+            "parts": 100,
+            "fills": [
+              60,
+              12
+            ]
+          }
+        ]
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g5.decimals.add",
+        "figured_out": "Adding decimals",
+        "practise": "adding tenths and hundredths",
+        "say": "This one is about \"Adding decimals\". What do you get?",
+        "bars": [
+          {
+            "label": "0.4",
+            "parts": 10,
+            "fills": [
+              4
+            ]
+          },
+          {
+            "label": "0.35",
+            "parts": 100,
+            "fills": [
+              0,
+              35
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "unit": "litres",
+          "replies": {
+            "75": "Your digits look careful, but that's a huge jug. Where does the point go?",
+            "0.39": "That's less than we started with. The 4 counts tenths and the 35 counts hundredths."
+          }
+        },
+        "hints": [
+          "How do you write 0.4 in hundredths?",
+          "0.4 is 40 hundredths. The milk you add is 35 hundredths.",
+          "Put 40 and 35 together, then write that many hundredths after the point."
+        ],
+        "win": "Yes, 0.75 of a litre.",
+        "win_bars": [
+          {
+            "label": "Total",
+            "parts": 100,
+            "fills": [
+              40,
+              35
+            ]
+          }
+        ]
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "A bag weighs 0.6 of a kilogram. The book inside weighs 0.12 of a kilogram. How many kilograms is that together?",
+        "rubric": [
+          "Rewrites 0.6 as 60 hundredths and adds."
+        ],
+        "answer_key": "0.72",
+        "hints": [
+          "How do you write 0.6 in hundredths?",
+          "0.6 is 60 hundredths. The book is 12 hundredths.",
+          "Put 60 and 12 together, then write that many hundredths after the point."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "A jug has 0.4 of a litre of milk. You pour in 0.35 of a litre more. How many litres is that altogether?",
+        "rubric": [
+          "Rewrites 0.4 as 40 hundredths and adds."
+        ],
+        "answer_key": "0.75",
+        "hints": [
+          "How do you write 0.4 in hundredths?",
+          "0.4 is 40 hundredths. The milk you add is 35 hundredths.",
+          "Put 40 and 35 together, then write that many hundredths after the point."
+        ]
+      }
+    ]
+  }
+}
