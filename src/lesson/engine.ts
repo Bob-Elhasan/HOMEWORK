@@ -62,6 +62,18 @@ export function startLesson(lesson: GuidedLesson): LessonState {
   };
 }
 
+/** Carries on from a saved spot. The step is asked again from the top. */
+export function resumeLesson(
+  lesson: GuidedLesson,
+  saved: { phase: 'question' | 'won'; index: number; hintLevel: number; log: StepLog[] },
+): LessonState {
+  const { phase, index, hintLevel, log } = saved;
+  const step = lesson.guided.steps[index];
+  const won = phase === 'won';
+  const s: LessonState = { ...startLesson(lesson), phase, index, hintLevel, log, bars: won ? (step.win_bars ?? step.bars) : step.bars };
+  return reply(lesson, s, `Welcome back. ${won ? step.win : step.say}`, 'talk');
+}
+
 export const currentStep = (lesson: GuidedLesson, s: LessonState): GuidedStep => lesson.guided.steps[s.index];
 
 function keyFor(lesson: GuidedLesson, questionId: string): string {
@@ -216,13 +228,13 @@ export interface Recap {
   askedForAnswer: number;
 }
 
-export function recap(lesson: GuidedLesson, s: LessonState): Recap {
-  const rows = lesson.guided.steps.map((step, i) => ({ step, row: s.log[i] })).filter(({ row }) => row.solved);
+export function recap(lesson: GuidedLesson, log: StepLog[]): Recap {
+  const rows = lesson.guided.steps.map((step, i) => ({ step, row: log[i] })).filter(({ row }) => row.solved);
   const alone = ({ row }: { row: StepLog }) => row.hints === 0 && row.wrongTries === 0;
   return {
     alone: rows.filter(alone).map(({ step }) => step),
     withHelp: rows.filter((r) => !alone(r)).map(({ step }) => step),
-    hints: s.log.reduce((n, r) => n + r.hints, 0),
-    askedForAnswer: s.log.reduce((n, r) => n + r.askedForAnswer, 0),
+    hints: log.reduce((n, r) => n + r.hints, 0),
+    askedForAnswer: log.reduce((n, r) => n + r.askedForAnswer, 0),
   };
 }

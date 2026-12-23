@@ -6,8 +6,10 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HELPLINES } from '../../supabase/functions/_shared/tutor/safety';
 import { ageForGrade, Eko } from '../../src/eko/Eko';
-import { answerChoice, answerText, askForAnswer, askHint, currentStep, goOn, startLesson, type LessonState } from '../../src/lesson/engine';
+import { answerChoice, answerText, askForAnswer, askHint, currentStep, goOn, resumeLesson, startLesson, type LessonState } from '../../src/lesson/engine';
 import { findLesson } from '../../src/lesson/lessons';
+import { openRun, record } from '../../src/lesson/progress';
+import { getProgress, today, updateProgress } from '../../src/lesson/progress-store';
 import type { GuidedLesson } from '../../src/lesson/types';
 import { useVoice } from '../../src/lesson/useVoice';
 import { Button } from '../../src/ui/Button';
@@ -40,7 +42,10 @@ function LessonScreen({ lesson }: { lesson: GuidedLesson }) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const age = ageForGrade(lesson.grade);
-  const [s, setS] = useState<LessonState>(() => startLesson(lesson));
+  const [s, setS] = useState<LessonState>(() => {
+    const saved = openRun(getProgress(), lesson);
+    return saved ? resumeLesson(lesson, saved) : startLesson(lesson);
+  });
   const [typing, setTyping] = useState(false);
   const [ekoSize, setEkoSize] = useState(EKO_MIN);
   const scroll = useRef<ScrollViewInstance>(null);
@@ -53,6 +58,9 @@ function LessonScreen({ lesson }: { lesson: GuidedLesson }) {
     if (s.phase === 'paused') scroll.current?.scrollTo({ y: 0, animated: false });
     // Speak once per message: `turn` changes with every new one.
   }, [s.turn]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Saved after every step, so closing the app at any point loses nothing.
+  useEffect(() => updateProgress((p) => record(p, lesson.id, s, today())), [lesson.id, s]);
 
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
