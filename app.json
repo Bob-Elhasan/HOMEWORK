@@ -1,14 +1,13 @@
 {
   "expo": {
-    "name": "Study Companion",
+    "name": "HomeWork",
     "slug": "study-companion",
     "version": "0.1.0",
     "orientation": "portrait",
     "scheme": "studycompanion",
     "userInterfaceStyle": "light",
-    "newArchEnabled": false,
     "splash": {
-      "backgroundColor": "#F7F5FF"
+      "backgroundColor": "#9DEBE0"
     },
     "ios": {
       "supportsTablet": false,
@@ -17,12 +16,24 @@
     "android": {
       "package": "com.studycompanion.app",
       "adaptiveIcon": {
-        "backgroundColor": "#F7F5FF"
+        "backgroundColor": "#9DEBE0"
       }
     },
-    "plugins": ["expo-router", "expo-font"],
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "asyncRoutes": false
+        }
+      ],
+      "expo-font"
+    ],
     "experiments": {
       "typedRoutes": false
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro"
     }
   }
 }

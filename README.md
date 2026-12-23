@@ -1,8 +1,8 @@
-# Study Companion
+# HomeWork
 
 An immersive AI tutor for students in grades 2-8. The tutor talks with the child, listens, interrupts when needed, and shows ideas on a whiteboard, with real images and interactive demos. It never hands over answers. It asks, hints, and checks reasoning.
 
-Current status: **Phase 0 (foundations)**. The full roadmap is in [`docs/product-plan.md`](docs/product-plan.md).
+Current status: **building the MVP.** The first lesson plays in the app ([`docs/design/lesson-screen.md`](docs/design/lesson-screen.md)). The full roadmap is in [`docs/roadmap.md`](docs/roadmap.md).
 
 The team is thirty-one Claude Code agents across product, design, learning, wellbeing, AI, engineering, safety, and partnerships. See [`docs/team/README.md`](docs/team/README.md) for the roster, ownership, and how work flows between them.
 
@@ -17,7 +17,7 @@ The school staff is sixty-one more agents: a principal, five course designers, s
 
 ## Setup
 
-Requirements: Node 20 or newer, and the Expo Go app on a phone, or an Android emulator.
+Requirements: Node 22.18 or newer, and the Expo Go app on a phone, or an Android emulator.
 
 ```bash
 npm install

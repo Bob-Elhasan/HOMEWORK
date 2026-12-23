@@ -29,3 +29,7 @@ jobs:
         run: npm run test:refresh
       - name: Tutor brain (leak guard, hints, safety pause, red-team suite)
         run: npm run test:tutor
+      - name: Lesson screen rules (no early answers, hints, safety pause)
+        run: npm run test:lesson
+      - name: App bundles for Android and web
+        run: npx expo export -p android -p web --output-dir /tmp/export

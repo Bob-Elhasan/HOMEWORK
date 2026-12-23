@@ -1,17 +1,22 @@
 import { Stack } from 'expo-router';
+import { useFonts } from 'expo-font';
+import { Nunito_600SemiBold } from '@expo-google-fonts/nunito/600SemiBold';
+import { Nunito_800ExtraBold } from '@expo-google-fonts/nunito/800ExtraBold';
+import { BalooBhaijaan2_800ExtraBold } from '@expo-google-fonts/baloo-bhaijaan-2/800ExtraBold';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { initI18n } from '../src/lib/i18n';
+import { color } from '../src/ui/theme';
 
 // Initialise before any screen renders so t() never returns raw keys.
 initI18n('en');
 
 export default function RootLayout() {
+  const [loaded, failed] = useFonts({ Nunito_600SemiBold, Nunito_800ExtraBold, BalooBhaijaan2_800ExtraBold });
+  // If a font fails, the system font takes its place.
+  if (!loaded && !failed) return null;
   return (
-    <Stack
-      screenOptions={{
-        headerStyle: { backgroundColor: '#F7F5FF' },
-        headerTitleStyle: { color: '#1F1B3A' },
-        contentStyle: { backgroundColor: '#F7F5FF' },
-      }}
-    />
+    <SafeAreaProvider>
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.bg } }} />
+    </SafeAreaProvider>
   );
 }
