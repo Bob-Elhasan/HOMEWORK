@@ -23,6 +23,12 @@ The child is never told right, wrong, a score or a level. The parent sees the st
 
 Tests: `npm run test:lesson`. They work out every check answer a second way and play the spec's own examples.
 
+## Talking first
+- With the microphone allowed, the child answers out loud. Buttons and typing come out when Eko misheard, nobody answered, or the child taps "Tap instead".
+- The parent's yes or no is saved with the child and is the only switch for the microphone. It can be changed on the parent page.
+- In the check, a spoken answer counts only if it is clearly one of the listed answers. Anything else is asked again.
+- After every spoken answer, right or wrong, Eko shows what it heard, and "That's not what I said" takes it back.
+
 ## What is saved, on this phone only
 Name, how to say it, grade, the microphone choice, whether the child has met Eko, and for each check question: right, wrong or "I don't know". Never what the child said or typed. A safety pause leaves no trace.
 
@@ -34,7 +40,6 @@ An answer Eko can't make out is asked again and never counted as wrong.
 - **Fewer questions.** Ten scored questions a level. The spec asks for at least twelve.
 
 ## Known gaps
-- **Eko can't hear yet in this version.** The microphone choice is saved, and every step already takes plain words, so listening plugs in without changing the flow. Then the answer buttons move behind "show choices" while the microphone is on.
 - No teacher has reviewed the questions.
 - Choosing a companion from Eko's family isn't built.
 - Grades 4 to 6, math, English only.

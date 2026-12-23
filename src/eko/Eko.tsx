@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, View } from 'react-native';
+import { View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
+import { useStill } from '../lib/useStill';
 import rig, { type EkoParams, type Mood } from './rig';
 
 const VIEW_BOX = '-325 -620 650 650';
@@ -15,6 +16,8 @@ interface Props {
   /** 0 = grades 2 to 3, 0.5 = main, 1 = grades 6 to 8. */
   age?: number;
   talking?: boolean;
+  /** Only ever `mic status === 'listening'`: teal ears mean the microphone is really open. */
+  listening?: boolean;
   size: number;
 }
 
@@ -25,23 +28,16 @@ export function ageForGrade(grade: number): number {
 
 /**
  * Eko on screen. It redraws only while something moves (a pose change, a
- * blink, talking) so cheap phones stay cool. There is no "listening" prop on
- * purpose: teal ears are reserved for a microphone that is really on, and this
- * screen has no microphone yet.
+ * blink, talking) so cheap phones stay cool.
  */
-export function Eko({ mood, age = 0.5, talking = false, size }: Props) {
-  const current = useRef<EkoParams>(rig.pose(mood, age));
+export function Eko({ mood: asked, age = 0.5, talking = false, listening = false, size }: Props) {
+  const mood = listening ? 'listen' : asked;
+  const current = useRef<EkoParams>({ ...rig.pose(mood, age), hear: listening ? 1 : 0 });
   const [xml, setXml] = useState(() => rig.svg(current.current, { viewBox: VIEW_BOX }));
-  const [still, setStill] = useState(false);
+  const still = useStill();
 
   useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled().then(setStill);
-    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setStill);
-    return () => sub.remove();
-  }, []);
-
-  useEffect(() => {
-    const target: EkoParams = { ...rig.pose(mood, age), hear: 0 };
+    const target: EkoParams = { ...rig.pose(mood, age), hear: listening ? 1 : 0 };
     const draw = (p: EkoParams) => setXml(rig.svg(p, { viewBox: VIEW_BOX }));
     if (still) {
       current.current = target;
@@ -63,7 +59,7 @@ export function Eko({ mood, age = 0.5, talking = false, size }: Props) {
       draw(mouth ? { ...next, ...mouth } : { ...next, mO: mood === 'cheer' ? next.mO : 0 });
     }, talking ? MOUTH_MS : FRAME_MS);
     return () => clearInterval(timer);
-  }, [mood, age, talking, still]);
+  }, [mood, age, talking, listening, still]);
 
   useEffect(() => {
     if (still || talking) return;

@@ -29,7 +29,7 @@ export interface TodayPlan {
 export function skillsOf(lessons: GuidedLesson[], p: Progress): Map<string, Skill> {
   const toTry = (steps: GuidedStep[], row: StepLog, on: string): Try[] => {
     const step = steps.find((s) => s.id === row.id);
-    return step?.skill ? [{ skill: step.skill, on, kind: kindOf(row), pickOne: step.answer.type === 'choice' }] : [];
+    return step?.skill ? [{ skill: step.skill, on, kind: kindOf(row), pickOne: step.answer.type === 'choice' && !row.spoken }] : [];
   };
   const rows = lessons.flatMap((l) => (p.lessons[l.id] ? [{ guided: l.guided, row: p.lessons[l.id] }] : []));
   return skillsFrom([
@@ -115,6 +115,7 @@ export function planToday(lessons: GuidedLesson[], p: Progress, today: string, {
 export function buildReview(spares: Spare[]): { lesson: GuidedLesson; from: string[] } {
   const steps = spares.map(({ lesson, step: { answer, ...step } }): GuidedStep => ({
     ...step,
+    worked_example: lesson.guided.worked_example,
     answer: answer.type === 'choice' ? answer : { ...answer, question_id: `${lesson.id}/${answer.question_id}` },
   }));
   const lessons = [...new Set(spares.map((s) => s.lesson))];

@@ -123,7 +123,10 @@
               "match": [
                 "how many fit",
                 "how many fourths",
-                "fit"
+                "fit",
+                "how many bows",
+                "how many pieces",
+                "how many times"
               ]
             },
             {
@@ -131,7 +134,8 @@
               "match": [
                 "take away",
                 "minus",
-                "subtract"
+                "subtract",
+                "minus 1/4"
               ]
             },
             {
@@ -139,7 +143,8 @@
               "match": [
                 "together",
                 "add",
-                "plus"
+                "plus",
+                "plus 1/4"
               ]
             }
           ]
@@ -257,6 +262,27 @@
           "4 bows from the first metre. How many more from the second?",
           "4 and another 4."
         ],
+        "hint_shows": [
+          {
+            "count": {
+              "bar": "Metre 1",
+              "to": 4
+            }
+          },
+          {
+            "point": [
+              {
+                "bar": "Metre 2",
+                "piece": 0
+              }
+            ]
+          },
+          {
+            "write": [
+              "4 + 4"
+            ]
+          }
+        ],
         "win": "Yes, 8. One metre to go."
       },
       {
@@ -302,6 +328,15 @@
           "Every metre makes 4 bows. How many metres are there?",
           "You had 8 bows after 2 metres. Add the last metre.",
           "Count in 4s, once for each metre."
+        ],
+        "hint_shows": [
+          null,
+          null,
+          {
+            "write": [
+              "4, 8, ..."
+            ]
+          }
         ],
         "win": "You got it! 12 bows. So 3 divided by 1/4 is 12."
       },
@@ -351,7 +386,14 @@
                 "smaller",
                 "more fit",
                 "more of them fit",
-                "small pieces"
+                "small pieces",
+                "pieces are small",
+                "pieces are smaller",
+                "pieces are shorter",
+                "less than a metre",
+                "more pieces",
+                "more bows",
+                "fit more"
               ]
             },
             {
@@ -369,6 +411,120 @@
           "Each bow is only part of a metre. So does 1 metre hold one bow, or more?"
         ],
         "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let me show you one with different numbers. 2 bars of chocolate, and each child gets 1/3 of a bar.",
+        "bars": [
+          {
+            "label": "Bar 1",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Bar 2",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "say": "Cut the first bar into thirds. That feeds 3 children.",
+        "bars": [
+          {
+            "label": "Bar 1",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Bar 2",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "show": {
+          "count": {
+            "bar": "Bar 1",
+            "to": 3
+          }
+        }
+      },
+      {
+        "say": "The second bar feeds 3 more.",
+        "bars": [
+          {
+            "label": "Bar 1",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Bar 2",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          }
+        ],
+        "show": {
+          "count": {
+            "bar": "Bar 2",
+            "to": 3
+          }
+        }
+      },
+      {
+        "say": "3 and 3 is 6. So 6 thirds fit inside 2 bars.",
+        "bars": [
+          {
+            "label": "Bar 1",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Bar 2",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          }
+        ],
+        "show": {
+          "write": [
+            "2 bars cut into thirds: 6"
+          ]
+        }
+      },
+      {
+        "say": "Now try yours the same way.",
+        "bars": [
+          {
+            "label": "Bar 1",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Bar 2",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          }
+        ]
       }
     ],
     "reviews": [

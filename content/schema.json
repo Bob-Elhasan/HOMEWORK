@@ -188,7 +188,8 @@
         "opening",
         "steps",
         "reviews",
-        "review_questions"
+        "review_questions",
+        "worked_example"
       ],
       "properties": {
         "topic": {
@@ -279,6 +280,55 @@
           "description": "The questions `reviews` asks. Kept apart from the lesson's own, so the live tutor doesn't treat them as homework.",
           "items": {
             "$ref": "#/$defs/question"
+          }
+        },
+        "worked_example": {
+          "type": "array",
+          "minItems": 3,
+          "description": "The same idea with other numbers, told and drawn step by step. Must never contain an answer from this lesson.",
+          "items": {
+            "type": "object",
+            "required": [
+              "say",
+              "bars"
+            ],
+            "properties": {
+              "say": {
+                "type": "string",
+                "minLength": 1
+              },
+              "bars": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "parts",
+                    "fills"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "parts": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "fills": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              },
+              "show": {
+                "$ref": "#/$defs/cue"
+              }
+            }
           }
         }
       }
@@ -483,6 +533,22 @@
               }
             }
           ]
+        },
+        "hint_shows": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "What the whiteboard points at while each hint is said.",
+          "items": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/cue"
+              }
+            ]
+          }
         }
       }
     },
@@ -518,6 +584,78 @@
           "maxItems": 3,
           "items": {
             "type": "string"
+          }
+        }
+      }
+    },
+    "cue": {
+      "type": "object",
+      "description": "What the whiteboard does on top of the bars. Bars are named by label, pieces count from 0. Types: src/board/types.ts.",
+      "additionalProperties": false,
+      "properties": {
+        "point": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "bar",
+              "piece"
+            ],
+            "properties": {
+              "bar": {
+                "type": "string"
+              },
+              "piece": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "half": {
+          "type": "boolean"
+        },
+        "edge": {
+          "type": "string"
+        },
+        "count": {
+          "type": "object",
+          "required": [
+            "bar",
+            "to"
+          ],
+          "properties": {
+            "bar": {
+              "type": "string"
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "groups": {
+          "type": "object",
+          "required": [
+            "bar",
+            "of"
+          ],
+          "properties": {
+            "bar": {
+              "type": "string"
+            },
+            "of": {
+              "type": "integer",
+              "minimum": 2
+            }
+          }
+        },
+        "write": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }

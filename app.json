@@ -27,7 +27,14 @@
           "asyncRoutes": false
         }
       ],
-      "expo-font"
+      "expo-font",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Eko listens while you answer out loud. Your voice is turned into words on this phone and is never recorded.",
+          "speechRecognitionPermission": "This turns what you say into words on this phone, so Eko can understand your answer."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": false

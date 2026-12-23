@@ -5,13 +5,14 @@ import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { planFor, type Child } from '../src/child/child';
-import { eraseChild, useChild } from '../src/child/child-store';
+import { eraseChild, updateChild, useChild } from '../src/child/child-store';
 import { LESSONS } from '../src/lesson/lessons';
 import { planToday } from '../src/lesson/plan';
 import { parentSummary, setClassLesson, type LessonSummary } from '../src/lesson/progress';
 import { eraseProgress, updateProgress, useProgress, useToday } from '../src/lesson/progress-store';
 import { startingPoint } from '../src/path/check';
 import { Button } from '../src/ui/Button';
+import { VoiceChoice } from '../src/ui/VoiceChoice';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
 
 export default function ParentsScreen() {
@@ -77,6 +78,10 @@ export default function ParentsScreen() {
         </View>
       )}
       <Start child={child} />
+      <View style={styles.section}>
+        <Text style={styles.heading} accessibilityRole="header">{t('voice.title', { name: child.name })}</Text>
+        <VoiceChoice allowed={child.voice} onChoose={(voice) => updateChild((c) => ({ ...c, voice }))} />
+      </View>
       <ClassTopic chosen={progress.classLesson} />
       {summary.lessons.map((l) => (
         <LessonRow key={l.lesson.id} row={l} />

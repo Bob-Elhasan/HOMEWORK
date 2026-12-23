@@ -122,7 +122,8 @@
               "match": [
                 "yes",
                 "yeah",
-                "they can"
+                "they can",
+                "everyone can"
               ]
             },
             {
@@ -133,7 +134,10 @@
                 "nope",
                 "not enough",
                 "cant",
-                "less"
+                "less",
+                "not everyone",
+                "someone gets nothing",
+                "one is left out"
               ]
             }
           ]
@@ -182,14 +186,17 @@
               "match": [
                 "2",
                 "two",
-                "half"
+                "half",
+                "in half",
+                "halves"
               ]
             },
             {
               "text": "Into 3 pieces",
               "match": [
                 "3",
-                "three"
+                "three",
+                "thirds"
               ]
             },
             {
@@ -208,6 +215,18 @@
           "Think about just the first pizza. How many people want a piece of it?",
           "Every friend should get 1 piece from it, with nothing left over.",
           "4 friends, 1 piece each. So how many pieces?"
+        ],
+        "hint_shows": [
+          {
+            "point": [
+              {
+                "bar": "Pizza 1",
+                "piece": 0
+              }
+            ]
+          },
+          null,
+          null
         ],
         "win": "Yes. One piece for each friend, from every pizza.",
         "win_bars": [
@@ -282,6 +301,16 @@
           "2 equal pieces are called halves. What about 4?",
           "The number of equal pieces gives the name. This pizza has 4."
         ],
+        "hint_shows": [
+          {
+            "count": {
+              "bar": "Pizza 1",
+              "to": 4
+            }
+          },
+          null,
+          null
+        ],
         "win": "Right, a fourth of a pizza."
       },
       {
@@ -326,6 +355,30 @@
           "Every piece you take is a fourth. So count your fourths.",
           "You have 1 fourth, and 1 fourth, and 1 fourth. Count them, and keep calling them fourths."
         ],
+        "hint_shows": [
+          {
+            "point": [
+              {
+                "bar": "Pizza 1",
+                "piece": 0
+              },
+              {
+                "bar": "Pizza 2",
+                "piece": 0
+              },
+              {
+                "bar": "Pizza 3",
+                "piece": 0
+              }
+            ]
+          },
+          null,
+          {
+            "write": [
+              "1 fourth + 1 fourth + 1 fourth"
+            ]
+          }
+        ],
         "win": "You got it! 3/4 of a pizza each. That's less than 1, just like we said.",
         "win_bars": [
           {
@@ -365,20 +418,23 @@
             {
               "text": "5/2",
               "match": [
-                "five halves"
+                "five halves",
+                "5 halves"
               ]
             },
             {
               "text": "2/5",
               "correct": true,
               "match": [
-                "two fifths"
+                "two fifths",
+                "2 fifths"
               ]
             },
             {
               "text": "2/7",
               "match": [
-                "two sevenths"
+                "two sevenths",
+                "2 sevenths"
               ]
             }
           ]
@@ -388,7 +444,127 @@
           "Cut each pizza into 5. Everyone takes 1 piece from each.",
           "There are 2 pizzas, so you get 2 pieces. What size is each piece?"
         ],
+        "hint_shows": [
+          null,
+          {
+            "point": [
+              {
+                "bar": "Pizza 1",
+                "piece": 0
+              },
+              {
+                "bar": "Pizza 2",
+                "piece": 0
+              }
+            ]
+          },
+          null
+        ],
         "win": "You spotted the pattern: the things go on top, the people go underneath. Now write it in your notebook in your own words."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let me show you one with different numbers. 2 pies, and 3 friends to share them.",
+        "bars": [
+          {
+            "label": "Pie 1",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Pie 2",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "say": "Cut each pie into 3, one piece for each friend.",
+        "bars": [
+          {
+            "label": "Pie 1",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Pie 2",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "say": "Here is what the first friend takes: 1 piece from every pie.",
+        "bars": [
+          {
+            "label": "Pie 1",
+            "parts": 3,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Pie 2",
+            "parts": 3,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "show": {
+          "point": [
+            {
+              "bar": "Pie 1",
+              "piece": 0
+            },
+            {
+              "bar": "Pie 2",
+              "piece": 0
+            }
+          ]
+        }
+      },
+      {
+        "say": "Put those together. That's 2 thirds of a pie each.",
+        "bars": [
+          {
+            "label": "Each",
+            "parts": 3,
+            "fills": [
+              2
+            ]
+          }
+        ],
+        "show": {
+          "count": {
+            "bar": "Each",
+            "to": 2
+          },
+          "write": [
+            "2 pies, 3 friends: 2/3"
+          ]
+        }
+      },
+      {
+        "say": "Now try yours the same way.",
+        "bars": [
+          {
+            "label": "Each",
+            "parts": 3,
+            "fills": [
+              2
+            ]
+          }
+        ]
       }
     ],
     "reviews": [

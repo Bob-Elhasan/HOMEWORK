@@ -147,7 +147,11 @@
                 "add it four times",
                 "four times",
                 "again and again",
-                "2/5 four times"
+                "2/5 four times",
+                "two fifths four times",
+                "add two fifths four times",
+                "2/5 plus 2/5 plus 2/5 plus 2/5",
+                "2/5 2/5 2/5 2/5"
               ]
             },
             {
@@ -162,6 +166,15 @@
           "What does Yusuf walk on day 1? And on day 2?",
           "Each day adds the same distance again.",
           "There is one bar for each day. Add what each bar shows."
+        ],
+        "hint_shows": [
+          null,
+          null,
+          {
+            "write": [
+              "Day 1 + Day 2 + Day 3 + Day 4"
+            ]
+          }
         ],
         "win": "Yes. The same distance, added once for every day."
       },
@@ -216,6 +229,16 @@
           "Day 1 has 2 coloured pieces. Day 2 has the same.",
           "2 fifths and another 2 fifths. How many fifths?"
         ],
+        "hint_shows": [
+          {
+            "count": {
+              "bar": "Day 1",
+              "to": 2
+            }
+          },
+          null,
+          null
+        ],
         "win": "Right, 4 fifths. Nearly a whole kilometre already."
       },
       {
@@ -249,7 +272,8 @@
               "match": [
                 "yes",
                 "further",
-                "more"
+                "more",
+                "its further"
               ]
             },
             {
@@ -268,6 +292,15 @@
           "Look at where the colour stops on each bar.",
           "The second bar has more pieces, but are they the same size?",
           "Smaller pieces, same length. So did the friend add any walking?"
+        ],
+        "hint_shows": [
+          {
+            "edge": "Day 1"
+          },
+          null,
+          {
+            "edge": "Day 1"
+          }
         ],
         "win": "Good eye. 8/20 is just 2/5 cut smaller, so it's still 1 day."
       },
@@ -319,6 +352,20 @@
           "Count the coloured pieces across all 4 days.",
           "Every piece is a fifth, every day. So the bottom number stays.",
           "Count in 2s, once for each day, and keep calling them fifths."
+        ],
+        "hint_shows": [
+          {
+            "count": {
+              "bar": "Day 1",
+              "to": 2
+            }
+          },
+          null,
+          {
+            "write": [
+              "2, 4, ..."
+            ]
+          }
         ],
         "win": "You got it! 8/5. That's 1 whole kilometre and 3/5 more.",
         "win_bars": [
@@ -377,7 +424,12 @@
                 "five fifths",
                 "more than 5",
                 "more than five",
-                "top is bigger"
+                "top is bigger",
+                "5 fifths is one whole",
+                "more than one whole",
+                "the top is bigger",
+                "bigger than 5",
+                "bigger than the bottom"
               ]
             },
             {
@@ -393,7 +445,102 @@
           "The first bar is full. Is anything left over?",
           "Compare the top number with how many pieces make 1 whole."
         ],
+        "hint_shows": [
+          {
+            "count": {
+              "bar": "Km 1",
+              "to": 5
+            }
+          },
+          {
+            "point": [
+              {
+                "bar": "Km 2",
+                "piece": 0
+              }
+            ]
+          },
+          null
+        ],
         "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let me show you one with different numbers. A snail crawls 3/7 of a garden each day.",
+        "bars": [
+          {
+            "label": "Mon",
+            "parts": 7,
+            "fills": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "say": "It does the same again on Tuesday.",
+        "bars": [
+          {
+            "label": "Mon",
+            "parts": 7,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Tue",
+            "parts": 7,
+            "fills": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "say": "Put the days end to end. Every piece is still a seventh.",
+        "bars": [
+          {
+            "label": "Both",
+            "parts": 7,
+            "fills": [
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "say": "Count in 3s, once for each day. That's 6 sevenths.",
+        "bars": [
+          {
+            "label": "Both",
+            "parts": 7,
+            "fills": [
+              6
+            ]
+          }
+        ],
+        "show": {
+          "groups": {
+            "bar": "Both",
+            "of": 3
+          },
+          "write": [
+            "3, 6 sevenths"
+          ]
+        }
+      },
+      {
+        "say": "Now try yours the same way.",
+        "bars": [
+          {
+            "label": "Both",
+            "parts": 7,
+            "fills": [
+              6
+            ]
+          }
+        ]
       }
     ],
     "reviews": [

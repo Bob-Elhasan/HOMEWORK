@@ -30,6 +30,8 @@ export default function ReviewRoute() {
   // Each question is saved as soon as it is solved or out of hints, so leaving early loses nothing.
   const save = (s: LessonState) => {
     const row = s.log[s.index];
+    // Wait while the child can still say "that's not what I said".
+    if (s.undo) return;
     if ((s.phase !== 'question' && s.phase !== 'won') || !row || kindOf(row) === 'open' || saved.has(s.index)) return;
     saved.add(s.index);
     updateProgress((p) => recordReview(p, from[s.index], row, today()));

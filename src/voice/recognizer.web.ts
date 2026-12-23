@@ -1,0 +1,68 @@
+import { borrow, type PageDictation } from './claude-page';
+import type { EndReason, Recognizer } from './mic-core';
+
+/** After a settled phrase, how long to wait for more. */
+const PAUSE_MS = 1300;
+/** Nothing said at all. */
+const SILENCE_MS = 9000;
+
+let dictation: PageDictation | null = null;
+let text = '';
+let timer: ReturnType<typeof setTimeout> | undefined;
+let session: { onOpen: () => void; onEnd: (text: string, why: EndReason) => void } | null = null;
+
+const close = (why: EndReason) => {
+  clearTimeout(timer);
+  const s = session;
+  session = null;
+  s?.onEnd(text, why);
+};
+const stopIn = (ms: number) => {
+  clearTimeout(timer);
+  timer = setTimeout(() => dictation?.stop().catch(() => {}), ms);
+};
+
+/**
+ * The preview page's dictation. The browser's own speech recognition is left
+ * out on purpose, because it can send sound to the browser's maker.
+ */
+export const recognizer: Recognizer = {
+  // The page only lets a tap open the microphone.
+  handsFree: false,
+  where: 'claude',
+
+  async support() {
+    dictation = await borrow<PageDictation>('dictation');
+    if (!dictation) return 'no';
+    dictation.onFinal((e) => {
+      text += e.text;
+      if (session) stopIn(PAUSE_MS);
+    });
+    dictation.onState(({ state, reason }) => {
+      if (state === 'listening' && session) {
+        session.onOpen();
+        stopIn(SILENCE_MS);
+      }
+      if (state === 'idle') close(reason === 'not_granted' || reason === 'unavailable' ? 'denied' : 'done');
+    });
+    return 'yes';
+  },
+
+  async download() {},
+
+  start(_hints, on) {
+    text = '';
+    session = on;
+    dictation!.start({ language: 'en' }).catch((e: { code?: string }) => close(e?.code === 'not_granted' || e?.code === 'unavailable' ? 'denied' : 'failed'));
+  },
+
+  finish() {
+    dictation?.stop().catch(() => {});
+  },
+
+  cancel() {
+    clearTimeout(timer);
+    session = null;
+    dictation?.stop().catch(() => {});
+  },
+};

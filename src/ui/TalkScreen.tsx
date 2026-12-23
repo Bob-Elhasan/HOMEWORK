@@ -6,8 +6,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { detectSafety, HELPLINES, pausedReply, safetyReply } from '../../supabase/functions/_shared/tutor/safety';
 import { ageForGrade, Eko } from '../eko/Eko';
 import type { Mood } from '../eko/rig';
-import { useVoice } from '../lesson/useVoice';
+import { hear } from '../voice/hear';
+import { useTalk } from '../voice/useTalk';
 import { Button } from './Button';
+import { MicButton } from './MicButton';
 import { color, font, MAX_WIDTH } from './theme';
 
 const EKO_MIN = 90;
@@ -32,38 +34,61 @@ interface Props {
   options: Option[];
   /** Anything else under Eko. */
   children?: ReactNode;
-  /** What the child typed or said. Worrying words never reach it. */
-  onSaid?: (text: string) => void;
+  /** What the child said out loud or typed. Worrying words never reach it. */
+  onSaid?: (text: string, spoken: boolean) => void;
+  /** Eko didn't understand, so the buttons come out. */
+  unclear?: boolean;
   onLeave: () => void;
 }
 
 /** Eko talking with a child outside a lesson: one thing said, a few ways to answer. */
-export function TalkScreen({ grade, turn, say, aloud = say, mood, board, options, children, onSaid, onLeave }: Props) {
+export function TalkScreen({ grade, turn, say, aloud = say, mood, board, options, children, onSaid, unclear, onLeave }: Props) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const age = ageForGrade(grade);
-  const voice = useVoice(age);
-  const [typing, setTyping] = useState(false);
+  // The child would rather tap or type than talk.
+  const [tapping, setTapping] = useState(false);
+  const [silentTurn, setSilentTurn] = useState<number>();
   const [ekoSize, setEkoSize] = useState(EKO_MIN);
   // A safety pause lives only on this screen. It is never saved.
   const [pause, setPause] = useState<{ say: string; helplines: boolean; n: number } | null>(null);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
-  useEffect(() => {
+  const talk = useTalk({
+    age,
+    onHeard: (text) => onReply(text, true),
+    onNothing: () => setSilentTurn(turn),
+  });
+  const canAnswerAloud = talk.canTalk && !!onSaid;
+  // As in a lesson, buttons and typing wait until they are needed. A lone
+  // button stays: it is a way on, not a list of answers.
+  const needed = !!unclear || silentTurn === turn || tapping;
+  const showOptions = !canAnswerAloud || needed || options.length === 1;
+
+  const speak = () => {
     const line = pause ? pause.say : aloud;
-    if (line) voice.speak(line);
-    else voice.stop();
+    if (!line) return talk.hush();
+    talk.say(line, { thenListen: canAnswerAloud && !pause && !needed, hints: options.map((o) => o.label) });
+  };
+  useEffect(() => {
+    speak();
     if (pause) scroll.current?.scrollTo({ y: 0, animated: false });
   }, [turn, pause]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const hear = (text: string) => {
+  const onReply = (text: string, spoken: boolean) => {
     if (!text.trim()) return;
+    talk.hush();
     const flag = detectSafety(text, turn);
     // As in a lesson: the empty message skips the "a reviewer will read this"
     // line, which is not true while there is no reviewer.
     if (flag) setPause({ say: safetyReply(flag, grade, 'en', ''), helplines: flag.urgency === 'urgent', n: turn });
     else if (pause) setPause({ ...pause, say: pausedReply(grade, 'en', ''), n: pause.n + 1 });
-    else onSaid?.(text);
+    else if (spoken && hear(text, { type: 'go_on' }).type === 'repeat') speak();
+    else onSaid?.(text, spoken);
+  };
+  const tap = (o: Option) => {
+    talk.hush();
+    o.onPress();
   };
   const list = options.some((o) => o.label.length > 18);
 
@@ -79,7 +104,7 @@ export function TalkScreen({ grade, turn, say, aloud = say, mood, board, options
           <Pressable accessibilityRole="button" accessibilityLabel={t('talk.leave')} onPress={onLeave} style={styles.close}>
             <Text style={styles.closeText}>✕</Text>
           </Pressable>
-          <Button kind="quiet" label={voice.on ? t('lesson.soundOn') : t('lesson.soundOff')} onPress={voice.toggle} />
+          <Button kind="quiet" label={t(talk.sound ? 'lesson.soundOn' : 'lesson.soundOff')} onPress={talk.toggleSound} />
         </View>
 
         {pause?.helplines && (
@@ -101,7 +126,7 @@ export function TalkScreen({ grade, turn, say, aloud = say, mood, board, options
             style={styles.eko}
             onLayout={({ nativeEvent: { layout } }) => setEkoSize(Math.min(layout.width, layout.height, EKO_MAX))}
           >
-            <Eko mood={pause ? 'rest' : mood} age={age} talking={voice.talking} size={ekoSize} />
+            <Eko mood={pause ? 'rest' : mood} age={age} talking={talk.talking} listening={talk.listening} size={ekoSize} />
           </View>
         </View>
 
@@ -109,22 +134,23 @@ export function TalkScreen({ grade, turn, say, aloud = say, mood, board, options
           <View style={styles.pad}>
             <Button label={t('lesson.stopToday')} onPress={onLeave} />
             <Button label={t('talk.back')} onPress={() => setPause(null)} />
-            <SayRow key="paused" onSend={hear} />
+            <SayRow key="paused" onSend={(text) => onReply(text, false)} />
           </View>
         ) : (
           <View style={styles.pad}>
-            {options.length > 0 && (
+            {showOptions && options.length > 0 && (
               <View style={[styles.options, list && styles.optionsList]}>
                 {options.map((o) => (
-                  <Button key={o.label} kind={o.kind} label={o.label} style={!list && styles.option} onPress={o.onPress} />
+                  <Button key={o.label} kind={o.kind} label={o.label} style={!list && styles.option} onPress={() => tap(o)} />
                 ))}
               </View>
             )}
             {children}
-            {typing && onSaid && <SayRow onSend={hear} />}
+            {tapping && onSaid && <SayRow onSend={(text) => onReply(text, false)} />}
+            {onSaid && <MicButton talk={talk} />}
             <View style={styles.helpers}>
-              <Button kind="quiet" style={styles.helper} label={t('lesson.repeat')} disabled={!voice.on || !aloud} onPress={() => voice.speak(aloud)} />
-              {onSaid && <Button kind="quiet" style={styles.helper} label={t('lesson.type')} selected={typing} onPress={() => setTyping((v) => !v)} />}
+              <Button kind="quiet" style={styles.helper} label={t('lesson.repeat')} disabled={!talk.sound || !aloud} onPress={speak} />
+              {onSaid && <Button kind="quiet" style={styles.helper} label={t(talk.canTalk ? 'lesson.tap' : 'lesson.type')} selected={tapping} onPress={() => setTapping((v) => !v)} />}
             </View>
           </View>
         )}

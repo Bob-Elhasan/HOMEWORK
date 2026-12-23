@@ -165,6 +165,18 @@
           "The garden had 4 pieces. Each one becomes 2.",
           "Count in 2s, once for each of the 4 pieces."
         ],
+        "hint_shows": [
+          {
+            "point": [
+              {
+                "bar": "Garden",
+                "piece": 3
+              }
+            ]
+          },
+          null,
+          null
+        ],
         "win": "Yes, 8 equal pieces, and all of them count.",
         "win_bars": [
           {
@@ -222,6 +234,27 @@
           "Count the empty pieces too, not just the planted ones.",
           "The name comes from all 8 pieces in the garden."
         ],
+        "hint_shows": [
+          {
+            "count": {
+              "bar": "Garden",
+              "to": 8
+            }
+          },
+          {
+            "point": [
+              {
+                "bar": "Garden",
+                "piece": 6
+              },
+              {
+                "bar": "Garden",
+                "piece": 7
+              }
+            ]
+          },
+          null
+        ],
         "win": "Right. Each one is an eighth of the garden."
       },
       {
@@ -252,6 +285,16 @@
           "First count the tomato pieces. What is half of 6?",
           "Now count every piece in the garden, planted or empty. That goes on the bottom.",
           "Half of the 6 planted pieces goes on top. All the pieces in the garden go underneath."
+        ],
+        "hint_shows": [
+          null,
+          {
+            "count": {
+              "bar": "Garden",
+              "to": 8
+            }
+          },
+          null
         ],
         "win": "You got it! 3/8. And the check works: that's less than half.",
         "win_bars": [
@@ -305,7 +348,10 @@
                 "part of it",
                 "only half",
                 "half of it",
-                "took half"
+                "took half",
+                "only took half",
+                "just a part",
+                "a piece of it"
               ]
             },
             {
@@ -321,7 +367,93 @@
           "2 x 3/4 would be bigger. What is different about 1/2 x 3/4?",
           "We multiplied by a number smaller than 1. So how much of 3/4 did we take?"
         ],
+        "hint_shows": [
+          {
+            "edge": "Tomato"
+          },
+          null,
+          null
+        ],
         "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let me show you one with different numbers. 3/5 of a page is covered in pictures.",
+        "bars": [
+          {
+            "label": "Page",
+            "parts": 5,
+            "fills": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "say": "We want half of that part, so cut every piece in 2. The page now has 10 pieces.",
+        "bars": [
+          {
+            "label": "Page",
+            "parts": 10,
+            "fills": [
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "say": "6 small pieces have pictures. Take half of them.",
+        "bars": [
+          {
+            "label": "Page",
+            "parts": 10,
+            "fills": [
+              6
+            ]
+          }
+        ],
+        "show": {
+          "groups": {
+            "bar": "Page",
+            "of": 3
+          }
+        }
+      },
+      {
+        "say": "Half of the picture part is 3 pieces out of the whole 10.",
+        "bars": [
+          {
+            "label": "Half",
+            "parts": 10,
+            "fills": [
+              0,
+              3
+            ]
+          }
+        ],
+        "show": {
+          "count": {
+            "bar": "Half",
+            "to": 3
+          },
+          "write": [
+            "1/2 of 3/5 = 3/10"
+          ]
+        }
+      },
+      {
+        "say": "Now try yours the same way.",
+        "bars": [
+          {
+            "label": "Half",
+            "parts": 10,
+            "fills": [
+              0,
+              3
+            ]
+          }
+        ]
       }
     ],
     "reviews": [

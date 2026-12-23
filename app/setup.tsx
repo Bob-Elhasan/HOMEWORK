@@ -7,9 +7,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GRADES, MAX_NAME, setUp, type Grade } from '../src/child/child';
 import { saveChild, useChild } from '../src/child/child-store';
 import { Button } from '../src/ui/Button';
+import { VoiceChoice } from '../src/ui/VoiceChoice';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
 
-const STEPS = ['name', 'grade', 'voice', 'who', 'hand'] as const;
+const ALL_STEPS = ['name', 'grade', 'voice', 'who', 'hand'] as const;
 
 /** A parent's two minutes before the child takes the phone. One question a screen. */
 export default function SetupScreen() {
@@ -21,19 +22,19 @@ export default function SetupScreen() {
   const [name, setName] = useState(child?.name ?? '');
   const [grade, setGrade] = useState<Grade | undefined>(child?.grade);
   const [voice, setVoice] = useState(child?.voice);
-  const step = STEPS[at];
-  const next = () => setAt((n) => n + 1);
+  // Later changes need only the first two. The microphone has its own switch on the parent page.
+  const [steps] = useState(() => (child?.met ? ALL_STEPS.slice(0, 2) : ALL_STEPS));
+  const step = steps[at];
+  const next = () => (at < steps.length - 1 ? setAt(at + 1) : finish());
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/parents'));
 
   const finish = () => {
     if (!grade) return;
     // Nothing is saved until the last screen, so backing out changes nothing.
     const ready = setUp(child, { name, grade, voice: voice === true });
     saveChild(ready);
-    router.replace(ready.met ? '/' : '/meet');
-  };
-  const chooseVoice = (yes: boolean) => {
-    setVoice(yes);
-    next();
+    if (ready.met) back();
+    else router.replace('/meet');
   };
 
   return (
@@ -43,9 +44,9 @@ export default function SetupScreen() {
         contentContainerStyle={[styles.content, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 20 }]}
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.note}>{t('setup.step', { step: at + 1, total: STEPS.length })}</Text>
+        <Text style={styles.note}>{t('setup.step', { step: at + 1, total: steps.length })}</Text>
         <Text style={styles.title} accessibilityRole="header">{t(`setup.${step}.title`, { name: name.trim() })}</Text>
-        <Text style={styles.line}>{t(`setup.${step}.body`, { name: name.trim() })}</Text>
+        {step !== 'voice' && <Text style={styles.line}>{t(`setup.${step}.body`, { name: name.trim() })}</Text>}
 
         {step === 'name' && (
           <>
@@ -75,13 +76,9 @@ export default function SetupScreen() {
           </>
         )}
         {step === 'voice' && (
-          // The same size and weight on purpose: neither answer is pushed.
           <>
-            <View style={styles.box}>
-              <Text style={styles.line}>{t('setup.voice.soon')}</Text>
-            </View>
-            <Button label={t('setup.voice.yes')} selected={voice === true} onPress={() => chooseVoice(true)} />
-            <Button label={t('setup.voice.no')} selected={voice === false} onPress={() => chooseVoice(false)} />
+            <VoiceChoice allowed={voice} onChoose={setVoice} />
+            <Button kind="primary" label={t('setup.next')} disabled={voice === undefined} onPress={next} />
           </>
         )}
         {step === 'who' && (
@@ -95,7 +92,7 @@ export default function SetupScreen() {
         {step === 'hand' && <Button kind="primary" label={t('setup.hand.done', { name: name.trim() })} onPress={finish} />}
 
         {(at > 0 || child) && (
-          <Button kind="quiet" label={t(at > 0 ? 'setup.back' : 'setup.cancel')} onPress={() => (at > 0 ? setAt(at - 1) : (router.canGoBack() ? router.back() : router.replace('/parents')))} />
+          <Button kind="quiet" label={t(at > 0 ? 'setup.back' : 'setup.cancel')} onPress={() => (at > 0 ? setAt(at - 1) : back())} />
         )}
       </ScrollView>
     </KeyboardAvoidingView>

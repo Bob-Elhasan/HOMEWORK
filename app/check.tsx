@@ -6,9 +6,10 @@ import { getChild, updateChild } from '../src/child/child-store';
 import { LESSONS } from '../src/lesson/lessons';
 import type { Progress } from '../src/lesson/progress';
 import { getProgress, today } from '../src/lesson/progress-store';
-import { markAnswer } from '../src/path/answer';
+import { markAnswer, markSpoken } from '../src/path/answer';
 import { CHECK_ITEMS } from '../src/path/bank';
 import { addAnswer, checkDue, endSession, lessonSignal, newCheck, nextUp, pickItem, sessionOf, type CheckItem, type CheckLog, type Outcome } from '../src/path/check';
+import { Button } from '../src/ui/Button';
 import { TalkScreen, type Option } from '../src/ui/TalkScreen';
 import { color, font } from '../src/ui/theme';
 
@@ -19,6 +20,9 @@ interface State {
   /** Clues given on the easy last question. */
   clues: number;
   turn: number;
+  unclear?: boolean;
+  /** The last answer was spoken, and can be taken back if Eko misheard. Never saved. */
+  undo?: { heard: string; before: State };
 }
 
 /** What the lesson before the check showed, if there was one. */
@@ -55,8 +59,20 @@ export default function CheckScreen() {
     return next(log, t(sessionOf(log) > 1 ? 'check.again' : child.grade >= 6 ? 'check.introOlder' : 'check.intro'), 1);
   });
   if (!child || !s) return <Redirect href="/" />;
-  const { log, item, clues, turn } = s;
+  const { log, item, clues, turn, undo } = s;
   const leave = () => router.replace('/');
+  const askAgain = (from: State) => {
+    const heard = { ...from.log, misheard: from.log.misheard + 1 };
+    updateChild((c) => ({ ...c, check: heard }));
+    setS({ ...from, log: heard, say: t('check.unclear'), turn: turn + 1, unclear: true, undo: undefined });
+  };
+  // Shown after every spoken answer, right or wrong, so it gives nothing away.
+  const takeBack = undo && (
+    <View style={styles.undo}>
+      <Text style={styles.heard}>{t('lesson.heard', { answer: undo.heard })}</Text>
+      <Button kind="quiet" label={t('lesson.notSaid')} onPress={() => askAgain(undo.before)} />
+    </View>
+  );
 
   if (!item) {
     return (
@@ -68,25 +84,23 @@ export default function CheckScreen() {
         mood="cheer"
         options={[{ label: t('recap.home'), kind: 'primary', onPress: leave }]}
         onLeave={leave}
-      />
+      >
+        {takeBack}
+      </TalkScreen>
     );
   }
 
-  const answer = (outcome: Outcome | null) => {
-    if (outcome === null) {
-      const heard = { ...log, misheard: log.misheard + 1 };
-      updateChild((c) => ({ ...c, check: heard }));
-      setS({ ...s, log: heard, say: t('check.unclear'), turn: turn + 1 });
-      return;
-    }
+  const answer = (outcome: Outcome | null, spoken?: string) => {
+    if (outcome === null) return askAgain(s);
+    const back = spoken === undefined ? undefined : { heard: spoken, before: { ...s, undo: undefined } };
     if (item.hints && outcome !== 'correct') {
       const n = Math.min(clues, item.hints.length - 1);
-      setS({ ...s, say: item.hints[n], clues: clues + 1, turn: turn + 1 });
+      setS({ ...s, say: item.hints[n], clues: clues + 1, turn: turn + 1, unclear: false, undo: back });
       return;
     }
     // The same kind of thanks whatever the answer was, so it never tells.
     const thanks = (['check.thanks1', 'check.thanks2', 'check.thanks3'] as const)[log.answers.length % 3];
-    setS(next(addAnswer(log, item, outcome), t(thanks), turn + 1));
+    setS({ ...next(addAnswer(log, item, outcome), t(thanks), turn + 1), undo: back });
   };
   const options: Option[] = [
     ...item.choices.map((c) => ({ label: c, onPress: () => answer(markAnswer(item, c)) })),
@@ -105,13 +119,18 @@ export default function CheckScreen() {
         </View>
       }
       options={options}
-      onSaid={(text) => answer(markAnswer(item, text))}
+      onSaid={(text, spoken) => (spoken ? answer(markSpoken(item, text), text) : answer(markAnswer(item, text)))}
+      unclear={s.unclear}
       onLeave={leave}
-    />
+    >
+      {takeBack}
+    </TalkScreen>
   );
 }
 
 const styles = StyleSheet.create({
   board: { borderWidth: 2, borderColor: color.line, borderRadius: 18, padding: 16 },
+  undo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  heard: { flex: 1, fontFamily: font.body, fontSize: 15, lineHeight: 21, color: color.mute },
   ask: { fontFamily: font.bold, fontSize: 21, lineHeight: 29, color: color.ink },
 });

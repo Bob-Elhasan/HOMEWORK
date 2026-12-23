@@ -83,6 +83,7 @@ export default function MeetScreen() {
       mood={step === 'ready' || step === 'hello' ? 'hello' : 'talk'}
       options={options}
       onSaid={heard}
+      unclear={unclear}
       onLeave={toParent}
     >
       {step === 'fixName' && (
