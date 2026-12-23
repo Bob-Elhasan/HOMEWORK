@@ -45,7 +45,7 @@ One **try** = one question answered once in a session. From today's log:
 | `missed` | all three hints used, solved or not | Against |
 | `open` | the session stopped here | Nothing. Stopping is not failing |
 
-- Evidence lands on a **skill id**, so each guided step needs one (proposed optional `skill` field).
+- Evidence lands on a **skill id**, so each guided step needs one (the optional `skill` field, section 10).
 - **A replayed question is never evidence.** The child has seen it. Only a fresh question counts: a lesson's questions the first time through, or a spare one.
 - An opening guess, a warm-up joke and a scene-setting step carry no skill and no evidence.
 - A pick-one question can be guessed (1 in 3 with three options). At least one of the tries that moves a skill up must be typed, spoken, or explained.
@@ -128,10 +128,12 @@ For a licensed Egyptian lawyer. This is our reading of published summaries, not 
 Questions: does adapting lessons to a child's own answers count as profiling? Does an app that keeps everything on the family's phone need a licence? Where may the server be?
 
 ## 10. Changes this asks of the lesson files
-All optional, so existing lessons stay valid. The MVP thread owns the final names.
-1. `skill` on each guided step.
-2. The skill ids a lesson relies on.
-3. Two or three fresh questions per main skill, with their hints and keys, not used in the lesson. `can_do` plus four return checks uses at least 6, so 3 is a demo minimum and about 8 is the target **(w)**.
+All optional, so existing lessons stay valid. Names as chosen by the MVP build:
+1. `skill` on a guided step: one id from the lesson's `skills`. Left out on scene-setting steps. A skill keeps the same id in every lesson that uses it.
+2. `needs` on the lesson: skill ids from earlier lessons.
+3. `guided.reviews`: spare questions, each an ordinary guided step. The demo lessons carry two. `can_do` plus four return checks uses at least 6, so about 8 per main skill is the target **(w)**. Until then a return check may run out of fresh questions, and a repeated one is practice, not evidence.
+
+Saved progress gains `reviews` per lesson: the day and the usual counts. The first simple version of sections 5 and 6 is planned for `src/lesson/plan.ts`; this design replaces that file later.
 
 ## 11. Before it can be trusted
 - `american-math-needs.json` checked by a real math teacher. Then the same map for the other subjects.
