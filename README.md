@@ -42,7 +42,7 @@ Migrations live in `supabase/migrations/`. `0001_init.sql` creates families, par
 
 ## Curriculum catalog
 
-A database of year (grade 2-8), school, system, curriculum, subject, syllabus, and topics for four systems: American, IB, Egyptian National, and French.
+A database of year (grade 2-8), school, system, curriculum, subject, syllabus, and topics for five systems: American, British, IB, Egyptian National, and French.
 
 - Source data: `data/catalog/schools.json` (44 Cairo schools from the International Schools Database American filter) and `data/catalog/curricula/*.json`
 - Schema: `supabase/migrations/0002_curriculum_catalog.sql`. The flat table is the view `school_curriculum_topics`, and `curriculum_topics_by_grade` is the same without schools.
@@ -53,7 +53,7 @@ npm run build:catalog   # validate data, regenerate seed SQL and CSVs
 npm run test:catalog    # load migration + seed into PGlite and check it
 ```
 
-Each curriculum has a `confidence` value. American (CCSS, NGSS) is high. IB and French are medium. IB defines strands, not topics, and the French programmes were revised from 2025. Egyptian National is low, entered at strand level until the MOE textbook units are filled in.
+Each curriculum has a `confidence` value. American, British, and Egyptian National are high, and so are French maths and French language. French science and IB are medium. IB sets strands and objectives, not topics, so real units have to come from each school. Titles are topic headings or our own short summaries, never book text. Not available: the National grade 8 Term 2 religion books (no published link).
 
 ## Curricula
 
