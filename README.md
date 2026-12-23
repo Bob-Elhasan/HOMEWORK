@@ -2,7 +2,7 @@
 
 An immersive AI tutor for students in grades 2-8. The tutor talks with the child, listens, interrupts when needed, and shows ideas on a whiteboard, with real images and interactive demos. It never hands over answers. It asks, hints, and checks reasoning.
 
-Current status: **building the MVP.** Ten lessons and a Today screen play in the app ([`docs/design/lesson-screen.md`](docs/design/lesson-screen.md)). The full roadmap is in [`docs/roadmap.md`](docs/roadmap.md).
+Current status: **building the MVP.** Ten lessons and a Today screen play in the app ([`docs/design/lesson-screen.md`](docs/design/lesson-screen.md)). Before them, a parent sets it up, the child meets Eko and a short check finds the starting level ([`docs/design/meeting-eko.md`](docs/design/meeting-eko.md)). The full roadmap is in [`docs/roadmap.md`](docs/roadmap.md).
 
 The team is thirty-one Claude Code agents across product, design, learning, wellbeing, AI, engineering, safety, and partnerships. See [`docs/team/README.md`](docs/team/README.md) for the roster, ownership, and how work flows between them.
 

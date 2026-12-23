@@ -19,7 +19,7 @@
     "eval:tutor": "node scripts/eval-tutor.mts",
     "tutor:chat": "node scripts/tutor-chat.mts",
     "web": "expo start --web",
-    "test:lesson": "node --test src/lesson/test/*.test.ts src/path/test/*.test.ts",
+    "test:lesson": "node --test src/*/test/*.test.ts",
     "test:family-db": "node --test scripts/test-family-db.mjs",
     "build:preview": "node scripts/build-preview.mjs"
   },

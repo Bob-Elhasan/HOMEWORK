@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { planFor, type Child } from '../src/child/child';
+import { eraseChild, useChild } from '../src/child/child-store';
 import { LESSONS } from '../src/lesson/lessons';
 import { planToday } from '../src/lesson/plan';
-import { isNewHere, parentSummary, setClassLesson, type LessonSummary } from '../src/lesson/progress';
+import { parentSummary, setClassLesson, type LessonSummary } from '../src/lesson/progress';
 import { eraseProgress, updateProgress, useProgress, useToday } from '../src/lesson/progress-store';
+import { startingPoint } from '../src/path/check';
 import { Button } from '../src/ui/Button';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
 
@@ -17,12 +20,15 @@ export default function ParentsScreen() {
   const insets = useSafeAreaInsets();
   const progress = useProgress();
   const summary = parentSummary(LESSONS, progress);
-  const plan = planToday(LESSONS, progress, useToday());
+  const day = useToday();
+  const child = useChild();
   const [erasing, setErasing] = useState(false);
+  if (!child) return <Redirect href="/setup" />;
+  const plan = planToday(LESSONS, progress, day, planFor(child));
   const home = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const erase = () => {
     eraseProgress();
-    setErasing(false);
+    eraseChild();
   };
 
   return (
@@ -70,13 +76,15 @@ export default function ParentsScreen() {
           {plan.review.length > 0 && <Text style={styles.line}>{t('parents.reviewFirst', { count: plan.review.length })}</Text>}
         </View>
       )}
+      <Start child={child} />
       <ClassTopic chosen={progress.classLesson} />
       {summary.lessons.map((l) => (
         <LessonRow key={l.lesson.id} row={l} />
       ))}
       <Text style={styles.note}>{t('parents.privacy')}</Text>
       <Button kind="primary" label={t('recap.home')} onPress={home} />
-      {(!isNewHere(progress) || progress.classLesson) && !erasing && <Button kind="quiet" label={t('parents.erase')} onPress={() => setErasing(true)} />}
+      <Button kind="quiet" label={t('parents.settings')} onPress={() => router.push('/setup')} />
+      {!erasing && <Button kind="quiet" label={t('parents.erase')} onPress={() => setErasing(true)} />}
       {erasing && (
         <>
           <Button label={t('parents.eraseSure')} onPress={erase} />
@@ -84,6 +92,19 @@ export default function ParentsScreen() {
         </>
       )}
     </ScrollView>
+  );
+}
+
+function Start({ child }: { child: Child }) {
+  const { t } = useTranslation();
+  const start = startingPoint(child.check);
+  const { name } = child;
+  return (
+    <View style={styles.section}>
+      <Text style={styles.heading} accessibilityRole="header">{t('parents.start')}</Text>
+      {start && <Text style={styles.line}>{t('parents.startLevel', { name, grade: start.level })}</Text>}
+      <Text style={styles.note}>{t(start?.settled ? 'parents.startSettled' : start ? 'parents.startWhy' : 'parents.startNone', { name })}</Text>
+    </View>
   );
 }
 

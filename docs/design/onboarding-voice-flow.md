@@ -1,17 +1,17 @@
-# Onboarding: Meeting Ibi (voice-first)
+# Onboarding: Meeting Eko (voice-first)
 
 Status: **Revised to match the council decision of 2026-11-25. Awaiting sign-off by the chair and both veto holders.**
 
 Source of truth: [`docs/school/council/2026-11-25-onboarding-voice-flow.md`](../school/council/2026-11-25-onboarding-voice-flow.md). Where this spec and the decision differ, the decision wins and this spec is a bug. Design starts only after all four council blockers are done (this revision is one of them).
 
 ## Goal
-In the first minutes, the child meets Ibi by voice, picks a study companion from Ibi's family, and has a real learning moment led by their own words. By the end:
+In the first minutes, the child meets Eko by voice, picks a study companion from Eko's family, and has a real learning moment led by their own words. By the end:
 - the child has at least one thing they figured out, shown on a "Things you figured out" screen;
 - the tutor has a one-strand **starting point** (an estimate, never a mastery mark), re-checked in sessions 2 and 3;
 - the parent gets a summary built from logged events that separates what the child did alone from what needed hints.
 
 ## Principles
-- **Honest from the first line.** Ibi and the companions say they are computer helpers (younger grades) or an AI tutor (older grades). They never claim feelings, friendship, or to be a child.
+- **Honest from the first line.** Eko and the companions say they are computer helpers (younger grades) or an AI tutor (older grades). They never claim feelings, friendship, or to be a child.
 - **Voice first, never voice only.** Every step works by talking, by tapping, or by typing. Voice-off is a complete, equal flow, not a fallback.
 - **The parent sets up, the child leads.** Anything that needs consent, or that a child cannot answer reliably, comes from the parent.
 - **Never guess who the child is.** No gender, age, or religion guessed from voice, name, or choices. The companion choice is the child's and is never used as a gender signal.
@@ -22,9 +22,9 @@ In the first minutes, the child meets Ibi by voice, picks a study companion from
 ## Bands used in this spec
 | Band | Grades (school words) | Companion | Identity line | Voice check | Flow |
 |---|---|---|---|---|---|
-| Young | Primary 2, Primary 3 | Ibi's little brother or little sister | "I'm a computer helper" | Folded in, not skippable | Placement first |
-| Middle | Primary 4, Primary 5 | Ibi | "I'm a computer helper" | Folded in, not skippable | Learning first |
-| Older | Primary 6, Preparatory 1, Preparatory 2 | Ibi's older brother or older sister (they look about 17) | "I'm an AI tutor" | Folded in, skippable | Learning first |
+| Young | Primary 2, Primary 3 | Eko's little brother or little sister | "I'm a computer helper" | Folded in, not skippable | Placement first |
+| Middle | Primary 4, Primary 5 | Eko | "I'm a computer helper" | Folded in, not skippable | Learning first |
+| Older | Primary 6, Preparatory 1, Preparatory 2 | Eko's older brother or older sister (they look about 17) | "I'm an AI tutor" | Folded in, skippable | Learning first |
 
 "Teens" in the council decision maps to the Older band in this spec (see Open question 3).
 
@@ -56,23 +56,23 @@ All voice lines appear as captions. English lines are drafts; final English and 
 The voice check is not a separate game. It happens inside the name check and the companion pick.
 
 Young and Middle bands:
-> **Ibi:** "Hi! I'm Ibi. I'm a computer helper. I help kids think through their schoolwork. Are you {name}?"
-> *(Arabic draft)* "أهلاً! أنا إيبي. أنا مساعد على الكمبيوتر، بساعد الأطفال يفكروا في مذاكرتهم. إنت {الاسم}؟"
+> **Eko:** "Hi! I'm Eko. I'm a computer helper. I help kids think through their schoolwork. Are you {name}?"
+> *(Arabic draft)* "أهلاً! أنا إيكو. أنا مساعد على الكمبيوتر، بساعد الأطفال يفكروا في مذاكرتهم. إنت {الاسم}؟"
 
 Older band:
-> **Ibi:** "Hi, I'm Ibi. I'm an AI tutor. I won't hand you answers, but I'll help you work them out. Are you {name}?"
+> **Eko:** "Hi, I'm Eko. I'm an AI tutor. I won't hand you answers, but I'll help you work them out. Are you {name}?"
 
 Then: "Did I say your name right? Say it for me."
 - The screen shows the name in Arabic and Latin letters with two buttons: "Yes, that's right" and "Fix how you say it".
 - The child's spoken reply is how we check hearing (pace, wait time, recognition quality). Only derived settings are kept (see Part 7).
 - **Misheard reply:** the screen shows the tap buttons and the companion says "Tap the one that's right." A misheard reply never counts as a wrong answer or a miss, anywhere in onboarding.
-- **No reply after about 6 seconds:** Ibi asks once more, then highlights "Yes, that's right". Ibi never says it cannot understand the child.
+- **No reply after about 6 seconds:** Eko asks once more, then highlights "Yes, that's right". Eko never says it cannot understand the child.
 - **Older band:** a visible "Skip voice check" link. Tapping "Yes, that's right" without speaking also skips it. Skipping uses default voice settings, tuned later from normal talk.
 
 Grade check (all bands): "You're in {school grade word}, right?" with "Yes" and "No, change it" buttons. "No" asks the child to hand the phone back to a parent; the child never edits the grade alone.
 
 ### 2.2 Meet the companion (voice check continues)
-| Band | Ibi says |
+| Band | Eko says |
 |---|---|
 | Young | "Primary {n}! My little brother and little sister are computer helpers too. They help kids in Primary {n}. Pick who you want to study with. Say their name or tap a picture." |
 | Middle | "Primary {n}. Then I'll be your study helper. Let's get started." |
@@ -80,8 +80,8 @@ Grade check (all bands): "You're in {school grade word}, right?" with "Yes" and 
 
 - Young and Older bands: the child picks by saying the companion's name or tapping a picture. Saying the name is the second part of the voice check. A misheard name gets the same tap retry and never counts as a miss.
 - The choice is the child's. It is stored only as "companion: A or B" and is never used as a gender signal or for anything other than which character appears.
-- The chosen companion introduces themselves in their own voice and keeps the honest identity: Young: "Hi {name}, I'm {companion}. I'm a computer helper too." Older: "Hey {name}, I'm {companion}. Same deal as Ibi: I'm an AI tutor, and I won't give you answers, I'll help you find them."
-- Middle band: Ibi stays the tutor. Ibi is a helper, not a classmate: no line may say or suggest that Ibi is in the child's grade, goes to school, or is a real child (ethics checklist H2).
+- The chosen companion introduces themselves in their own voice and keeps the honest identity: Young: "Hi {name}, I'm {companion}. I'm a computer helper too." Older: "Hey {name}, I'm {companion}. Same deal as Eko: I'm an AI tutor, and I won't give you answers, I'll help you find them."
+- Middle band: Eko stays the tutor. Eko is a helper, not a classmate: no line may say or suggest that Eko is in the child's grade, goes to school, or is a real child (ethics checklist H2).
 - No companion line claims feelings or wants ("wants to meet you", "so happy"); companions describe what they do, not what they feel (ethics checklist M4).
 - The companion grows up with the child: each new school year, their look and style mature a little. Older band siblings look about 17, not like cartoon children.
 
@@ -158,7 +158,7 @@ Target: the child picks a topic **by minute 4**; the whole child part takes **15
 | Step | Time budget |
 |---|---|
 | Hello, name and voice check, grade check | about 45 seconds |
-| Companion (Older) or Ibi continues (Middle) | about 45 seconds |
+| Companion (Older) or Eko continues (Middle) | about 45 seconds |
 | Safety notice | about 30 seconds |
 | Interests (skippable) | about 30 seconds |
 | Topic pick | done by minute 4 |
@@ -306,11 +306,11 @@ Accessibility: large targets (at least 56 by 56 points for the Young band), capt
 - "Things you figured out" replaces the old ending; streaks removed; Older band weekly goal with no break counter.
 - Parent summary built from logged events with done-alone and needed-hints separated; level is a labelled estimate.
 - Added: profile picker and "Ready, {name}?" handoff, push-to-talk in noise, equal voice-off flow, day-one safety notice, Older band tone and interests, screen states.
-- Ethics checklist fixes: Ibi is a helper, not a classmate (H2); no feeling or want claims in companion lines (M4); placement called "a quick check", not a game (H7); "a grown-up nearby" (F5); faith question line (F3); no answer shown after a miss (N6); notifications (M6); language fairness (D5); voice-off support for young non-readers (D7).
+- Ethics checklist fixes: Eko is a helper, not a classmate (H2); no feeling or want claims in companion lines (M4); placement called "a quick check", not a game (H7); "a grown-up nearby" (F5); faith question line (F3); no answer shown after a miss (N6); notifications (M6); language fairness (D5); voice-off support for young non-readers (D7).
 
 ## Open questions
-1. Ibi's family: names, look, voices, and Ibi's own age; Older band siblings should look about 17 (`brand-illustration-designer`, `voice-engineer`, grade heads).
-2. Chat register for Ibi and the companions: Egyptian colloquial, MSA, or a mix by age (`arabic-language-specialist`, `course-designer-bilingual`). Arabic lessons stay in MSA.
+1. Eko's family: names, look, voices, and Eko's own age; Older band siblings should look about 17 (`brand-illustration-designer`, `voice-engineer`, grade heads).
+2. Chat register for Eko and the companions: Egyptian colloquial, MSA, or a mix by age (`arabic-language-specialist`, `course-designer-bilingual`). Arabic lessons stay in MSA.
 3. Does "teens" in the decision mean Primary 6 to Preparatory 2 (this spec's Older band) or Preparatory 1 and 2 only? It controls the identity line, the voice-check skip, and the weekly goal (chair, `grade-head-g8`, Primary 6 grade head).
 4. International school grade labels: should the child also hear their own school's label (for example "Year 7" or "6e") alongside the school words? (`international-curriculum-specialist`, grade heads).
 5. How we know "this week's book" pages for each grade and term, and what to show if the week is unknown (`curriculum-data-engineer`, `course-designer-chief`).

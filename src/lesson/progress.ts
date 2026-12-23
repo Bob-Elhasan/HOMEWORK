@@ -38,8 +38,6 @@ export interface Progress {
 
 export const EMPTY: Progress = { version: 1, lessons: {} };
 
-/** True until a child has done something that was saved. */
-export const isNewHere = (p: Progress) => Object.keys(p.lessons).length === 0;
 /** The first run plus this many recent ones are kept. */
 const RECENT_RUNS = 9;
 const RECENT_REVIEWS = 20;

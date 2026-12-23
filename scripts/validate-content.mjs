@@ -14,7 +14,8 @@ const ID_PATTERN = /^[a-z]{2}\.g[2-8]\.[a-z0-9.-]+$/;
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
     const full = join(dir, name);
-    if (statSync(full).isDirectory()) return walk(full);
+    // placement/ holds check questions, not lessons. test:lesson covers them.
+    if (statSync(full).isDirectory()) return name === 'placement' ? [] : walk(full);
     return name.endsWith('.json') && name !== 'schema.json' ? [full] : [];
   });
 }

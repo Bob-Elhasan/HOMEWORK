@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startReview, type StepLog } from '../engine.ts';
-import { buildReview, planToday, skillsOf } from '../plan.ts';
+import { buildReview, planToday as planFor, skillsOf } from '../plan.ts';
 import { EMPTY, parentSummary, parseProgress, record, recordReview, setClassLesson, type Progress } from '../progress.ts';
 import { startLesson } from '../engine.ts';
 import { LESSONS } from './all-lessons.ts';
 
 const [A, B, C, D] = LESSONS;
+const planToday = (lessons: typeof LESSONS, p: Progress, day: string, startLevel?: number) => planFor(lessons, p, day, { grade: 5, startLevel });
 const row = (id: string, hints = 0): StepLog => ({ id, hints, wrongTries: 0, askedForAnswer: 0, solved: true });
 const finish = (p: Progress, l = A, on = '2027-01-05', hints = 0) => {
   const s = startLesson(l);
@@ -123,10 +124,13 @@ test('a class topic is never swapped for an earlier lesson just because a skill 
   }
 });
 
-test('a child whose first try is a warm-up still hears that Eko is a computer', () => {
-  const { lesson } = buildReview([spare(A)]);
-  assert.match(startReview(lesson, true).say, /computer/);
-  assert.doesNotMatch(startReview(lesson).say, /computer/);
+test('the quick check sets where the path starts, and easier lessons wait until the end', () => {
+  const next = (p: Progress, start?: number) => planToday(LESSONS, p, '2027-01-06', start).next;
+  assert.deepEqual([next(EMPTY, 3), next(EMPTY, 4), next(EMPTY, 5)?.grade, next(EMPTY, 6)?.grade], [A, A, 5, 6]);
+  const above = LESSONS.filter((l) => l.grade >= 5).reduce((p, l) => finish(p, l), EMPTY);
+  assert.equal(next(above, 5), A);
+  assert.equal(next(EMPTY, 7), A, 'no lesson that hard yet');
+  assert.equal(planToday(LESSONS, setClassLesson(EMPTY, A.id), '2027-01-06', 6).next, A, 'the class topic still wins');
 });
 
 test('a parent sees warm-ups on lessons not started yet', () => {

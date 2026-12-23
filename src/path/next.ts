@@ -14,6 +14,7 @@ export interface PathLesson {
   skills: string[];
   /** Skills it relies on, from earlier lessons. */
   needs: string[];
+  grade: number;
 }
 
 export interface PathInput {
@@ -28,6 +29,8 @@ export interface PathInput {
   /** Skills with a spare question to ask today. */
   askable: Set<string>;
   grade: number;
+  /** The grade of work the quick check found. Easier lessons wait until later. */
+  startLevel?: number;
   today: string;
 }
 
@@ -61,7 +64,9 @@ function pickMain(input: PathInput): Plan['main'] {
     return { lessonId: open.lessonId, reason: 'carry_on' };
   }
   if (classLesson && known(classLesson) && !finished.has(classLesson)) return { lessonId: classLesson, reason: 'class_topic' };
-  const left = lessons.filter((l) => !finished.has(l.id));
+  const all = lessons.filter((l) => !finished.has(l.id));
+  const fromStart = all.filter((l) => l.grade >= (input.startLevel ?? 0));
+  const left = fromStart.length > 0 ? fromStart : all;
   // A need counts as missing only when we have seen the child struggle with it.
   const ready = left.find((l) => !l.needs.some((n) => skills.get(n)?.shaky));
   const next = ready ?? left[0];

@@ -13,6 +13,7 @@ A lesson file can carry a `guided` section: the steps, Eko's lines, three hints 
 | What Today offers | `src/lesson/plan.ts` |
 | Which lessons ship, in teaching order | `src/lesson/lessons.ts` |
 | What the phone remembers, and the parent summary | `src/lesson/progress.ts`, `src/lesson/progress-store.ts` |
+| Setup, meeting Eko and the quick check | [meeting-eko.md](meeting-eko.md) |
 | Screens | `app/index.tsx` (Today), `app/lesson/[id].tsx`, `app/review.tsx`, `app/parents.tsx`, `src/ui/LessonScreen.tsx`, `src/ui/Recap.tsx` |
 
 It reuses the tutor brain's safety, intent, number and leak rules from `supabase/functions/_shared/tutor/`.
@@ -37,8 +38,8 @@ It reuses the tutor brain's safety, intent, number and leak rules from `supabase
 
 ## Known gaps
 - The "jump 2 days ahead" button on Today is for testing the review. Remove it before any child uses the app.
-- Children don't see grade labels, because every lesson is offered to everyone until placement exists.
-- One child per phone until onboarding adds profiles. Progress is not sent to our server yet; the private tables for it are written but not live (`supabase/migrations/0006_progress_and_safety.sql`).
+- Children don't see grade labels. The starting level decides which lessons come first ([meeting Eko](meeting-eko.md)).
+- One child per phone. Progress is not sent to our server yet; the private tables for it are written but not live (`supabase/migrations/0006_progress_and_safety.sql`).
 - Android backups are switched off for the app. iPhone backups are not handled yet.
 - The answer key ships inside the app. Grading moves to the server with live lessons.
 - A safety pause reaches no reviewer. The locked queue is written but not live (`docs/safety/flag-review.md`). The helpline numbers still need the trust and safety check.

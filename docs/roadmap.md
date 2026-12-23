@@ -95,7 +95,7 @@ Durations are **planning assumptions** for a small core team (founder + one seni
 - **Exit gate:** first audio about 1.5 s after the child stops (p50), barge-in works, recognition good enough on child speech or tap fallback covers it, signed zero-retention voice contract.
 
 ### Phase 3: MVP, closed alpha · ~6 to 8 weeks
-- **Scope:** council-approved onboarding (Ibi and the companions), **American Math grades 4 to 6** (33 CCSS clusters, roughly 60 to 70 lessons at an assumed 2 per cluster), learner model v1 (mastery, spaced review, "Today" plan), minimal parent summary, safety review queue with a named human reviewer.
+- **Scope:** council-approved onboarding (Eko and the companions), **American Math grades 4 to 6** (33 CCSS clusters, roughly 60 to 70 lessons at an assumed 2 per cluster), learner model v1 (mastery, spaced review, "Today" plan), minimal parent summary, safety review queue with a named human reviewer.
 - **Users:** 10 to 20 families (the plan's pilot size), parents present, recorded with consent.
 - **Exit gate:** week-later recall beats pre-test on the taught skills; zero leaks in live sessions; no safety incident unhandled; children return without prompting; Grade 2 testing of onboarding done (council launch condition).
 
@@ -160,7 +160,7 @@ Prompt caching is what keeps these low; without it, costs rise several times. Re
 | Senior full-stack developer (mobile + backend + real-time audio) | Phase 1 | The critical hire |
 | Teacher reviewers per subject (paid per lesson) | Phase 1 | Size after measuring review hours |
 | Learning designer (part-time) | Phase 1 | Council blockers, lesson standards |
-| Illustrator / character designer | Phase 3 | Ibi and the companions |
+| Illustrator / character designer | Phase 3 | Eko and the companions |
 | Safety reviewer (trained human) | Phase 3 | Required before any child uses open conversation |
 | Lawyer (Egyptian data protection, kids' apps) | Before Phase 3 | Council blocker for the data build |
 | App store accounts, payments setup | Phase 4 | Store fees on subscriptions |

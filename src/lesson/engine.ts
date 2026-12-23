@@ -36,7 +36,6 @@ export interface LessonState {
   showHelplines: boolean;
 }
 
-const GREETING = "Hi, I'm Eko, your computer helper.";
 const REFUSALS = [
   "You're closer than you think, so here's a clue instead.",
   'I think you can get this one. Bigger clue.',
@@ -50,8 +49,7 @@ const NOT_UNDERSTOOD_TYPED = {
 };
 const SAFE_LINE = "Let's slow down. What is one small first step you could try?";
 
-/** `greet` is for a child's very first time, so they hear that Eko is a computer. */
-export function startLesson(lesson: GuidedLesson, greet = false): LessonState {
+export function startLesson(lesson: GuidedLesson): LessonState {
   const { opening, steps } = lesson.guided;
   return {
     phase: 'opening',
@@ -59,7 +57,7 @@ export function startLesson(lesson: GuidedLesson, greet = false): LessonState {
     index: 0,
     hintLevel: 0,
     log: steps.map((s) => ({ id: s.id, hints: 0, wrongTries: 0, askedForAnswer: 0, solved: false })),
-    say: greet ? `${GREETING} ${opening.say}` : opening.say,
+    say: opening.say,
     mood: 'hello',
     bars: opening.bars,
     turn: 1,
@@ -68,9 +66,8 @@ export function startLesson(lesson: GuidedLesson, greet = false): LessonState {
 }
 
 /** Straight to the first question, with no opening guess. */
-export function startReview(lesson: GuidedLesson, greet = false): LessonState {
-  const s = goOn(lesson, { ...startLesson(lesson), phase: 'won', index: -1 });
-  return greet ? { ...s, say: `${GREETING} ${s.say}` } : s;
+export function startReview(lesson: GuidedLesson): LessonState {
+  return goOn(lesson, { ...startLesson(lesson), phase: 'won', index: -1 });
 }
 
 /** Carries on from a saved spot. The step is asked again from the top. */

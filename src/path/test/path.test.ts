@@ -68,10 +68,10 @@ test('a skill that will not stick rests instead of repeating', () => {
 // ---------------------------------------------------------------------------
 
 const lessons: PathLesson[] = [
-  { id: 'equal', skills: ['equal'], needs: [] },
-  { id: 'area', skills: ['area'], needs: [] },
-  { id: 'add', skills: ['add'], needs: ['equal'] },
-  { id: 'multiply', skills: ['multiply'], needs: ['add'] },
+  { id: 'equal', skills: ['equal'], needs: [], grade: 5 },
+  { id: 'area', skills: ['area'], needs: [], grade: 5 },
+  { id: 'add', skills: ['add'], needs: ['equal'], grade: 5 },
+  { id: 'multiply', skills: ['multiply'], needs: ['add'], grade: 5 },
 ];
 const ALL = new Set(lessons.flatMap((l) => l.skills));
 const input = (over: Partial<PathInput>): PathInput => ({

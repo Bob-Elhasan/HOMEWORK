@@ -1,14 +1,17 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { planFor } from '../src/child/child';
+import { useChild } from '../src/child/child-store';
 import { ageForGrade, Eko } from '../src/eko/Eko';
 import { LESSONS } from '../src/lesson/lessons';
-import { GRADE, planToday } from '../src/lesson/plan';
+import { planToday } from '../src/lesson/plan';
 import { dropOpen, openRun } from '../src/lesson/progress';
 import { skipDays, updateProgress, useProgress, useToday } from '../src/lesson/progress-store';
 import type { GuidedLesson } from '../src/lesson/types';
+import { checkDue } from '../src/path/check';
 import { Button } from '../src/ui/Button';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
 
@@ -17,7 +20,18 @@ export default function TodayScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const progress = useProgress();
-  const { next, reason, helpsWith, finishedToday, review } = planToday(LESSONS, progress, useToday());
+  const day = useToday();
+  const child = useChild();
+  if (!child) return <Redirect href="/setup" />;
+  if (!child.met) return <Redirect href="/meet" />;
+
+  const { next, reason, helpsWith, finishedToday, review } = planToday(LESSONS, progress, day, planFor(child));
+  // The first check waits for the first lesson, unless the child had no topic in mind.
+  const sessions = child.check?.days.length ?? 0;
+  const playedOne = LESSONS.some((l) => progress.lessons[l.id]?.finished.length);
+  const check = checkDue(child.check, day) && (sessions > 0 || playedOne || !progress.classLesson);
+  // A check is that day's warm-up, so the usual one waits.
+  const warmUp = !check && !child.check?.days.includes(day) && review.length > 0;
   const isClassTopic = (helpsWith ?? next)?.id === progress.classLesson;
   const why = helpsWith
     ? t('home.helpsWith', { topic: helpsWith.guided.topic })
@@ -33,12 +47,21 @@ export default function TodayScreen() {
         <Text style={styles.name} accessibilityRole="header">{t('app.name')}</Text>
         <Text style={styles.tagline}>{t('app.tagline')}</Text>
         <View style={styles.sand} />
-        <Eko mood={finishedToday ? 'cheer' : 'hello'} age={ageForGrade(GRADE)} size={200} />
+        <Eko mood={finishedToday ? 'cheer' : 'hello'} age={ageForGrade(child.grade)} size={200} />
       </View>
       <View style={[styles.body, { paddingBottom: insets.bottom + 20 }]}>
-        <Text style={styles.heading} accessibilityRole="header">{t('home.title')}</Text>
+        <Text style={styles.heading} accessibilityRole="header">{t('home.hello', { name: child.name })}</Text>
         {finishedToday && next && <Text style={styles.line}>{t('home.doneToday')}</Text>}
-        {review.length > 0 && (
+        {check && (
+          <View style={styles.card}>
+            <View style={styles.cardText}>
+              <Text style={styles.topic}>{t(sessions > 0 ? 'home.checkAgainTitle' : 'home.checkTitle')}</Text>
+              <Text style={styles.small}>{t(sessions > 0 ? 'home.checkAgainWhy' : 'home.checkWhy')}</Text>
+            </View>
+            <Button kind="primary" label={t('home.checkStart')} onPress={() => router.push('/check')} />
+          </View>
+        )}
+        {warmUp && (
           <View style={styles.card}>
             <View style={styles.cardText}>
               <Text style={styles.topic}>{t('home.reviewTitle')}</Text>

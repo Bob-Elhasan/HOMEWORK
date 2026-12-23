@@ -68,7 +68,7 @@ function playThrough(l: GuidedLesson, s: LessonState): string[] {
 }
 
 test('every lesson file with a guided path is in the app, once', () => {
-  const all = readdirSync('content', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.json') && f !== 'schema.json');
+  const all = readdirSync('content', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.json') && f !== 'schema.json' && !f.startsWith('placement/'));
   assert.deepEqual([...FILES].sort(), all.map((f) => `content/${f}`).sort());
   assert.equal(new Set(LESSONS.map((l) => l.id)).size, LESSONS.length);
 });
@@ -120,7 +120,7 @@ for (const l of LESSONS) {
   });
 
   test(`${l.id}: every way through it works`, () => {
-    const lines = l.guided.opening.options.flatMap((_, i) => playThrough(l, goOn(l, answerChoice(l, startLesson(l, true), i))));
+    const lines = l.guided.opening.options.flatMap((_, i) => playThrough(l, goOn(l, answerChoice(l, startLesson(l), i))));
     // The guard's stand-in line would mean a good line got blocked.
     for (const line of lines) assert.doesNotMatch(line, SAFE_LINE);
   });

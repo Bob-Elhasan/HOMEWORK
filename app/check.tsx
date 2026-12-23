@@ -1,0 +1,117 @@
+import { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { Redirect, useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { getChild, updateChild } from '../src/child/child-store';
+import { LESSONS } from '../src/lesson/lessons';
+import type { Progress } from '../src/lesson/progress';
+import { getProgress, today } from '../src/lesson/progress-store';
+import { markAnswer } from '../src/path/answer';
+import { CHECK_ITEMS } from '../src/path/bank';
+import { addAnswer, checkDue, endSession, lessonSignal, newCheck, nextUp, pickItem, sessionOf, type CheckItem, type CheckLog, type Outcome } from '../src/path/check';
+import { TalkScreen, type Option } from '../src/ui/TalkScreen';
+import { color, font } from '../src/ui/theme';
+
+interface State {
+  log: CheckLog;
+  item?: CheckItem;
+  say: string;
+  /** Clues given on the easy last question. */
+  clues: number;
+  turn: number;
+}
+
+/** What the lesson before the check showed, if there was one. */
+function lessonBefore(p: Progress): CheckLog['lesson'] {
+  const runs = LESSONS.flatMap((l) => {
+    const first = p.lessons[l.id]?.finished[0];
+    return first ? [{ grade: l.grade, ...first }] : [];
+  });
+  const latest = runs.sort((a, b) => b.on.localeCompare(a.on))[0];
+  return latest && lessonSignal(latest.grade, latest.log);
+}
+
+export default function CheckScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const [child] = useState(getChild);
+  const [played] = useState(() =>
+    LESSONS.filter((l) => getProgress().lessons[l.id]?.finished.length).flatMap((l) => l.learning_objectives.flatMap((o) => o.source_outcomes)),
+  );
+
+  /** Saves, then finds the next question or finishes. */
+  const next = (log: CheckLog, say: string, turn: number): State => {
+    const want = nextUp(log);
+    const item = want && pickItem(CHECK_ITEMS, log, want, played);
+    // With no unseen question left, the check ends early on what it has.
+    const saved = item ? log : endSession(log, today());
+    updateChild((c) => ({ ...c, check: saved }));
+    return { log: saved, item, clues: 0, turn, say: want?.role === 'closing' && item ? t('check.last') : say };
+  };
+
+  const [s, setS] = useState<State | null>(() => {
+    if (!child || !checkDue(child.check, today())) return null;
+    const log = child.check ?? newCheck(child.grade, lessonBefore(getProgress()));
+    return next(log, t(sessionOf(log) > 1 ? 'check.again' : child.grade >= 6 ? 'check.introOlder' : 'check.intro'), 1);
+  });
+  if (!child || !s) return <Redirect href="/" />;
+  const { log, item, clues, turn } = s;
+  const leave = () => router.replace('/');
+
+  if (!item) {
+    return (
+      <TalkScreen
+        grade={child.grade}
+        turn={turn}
+        say={t(log.days.length > 1 ? 'check.doneAgain' : 'check.done', { name: child.name })}
+        aloud={t(log.days.length > 1 ? 'check.doneAgain' : 'check.done', { name: child.sayAs ?? child.name })}
+        mood="cheer"
+        options={[{ label: t('recap.home'), kind: 'primary', onPress: leave }]}
+        onLeave={leave}
+      />
+    );
+  }
+
+  const answer = (outcome: Outcome | null) => {
+    if (outcome === null) {
+      const heard = { ...log, misheard: log.misheard + 1 };
+      updateChild((c) => ({ ...c, check: heard }));
+      setS({ ...s, log: heard, say: t('check.unclear'), turn: turn + 1 });
+      return;
+    }
+    if (item.hints && outcome !== 'correct') {
+      const n = Math.min(clues, item.hints.length - 1);
+      setS({ ...s, say: item.hints[n], clues: clues + 1, turn: turn + 1 });
+      return;
+    }
+    // The same kind of thanks whatever the answer was, so it never tells.
+    const thanks = (['check.thanks1', 'check.thanks2', 'check.thanks3'] as const)[log.answers.length % 3];
+    setS(next(addAnswer(log, item, outcome), t(thanks), turn + 1));
+  };
+  const options: Option[] = [
+    ...item.choices.map((c) => ({ label: c, onPress: () => answer(markAnswer(item, c)) })),
+    { label: t('check.dontKnow'), kind: 'quiet', onPress: () => answer('dont_know') },
+  ];
+  return (
+    <TalkScreen
+      grade={child.grade}
+      turn={turn}
+      say={s.say}
+      aloud={`${s.say} ${clues > 0 ? '' : item.ask}`}
+      mood={clues > 0 ? 'hint' : 'talk'}
+      board={
+        <View style={styles.board}>
+          <Text style={styles.ask}>{item.ask}</Text>
+        </View>
+      }
+      options={options}
+      onSaid={(text) => answer(markAnswer(item, text))}
+      onLeave={leave}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  board: { borderWidth: 2, borderColor: color.line, borderRadius: 18, padding: 16 },
+  ask: { fontFamily: font.bold, fontSize: 21, lineHeight: 29, color: color.ink },
+});
