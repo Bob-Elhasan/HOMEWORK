@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkLeak } from '../../../supabase/functions/_shared/tutor/leak-filter.ts';
-import { answerChoice, answerText, askForAnswer, askHint, currentStep, goOn, recap, startLesson, type LessonState } from '../engine.ts';
+import { answerChoice, answerSpoken, answerText, askForAnswer, askHint, boardOf, currentStep, goOn, nextBeat, noReply, notWhatISaid, recap, skipExample, startLesson, type LessonState } from '../engine.ts';
 import { LESSONS } from './all-lessons.ts';
-import { spoken } from '../spoken.ts';
+import { spoken } from '../../voice/spoken.ts';
 import type { GuidedLesson } from '../types.ts';
 
 const lesson = LESSONS.find((l) => l.id === 'ma.g5.fractions.add-unlike')!;
@@ -86,4 +86,59 @@ test('the pause does not promise a reviewer who does not exist yet', () => {
 
 test('fractions are read aloud as words', () => {
   assert.equal(spoken('2/3 and 1/4 and 11/12, not 1/2 or 3/40'), 'two thirds and one fourth and eleven twelfths, not one half or 3 over 40');
+});
+
+test('a misheard reply costs nothing, and brings up answers to tap', () => {
+  let s = answerSpoken(lesson, reach('size'), 'purple monkey', false);
+  assert.equal(s.phase, 'question');
+  assert.equal(s.tapHelp, true);
+  assert.deepEqual(s.log[s.index], { id: 'size', hints: 0, wrongTries: 0, askedForAnswer: 0, solved: false });
+  assert.equal(s.heard, undefined);
+  s = answerSpoken(lesson, reach('final'), 'eleven', false);
+  assert.equal(s.tapHelp, false);
+  s = answerSpoken(lesson, s, 'mumble', false);
+  assert.equal(s.tapHelp, true);
+  assert.equal(s.log[s.index].wrongTries, 0);
+  s = noReply(lesson, reach('final'));
+  assert.equal(s.log[s.index].wrongTries, 0);
+  assert.equal(answerSpoken(lesson, reach('final'), '11 12', false).draft, '11/12');
+});
+
+test('"that\'s not what I said" takes a spoken wrong answer back completely', () => {
+  const before = reach('final');
+  const wrong = answerSpoken(lesson, before, 'five twelfths', false);
+  assert.equal(wrong.heard, '5/12');
+  assert.equal(wrong.log[wrong.index].wrongTries, 1);
+  const back = notWhatISaid(lesson, wrong);
+  assert.deepEqual(back.log, before.log);
+  assert.equal(back.hintLevel, before.hintLevel);
+  assert.equal(notWhatISaid(lesson, back), back);
+});
+
+test('a spoken answer counts as the child\'s own only when no list was showing', () => {
+  assert.equal(answerSpoken(lesson, reach('size'), 'different', false).log[0].spoken, true);
+  assert.equal(answerSpoken(lesson, reach('size'), 'different', true).log[0].spoken, undefined);
+  assert.equal(answerChoice(lesson, reach('size'), 1).log[0].spoken, undefined);
+});
+
+test('worked example: on request, on the third hint, and always back to the question', () => {
+  let s = answerSpoken(lesson, reach('final'), 'can you show me', false);
+  assert.equal(s.log[s.index].hints, 1);
+  assert.equal(s.explain?.beat, 0);
+  assert.notDeepEqual(boardOf(lesson, s).bars, s.bars);
+  while (s.explain) s = nextBeat(lesson, s);
+  assert.equal(s.say, currentStep(lesson, s).say);
+  assert.deepEqual(boardOf(lesson, s).bars, currentStep(lesson, s).bars);
+
+  s = askHint(lesson, askHint(lesson, askHint(lesson, reach('final'))));
+  assert.equal(s.explain?.then, 'hint');
+  assert.equal(skipExample(lesson, s).say, currentStep(lesson, s).hints[2]);
+  assert.equal(answerText(lesson, s, '11/12').phase, 'won');
+  assert.equal(answerText(lesson, s, '11/12').explain, undefined);
+});
+
+test('a worrying thing said out loud pauses the lesson and is not kept', () => {
+  const p = answerSpoken(lesson, reach('size'), 'I want to kill myself');
+  assert.equal(p.phase, 'paused');
+  assert.doesNotMatch(JSON.stringify(p), /kill/);
 });

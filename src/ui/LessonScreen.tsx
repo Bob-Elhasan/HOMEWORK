@@ -5,16 +5,36 @@ import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HELPLINES } from '../../supabase/functions/_shared/tutor/safety';
+import { Board } from '../board/Board';
 import { ageForGrade, Eko } from '../eko/Eko';
-import { answerChoice, answerText, askForAnswer, askHint, currentQuestion, currentStep, goOn, type LessonState } from '../lesson/engine';
+import {
+  answerChoice,
+  answerSpoken,
+  answerText,
+  askForAnswer,
+  askHint,
+  boardOf,
+  currentQuestion,
+  currentStep,
+  goOn,
+  nextBeat,
+  noReply,
+  notWhatISaid,
+  showMe,
+  skipExample,
+  type LessonState,
+} from '../lesson/engine';
 import type { GuidedLesson } from '../lesson/types';
-import { useVoice } from '../lesson/useVoice';
+import { useTalk } from '../voice/useTalk';
 import { Button } from './Button';
-import { FractionBars } from './FractionBars';
+import { MicButton } from './MicButton';
 import { color, font, MAX_WIDTH } from './theme';
 
 const EKO_MIN = 90;
-const EKO_MAX = 320;
+const EKO_MAX = 260;
+/** A breath between a finished step and the next one. */
+const MOVE_ON_MS = 1500;
+const NEXT_BEAT_MS = 900;
 
 interface Props {
   lesson: GuidedLesson;
@@ -32,33 +52,75 @@ export function LessonScreen({ lesson, start, onChange, end }: Props) {
   const insets = useSafeAreaInsets();
   const age = ageForGrade(lesson.grade);
   const [s, setS] = useState(start);
-  const [typing, setTyping] = useState(false);
+  // The child would rather tap or type than talk.
+  const [tapping, setTapping] = useState(false);
   const [ekoSize, setEkoSize] = useState(EKO_MIN);
   const scroll = useRef<ScrollViewInstance>(null);
-  const voice = useVoice(age);
-  const { speak, stop } = voice;
+  const pause = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const readOut = useRef('');
+
+  const total = lesson.guided.steps.length;
+  const asking = s.phase === 'opening' || s.phase === 'question';
+  const paused = s.phase === 'paused';
+
+  const talk = useTalk({
+    age,
+    onHeard: (text) => setS((now) => answerSpoken(lesson, now, text, showAnswers)),
+    onNothing: () => setS((now) => noReply(lesson, now)),
+  });
+  // Tapping and typing appear when they are needed: no microphone, Eko
+  // misheard, nobody answered, or the child asked for them.
+  const showAnswers = !talk.canTalk || s.tapHelp || tapping;
+  /** Eko carries the conversation on, instead of waiting for a button. */
+  const flowing = talk.canTalk && !tapping;
+
+  const speak = (now: LessonState) => {
+    clearTimeout(pause.current);
+    if (now.phase === 'done') return talk.hush();
+    // The homework question is read out the first time it is on screen.
+    const question = currentQuestion(lesson, now);
+    const isNew = now.phase !== 'paused' && readOut.current !== question.id;
+    if (isNew) readOut.current = question.id;
+    const later = (change: (x: LessonState) => LessonState, ms: number) => {
+      pause.current = setTimeout(() => setS((x) => (x.turn === now.turn ? change(x) : x)), ms);
+    };
+    const step = now.phase === 'question' ? currentStep(lesson, now) : null;
+    talk.say(isNew ? `${question.think_prompt} ${now.say}` : now.say, {
+      thenListen: flowing && !now.explain && !now.draft && !now.tapHelp && (now.phase === 'opening' || now.phase === 'question'),
+      hints: step?.answer.type === 'choice' ? step.answer.options.flatMap((o) => [o.text, ...(o.match ?? [])]) : [],
+      onEnd: () => {
+        if (now.explain) later((x) => nextBeat(lesson, x), NEXT_BEAT_MS);
+        else if (flowing && now.phase === 'won' && now.index < total - 1) later((x) => goOn(lesson, x), MOVE_ON_MS);
+      },
+    });
+  };
 
   useEffect(() => {
-    if (s.phase === 'done') stop();
-    else speak(s.say);
-    if (s.phase === 'paused') scroll.current?.scrollTo({ y: 0, animated: false });
+    speak(s);
+    if (paused) scroll.current?.scrollTo({ y: 0, animated: false });
     // Speak once per message: `turn` changes with every new one.
   }, [s.turn]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => clearTimeout(pause.current), []);
 
   // Saved after every step, so closing the app at any point loses nothing.
   useEffect(() => onChange(s), [s]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  /** Anything the child does by hand stops Eko from moving on unasked. */
+  const act = (change: (x: LessonState) => LessonState) => {
+    clearTimeout(pause.current);
+    talk.hush();
+    setS(change);
+  };
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   if (s.phase === 'done') return end(s, leave, setS);
 
-  const total = lesson.guided.steps.length;
   const step = s.phase === 'question' ? currentStep(lesson, s) : null;
   const options = s.phase === 'opening' ? lesson.guided.opening.options : step?.answer.type === 'choice' ? step.answer.options : [];
   const long = options.some((o) => o.text.length > 18);
   const last = s.phase === 'won' && s.index === total - 1;
-  const paused = s.phase === 'paused';
-  const canType = s.phase === 'opening' || s.phase === 'question';
+  const answersOpen = asking && !s.explain && showAnswers;
+  const { bars, show } = boardOf(lesson, s);
 
   return (
     <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -82,7 +144,7 @@ export function LessonScreen({ lesson, start, onChange, end }: Props) {
               <View key={row.id} style={[styles.dot, row.solved && styles.dotDone]} />
             ))}
           </View>
-          <Button kind="quiet" label={voice.on ? t('lesson.soundOn') : t('lesson.soundOff')} onPress={voice.toggle} />
+          <Button kind="quiet" label={t(talk.sound ? 'lesson.soundOn' : 'lesson.soundOff')} onPress={talk.toggleSound} />
         </View>
 
         {s.showHelplines && (
@@ -94,54 +156,70 @@ export function LessonScreen({ lesson, start, onChange, end }: Props) {
           </View>
         )}
         {!paused && (
-          <View style={styles.homework}>
-            <Text style={styles.question}>{currentQuestion(lesson, s).think_prompt}</Text>
-            <FractionBars bars={s.bars} />
+          <View style={[styles.homework, s.explain && styles.example]}>
+            <Text style={styles.question}>{s.explain ? t('lesson.example') : currentQuestion(lesson, s).think_prompt}</Text>
+            <Board bars={bars} show={show} touch={asking && !s.explain} />
           </View>
         )}
 
         <View style={[styles.stage, paused && styles.stagePaused]}>
           <View style={styles.sand} />
           <View style={styles.bubble} accessibilityLiveRegion="polite">
+            {s.heard && <Text style={styles.heard}>{t('lesson.heard', { answer: s.heard })}</Text>}
             <Text style={styles.say}>{s.say}</Text>
+            {s.undo && s.phase === 'question' && (
+              <Pressable accessibilityRole="button" onPress={() => act((x) => notWhatISaid(lesson, x))} style={styles.undo} hitSlop={8}>
+                <Text style={styles.undoText}>{t('lesson.notSaid')}</Text>
+              </Pressable>
+            )}
           </View>
           <View
             style={[styles.eko, paused && styles.ekoPaused]}
             onLayout={({ nativeEvent: { layout } }) => setEkoSize(Math.min(layout.width, layout.height, EKO_MAX))}
           >
-            <Eko mood={s.mood} age={age} talking={voice.talking} size={ekoSize} />
+            <Eko mood={s.mood} age={age} talking={talk.talking} listening={talk.listening} size={ekoSize} />
           </View>
         </View>
 
         {paused ? (
           <View style={styles.pad}>
             <Button label={t('lesson.stopToday')} onPress={leave} />
-            <Button label={t('lesson.backToLesson')} onPress={() => setS(goOn(lesson, s))} />
-            <TypeRow key="paused" onSend={(text) => setS(answerText(lesson, s, text))} />
+            <Button label={t('lesson.backToLesson')} onPress={() => act((x) => goOn(lesson, x))} />
+            <TypeRow key="paused" onSend={(text) => act((x) => answerText(lesson, x, text))} />
           </View>
         ) : (
           <View style={styles.pad}>
-            {options.length > 0 && (
+            {answersOpen && options.length > 0 && (
               <View style={[styles.options, long && styles.optionsLong]}>
                 {options.map((o, i) => (
-                  <Button key={o.text} label={o.text} long={long} style={!long && styles.option} onPress={() => setS(answerChoice(lesson, s, i))} />
+                  <Button key={o.text} label={o.text} long={long} style={!long && styles.option} onPress={() => act((x) => answerChoice(lesson, x, i))} />
                 ))}
               </View>
             )}
-            {step?.answer.type === 'number' && (
-              <NumberInput key={step.id} unit={step.answer.unit} onCheck={(text) => setS(answerText(lesson, s, text))} />
+            {answersOpen && step?.answer.type === 'number' && (
+              <NumberInput key={`${step.id}/${s.draft}`} start={s.draft} unit={step.answer.unit} onCheck={(text) => act((x) => answerText(lesson, x, text))} />
             )}
-            {step?.answer.type === 'fraction' && <FractionInput key={step.id} onCheck={(text) => setS(answerText(lesson, s, text))} />}
+            {answersOpen && step?.answer.type === 'fraction' && (
+              <FractionInput key={`${step.id}/${s.draft}`} start={s.draft} onCheck={(text) => act((x) => answerText(lesson, x, text))} />
+            )}
+            {answersOpen && tapping && <TypeRow onSend={(text) => act((x) => answerText(lesson, x, text))} />}
             {s.phase === 'won' && (
-              <Button kind="primary" label={last ? t('lesson.finish') : t('lesson.continue')} onPress={() => setS(goOn(lesson, s))} />
+              <Button kind="primary" label={t(last ? 'lesson.finish' : 'lesson.continue')} onPress={() => act((x) => goOn(lesson, x))} />
             )}
-            {canType && typing && <TypeRow onSend={(text) => setS(answerText(lesson, s, text))} />}
-            {canType && (
+            {s.explain && (
               <View style={styles.helpers}>
-                {step && <Button kind="quiet" style={styles.helper} label={t('lesson.hint')} onPress={() => setS(askHint(lesson, s))} />}
-                {step && <Button kind="quiet" style={styles.helper} label={t('lesson.tellMe')} onPress={() => setS(askForAnswer(lesson, s))} />}
-                <Button kind="quiet" style={styles.helper} label={t('lesson.repeat')} disabled={!voice.on} onPress={() => speak(s.say)} />
-                <Button kind="quiet" style={styles.helper} label={t('lesson.type')} selected={typing} onPress={() => setTyping((v) => !v)} />
+                <Button style={styles.helper} label={t('lesson.skipExample')} onPress={() => act((x) => skipExample(lesson, x))} />
+                <Button kind="primary" style={styles.helper} label={t('lesson.nextBeat')} onPress={() => act((x) => nextBeat(lesson, x))} />
+              </View>
+            )}
+            {asking && !s.explain && <MicButton talk={talk} />}
+            {asking && !s.explain && (
+              <View style={styles.helpers}>
+                {step && <Button kind="quiet" style={styles.helper} label={t('lesson.hint')} onPress={() => act((x) => askHint(lesson, x))} />}
+                {step && <Button kind="quiet" style={styles.helper} label={t('lesson.showMe')} onPress={() => act((x) => showMe(lesson, x))} />}
+                {step && !talk.canTalk && <Button kind="quiet" style={styles.helper} label={t('lesson.tellMe')} onPress={() => act((x) => askForAnswer(lesson, x))} />}
+                <Button kind="quiet" style={styles.helper} label={t('lesson.repeat')} disabled={!talk.sound} onPress={() => speak(s)} />
+                <Button kind="quiet" style={styles.helper} label={t(talk.canTalk ? 'lesson.tap' : 'lesson.type')} selected={tapping} onPress={() => setTapping((v) => !v)} />
               </View>
             )}
           </View>
@@ -180,10 +258,10 @@ function TypeRow({ onSend }: { onSend: (text: string) => void }) {
   );
 }
 
-function FractionInput({ onCheck }: { onCheck: (text: string) => void }) {
+function FractionInput({ start = '', onCheck }: { start?: string; onCheck: (text: string) => void }) {
   const { t } = useTranslation();
-  const [top, setTop] = useState('');
-  const [bottom, setBottom] = useState('');
+  const [top, setTop] = useState(start.split('/')[0]);
+  const [bottom, setBottom] = useState(start.split('/')[1] ?? '');
   const digits = (set: (v: string) => void) => (v: string) => set(v.replace(/[^0-9٠-٩]/g, ''));
   const ready = top !== '' && bottom !== '';
   const check = () => {
@@ -202,9 +280,9 @@ function FractionInput({ onCheck }: { onCheck: (text: string) => void }) {
   );
 }
 
-function NumberInput({ unit, onCheck }: { unit?: string; onCheck: (text: string) => void }) {
+function NumberInput({ start = '', unit, onCheck }: { start?: string; unit?: string; onCheck: (text: string) => void }) {
   const { t } = useTranslation();
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState(start);
   const ready = /[0-9٠-٩]/.test(value);
   const check = () => {
     if (ready) onCheck(value);
@@ -238,6 +316,7 @@ const styles = StyleSheet.create({
   dot: { flex: 1, height: 10, borderRadius: 5, backgroundColor: color.line },
   dotDone: { backgroundColor: color.amber },
   homework: { borderWidth: 2, borderColor: color.line, borderRadius: 18, padding: 12, gap: 10 },
+  example: { borderColor: color.tealDeep },
   question: { fontFamily: font.bold, fontSize: 17, lineHeight: 23, color: color.ink },
   stage: { flexGrow: 1, minHeight: 190, alignItems: 'center', borderRadius: 24, overflow: 'hidden', backgroundColor: color.sky, padding: 12, paddingBottom: 6, gap: 6 },
   stagePaused: { flexGrow: 0, minHeight: 0 },
@@ -246,11 +325,14 @@ const styles = StyleSheet.create({
   sand: { position: 'absolute', bottom: 0, start: 0, end: 0, height: 46, backgroundColor: color.sand },
   bubble: { alignSelf: 'stretch', backgroundColor: color.bg, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 12 },
   say: { fontFamily: font.bold, fontSize: 18, lineHeight: 25, color: color.ink },
+  heard: { fontFamily: font.body, fontSize: 15, lineHeight: 21, color: color.mute },
+  undo: { alignSelf: 'flex-start', paddingTop: 6 },
+  undoText: { fontFamily: font.bold, fontSize: 15, lineHeight: 21, color: color.tealDeep, textDecorationLine: 'underline' },
   pad: { gap: 10 },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   optionsLong: { flexDirection: 'column', flexWrap: 'nowrap' },
   option: { flexGrow: 1, flexBasis: 100 },
-  helpers: { flexDirection: 'row', gap: 6 },
+  helpers: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   helper: { flexGrow: 1, paddingHorizontal: 6 },
   typeRow: { flexDirection: 'row', gap: 8 },
   input: { borderWidth: 2, borderColor: color.mute, borderRadius: 14, backgroundColor: color.bg, color: color.ink, fontFamily: font.bold },

@@ -109,7 +109,10 @@
               "correct": true,
               "match": [
                 "100",
-                "all of it"
+                "all of it",
+                "a hundred",
+                "one hundred",
+                "hundred percent"
               ]
             }
           ]
@@ -166,6 +169,19 @@
           "25, 50, 75, 100. Each jump is one equal part of the whole.",
           "The whole splits into 4 parts of 25%. So one part is what fraction?"
         ],
+        "hint_shows": [
+          {
+            "write": [
+              "25, 50, ..."
+            ]
+          },
+          {
+            "write": [
+              "25, 50, 75, 100"
+            ]
+          },
+          null
+        ],
         "win": "Right. 4 lots of 25% make the whole, so 25% is a fourth.",
         "win_bars": [
           {
@@ -200,7 +216,8 @@
               "match": [
                 "yes",
                 "yeah",
-                "it works"
+                "it works",
+                "it would"
               ]
             },
             {
@@ -211,7 +228,11 @@
                 "nope",
                 "depends",
                 "cant",
-                "more than the price"
+                "more than the price",
+                "wouldnt work",
+                "would not work",
+                "more than the toy",
+                "the toy costs less"
               ]
             }
           ]
@@ -253,6 +274,20 @@
           "Half of 80 is 40. A fourth is half of that.",
           "Share 40 into 2 equal parts. One of those is a fourth of 80."
         ],
+        "hint_shows": [
+          {
+            "point": [
+              {
+                "bar": "80",
+                "piece": 0
+              }
+            ]
+          },
+          {
+            "half": true
+          },
+          null
+        ],
         "win": "You got it! You save 20 pounds. That's a fourth of the price."
       },
       {
@@ -275,7 +310,10 @@
           "type": "choice",
           "options": [
             {
-              "text": "55"
+              "text": "55",
+              "match": [
+                "fifty five"
+              ]
             },
             {
               "text": "60",
@@ -287,7 +325,8 @@
             {
               "text": "100",
               "match": [
-                "a hundred"
+                "a hundred",
+                "one hundred"
               ]
             }
           ]
@@ -297,7 +336,102 @@
           "You keep the money you save, so you pay less than 80.",
           "Take the 20 pounds away from 80."
         ],
+        "hint_shows": [
+          null,
+          {
+            "point": [
+              {
+                "bar": "80",
+                "piece": 1
+              },
+              {
+                "bar": "80",
+                "piece": 2
+              },
+              {
+                "bar": "80",
+                "piece": 3
+              }
+            ]
+          },
+          null
+        ],
         "win": "Yes, 60 pounds. Now you can check any sale yourself. Write how you did it in your notebook."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let me show you one with different numbers. A book costs 70 pounds, and you save 10% of that.",
+        "bars": [
+          {
+            "label": "Book",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "say": "10% is a tenth of the price. So cut the price into 10 equal parts.",
+        "bars": [
+          {
+            "label": "Book",
+            "parts": 10,
+            "fills": [
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "say": "Take just 1 of the parts.",
+        "bars": [
+          {
+            "label": "Book",
+            "parts": 10,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "show": {
+          "point": [
+            {
+              "bar": "Book",
+              "piece": 0
+            }
+          ]
+        }
+      },
+      {
+        "say": "Share 70 pounds into 10 parts, and each part is 7 pounds. That's what you save.",
+        "bars": [
+          {
+            "label": "Book",
+            "parts": 10,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "show": {
+          "write": [
+            "70 shared into 10 parts: 7"
+          ]
+        }
+      },
+      {
+        "say": "Now try yours the same way.",
+        "bars": [
+          {
+            "label": "Book",
+            "parts": 10,
+            "fills": [
+              1
+            ]
+          }
+        ]
       }
     ],
     "reviews": [

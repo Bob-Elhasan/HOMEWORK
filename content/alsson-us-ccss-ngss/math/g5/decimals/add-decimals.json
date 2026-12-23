@@ -114,7 +114,11 @@
                 "point three",
                 "the first",
                 "shop",
-                "orange"
+                "orange",
+                "three tenths",
+                "zero point three",
+                "to the shop",
+                "the shop"
               ]
             },
             {
@@ -123,7 +127,9 @@
                 "point two five",
                 "the second",
                 "school",
-                "teal"
+                "teal",
+                "zero point two five",
+                "to school"
               ]
             },
             {
@@ -139,6 +145,13 @@
           "Look at where the colour stops on each bar.",
           "0.3 is 3 tenths. 0.25 is only 2 tenths and a bit.",
           "Compare the tenths first: 3 tenths or 2 tenths?"
+        ],
+        "hint_shows": [
+          {
+            "edge": "0.3"
+          },
+          null,
+          null
         ],
         "win": "Right. More digits doesn't mean a bigger number."
       },
@@ -199,6 +212,13 @@
           "Hana walked 0.3 and then kept walking.",
           "The total has to be more than 0.3. Is 0.28 more?"
         ],
+        "hint_shows": [
+          {
+            "edge": "0.3"
+          },
+          null,
+          null
+        ],
         "win": "Good checking. The 3 counts tenths and the 25 counts hundredths, so they need to match first."
       },
       {
@@ -230,7 +250,9 @@
             {
               "text": "0.03",
               "match": [
-                "point zero three"
+                "point zero three",
+                "zero point zero three",
+                "3 hundredths"
               ]
             },
             {
@@ -239,7 +261,10 @@
               "match": [
                 "point three zero",
                 "30 hundredths",
-                "thirty hundredths"
+                "thirty hundredths",
+                "zero point three zero",
+                "zero point thirty",
+                "point thirty"
               ]
             },
             {
@@ -312,6 +337,20 @@
           "Think of it as 30 hundredths and 25 hundredths.",
           "Put 30 and 25 together, then write that many hundredths after the point."
         ],
+        "hint_shows": [
+          {
+            "write": [
+              "0.30",
+              "0.25"
+            ]
+          },
+          {
+            "write": [
+              "30 hundredths + 25 hundredths"
+            ]
+          },
+          null
+        ],
         "win": "You got it! 0.55. That's just over half a kilometre.",
         "win_bars": [
           {
@@ -365,7 +404,12 @@
                 "tenths",
                 "same size",
                 "match",
-                "tenths to tenths"
+                "tenths to tenths",
+                "same size pieces",
+                "same place",
+                "tenths with tenths",
+                "so they match",
+                "places match"
               ]
             }
           ]
@@ -376,6 +420,104 @@
           "Just like fractions, you can only count pieces of the same size together."
         ],
         "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let me show you one with different numbers. 0.2 of a metre, and 0.16 of a metre.",
+        "bars": [
+          {
+            "label": "0.2",
+            "parts": 10,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "0.16",
+            "parts": 100,
+            "fills": [
+              0,
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "say": "The first one counts tenths. The second one counts hundredths. They don't match yet.",
+        "bars": [
+          {
+            "label": "0.2",
+            "parts": 10,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "0.16",
+            "parts": 100,
+            "fills": [
+              0,
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "say": "Cut the tenths smaller. 2 tenths is 20 hundredths, and it's the same length.",
+        "bars": [
+          {
+            "label": "0.2",
+            "parts": 100,
+            "fills": [
+              20
+            ]
+          },
+          {
+            "label": "0.16",
+            "parts": 100,
+            "fills": [
+              0,
+              16
+            ]
+          }
+        ],
+        "show": {
+          "write": [
+            "0.2 = 0.20"
+          ]
+        }
+      },
+      {
+        "say": "Now slide them together. 20 hundredths and 16 hundredths make 36 hundredths.",
+        "bars": [
+          {
+            "label": "Total",
+            "parts": 100,
+            "fills": [
+              20,
+              16
+            ]
+          }
+        ],
+        "show": {
+          "write": [
+            "0.20 + 0.16 = 0.36"
+          ]
+        }
+      },
+      {
+        "say": "Now try yours the same way.",
+        "bars": [
+          {
+            "label": "Total",
+            "parts": 100,
+            "fills": [
+              20,
+              16
+            ]
+          }
+        ]
       }
     ],
     "reviews": [

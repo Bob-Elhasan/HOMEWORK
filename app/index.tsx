@@ -10,6 +10,8 @@ import { dropOpen, openRun } from '../src/lesson/progress';
 import { skipDays, updateProgress, useProgress, useToday } from '../src/lesson/progress-store';
 import type { GuidedLesson } from '../src/lesson/types';
 import { Button } from '../src/ui/Button';
+import { VoiceChoice } from '../src/ui/VoiceChoice';
+import { useMic } from '../src/voice/mic';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
 
 export default function TodayScreen() {
@@ -22,6 +24,7 @@ export default function TodayScreen() {
   const why = helpsWith
     ? t('home.helpsWith', { topic: helpsWith.guided.topic })
     : t(reason === 'class_topic' ? 'home.classTopic' : 'home.next');
+  const askVoice = useMic().allowed === undefined;
   const openLesson = (lesson: GuidedLesson) => router.push(`/lesson/${lesson.id}`);
 
   // Grades are left off on purpose: a child should not see that a lesson comes
@@ -36,6 +39,8 @@ export default function TodayScreen() {
         <Eko mood={finishedToday ? 'cheer' : 'hello'} age={ageForGrade(GRADE)} size={200} />
       </View>
       <View style={[styles.body, { paddingBottom: insets.bottom + 20 }]}>
+        {/* Until parent setup asks this first. */}
+        {askVoice && <VoiceChoice />}
         <Text style={styles.heading} accessibilityRole="header">{t('home.title')}</Text>
         {finishedToday && next && <Text style={styles.line}>{t('home.doneToday')}</Text>}
         {review.length > 0 && (

@@ -9,6 +9,7 @@ import { planToday } from '../src/lesson/plan';
 import { isNewHere, parentSummary, setClassLesson, type LessonSummary } from '../src/lesson/progress';
 import { eraseProgress, updateProgress, useProgress, useToday } from '../src/lesson/progress-store';
 import { Button } from '../src/ui/Button';
+import { VoiceChoice } from '../src/ui/VoiceChoice';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
 
 export default function ParentsScreen() {
@@ -70,6 +71,7 @@ export default function ParentsScreen() {
           {plan.review.length > 0 && <Text style={styles.line}>{t('parents.reviewFirst', { count: plan.review.length })}</Text>}
         </View>
       )}
+      <VoiceChoice />
       <ClassTopic chosen={progress.classLesson} />
       {summary.lessons.map((l) => (
         <LessonRow key={l.lesson.id} row={l} />

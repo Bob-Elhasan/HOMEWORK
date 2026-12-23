@@ -19,7 +19,7 @@
     "eval:tutor": "node scripts/eval-tutor.mts",
     "tutor:chat": "node scripts/tutor-chat.mts",
     "web": "expo start --web",
-    "test:lesson": "node --test src/lesson/test/*.test.ts src/path/test/*.test.ts",
+    "test:lesson": "node --test src/lesson/test/*.test.ts src/path/test/*.test.ts src/voice/test/*.test.ts src/board/test/*.test.ts",
     "test:family-db": "node --test scripts/test-family-db.mjs",
     "build:preview": "node scripts/build-preview.mjs"
   },
@@ -33,6 +33,7 @@
     "expo-linking": "~58.0.18",
     "expo-router": "~58.1.2",
     "expo-speech": "~58.0.4",
+    "expo-speech-recognition": "^58.2.0",
     "expo-status-bar": "~58.0.6",
     "i18next": "^25.10.9",
     "react": "19.3.0",

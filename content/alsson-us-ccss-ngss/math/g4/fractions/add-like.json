@@ -109,7 +109,9 @@
                 "same",
                 "yes",
                 "equal",
-                "they are"
+                "they are",
+                "they are the same",
+                "the same size"
               ]
             },
             {
@@ -127,6 +129,27 @@
           "Put your finger on one piece of each bar. Is one wider?",
           "How many pieces is each bar cut into?",
           "Both bars are cut into 8 equal pieces. So one piece from each is...?"
+        ],
+        "hint_shows": [
+          {
+            "point": [
+              {
+                "bar": "3/8",
+                "piece": 0
+              },
+              {
+                "bar": "4/8",
+                "piece": 0
+              }
+            ]
+          },
+          {
+            "count": {
+              "bar": "3/8",
+              "to": 8
+            }
+          },
+          null
         ],
         "win": "Yes. Both bars use the same piece, an eighth."
       },
@@ -186,6 +209,15 @@
           "The afternoon alone was half the bottle. And the morning came on top of that.",
           "Half a bottle and some more is bigger than half. Does 7/16 fit?"
         ],
+        "hint_shows": [
+          null,
+          {
+            "half": true
+          },
+          {
+            "half": true
+          }
+        ],
         "win": "Good checking. The afternoon alone was half, so the total must be more."
       },
       {
@@ -217,7 +249,8 @@
             {
               "text": "It gets smaller",
               "match": [
-                "smaller"
+                "smaller",
+                "get smaller"
               ]
             },
             {
@@ -227,13 +260,19 @@
                 "same",
                 "stays",
                 "nothing",
-                "stay"
+                "stay",
+                "doesnt change",
+                "does not change",
+                "dont change",
+                "stay the same",
+                "stays the same"
               ]
             },
             {
               "text": "It gets bigger",
               "match": [
-                "bigger"
+                "bigger",
+                "get bigger"
               ]
             }
           ]
@@ -242,6 +281,22 @@
           "Imagine sliding slices onto one plate. Do you cut them again?",
           "We only move the pieces. Nobody cuts them.",
           "If nobody cuts a piece, does it change?"
+        ],
+        "hint_shows": [
+          null,
+          {
+            "point": [
+              {
+                "bar": "3/8",
+                "piece": 0
+              },
+              {
+                "bar": "4/8",
+                "piece": 0
+              }
+            ]
+          },
+          null
         ],
         "win": "Right. We only count them, so an eighth is still an eighth."
       },
@@ -280,6 +335,20 @@
           "Count all the coloured pieces, orange and teal.",
           "The pieces are eighths before and after. Only the count changes.",
           "You have 3 eighths and 4 eighths. Count them together, and keep calling them eighths."
+        ],
+        "hint_shows": [
+          {
+            "count": {
+              "bar": "3/8",
+              "to": 3
+            }
+          },
+          null,
+          {
+            "write": [
+              "3 eighths + 4 eighths"
+            ]
+          }
         ],
         "win": "You got it! 7/8. And the check works: that's more than half.",
         "win_bars": [
@@ -326,7 +395,11 @@
                 "same size",
                 "size",
                 "didnt change",
-                "pieces"
+                "pieces",
+                "stay the same size",
+                "still eighths",
+                "only counted",
+                "didnt cut"
               ]
             },
             {
@@ -342,7 +415,121 @@
           "The top number counts pieces. The bottom number names their size.",
           "We added pieces but never cut them. So which number changes?"
         ],
+        "hint_shows": [
+          {
+            "point": [
+              {
+                "bar": "Total",
+                "piece": 0
+              }
+            ]
+          },
+          null,
+          null
+        ],
         "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let me show you one with different numbers. 2/5 of a wall is blue, and 1/5 is green.",
+        "bars": [
+          {
+            "label": "Blue",
+            "parts": 5,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "Green",
+            "parts": 5,
+            "fills": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "say": "Every piece here is a fifth, so we can count them together.",
+        "bars": [
+          {
+            "label": "Blue",
+            "parts": 5,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "Green",
+            "parts": 5,
+            "fills": [
+              0,
+              1
+            ]
+          }
+        ],
+        "show": {
+          "point": [
+            {
+              "bar": "Blue",
+              "piece": 0
+            },
+            {
+              "bar": "Green",
+              "piece": 0
+            }
+          ]
+        }
+      },
+      {
+        "say": "Push them together. Nobody cuts anything, so they stay fifths.",
+        "bars": [
+          {
+            "label": "Wall",
+            "parts": 5,
+            "fills": [
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "say": "2 fifths and 1 fifth make 3 fifths.",
+        "bars": [
+          {
+            "label": "Wall",
+            "parts": 5,
+            "fills": [
+              2,
+              1
+            ]
+          }
+        ],
+        "show": {
+          "count": {
+            "bar": "Wall",
+            "to": 3
+          },
+          "write": [
+            "2/5 + 1/5 = 3/5"
+          ]
+        }
+      },
+      {
+        "say": "Now try yours the same way.",
+        "bars": [
+          {
+            "label": "Wall",
+            "parts": 5,
+            "fills": [
+              2,
+              1
+            ]
+          }
+        ]
       }
     ],
     "reviews": [
