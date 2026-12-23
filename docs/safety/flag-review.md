@@ -33,13 +33,19 @@ Being "named" means the reviewer's identity is recorded against every case they 
 The reviewer does **not** see: the child's full name, the school, the parent's name or contact details, other sessions, progress data, or audio. If the parent must be told, the system sends a fixed message; the reviewer does not contact the parent directly. If escalation outside the company needs identifying details, they are released only through the escalation step below, and that release is logged.
 
 ## Storage
-- Excerpts live in a **separate restricted table**, not in the normal transcript store. Only the safety reviewer role can read it, enforced with RLS.
+- Excerpts live in a **separate restricted table**, not in the normal transcript store. No one reads it directly, not even a reviewer. The only way in is a function that checks the person is an active reviewer signed in with a second factor, and logs the read.
 - **Every read is logged** in an append-only access log: who, which case, when. The log holds no excerpt text, so it can be kept after the excerpt is deleted.
 - **Deleted when the case closes.** This depends on the open legal question about retention; if a lawyer says we must keep it longer, this line changes and the reason is recorded here.
 - **Never used for training**, model evaluation, analytics, or red-team data. Red-team cases use synthetic examples only.
 - Excluded from the parent dashboard, parent data exports, and the normal transcript retention job.
 
-Hand-off: `backend-engineer` writes the migration (next numbered file, never an edit to a committed one) with RLS and the access log; `security-privacy-engineer` reviews it, including how backups and deletion interact.
+**Built 2026-12-23, not switched on:** `supabase/migrations/0006_progress_and_safety.sql`, checked by `npm run test:family-db`. Beyond the rules above:
+- A reviewer who is also a parent never sees a case about a child in their own family.
+- New words added to a case undo any decision made before they were read.
+- If a parent deletes the child's profile while a case is open, the deletion works as normal (refusing it would reveal the case) and the case stays open.
+- Closing removes the link to the child and the family. The case ID, dates and reviewer stay.
+
+**Still to build:** the reviewer's screen, the page to the on-duty reviewer for urgent flags, the fixed parent message, the logged release of identifying details for step 3c, and the live tutor sending flags in. **Still to review:** `security-privacy-engineer`, including how long database backups keep a deleted excerpt.
 
 ## Case lifecycle
 | Stage | What happens | Exit |
@@ -85,6 +91,7 @@ For `legal-compliance-advisor` to take to a licensed Egyptian lawyer. None of th
 6. **Parent access rights.** If a parent asks for all their child's data, must we include a safety excerpt or the fact of a case? Can we withhold it when the family is involved?
 7. **Reviewer location and transfer.** Must the reviewer and the restricted table be in Egypt? Does remote review count as a cross-border transfer?
 8. **Requests from authorities.** How do we handle a lawful request for an excerpt that has already been deleted, or one for a case still open?
-9. **Liability.** What is our exposure if a flag is missed, reviewed late, or judged wrongly?
+9. **Deleted profile, open case.** If a parent deletes the child's profile or account while a case is open, may we keep the case until it is closed?
+10. **Liability.** What is our exposure if a flag is missed, reviewed late, or judged wrongly?
 
 Until these are answered, the teen line "not your parents and not your school" in `distress-script.md` and the "deleted when the case closes" rule are provisional.

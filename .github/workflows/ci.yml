@@ -29,7 +29,9 @@ jobs:
         run: npm run test:refresh
       - name: Tutor brain (leak guard, hints, safety pause, red-team suite)
         run: npm run test:tutor
-      - name: Lesson screen rules (no early answers, hints, safety pause)
+      - name: Lesson rules (no early answers, hints, safety pause, saving)
         run: npm run test:lesson
+      - name: Family database (who sees what, locked safety queue)
+        run: npm run test:family-db
       - name: App bundles for Android and web
         run: npx expo export -p android -p web --output-dir /tmp/export

@@ -54,7 +54,7 @@ for (const l of lessons) {
 test('a clean run solves every step alone', () => {
   let s = begin();
   while (s.phase !== 'done') s = goOn(lesson, solve(lesson, s));
-  const r = recap(lesson, s);
+  const r = recap(lesson, s.log);
   assert.equal(r.alone.length, lesson.guided.steps.length);
   assert.equal(r.hints, 0);
 });

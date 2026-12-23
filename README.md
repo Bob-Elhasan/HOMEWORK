@@ -38,7 +38,7 @@ Lessons with `"status": "published"` also need `teacher_review` with a reviewer 
 
 ## Database
 
-Migrations live in `supabase/migrations/`. `0001_init.sql` creates families, parents, and children, with Row Level Security so one family cannot read another's data.
+Migrations live in `supabase/migrations/`. `0001_init.sql` creates families, parents, and children, with Row Level Security so one family cannot read another's data. `0006_progress_and_safety.sql` adds learning progress and the locked safety queue. `npm run test:family-db` checks who can see what.
 
 ## Curriculum catalog
 
