@@ -77,6 +77,8 @@ function repairsFor(main: PathLesson, input: PathInput): Repair[] {
       if (skill && (!skill.shaky || skill.stuck || skill.last === today)) return [];
       const reason = !skill ? 'not_seen_yet' : skill.state === 'slipped' ? 'slipped' : 'still_learning';
       if (askable.has(id)) return [{ skill: id, reason, with: 'question' }];
+      // Not having seen a skill is no reason to send anyone back a whole lesson.
+      if (!skill) return [];
       // Replaying a finished lesson proves nothing, so it is never the repair.
       const teacher = lessons.find((l) => l.id !== main.id && l.skills.includes(id));
       return teacher && !finished.has(teacher.id) ? [{ skill: id, reason, with: 'lesson', lessonId: teacher.id }] : [];

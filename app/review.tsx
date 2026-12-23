@@ -7,7 +7,7 @@ import { ageForGrade, Eko } from '../src/eko/Eko';
 import { startReview, type LessonState } from '../src/lesson/engine';
 import { LESSONS } from '../src/lesson/lessons';
 import { buildReview, planToday } from '../src/lesson/plan';
-import { recordReview } from '../src/lesson/progress';
+import { isNewHere, recordReview } from '../src/lesson/progress';
 import { getProgress, today, updateProgress } from '../src/lesson/progress-store';
 import { kindOf } from '../src/path/skills';
 import { Button } from '../src/ui/Button';
@@ -34,7 +34,7 @@ export default function ReviewRoute() {
   return (
     <LessonScreen
       lesson={lesson}
-      start={() => startReview(lesson)}
+      start={() => startReview(lesson, isNewHere(getProgress()))}
       onChange={save}
       end={(_, leave) => <ReviewEnd topics={lesson.guided.steps.map((s) => s.figured_out)} grade={lesson.grade} onHome={leave} />}
     />

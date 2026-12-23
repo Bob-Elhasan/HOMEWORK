@@ -50,7 +50,7 @@ const NOT_UNDERSTOOD_TYPED = {
 };
 const SAFE_LINE = "Let's slow down. What is one small first step you could try?";
 
-/** `greet` is for a child's very first lesson, so they hear who Eko is. */
+/** `greet` is for a child's very first time, so they hear that Eko is a computer. */
 export function startLesson(lesson: GuidedLesson, greet = false): LessonState {
   const { opening, steps } = lesson.guided;
   return {
@@ -68,8 +68,9 @@ export function startLesson(lesson: GuidedLesson, greet = false): LessonState {
 }
 
 /** Straight to the first question, with no opening guess. */
-export function startReview(lesson: GuidedLesson): LessonState {
-  return goOn(lesson, { ...startLesson(lesson), phase: 'won', index: -1 });
+export function startReview(lesson: GuidedLesson, greet = false): LessonState {
+  const s = goOn(lesson, { ...startLesson(lesson), phase: 'won', index: -1 });
+  return greet ? { ...s, say: `${GREETING} ${s.say}` } : s;
 }
 
 /** Carries on from a saved spot. The step is asked again from the top. */

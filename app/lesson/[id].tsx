@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { resumeLesson, startLesson } from '../../src/lesson/engine';
 import { findLesson } from '../../src/lesson/lessons';
-import { openRun, record } from '../../src/lesson/progress';
+import { isNewHere, openRun, record } from '../../src/lesson/progress';
 import { getProgress, today, updateProgress } from '../../src/lesson/progress-store';
 import { Button } from '../../src/ui/Button';
 import { LessonScreen } from '../../src/ui/LessonScreen';
@@ -28,8 +28,7 @@ export default function LessonRoute() {
   const start = () => {
     const progress = getProgress();
     const saved = openRun(progress, lesson);
-    const isFirstEver = Object.keys(progress.lessons).length === 0;
-    return saved ? resumeLesson(lesson, saved) : startLesson(lesson, isFirstEver);
+    return saved ? resumeLesson(lesson, saved) : startLesson(lesson, isNewHere(progress));
   };
   return (
     <LessonScreen

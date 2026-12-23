@@ -116,6 +116,24 @@ test('a child new to the app gets one question on each skill the class topic rel
   assert.deepEqual([plan.next, new Set(plan.review.map((r) => r.lesson))], [D, new Set([A, B])]);
 });
 
+test('a class topic is never swapped for an earlier lesson just because a skill is new', () => {
+  for (const lesson of LESSONS) {
+    const plan = planToday(LESSONS, setClassLesson(EMPTY, lesson.id), '2027-01-06');
+    assert.deepEqual([plan.next, plan.reason], [lesson, 'class_topic']);
+  }
+});
+
+test('a child whose first try is a warm-up still hears that Eko is a computer', () => {
+  const { lesson } = buildReview([spare(A)]);
+  assert.match(startReview(lesson, true).say, /computer/);
+  assert.doesNotMatch(startReview(lesson).say, /computer/);
+});
+
+test('a parent sees warm-ups on lessons not started yet', () => {
+  assert.deepEqual(parentSummary(LESSONS, reviewed(EMPTY, '2027-01-07')).warmUps, { total: 1, alone: 1 });
+  assert.deepEqual(parentSummary(LESSONS, reviewed(finish(EMPTY), '2027-01-07')).warmUps, { total: 0, alone: 0 });
+});
+
 test('a skill that will not stick is left to rest, and a parent is told', () => {
   let p = finish(EMPTY, A, '2027-01-05', 3);
   p = reviewed(reviewed(p, '2027-01-07', 'review-1', 3), '2027-01-09', 'review-2', 3);

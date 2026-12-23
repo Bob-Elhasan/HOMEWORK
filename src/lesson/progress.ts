@@ -37,6 +37,9 @@ export interface Progress {
 }
 
 export const EMPTY: Progress = { version: 1, lessons: {} };
+
+/** True until a child has done something that was saved. */
+export const isNewHere = (p: Progress) => Object.keys(p.lessons).length === 0;
 /** The first run plus this many recent ones are kept. */
 const RECENT_RUNS = 9;
 const RECENT_REVIEWS = 20;
@@ -154,6 +157,8 @@ export interface LessonSummary {
 export interface ParentSummary {
   /** Most recent first. */
   lessons: LessonSummary[];
+  /** Warm-up questions on lessons not started yet, which have no row of their own. */
+  warmUps: { total: number; alone: number };
   finished: number;
   alone: number;
   solved: number;
@@ -200,8 +205,10 @@ export function parentSummary(all: GuidedLesson[], p: Progress): ParentSummary {
     })
     .sort((a, b) => b.on.localeCompare(a.on));
   const sum = (f: (l: LessonSummary) => number) => lessons.reduce((n, l) => n + f(l), 0);
+  const early = all.filter((l) => !lessons.some((x) => x.lesson === l)).flatMap((l) => freshReviews(at(p, l.id)));
   return {
     lessons,
+    warmUps: { total: early.length, alone: early.filter((x) => solvedAlone(x.log[0])).length },
     finished: lessons.filter((l) => l.finished).length,
     alone: sum((l) => l.recap.alone.length),
     solved: sum((l) => l.solved),

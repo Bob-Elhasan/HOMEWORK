@@ -153,7 +153,7 @@ It runs on the phone with no AI, and saves only what was saved before plus `clas
 
 Calls made while building:
 - A `needs` skill counts as missing only when the latest fresh try needed help. Right answers that might be guesses don't send anyone back.
-- A repair is one spare question a day per skill. If there is none, it is the lesson that teaches the skill, but only if that lesson isn't finished: a replay is no evidence, so it could never end the repair.
+- A repair is one spare question a day per skill. If there is none, it is the lesson that teaches the skill, but only if that lesson isn't finished: a replay is no evidence, so it could never end the repair. The class topic is still offered beside it. A skill the app has simply never seen gets a question or nothing, never a whole lesson.
 - Once spares run out, one returns after a rest as practice. It changes no skill state.
 - Only the main skill of each lesson has spare questions, so the other skills are not checked again.
 

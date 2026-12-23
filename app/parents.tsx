@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LESSONS } from '../src/lesson/lessons';
 import { planToday } from '../src/lesson/plan';
-import { parentSummary, setClassLesson, type LessonSummary } from '../src/lesson/progress';
+import { isNewHere, parentSummary, setClassLesson, type LessonSummary } from '../src/lesson/progress';
 import { eraseProgress, updateProgress, useProgress, useToday } from '../src/lesson/progress-store';
 import { Button } from '../src/ui/Button';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
@@ -30,7 +30,7 @@ export default function ParentsScreen() {
       <StatusBar style="dark" />
       <Text style={styles.title} accessibilityRole="header">{t('parents.title')}</Text>
       {summary.lessons.length === 0 ? (
-        <Text style={styles.line}>{t('parents.empty')}</Text>
+        <Text style={styles.line}>{t(summary.warmUps.total > 0 ? 'parents.noLesson' : 'parents.empty')}</Text>
       ) : (
         <>
           <View style={styles.top}>
@@ -48,6 +48,9 @@ export default function ParentsScreen() {
             </View>
           )}
         </>
+      )}
+      {summary.warmUps.total > 0 && (
+        <Text style={styles.line}>{t('parents.warmUps', { count: summary.warmUps.total, alone: summary.warmUps.alone })}</Text>
       )}
       {plan.askForHelp.length > 0 && (
         <View style={styles.section}>
@@ -73,7 +76,7 @@ export default function ParentsScreen() {
       ))}
       <Text style={styles.note}>{t('parents.privacy')}</Text>
       <Button kind="primary" label={t('recap.home')} onPress={home} />
-      {summary.lessons.length > 0 && !erasing && <Button kind="quiet" label={t('parents.erase')} onPress={() => setErasing(true)} />}
+      {(!isNewHere(progress) || progress.classLesson) && !erasing && <Button kind="quiet" label={t('parents.erase')} onPress={() => setErasing(true)} />}
       {erasing && (
         <>
           <Button label={t('parents.eraseSure')} onPress={erase} />
