@@ -25,6 +25,8 @@ jobs:
         run: npm run validate:content
       - name: Curriculum catalog
         run: npm run test:catalog
+      - name: Learning path order
+        run: npm run test:paths
       - name: Curriculum refresh pipeline
         run: npm run test:refresh
       - name: Tutor brain (leak guard, hints, safety pause, red-team suite)
