@@ -7,10 +7,15 @@
   "learning_objectives": [
     {
       "text": "Add two fractions with unlike denominators by rewriting them with a common denominator.",
-      "source_outcomes": ["CCSS.MATH.CONTENT.5.NF.A.1"]
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NF.A.1"
+      ]
     }
   ],
-  "skills": ["ma.g5.fractions.common-denominator", "ma.g5.fractions.equivalent"],
+  "skills": [
+    "ma.g5.fractions.common-denominator",
+    "ma.g5.fractions.equivalent"
+  ],
   "explain": "Fractions can only be combined when they name the same size of piece. Before adding, ask: what is one piece of each fraction, and can both be cut into the same size pieces? Use a number line or a bar model to show the two pieces, then find a size both denominators divide into.",
   "scenes": [],
   "images": [],
@@ -44,5 +49,434 @@
       "exposing_question": "If you ate 2 thirds of a pizza, and then 1 fourth of a pizza, could the total be less than 1 half? Check 3/7 against that."
     }
   ],
-  "explain_back": "In your own words, explain why you cannot add 2/3 and 1/4 by adding the tops and the bottoms."
+  "explain_back": "In your own words, explain why you cannot add 2/3 and 1/4 by adding the tops and the bottoms.",
+  "guided": {
+    "topic": "Adding fractions",
+    "opening": {
+      "say": "Hi, I'm Eko, your computer helper. Quick guess first: did Ana eat more than half the pizza, or less than half?",
+      "bars": [
+        {
+          "label": "2/3",
+          "parts": 3,
+          "fills": [
+            2
+          ]
+        },
+        {
+          "label": "1/4",
+          "parts": 4,
+          "fills": [
+            0,
+            1
+          ]
+        }
+      ],
+      "options": [
+        {
+          "text": "More than half",
+          "reply": "Okay, keep that guess in your pocket. We'll use it to check."
+        },
+        {
+          "text": "Less than half",
+          "reply": "Okay, let's test that. Look at how much 2/3 fills on its own."
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. Look at the bars, they'll help us."
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "size",
+        "figured_out": "Thirds and fourths are different sizes",
+        "practise": "seeing that thirds and fourths are different sizes",
+        "say": "Look at one piece from each bar. Are a third and a fourth the same size?",
+        "bars": [
+          {
+            "label": "2/3",
+            "parts": 3,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "1/4",
+            "parts": 4,
+            "fills": [
+              0,
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Same size",
+              "match": [
+                "same",
+                "yes",
+                "equal",
+                "they are"
+              ]
+            },
+            {
+              "text": "Different sizes",
+              "correct": true,
+              "match": [
+                "different",
+                "no",
+                "not the same",
+                "not the same size",
+                "not same",
+                "not equal",
+                "bigger",
+                "smaller"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Put your finger on one piece of each bar. Which one is wider?",
+          "One pizza is shared by 3 people, another by 4. Does each person get the same amount?",
+          "Sharing with more people makes smaller pieces. So a third and a fourth are...?"
+        ],
+        "win": "You spotted it. A third is bigger than a fourth."
+      },
+      {
+        "id": "trap",
+        "figured_out": "You can't add the tops and the bottoms",
+        "practise": "why adding the tops and the bottoms doesn't work",
+        "say": "A friend adds the tops and the bottoms and gets 3/7. That's less than half a pizza. Could that be right?",
+        "bars": [
+          {
+            "label": "2/3",
+            "parts": 3,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "1/4",
+            "parts": 4,
+            "fills": [
+              0,
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Yes, it works",
+              "match": [
+                "yes",
+                "yeah",
+                "it works",
+                "right",
+                "correct"
+              ]
+            },
+            {
+              "text": "No, it's too small",
+              "correct": true,
+              "match": [
+                "no",
+                "too small",
+                "nope",
+                "cant",
+                "cannot",
+                "wrong",
+                "not right"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Look at the 2/3 bar by itself. Is it more or less than half?",
+          "Ana ate 2/3 and then ate even more. Can the total shrink?",
+          "2/3 is more than half. 3/7 is less than half. She only added pizza. So does 3/7 fit?"
+        ],
+        "win": "Good checking. 2/3 is already more than half, so the total can't be less."
+      },
+      {
+        "id": "common",
+        "figured_out": "How to find a piece size that fits both",
+        "practise": "finding a number both bottoms divide into",
+        "say": "So we need pieces the same size. What number can both 3 and 4 divide into?",
+        "bars": [
+          {
+            "label": "2/3",
+            "parts": 3,
+            "fills": [
+              2
+            ]
+          },
+          {
+            "label": "1/4",
+            "parts": 4,
+            "fills": [
+              0,
+              1
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "7",
+              "match": [
+                "seven"
+              ]
+            },
+            {
+              "text": "8",
+              "match": [
+                "eight"
+              ]
+            },
+            {
+              "text": "12",
+              "correct": true,
+              "match": [
+                "twelve",
+                "twelfths"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Try counting in 3s, then counting in 4s. Which number shows up in both?",
+          "Threes go 3, 6, 9 and one more. Fours go 4, 8 and one more. Where do they meet?",
+          "Try each choice. Does it split into 3 equal groups? And into 4 equal groups? Only one does both."
+        ],
+        "win": "Twelve works for both. Look at the bars now, they're cut into twelfths.",
+        "win_bars": [
+          {
+            "label": "2/3",
+            "parts": 12,
+            "fills": [
+              8
+            ]
+          },
+          {
+            "label": "1/4",
+            "parts": 12,
+            "fills": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "id": "thirds",
+        "figured_out": "2/3 is the same amount as 8/12",
+        "practise": "rewriting a fraction with smaller pieces",
+        "say": "Count on the orange bar. 2/3 is the same as how many twelfths?",
+        "bars": [
+          {
+            "label": "2/3",
+            "parts": 12,
+            "fills": [
+              8
+            ]
+          },
+          {
+            "label": "1/4",
+            "parts": 12,
+            "fills": [
+              0,
+              3
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "2",
+              "match": [
+                "two"
+              ]
+            },
+            {
+              "text": "6",
+              "match": [
+                "six"
+              ]
+            },
+            {
+              "text": "8",
+              "correct": true,
+              "match": [
+                "eight"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Count the coloured pieces on the orange bar.",
+          "Each third got cut into 4 small pieces. Ana ate two of those thirds.",
+          "One third is 4 twelfths. So two thirds is 4 and another 4. How many is that?"
+        ],
+        "win": "Yes, 8 twelfths. Same pizza, smaller slices."
+      },
+      {
+        "id": "fourths",
+        "figured_out": "1/4 is the same amount as 3/12",
+        "practise": "rewriting a fraction with smaller pieces",
+        "say": "And the teal bar. 1/4 is how many twelfths?",
+        "bars": [
+          {
+            "label": "2/3",
+            "parts": 12,
+            "fills": [
+              8
+            ]
+          },
+          {
+            "label": "1/4",
+            "parts": 12,
+            "fills": [
+              0,
+              3
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "1",
+              "match": [
+                "one"
+              ]
+            },
+            {
+              "text": "3",
+              "correct": true,
+              "match": [
+                "three"
+              ]
+            },
+            {
+              "text": "4",
+              "match": [
+                "four"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Count the coloured pieces on the teal bar.",
+          "Twelve small pieces, shared into 4 equal groups. How many in one group?",
+          "Count in 3s to reach 12: 3, 6, 9, 12. That's 4 groups. How many are in each group?"
+        ],
+        "win": "Right, 3 twelfths. Now both use the same size piece."
+      },
+      {
+        "id": "final",
+        "figured_out": "The homework answer",
+        "practise": "adding once the pieces match",
+        "say": "All the pieces match now. So what fraction of the pizza did Ana eat altogether?",
+        "bars": [
+          {
+            "label": "2/3",
+            "parts": 12,
+            "fills": [
+              8
+            ]
+          },
+          {
+            "label": "1/4",
+            "parts": 12,
+            "fills": [
+              0,
+              3
+            ]
+          }
+        ],
+        "answer": {
+          "type": "fraction",
+          "question_id": "q1",
+          "replies": {
+            "3/7": "That's the trap from before. Look at the orange bar on its own. Is 3/7 more or less than that?",
+            "11/24": "You counted the pieces well. Did the size of a piece change when you put them together?"
+          }
+        },
+        "hints": [
+          "Count all the coloured pieces, orange and teal together.",
+          "You're counting pieces of the same size. So the size, the bottom number, stays as it is.",
+          "You have 8 twelfths and 3 twelfths. Count them together, and keep calling them twelfths."
+        ],
+        "win": "You got it! 11/12. And the check works too: that's more than half.",
+        "win_bars": [
+          {
+            "label": "Total",
+            "parts": 12,
+            "fills": [
+              8,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "id": "why",
+        "figured_out": "Why the pieces have to match first",
+        "practise": "explaining why the pieces must match",
+        "say": "Last one, and it's the big one. Why couldn't we just add the tops and the bottoms at the start?",
+        "bars": [
+          {
+            "label": "Total",
+            "parts": 12,
+            "fills": [
+              8,
+              3
+            ]
+          }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "The numbers were too big.",
+              "match": [
+                "too big",
+                "big numbers"
+              ]
+            },
+            {
+              "text": "The pieces were different sizes.",
+              "correct": true,
+              "match": [
+                "different size",
+                "different sizes",
+                "not the same size",
+                "different pieces",
+                "different"
+              ]
+            },
+            {
+              "text": "You can only add even numbers.",
+              "match": [
+                "even",
+                "even numbers"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Think back to the first two bars. What was different about the pieces?",
+          "Would you count 2 big slices and 1 small slice as 3 of the same thing?",
+          "We had to cut the bars again before we could count. What did that fix?"
+        ],
+        "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
+      }
+    ]
+  }
 }
