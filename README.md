@@ -38,7 +38,7 @@ Lessons with `"status": "published"` also need `teacher_review` with a reviewer 
 
 ## Database
 
-Migrations live in `supabase/migrations/`. `0001_init.sql` creates families, parents, and children, with Row Level Security so one family cannot read another's data.
+Migrations live in `supabase/migrations/`. `0001_init.sql` creates families, parents, and children, with Row Level Security so one family cannot read another's data. `0006_progress_and_safety.sql` adds learning progress and the locked safety queue. `npm run test:family-db` checks who can see what.
 
 ## Curriculum catalog
 
@@ -52,6 +52,8 @@ A database of year (grade 2-8), school, system, curriculum, subject, syllabus, a
 npm run build:catalog   # validate data, regenerate seed SQL and CSVs
 npm run test:catalog    # load migration + seed into PGlite and check it
 ```
+
+`npm run build:catalog` also sorts those topics into learning-path order in `data/catalog/paths/`. How paths adapt to a child is a draft design: [`docs/design/learning-paths.md`](docs/design/learning-paths.md).
 
 Each curriculum has a `confidence` value. American, British, and Egyptian National are high, and so are French maths and French language. French science and IB are medium. IB sets strands and objectives, not topics, so real units have to come from each school. Titles are topic headings or our own short summaries, never book text. Not available: the National grade 8 Term 2 religion books (no published link).
 

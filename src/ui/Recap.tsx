@@ -17,7 +17,7 @@ interface Props {
 export function Recap({ lesson, state, onAgain, onHome }: Props) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const r = recap(lesson, state);
+  const r = recap(lesson, state.log);
   const total = r.alone.length + r.withHelp.length;
   const practise = [...new Set(r.withHelp.map((s) => s.practise))];
 

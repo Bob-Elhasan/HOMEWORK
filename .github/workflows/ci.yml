@@ -25,11 +25,15 @@ jobs:
         run: npm run validate:content
       - name: Curriculum catalog
         run: npm run test:catalog
+      - name: Learning path order
+        run: npm run test:paths
       - name: Curriculum refresh pipeline
         run: npm run test:refresh
       - name: Tutor brain (leak guard, hints, safety pause, red-team suite)
         run: npm run test:tutor
-      - name: Lesson screen rules (no early answers, hints, safety pause)
+      - name: Lesson rules (no early answers, hints, safety pause, saving)
         run: npm run test:lesson
+      - name: Family database (who sees what, locked safety queue)
+        run: npm run test:family-db
       - name: App bundles for Android and web
         run: npx expo export -p android -p web --output-dir /tmp/export
