@@ -39,7 +39,7 @@ const { n: gradeRows } = await one('select count(*)::int as n from curriculum_to
 check(gradeRows === byGrade.length, `curriculum_topics_by_grade rows match CSV export: ${gradeRows}`);
 
 const { n: flatRows } = await one('select count(*)::int as n from school_curriculum_topics');
-check(flatRows === flat.length, `school_curriculum_topics rows match CSV export: ${flatRows}`);
+check(flatRows === flat.length, `school_curriculum_topics rows match the source data: ${flatRows}`);
 
 const { n: noNational } = await one(`
   select count(*)::int as n from schools s
@@ -65,7 +65,7 @@ const ms = await one(`select count(distinct year)::int as n from curriculum_topi
 check(ms.n === 3, 'NGSS middle-school band expands to years 6, 7, and 8');
 
 const verified = (await db.query(`select code from curricula where verified_on is not null order by code`)).rows.map((r) => r.code);
-check(JSON.stringify(verified) === JSON.stringify(['eg-moe-textbooks', 'fr-math', 'fr-science', 'us-ccss-math', 'us-ngss']), `verified curricula: ${verified.join(', ') || 'none'}`);
+check(JSON.stringify(verified) === JSON.stringify(['eg-moe-textbooks', 'fr-francais', 'fr-math', 'fr-science', 'uk-nc-english', 'uk-nc-math', 'uk-nc-science', 'us-ccss-ela', 'us-ccss-math', 'us-ngss']), `verified curricula: ${verified.join(', ') || 'none'}`);
 
 // National: real textbook syllabi replace placeholders, never duplicate them.
 const dup = await one(`select count(*)::int as n from (
@@ -116,6 +116,33 @@ check(fr5e.n > 0, 'French 5e (grade 7) maths follows the 2026 programme, with th
 
 const french = await one(`select grade_label from curriculum_topics_by_grade where system_code = 'french' and year = 4 limit 1`);
 check(french?.grade_label === 'CM1', 'French grade 4 is labelled CM1');
+
+// Every national term book the Ministry publishes is mapped, for every grade and both terms.
+const books = new Set((await db.query(`select distinct subject_code || year || '-' || term as k from curriculum_topics_by_grade
+                                       where system_code = 'national' and term is not null`)).rows.map((r) => r.k));
+const missingBooks = [];
+for (const [subject, from] of [['arabic', 2], ['math', 2], ['english', 2], ['religion-islamic', 2], ['religion-christian', 2], ['science', 4], ['social-studies', 4], ['ict', 4]]) {
+  for (let g = from; g <= 8; g += 1) for (const t of [1, 2]) if (!books.has(`${subject}${g}-${t}`)) missingBooks.push(`${subject}${g}-${t}`);
+}
+check(JSON.stringify(missingBooks) === JSON.stringify(['religion-islamic8-2', 'religion-christian8-2']),
+  `national: only the two unpublished grade 8 Term 2 religion books are missing (missing: ${missingBooks.join(', ') || 'none'})`);
+
+// Core subjects cover every year 2-8 in each international system.
+for (const [sys, core] of [['american', ['english', 'math', 'science']], ['british', ['english', 'math', 'science']],
+  ['french', ['french', 'math', 'science']], ['ib', ['english', 'math', 'science']]]) {
+  const { n } = await one(`select count(distinct (subject_code, year))::int as n from curriculum_topics_by_grade
+                           where system_code = '${sys}' and subject_code in (${core.map((c) => `'${c}'`).join(',')})`);
+  check(n === 21, `${sys}: ${core.join(', ')} cover every year 2-8 (${n} of 21)`);
+}
+
+const uk = await one(`select grade_label from curriculum_topics_by_grade where system_code = 'british' and year = 4 limit 1`);
+check(uk?.grade_label === 'Year 5', 'British grade 4 is labelled Year 5');
+
+// NGSS is left out: two of its official topics share the same standard codes.
+const dupCodes = await one(`select count(*)::int as n from (select curriculum_code, year, topic_code from curriculum_topics_by_grade
+                            where curriculum_code <> 'us-ngss'
+                            group by curriculum_code, year, topic_code having count(*) > 1) d`);
+check(dupCodes.n === 0, `topic codes are unique within a curriculum and year (${dupCodes.n} repeated)`);
 
 // Editions: a superseded edition stays in syllabus_editions but never shows in the catalog views.
 {

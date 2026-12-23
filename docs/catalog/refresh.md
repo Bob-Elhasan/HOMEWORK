@@ -6,8 +6,9 @@ Curricula change on different clocks. This runbook keeps the catalog current wit
 
 | System | What changes | Check |
 |---|---|---|
-| Egyptian MOE (Arabic, religion, social studies, Discover) | Books are republished every year (Term 1 around August, Term 2 around January). Content changes in reform waves; the Ministry reported redeveloping Arabic, religion, and social studies curricula in November 2026. | Every term: **late August** and **late January** |
-| French programmes | New maths programmes phase in one class per year until 2028 (cycle 2 from 2025, cycle 3 from 2025 and 2026, cycle 4 from 2026 to 2028). | Every **September** until 2028, then yearly |
+| Egyptian MOE (all subjects) | Books are republished every year (Term 1 around August, Term 2 around January). Content changes in reform waves; the Ministry reported redeveloping Arabic, religion, and social studies curricula in November 2026. | Every term: **late August** and **late January** |
+| French programmes | New maths and French language programmes phase in one class per year until 2028 (cycle 2 from 2025, cycle 3 from 2025 and 2026, cycle 4 from 2026 to 2028). | Every **September** until 2028, then yearly |
+| British (England) | 2014 curriculum still in force. A revised one is expected, with first teaching planned for September 2028. | Spring 2027, then yearly |
 | American (CCSS, NGSS) | Stable since 2010 and 2013 at the national level; individual states revise. | Once a year |
 | IB (PYP, MYP) | Subject reviews on a multi-year cycle, announced in advance. | Once a year, against IB announcements |
 
@@ -46,6 +47,10 @@ Paste Ministry links, one per line, into `data/catalog/sources/incoming-links.tx
 
 ## Editions in the database
 `syllabi.edition_status` is `current` or `superseded` (migration 0005). The catalog views show current editions only; `syllabus_editions` lists every edition. The database refuses two current editions of the same syllabus.
+
+## Due at the next Term 2 check (late January 2027)
+- Term 1 maths for grades 2 and 3 and science for grades 4 to 6 moved to a new series in 2026/2027. Their Term 2 lists still come from the 2025/2026 books, so re-extract them when the new Term 2 books appear.
+- Look for the grade 8 Term 2 Islamic and Christian religion books, which had no published link on 2026-12-23.
 
 ## Other systems
 - **French:** each September, check the Bulletin officiel calendar for the classes that switch programme, update `data/catalog/curricula/french.json`, and record sources and dates.
