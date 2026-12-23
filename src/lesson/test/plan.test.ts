@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startReview, type StepLog } from '../engine.ts';
-import { buildReview, planToday } from '../plan.ts';
-import { EMPTY, parentSummary, parseProgress, record, recordReview, type Progress } from '../progress.ts';
+import { buildReview, planToday, skillsOf } from '../plan.ts';
+import { EMPTY, parentSummary, parseProgress, record, recordReview, setClassLesson, type Progress } from '../progress.ts';
 import { startLesson } from '../engine.ts';
 import { LESSONS } from './all-lessons.ts';
 
@@ -14,7 +14,8 @@ const finish = (p: Progress, l = A, on = '2027-01-05', hints = 0) => {
 };
 const begin = (p: Progress, l = A, on = '2027-01-05') => record(p, l.id, { ...startLesson(l), phase: 'question' }, on);
 const reviewed = (p: Progress, on: string, id = 'review-1', hints = 0, l = A) => recordReview(p, l.id, row(id, hints), on);
-const due = (p: Progress, day: string) => planToday(LESSONS, p, day).review.map((l) => l.id);
+const spare = (lesson: typeof A, i = 0) => ({ lesson, step: lesson.guided.reviews[i] });
+const due = (p: Progress, day: string) => planToday(LESSONS, p, day).review.map((r) => r.lesson.id);
 
 test('next is the first unfinished lesson, or the one already under way', () => {
   assert.equal(planToday(LESSONS, EMPTY, '2027-01-05').next, A);
@@ -31,39 +32,52 @@ test('a finished lesson comes back after 2 days, then after longer gaps', () => 
   let p = finish(EMPTY);
   assert.deepEqual([due(p, '2027-01-05'), due(p, '2027-01-06'), due(p, '2027-01-07')], [[], [], [A.id]]);
   p = reviewed(p, '2027-01-07');
-  assert.deepEqual([due(p, '2027-01-13'), due(p, '2027-01-14')], [[], [A.id]]);
-  p = reviewed(p, '2027-01-14', 'review-2');
-  assert.deepEqual([due(p, '2027-02-03'), due(p, '2027-02-04')], [[], [A.id]]);
+  assert.deepEqual([due(p, '2027-01-11'), due(p, '2027-01-12')], [[], [A.id]]);
 });
 
-test('needing help brings it back sooner, and a repeated question proves nothing', () => {
-  const p = finish(EMPTY);
-  assert.deepEqual(due(reviewed(p, '2027-01-07', 'review-1', 1), '2027-01-09'), [A.id]);
-  const repeated = reviewed(reviewed(p, '2027-01-07'), '2027-01-14', 'review-1');
-  assert.deepEqual(due(repeated, '2027-01-21'), [A.id]);
-  assert.deepEqual(parentSummary(LESSONS, repeated).lessons[0].reviews, { total: 1, alone: 1 });
+test('needing help brings it back sooner', () => {
+  assert.deepEqual(due(reviewed(finish(EMPTY), '2027-01-07', 'review-1', 1), '2027-01-09'), [A.id]);
+});
+
+test('once the spare questions run out, one comes back after a rest and proves nothing', () => {
+  let p = reviewed(reviewed(finish(EMPTY), '2027-01-07'), '2027-01-14', 'review-2');
+  assert.deepEqual([due(p, '2027-02-03'), due(p, '2027-02-04')], [[], [A.id]]);
+  const before = skillsOf(LESSONS, p);
+  p = reviewed(p, '2027-02-04');
+  assert.deepEqual(skillsOf(LESSONS, p), before);
+  assert.deepEqual(due(p, '2027-02-05'), []);
+  assert.deepEqual(parentSummary(LESSONS, p).lessons[0].reviews, { total: 2, alone: 2 });
 });
 
 test('a phone clock set back never breaks the plan', () => {
   assert.deepEqual(due(finish(EMPTY), '2020-01-01'), []);
 });
 
-test('at most three questions, longest overdue first', () => {
+test('at most two questions in Grade 5, longest overdue first', () => {
   let p = finish(EMPTY, D, '2027-01-01');
   for (const l of [A, B, C]) p = finish(p, l, '2027-01-04');
-  assert.deepEqual(due(p, '2027-01-10'), [D.id, A.id, B.id]);
+  assert.deepEqual(due(p, '2027-01-10'), [D.id, A.id]);
 });
 
 test('a review asks a new question each time and saves only its counts', () => {
   let p = finish(finish(EMPTY), B);
-  const first = buildReview([A, B], p);
+  const first = buildReview([spare(A), spare(B)]);
   assert.deepEqual(first.from, [A.id, B.id]);
   assert.match(startReview(first.lesson).say, new RegExp(A.guided.topic));
   p = recordReview(p, A.id, row('review-1'), '2027-01-07');
-  assert.notEqual(buildReview([A], p).lesson.guided.steps[0].id, first.lesson.guided.steps[0].id);
+  assert.equal(planToday(LESSONS, p, '2027-01-14').review.find((r) => r.lesson === A)?.step.id, 'review-2');
   p = parseProgress(JSON.stringify(p));
   assert.deepEqual(p.lessons[A.id].reviews, [{ on: '2027-01-07', log: [row('review-1')] }]);
   assert.equal(recordReview(p, A.id, { ...row('review-2'), solved: false }, '2027-01-07'), p);
+});
+
+test('a question given up after every hint counts as a miss, and stopping sooner counts as nothing', () => {
+  const p = finish(EMPTY, A, '2027-01-05', 1);
+  assert.equal(recordReview(p, A.id, { ...row('review-1', 2), solved: false }, '2027-01-07'), p);
+  const gaveUp = parseProgress(JSON.stringify(recordReview(p, A.id, { ...row('review-1', 3), solved: false }, '2027-01-07')));
+  assert.equal(gaveUp.lessons[A.id].reviews.length, 1);
+  assert.deepEqual(due(gaveUp, '2027-01-08'), []);
+  assert.deepEqual(parentSummary(LESSONS, gaveUp).lessons[0].reviews, { total: 1, alone: 0 });
 });
 
 test('the latest review decides what is worth practising', () => {
@@ -76,4 +90,82 @@ test('the latest review decides what is worth practising', () => {
 test('starting a lesson again keeps its reviews', () => {
   const p = finish(begin(reviewed(finish(EMPTY), '2027-01-07')));
   assert.equal(p.lessons[A.id].reviews.length, 1);
+});
+
+test('doing a lesson again is practice, not proof', () => {
+  const shaky = finish(EMPTY, A, '2027-01-05', 1);
+  assert.deepEqual(skillsOf(LESSONS, finish(shaky, A, '2027-01-06')), skillsOf(LESSONS, shaky));
+});
+
+// The three children in the design, on the real lessons. D is adding fractions
+// with different bottoms, and relies on A and B.
+const onClassTopic = (p: Progress) => planToday(LESSONS, setClassLesson(p, D.id), '2027-01-06');
+
+test('a child who has the earlier skills goes straight to the class topic', () => {
+  const plan = onClassTopic(finish(finish(EMPTY), B));
+  assert.deepEqual([plan.next, plan.reason, plan.review], [D, 'class_topic', []]);
+});
+
+test('a child missing an earlier skill repairs it first and still gets the class topic', () => {
+  const plan = onClassTopic(finish(finish(EMPTY, A, '2027-01-05', 2), B));
+  assert.deepEqual([plan.next, plan.reason, plan.review], [D, 'class_topic', [spare(A)]]);
+});
+
+test('a child new to the app gets one question on each skill the class topic relies on', () => {
+  const plan = onClassTopic(EMPTY);
+  assert.deepEqual([plan.next, new Set(plan.review.map((r) => r.lesson))], [D, new Set([A, B])]);
+});
+
+test('a class topic is never swapped for an earlier lesson just because a skill is new', () => {
+  for (const lesson of LESSONS) {
+    const plan = planToday(LESSONS, setClassLesson(EMPTY, lesson.id), '2027-01-06');
+    assert.deepEqual([plan.next, plan.reason], [lesson, 'class_topic']);
+  }
+});
+
+test('a child whose first try is a warm-up still hears that Eko is a computer', () => {
+  const { lesson } = buildReview([spare(A)]);
+  assert.match(startReview(lesson, true).say, /computer/);
+  assert.doesNotMatch(startReview(lesson).say, /computer/);
+});
+
+test('a parent sees warm-ups on lessons not started yet', () => {
+  assert.deepEqual(parentSummary(LESSONS, reviewed(EMPTY, '2027-01-07')).warmUps, { total: 1, alone: 1 });
+  assert.deepEqual(parentSummary(LESSONS, reviewed(finish(EMPTY), '2027-01-07')).warmUps, { total: 0, alone: 0 });
+});
+
+test('a skill that will not stick is left to rest, and a parent is told', () => {
+  let p = finish(EMPTY, A, '2027-01-05', 3);
+  p = reviewed(reviewed(p, '2027-01-07', 'review-1', 3), '2027-01-09', 'review-2', 3);
+  const plan = planToday(LESSONS, p, '2027-01-10');
+  assert.equal(plan.askForHelp.length, 1);
+  assert.ok(!plan.review.some((r) => r.lesson === A));
+});
+
+test('the class topic is saved, survives a reload, and can be cleared', () => {
+  const p = setClassLesson(finish(EMPTY), D.id);
+  assert.deepEqual(parseProgress(JSON.stringify(p)), p);
+  assert.equal(setClassLesson(p, undefined).classLesson, undefined);
+  assert.equal(planToday(LESSONS, setClassLesson(EMPTY, 'gone'), '2027-01-05').next, A);
+});
+
+// Plays the real lessons for four months: something to do, no endless review, every lesson reached.
+test('no way of answering gets a child trapped', () => {
+  for (const hints of [0, 1, 3]) {
+    let p = EMPTY;
+    let asked = 0;
+    for (let d = 0; d < 120; d++) {
+      const day = new Date(Date.parse('2027-01-05') + d * 86_400_000).toISOString().slice(0, 10);
+      for (let i = 0; i < 2; i++) {
+        for (const { lesson, step } of planToday(LESSONS, p, day).review) {
+          p = reviewed(p, day, step.id, hints, lesson);
+          asked++;
+        }
+      }
+      const { next } = planToday(LESSONS, p, day);
+      if (next) p = finish(p, next, day, hints);
+    }
+    assert.ok(LESSONS.every((l) => p.lessons[l.id]?.finished.length === 1), `${hints} hints: every lesson once`);
+    assert.ok(asked < 100, `${hints} hints: ${asked} review questions in 120 days`);
+  }
 });

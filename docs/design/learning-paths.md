@@ -1,6 +1,6 @@
 # Learning paths
 
-Status: **draft design, 2026-12-23.** Nothing here is built except the path map. Plain-language version for Bobby: [Claude Doc](https://claude.ai/artifact/GUG5ty2CsPPZrJLqKew8Q5).
+Status: **draft design, 2026-12-23.** Built: the path map, and a first version of sections 4 to 6 for the ten American math lessons (section 12). Plain-language version for Bobby: [Claude Doc](https://claude.ai/artifact/GUG5ty2CsPPZrJLqKew8Q5).
 Builds on [`placement-spec.md`](placement-spec.md) (the starting point) and [`lesson-screen.md`](lesson-screen.md) (what is saved). The [ethics checklist](../school/ethics-checklist.md) wins over anything here.
 
 Every number marked **(w)** is a working value we chose. None is proven for our children; the pilot sets them.
@@ -133,10 +133,28 @@ All optional, so existing lessons stay valid. Names as chosen by the MVP build:
 2. `needs` on the lesson: skill ids from earlier lessons.
 3. `guided.reviews`: spare questions, each an ordinary guided step. The demo lessons carry two. `can_do` plus four return checks uses at least 6, so about 8 per main skill is the target **(w)**. Until then a return check may run out of fresh questions, and a repeated one is practice, not evidence.
 
-Saved progress gains `reviews` per lesson: the day and the usual counts. The first simple version of sections 5 and 6 is planned for `src/lesson/plan.ts`; this design replaces that file later.
+Saved progress gains `reviews` per lesson: the day and the usual counts. A parent's class topic is saved as `classLesson`.
 
 ## 11. Before it can be trusted
 - `american-math-needs.json` checked by a real math teacher. Then the same map for the other subjects.
 - Working values reviewed by an educator, then set from the pilot.
 - Pilot measure: fresh questions a week later, against the starting check. Say the sample size, and claim nothing beyond it.
 - Fairness check: do Arabic-first and English-first children get stepped back at different rates on the same skills?
+
+## 12. What is built
+| Part | File |
+|---|---|
+| Skill states from tries (sections 4 and 5) | `src/path/skills.ts` |
+| Warm-ups, repairs, main lesson and the reason (section 6) | `src/path/next.ts` |
+| Saved progress and lesson files in, Today screen out | `src/lesson/plan.ts` |
+| Class topic, why this lesson is next, what needs a grown-up | `app/parents.tsx` |
+
+It runs on the phone with no AI, and saves only what was saved before plus `classLesson`. `npm run test:lesson` covers it, including three children on the real lessons and four months of play.
+
+Calls made while building:
+- A `needs` skill counts as missing only when the latest fresh try needed help. Right answers that might be guesses don't send anyone back.
+- A repair is one spare question a day per skill. If there is none, it is the lesson that teaches the skill, but only if that lesson isn't finished: a replay is no evidence, so it could never end the repair. The class topic is still offered beside it. A skill the app has simply never seen gets a question or nothing, never a whole lesson.
+- Once spares run out, one returns after a rest as practice. It changes no skill state.
+- Only the main skill of each lesson has spare questions, so the other skills are not checked again.
+
+Not built: moving ahead with tougher questions, section 7, session length, the "adapting" switch, a different explanation for a stuck skill (it only rests and tells the parent), child choice, other subjects, and grades other than 5 for the warm-up count. "Start over" drops what the open run showed. The lessons' skill ids are not yet tied to the path map's codes.

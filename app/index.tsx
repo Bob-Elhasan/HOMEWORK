@@ -5,22 +5,23 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ageForGrade, Eko } from '../src/eko/Eko';
 import { LESSONS } from '../src/lesson/lessons';
-import { planToday } from '../src/lesson/plan';
+import { GRADE, planToday } from '../src/lesson/plan';
 import { dropOpen, openRun } from '../src/lesson/progress';
 import { skipDays, updateProgress, useProgress, useToday } from '../src/lesson/progress-store';
 import type { GuidedLesson } from '../src/lesson/types';
 import { Button } from '../src/ui/Button';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
 
-// The age Eko is drawn at until onboarding asks the child's grade.
-const GRADE = 5;
-
 export default function TodayScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const progress = useProgress();
-  const { next, finishedToday, review } = planToday(LESSONS, progress, useToday());
+  const { next, reason, helpsWith, finishedToday, review } = planToday(LESSONS, progress, useToday());
+  const isClassTopic = (helpsWith ?? next)?.id === progress.classLesson;
+  const why = helpsWith
+    ? t('home.helpsWith', { topic: helpsWith.guided.topic })
+    : t(reason === 'class_topic' ? 'home.classTopic' : 'home.next');
   const openLesson = (lesson: GuidedLesson) => router.push(`/lesson/${lesson.id}`);
 
   // Grades are left off on purpose: a child should not see that a lesson comes
@@ -46,7 +47,8 @@ export default function TodayScreen() {
             <Button kind="primary" label={t('home.reviewStart')} onPress={() => router.push('/review')} />
           </View>
         )}
-        {next ? <NextCard lesson={next} onOpen={() => openLesson(next)} /> : <Text style={styles.line}>{t('home.allDone')}</Text>}
+        {next ? <NextCard lesson={next} why={why} onOpen={() => openLesson(next)} /> : <Text style={styles.line}>{t('home.allDone')}</Text>}
+        {helpsWith && <NextCard lesson={helpsWith} why={t(isClassTopic ? 'home.classTopic' : 'home.after')} onOpen={() => openLesson(helpsWith)} />}
 
         <Text style={styles.heading} accessibilityRole="header">{t('home.all')}</Text>
         <View>
@@ -74,7 +76,7 @@ export default function TodayScreen() {
   );
 }
 
-function NextCard({ lesson, onOpen }: { lesson: GuidedLesson; onOpen: () => void }) {
+function NextCard({ lesson, why, onOpen }: { lesson: GuidedLesson; why: string; onOpen: () => void }) {
   const { t } = useTranslation();
   const open = openRun(useProgress(), lesson);
   const startOver = () => {
@@ -84,7 +86,7 @@ function NextCard({ lesson, onOpen }: { lesson: GuidedLesson; onOpen: () => void
   return (
     <View style={styles.card}>
       <View style={styles.cardText}>
-        <Text style={styles.small}>{t(open ? 'home.partWay' : 'home.next')}</Text>
+        <Text style={styles.small}>{open ? t('home.partWay') : why}</Text>
         <Text style={styles.topic}>{lesson.guided.topic}</Text>
         {open && <Text style={styles.small}>{t('lesson.progress', { step: open.index + 1, total: open.log.length })}</Text>}
       </View>

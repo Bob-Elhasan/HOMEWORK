@@ -6,6 +6,7 @@
 // parent sees an ordinary short session (docs/safety/distress-script.md, 5).
 
 import { recap, solvedAlone, type LessonState, type Recap, type StepLog } from './engine.ts';
+import { kindOf } from '../path/skills.ts';
 import type { GuidedLesson } from './types.ts';
 
 export interface SavedRun {
@@ -31,9 +32,14 @@ export interface LessonProgress {
 export interface Progress {
   version: 1;
   lessons: Record<string, LessonProgress>;
+  /** The lesson that matches what the class is on, if a parent said. */
+  classLesson?: string;
 }
 
 export const EMPTY: Progress = { version: 1, lessons: {} };
+
+/** True until a child has done something that was saved. */
+export const isNewHere = (p: Progress) => Object.keys(p.lessons).length === 0;
 /** The first run plus this many recent ones are kept. */
 const RECENT_RUNS = 9;
 const RECENT_REVIEWS = 20;
@@ -59,10 +65,15 @@ export function dropOpen(p: Progress, lessonId: string): Progress {
   return put(p, lessonId, { finished, reviews });
 }
 
-/** Saves one spare question once it is solved. */
+export function setClassLesson(p: Progress, lessonId: string | undefined): Progress {
+  const { classLesson: _, ...rest } = p;
+  return lessonId ? { ...rest, classLesson: lessonId } : rest;
+}
+
+/** Saves one spare question: solved, or not solved after every hint. Stopping earlier says nothing. */
 export function recordReview(p: Progress, lessonId: string, row: StepLog, today: string): Progress {
   const old = at(p, lessonId);
-  if (!row.solved) return p;
+  if (kindOf(row) === 'open') return p;
   return put(p, lessonId, { ...old, reviews: [...old.reviews, { on: today, log: [row] }].slice(-RECENT_REVIEWS) });
 }
 
@@ -122,7 +133,8 @@ export function parseProgress(text: string | null): Progress {
     const open = readOpen(row.open);
     lessons[id] = open ? { open, finished, reviews } : { finished, reviews };
   }
-  return { version: 1, lessons };
+  const all: Progress = { version: 1, lessons };
+  return typeof data.classLesson === 'string' ? setClassLesson(all, data.classLesson) : all;
 }
 
 export interface LessonSummary {
@@ -145,6 +157,8 @@ export interface LessonSummary {
 export interface ParentSummary {
   /** Most recent first. */
   lessons: LessonSummary[];
+  /** Warm-up questions on lessons not started yet, which have no row of their own. */
+  warmUps: { total: number; alone: number };
   finished: number;
   alone: number;
   solved: number;
@@ -191,8 +205,10 @@ export function parentSummary(all: GuidedLesson[], p: Progress): ParentSummary {
     })
     .sort((a, b) => b.on.localeCompare(a.on));
   const sum = (f: (l: LessonSummary) => number) => lessons.reduce((n, l) => n + f(l), 0);
+  const early = all.filter((l) => !lessons.some((x) => x.lesson === l)).flatMap((l) => freshReviews(at(p, l.id)));
   return {
     lessons,
+    warmUps: { total: early.length, alone: early.filter((x) => solvedAlone(x.log[0])).length },
     finished: lessons.filter((l) => l.finished).length,
     alone: sum((l) => l.recap.alone.length),
     solved: sum((l) => l.solved),
