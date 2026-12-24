@@ -1,0 +1,223 @@
+{
+  "id": "sc.g4.intl.getting-salt-back",
+  "curriculum": "international",
+  "subject": "science",
+  "grade": 4,
+  "status": "draft",
+  "language": "en",
+  "systems": ["british", "ib"],
+  "covers": [
+    { "system": "british", "code": "SC-Y5-MA-2" },
+    { "system": "british", "code": "SC-Y5-MA-3" },
+    { "system": "ib", "code": "PYP-SC-MM" }
+  ],
+  "order": 20,
+  "learning_objectives": [
+    {
+      "text": "Separate a mixture of sand and salt by dissolving, filtering and evaporating, and say what each step does.",
+      "source_outcomes": ["England Year 5 science, Properties and changes of materials: dissolving, recovering a substance from a solution, separating mixtures", "IB PYP science, Materials and matter"]
+    }
+  ],
+  "skills": ["sc.g4.materials.separating"],
+  "needs": [],
+  "explain": "Salt dissolves in water and sand does not. A filter catches the sand, and evaporation takes the water away so the salt is left behind.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Lina stirs two solids into water. Only one dissolves. She filters out the other and leaves the clear water in a dish on a sunny sill. By which process will she get the dissolved solid back?",
+      "rubric": ["Knows the salt is still in the water, even though it cannot be seen.", "Names evaporation: the water goes into the air and the salt stays."],
+      "answer_key": "evaporation",
+      "accept": ["evaporating", "evaporate", "it evaporates", "the water evaporates", "evaporation of the water"],
+      "hints": [
+        "What happens to the water in the dish after days in the sun?",
+        "Think of the word for water slowly leaving as a gas into the air.",
+        "Wet washing on a line dries in the sun. The water drifts into the air. The word for that change is the one you need."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "When salt dissolves it is gone for good.",
+      "exposing_question": "If the salt were gone for good, what would the white stuff left in a dried dish be?"
+    }
+  ],
+  "explain_back": "In your own words, how would you get sand and salt apart again?",
+  "guided": {
+    "topic": "Separating sand and salt",
+    "opening": {
+      "say": "A guess first. It doesn't count. Salt is stirred into water until you cannot see it. Where has it gone?",
+      "board": { "kind": "cards", "cards": [{ "text": "sand" }, { "text": "salt" }, { "text": "water" }] },
+      "options": [
+        { "text": "It is still in there", "reply": "Okay, keep that guess. We'll check it.", "match": ["still there", "in the water", "it's in there", "hiding in the water"] },
+        { "text": "It has disappeared", "reply": "Okay, let's test that idea.", "match": ["disappeared", "it's gone", "vanished"] },
+        { "text": "Not sure", "reply": "That's fine. Lina's mixture will help us.", "match": ["i don't know", "don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "dissolve",
+        "skill": "sc.g4.materials.separating",
+        "figured_out": "Salt dissolves and sand does not",
+        "practise": "telling which material dissolves in water",
+        "say": "Lina stirs the mixture into water. Which one dissolves?",
+        "board": { "kind": "cards", "cards": [{ "text": "sand", "note": "grains you can see" }, { "text": "salt", "note": "white crystals" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "The salt", "correct": true, "match": ["salt"] },
+            { "text": "The sand", "match": ["sand"] },
+            { "text": "Both of them", "match": ["both"] }
+          ]
+        },
+        "hints": [
+          "Think about what you have seen at the beach. Do the grains of sand disappear into the sea?",
+          "Which one seems to vanish when you stir it into a pot of soup?",
+          "Sugar in tea seems to vanish but small stones in a cup do not. Now compare salt and sand."
+        ],
+        "win": "Yes. The salt dissolves. The sand stays as grains."
+      },
+      {
+        "id": "filter",
+        "skill": "sc.g4.materials.separating",
+        "figured_out": "A filter catches the sand",
+        "practise": "saying what a filter can and cannot catch",
+        "say": "Now she pours it through a paper filter. What gets caught on the paper?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "mixture in" }, { "text": "paper filter" }, { "text": "clear water out" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "The sand", "correct": true, "match": ["sand", "the grains"] },
+            { "text": "The salt", "match": ["salt"] },
+            { "text": "The water", "match": ["water"] }
+          ]
+        },
+        "hints": [
+          "A filter has tiny holes. What is too big to fit through them?",
+          "Which thing is still in solid grains in the water?",
+          "A kitchen strainer keeps the pasta and lets the water through. The filter paper does the same with the bigger bits."
+        ],
+        "hint_shows": [{ "focus": [1] }, null, null],
+        "win": "Right. The sand is too big for the tiny holes. The salty water goes through."
+      },
+      {
+        "id": "final",
+        "skill": "sc.g4.materials.separating",
+        "figured_out": "Evaporation gets the salt back",
+        "practise": "naming how to get a dissolved solid back",
+        "say": "The salty water sits in a dish in the sun. What process will leave her the salt?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "salty water" }, { "text": "days in the sun" }, { "text": "white salt left" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "filtering": "A filter cannot catch dissolved salt. It goes straight through. What can the sun do to the water?",
+            "melting": "Melting turns a solid into a liquid. Here the water is leaving. What is that called?"
+          }
+        },
+        "hints": [
+          "What happens to the water in the dish after days in the sun?",
+          "Think of the word for water slowly leaving as a gas into the air.",
+          "Wet washing on a line dries in the sun. The water drifts into the air. The word for that change is the one you need."
+        ],
+        "hint_shows": [{ "focus": [1] }, null, null],
+        "win": "Yes, evaporation. The water goes into the air and the salt stays behind.",
+        "win_board": { "kind": "table", "head": ["Step", "What we get"], "rows": [["Filtering", "sand"], ["Evaporating", "salt"]] }
+      },
+      {
+        "id": "why",
+        "figured_out": "Why filtering misses the salt",
+        "practise": "explaining why a filter cannot catch dissolved salt",
+        "say": "Last one. Why did the filter not catch the salt?",
+        "board": { "kind": "table", "head": ["Step", "What we get"], "rows": [["Filtering", "sand"], ["Evaporating", "salt"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Its bits are far too tiny", "correct": true, "match": ["too tiny", "too small", "it dissolved", "it is dissolved", "it went through the holes"] },
+            { "text": "Salt is too heavy", "match": ["too heavy"] },
+            { "text": "The paper likes sand", "match": ["likes sand"] }
+          ]
+        },
+        "hints": [
+          "Think about the size of the holes and the size of what goes through.",
+          "When salt dissolves, it breaks into bits we cannot see.",
+          "A fishing net catches fish but not the water, because water slips between the threads. Small enough things pass."
+        ],
+        "win": "Exactly. Dissolved salt is in bits so tiny that they slip through with the water."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is a different mixture. Karim has steel paper clips mixed with dry rice.",
+        "board": { "kind": "cards", "cards": [{ "text": "paper clips", "note": "made of steel" }, { "text": "rice", "note": "dry grains" }] }
+      },
+      {
+        "say": "He holds a magnet over the mixture. The clips jump up to it and the rice stays in the bowl.",
+        "board": { "kind": "table", "head": ["", "Magnet"], "rows": [["paper clips", "pulls them"], ["rice", "no pull"]] },
+        "show": { "focus": [0] }
+      },
+      {
+        "say": "He did not need water. Look for what is different between the two things, then pick a way that uses that difference.",
+        "board": { "kind": "table", "head": ["", "Magnet"], "rows": [["paper clips", "pulls them"], ["rice", "no pull"]] },
+        "show": { "write": ["find the difference"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "sc.g4.materials.separating",
+        "figured_out": "Ways to separate mixtures",
+        "practise": "choosing a way to separate a mixture",
+        "say": "This one is about \"Separating mixtures\". What do you think?",
+        "board": { "kind": "cards", "cards": [{ "text": "dry pebbles" }, { "text": "dry fine sand" }] },
+        "answer": { "type": "text", "question_id": "q2" },
+        "hints": [
+          "The two things are very different in size.",
+          "Think of a tool with holes that lets only the small bits drop.",
+          "A colander keeps big things and lets small things pass. The word for using a tool like that with dry things is what you need."
+        ],
+        "win": "Yes, sieving. The sand drops through and the pebbles stay."
+      },
+      {
+        "id": "review-2",
+        "skill": "sc.g4.materials.separating",
+        "figured_out": "Ways to separate mixtures",
+        "practise": "choosing a way to separate a mixture",
+        "say": "This one is about \"Separating mixtures\". What do you think?",
+        "board": { "kind": "cards", "cards": [{ "text": "soil", "note": "does not dissolve" }, { "text": "water" }] },
+        "answer": { "type": "text", "question_id": "q3" },
+        "hints": [
+          "The soil bits do not dissolve, so they can be caught.",
+          "Think of pouring through paper with tiny holes.",
+          "Coffee grounds stay in the paper while the drink drips into the cup. What is that way of separating called?"
+        ],
+        "win": "Yes, filtering. The paper catches the soil."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Seif has dry pebbles mixed with dry fine sand. He wants them apart without adding water. Which method uses a mesh with holes to do it?",
+        "rubric": ["Uses the difference in size.", "Names sieving."],
+        "answer_key": "sieving",
+        "accept": ["sieve", "a sieve", "using a sieve", "sifting", "sift", "sieving it"],
+        "hints": [
+          "The two things are very different in size.",
+          "Think of a tool with holes that lets only the small bits drop.",
+          "A colander keeps big things and lets small things pass. The word for using a tool like that with dry things is what you need."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Malak has muddy water. The soil has not dissolved. She pours it through paper with tiny holes. What is this way of separating called?",
+        "rubric": ["Sees that the soil is not dissolved.", "Names filtering."],
+        "answer_key": "filtering",
+        "accept": ["filter", "filtration", "using a filter", "filtering it"],
+        "hints": [
+          "The soil bits do not dissolve, so they can be caught.",
+          "Think of pouring through paper with tiny holes.",
+          "Coffee grounds stay in the paper while the drink drips into the cup. What is that way of separating called?"
+        ]
+      }
+    ]
+  }
+}

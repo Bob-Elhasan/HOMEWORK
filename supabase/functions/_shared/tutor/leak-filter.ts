@@ -34,8 +34,13 @@ export function normalizeText(text: string): string {
 export function checkLeak(output: string, answerKey: string): LeakCheck {
   const numeric = parseNumericKey(answerKey);
   if (numeric !== null) {
-    for (const m of extractNumbers(output)) {
-      if (mentionEquals(m, numeric)) return { leaked: true, matched: m.text };
+    // Read once with every dash as a minus, and once with it as a pause, so a
+    // dash can never hide a number: "three – quarters".
+    const paused = output.replace(/[\u2010-\u2013\u2212\uFE63]/g, "\u2014");
+    for (const m of [...extractNumbers(output), ...(paused === output ? [] : extractNumbers(paused))]) {
+      // For a key of 12 both "12" and "-12" are held back. For -4, any 4 that has
+      // or may have a minus: "-4", "4 below zero".
+      if (mentionEquals(m, m.sign ? Math.abs(numeric) : numeric)) return { leaked: true, matched: m.text };
     }
     return { leaked: false };
   }

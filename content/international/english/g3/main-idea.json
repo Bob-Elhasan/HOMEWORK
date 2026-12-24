@@ -1,0 +1,508 @@
+{
+  "id": "en.g3.intl.main-idea",
+  "curriculum": "international",
+  "subject": "english",
+  "grade": 3,
+  "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "RI.3.2"
+    },
+    {
+      "system": "british",
+      "code": "EN-Y34-RC-7"
+    },
+    {
+      "system": "ib",
+      "code": "PYP-LA-RE"
+    }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Find the main idea of a short information text and say how the details support it.",
+      "source_outcomes": [
+        "CCSS RI.3.2 Find the main idea and explain how key details support it",
+        "England Year 4 English, Find main ideas and summarise",
+        "IB PYP language, Reading"
+      ]
+    }
+  ],
+  "skills": [
+    "en.g3.reading.main-idea"
+  ],
+  "needs": [],
+  "explain": "The main idea is the big point the whole text makes. The details are smaller facts that explain it or show it is true.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Read the lines about camels on the board. Which line tells the main idea: the first, second, third or fourth?",
+      "rubric": [
+        "Picks the line that covers all the others.",
+        "Sees that the other lines are details about it."
+      ],
+      "answer_key": "second",
+      "accept": [
+        "2",
+        "two",
+        "number two",
+        "line two",
+        "2nd",
+        "the second one",
+        "the second line"
+      ],
+      "key_in_prompt": true,
+      "hints": [
+        "The main idea is like a big umbrella. All the other lines fit under it.",
+        "Try each line as a title. Ask if the other lines help to show that it is true.",
+        "Ants work hard. They carry crumbs. They dig tunnels. The first of these covers the others. Now test each camel line that way."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "The main idea is always the first line of a text.",
+      "exposing_question": "Does the line about wide feet tell us anything about the camel's eyes?"
+    }
+  ],
+  "explain_back": "In your own words, what is the difference between the main idea and a detail?",
+  "guided": {
+    "topic": "Main idea",
+    "opening": {
+      "say": "Quick guess first. Does the main idea of a text always come in the very first line?",
+      "board": {
+        "kind": "text",
+        "lines": [
+          "A camel's wide feet help it walk on sand.",
+          "A camel is well made for desert life.",
+          "Long lashes keep sand out of its eyes.",
+          "It can go for days without a drink."
+        ]
+      },
+      "options": [
+        {
+          "text": "Yes, always",
+          "reply": "Okay, hold on to that guess. We'll test it.",
+          "match": [
+            "yes",
+            "always"
+          ]
+        },
+        {
+          "text": "No, not always",
+          "reply": "Okay, let's check that idea together.",
+          "match": [
+            "no",
+            "not always"
+          ]
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. These camel lines will help us.",
+          "match": [
+            "i don't know",
+            "maybe"
+          ]
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "topic",
+        "figured_out": "All the lines are about camels",
+        "practise": "naming what a whole text is about",
+        "say": "Read all the lines. What are they all about?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "A camel's wide feet help it walk on sand.",
+            "A camel is well made for desert life.",
+            "Long lashes keep sand out of its eyes.",
+            "It can go for days without a drink."
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Camels",
+              "match": [
+                "camels",
+                "a camel",
+                "the camel"
+              ],
+              "correct": true
+            },
+            {
+              "text": "Sand",
+              "match": [
+                "sand"
+              ]
+            },
+            {
+              "text": "Drinking",
+              "match": [
+                "drinking",
+                "a drink"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Look for the animal or thing that keeps coming back.",
+          "Check every line. Does it tell us about the ground, about drinks, or about an animal?",
+          "If every line spoke of a kite, the text would be about kites. Now check what these lines keep speaking of."
+        ],
+        "win": "Yes, camels. That is the topic."
+      },
+      {
+        "id": "detail",
+        "no_example": true,
+        "skill": "en.g3.reading.main-idea",
+        "figured_out": "The feet line is one small detail",
+        "practise": "telling a detail apart from a big idea",
+        "say": "Look at the line about wide feet. Is it about the whole animal, or just one small thing?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "A camel's wide feet help it walk on sand.",
+            "A camel is well made for desert life.",
+            "Long lashes keep sand out of its eyes.",
+            "It can go for days without a drink."
+          ],
+          "mark": [
+            "wide feet"
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Just one small thing",
+              "match": [
+                "one small thing",
+                "small thing",
+                "just the feet",
+                "one part",
+                "a detail"
+              ],
+              "correct": true
+            },
+            {
+              "text": "The whole animal",
+              "match": [
+                "whole animal",
+                "the whole camel",
+                "everything"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Count the parts of a camel that line talks about.",
+          "Does that line tell us about the eyes, or about drinking?",
+          "A line saying a car has red doors tells about one part, not the whole car. Now think about the feet."
+        ],
+        "win": "Right. It tells about one part only. We call that a detail."
+      },
+      {
+        "id": "help",
+        "skill": "en.g3.reading.main-idea",
+        "figured_out": "The details all show how a camel copes in the desert",
+        "practise": "seeing what the details have in common",
+        "say": "Wide feet, long lashes, days with no drink. What do they all help a camel do?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "A camel's wide feet help it walk on sand.",
+            "A camel is well made for desert life.",
+            "Long lashes keep sand out of its eyes.",
+            "It can go for days without a drink."
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Live in the desert",
+              "match": [
+                "live in the desert",
+                "desert",
+                "in the desert",
+                "stay alive in the desert"
+              ],
+              "correct": true
+            },
+            {
+              "text": "Swim in the sea",
+              "match": [
+                "swim",
+                "in the sea"
+              ]
+            },
+            {
+              "text": "Climb trees",
+              "match": [
+                "climb",
+                "climb trees"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Think about the place where there is lots of sand and little water.",
+          "Where would soft sand, blowing sand and no water be a problem?",
+          "A thick coat, fat and furry feet all help a polar bear in the snow. Now where do the camel's things help?"
+        ],
+        "win": "Yes. Each detail shows how a camel copes in the desert."
+      },
+      {
+        "id": "final",
+        "skill": "en.g3.reading.main-idea",
+        "figured_out": "The main idea covers all the details",
+        "practise": "finding the line that the other lines support",
+        "say": "One line is the big idea that the others explain. Counting from the top, which line is it?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "A camel's wide feet help it walk on sand.",
+            "A camel is well made for desert life.",
+            "Long lashes keep sand out of its eyes.",
+            "It can go for days without a drink."
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "first": "That line is about feet only. Which line also covers the eyes and the drinking?",
+            "line one": "That line is about feet only. Which line also covers the eyes and the drinking?",
+            "number one": "That line is about feet only. Which line also covers the eyes and the drinking?",
+            "third": "That line is about eyes only. Which line also covers the feet and the drinking?",
+            "fourth": "That line is about drinking only. Which line also covers the feet and the eyes?"
+          }
+        },
+        "hints": [
+          "The main idea is like a big umbrella. All the other lines fit under it.",
+          "Try each line as a title. Ask if the other lines help to show that it is true.",
+          "Ants work hard. They carry crumbs. They dig tunnels. The first of these covers the others. Now test each camel line that way."
+        ],
+        "win": "Yes, the second line! It covers the feet, the lashes and the drinking. So the main idea is not always first."
+      },
+      {
+        "id": "why",
+        "figured_out": "Details support the main idea",
+        "practise": "saying why details matter",
+        "say": "Last one. What job do the other lines do?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "A camel's wide feet help it walk on sand.",
+            "A camel is well made for desert life.",
+            "Long lashes keep sand out of its eyes.",
+            "It can go for days without a drink."
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "They support the main idea",
+              "match": [
+                "support the main idea",
+                "they support it",
+                "support",
+                "give facts about it",
+                "prove it",
+                "show it is true"
+              ],
+              "correct": true
+            },
+            {
+              "text": "They change the topic",
+              "match": [
+                "change the topic",
+                "talk about something else"
+              ]
+            },
+            {
+              "text": "They only make it longer",
+              "match": [
+                "make it longer",
+                "longer"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Think about the umbrella and what stands under it.",
+          "Take the other lines away. Would we still know why the big idea is true?",
+          "If I say football is fun and then say you run, score and cheer, those facts back me up."
+        ],
+        "win": "Exactly. Details give facts that support the main idea."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is another text, about a tree.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "A date palm is a very useful tree.",
+            "We eat its sweet dates.",
+            "Its leaves can be woven into baskets.",
+            "Its trunk can be used as wood."
+          ]
+        }
+      },
+      {
+        "say": "The line about dates tells one use. So do the lines about leaves and the trunk. They are details.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "A date palm is a very useful tree.",
+            "We eat its sweet dates.",
+            "Its leaves can be woven into baskets.",
+            "Its trunk can be used as wood."
+          ]
+        },
+        "show": {
+          "focus": [
+            1
+          ]
+        }
+      },
+      {
+        "say": "The top line covers all those uses, so here the first line is the main idea.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "A date palm is a very useful tree.",
+            "We eat its sweet dates.",
+            "Its leaves can be woven into baskets.",
+            "Its trunk can be used as wood."
+          ]
+        },
+        "show": {
+          "focus": [
+            0
+          ],
+          "write": [
+            "Main idea covers the details"
+          ]
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "en.g3.reading.main-idea",
+        "figured_out": "The main idea can sit in the middle",
+        "practise": "finding the main idea of a short text",
+        "say": "This one is about \"Main idea\". Which line is it, counting from the top?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "A bee carries pollen between flowers.",
+            "A bee makes honey that people can eat.",
+            "Bees are very helpful insects.",
+            "Bees help many fruit trees make fruit."
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q2"
+        },
+        "hints": [
+          "The main idea is like a big umbrella. All the other lines fit under it.",
+          "Try each line as a title for all the bee facts. Which one fits them all?",
+          "Cats are clean. They lick their fur. They wash their faces. The first of these covers the others. Now test each bee line."
+        ],
+        "win": "Yes. Being helpful is the big idea. Pollen, honey and fruit show how."
+      },
+      {
+        "id": "review-2",
+        "skill": "en.g3.reading.main-idea",
+        "figured_out": "The main idea can come at the end",
+        "practise": "finding the main idea of a short text",
+        "say": "This one is about \"Main idea\". Which line is it, counting from the top?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Walking to school makes your legs strong.",
+            "Skipping rope is good for your heart.",
+            "Swimming works your arms and back.",
+            "Moving your body helps to keep you well."
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q3"
+        },
+        "hints": [
+          "The main idea is like a big umbrella. All the other lines fit under it.",
+          "Some lines name just one kind of exercise. Look for the line that covers them all.",
+          "Rain is useful. It waters crops. It fills rivers. The first of these covers the others. Now test each line on the board."
+        ],
+        "win": "Yes. That line covers walking, skipping and swimming."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Read the lines about bees. Which line tells the main idea: the first, second, third or fourth?",
+        "rubric": [
+          "Picks the line that the other facts support."
+        ],
+        "answer_key": "third",
+        "accept": [
+          "3",
+          "three",
+          "number three",
+          "line three",
+          "3rd",
+          "the third one",
+          "the third line"
+        ],
+        "key_in_prompt": true,
+        "hints": [
+          "The main idea is like a big umbrella. All the other lines fit under it.",
+          "Try each line as a title for all the bee facts. Which one fits them all?",
+          "Cats are clean. They lick their fur. They wash their faces. The first of these covers the others. Now test each bee line."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Read the lines about moving your body. Which line tells the main idea: the first, second, third or fourth?",
+        "rubric": [
+          "Picks the line that covers every kind of exercise."
+        ],
+        "answer_key": "fourth",
+        "accept": [
+          "4",
+          "four",
+          "number four",
+          "line four",
+          "4th",
+          "the fourth one",
+          "the last one",
+          "last",
+          "the bottom one"
+        ],
+        "key_in_prompt": true,
+        "hints": [
+          "The main idea is like a big umbrella. All the other lines fit under it.",
+          "Some lines name just one kind of exercise. Look for the line that covers them all.",
+          "Rain is useful. It waters crops. It fills rivers. The first of these covers the others. Now test each line on the board."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "id": "sc.g5.fr.separer-un-melange",
+  "curriculum": "french",
+  "subject": "science",
+  "grade": 5,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [{ "system": "french", "code": "FR-SC-C3-1" }],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Choisir une méthode pour séparer les constituants d'un mélange et expliquer ce que devient un solide dissous.",
+      "source_outcomes": ["Programme de sciences et technologie, CM2 : Matière, mouvement, énergie, information"]
+    }
+  ],
+  "skills": ["sc.g5.matiere.separer-un-melange"],
+  "needs": [],
+  "explain": "La filtration retient un solide qui ne se dissout pas, comme le sable. Un solide dissous, comme le sel, traverse le filtre. Pour le récupérer, on laisse l'eau s'évaporer.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Youssef a mélangé de l'eau, du sel et du sable. Avec un filtre à café, il a retiré le sable. Il pose l'eau salée dans une assiette au soleil. Comment s'appelle ce changement d'état de l'eau, qui laisse le sel dans l'assiette ?",
+      "rubric": [
+        "Sait que le sel dissous reste quand l'eau s'en va.",
+        "Nomme le passage de l'eau liquide à l'état de gaz."
+      ],
+      "answer_key": "l'évaporation",
+      "accept": ["évaporation", "une évaporation", "évaporer", "l'eau s'évapore", "vaporisation", "la vaporisation", "faire évaporer"],
+      "hints": [
+        "Pense à ce que devient l'eau d'une flaque quand le soleil tape.",
+        "L'eau liquide devient un gaz invisible qui part dans l'air. Le nom de ce changement vient du mot « vapeur ».",
+        "Le linge mouillé sèche sur le fil : son eau part dans l'air sans bouillir. Quel nom donne-t-on à ce départ de l'eau ?"
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Le sel dissous a disparu, il n'existe plus.",
+      "exposing_question": "Si on goûte de la nourriture très salée, comment sait-on que le sel est toujours là ?"
+    },
+    {
+      "wrong_idea": "Un filtre retient tout ce qu'on a mis dans l'eau.",
+      "exposing_question": "Qu'est-ce qui reste dans le filtre, et qu'est-ce qui passe à travers ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique comment Youssef récupère d'abord le sable, puis le sel.",
+  "guided": {
+    "topic": "Séparer un mélange",
+    "opening": {
+      "say": "Devine d'abord. Quand on remue du sel dans l'eau et qu'on ne le voit plus, est-il encore là ?",
+      "board": { "kind": "cards", "cards": [{ "text": "eau" }, { "text": "sel" }, { "text": "sable" }] },
+      "options": [
+        { "text": "Oui, il est là", "reply": "D'accord, garde ton idée. On va mener l'enquête.", "match": ["oui", "encore là"] },
+        { "text": "Non, il a disparu", "reply": "D'accord, garde ton idée. On va mener l'enquête.", "match": ["non", "disparu"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. On va mener l'enquête ensemble.", "match": ["je sais pas", "sais pas", "aucune idée"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "dissous",
+        "skill": "sc.g5.matiere.separer-un-melange",
+        "figured_out": "Le sel dissous est toujours là",
+        "practise": "comprendre qu'un solide dissous ne disparaît pas",
+        "say": "On pèse l'eau, puis on ajoute le sel et on remue. La balance affiche davantage. Qu'est-ce que cela montre ?",
+        "board": { "kind": "table", "head": ["", "balance"], "rows": [["eau seule", "200 g"], ["eau et sel", "210 g"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Le sel est toujours là", "correct": true, "match": ["il est là", "encore là", "toujours là", "dissous", "il est dans l'eau"] },
+            { "text": "Le sel n'existe plus", "match": ["disparu", "il n'existe plus", "il est parti"] },
+            { "text": "L'eau est devenue du sable", "match": ["du sable"] }
+          ]
+        },
+        "hints": [
+          "Compare les deux nombres du tableau.",
+          "Si le sel n'existait plus, la balance changerait-elle ?",
+          "On met du sucre dans le thé : on ne le voit plus, mais le thé est sucré. Et le sel dans l'eau ?"
+        ],
+        "win": "Oui. Le sel est dissous : on ne le voit plus, mais il est toujours là."
+      },
+      {
+        "id": "sable",
+        "skill": "sc.g5.matiere.separer-un-melange",
+        "figured_out": "Le filtre retient le sable",
+        "practise": "dire ce qu'un filtre retient",
+        "say": "Youssef verse le mélange dans un filtre à café. Qu'est-ce qui reste dans le filtre ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "mélange" }, { "text": "filtre" }, { "text": "verre" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Le sable", "correct": true, "match": ["sable", "les grains de sable"] },
+            { "text": "Le sel", "match": ["sel"] },
+            { "text": "L'eau", "match": ["eau"] }
+          ]
+        },
+        "hints": [
+          "Le filtre a des trous très petits. Qu'est-ce qui est trop gros pour passer ?",
+          "Parmi les trois, lequel voit-on encore en grains dans le mélange ?",
+          "Dans une cafetière à filtre, la poudre de café reste en haut, et le liquide descend. Et chez Youssef ?"
+        ],
+        "win": "Oui, le sable. C'est une filtration."
+      },
+      {
+        "id": "sel",
+        "skill": "sc.g5.matiere.separer-un-melange",
+        "figured_out": "Le sel dissous traverse le filtre",
+        "practise": "savoir qu'un solide dissous traverse le filtre",
+        "say": "Et le sel dissous, où est-il après la filtration ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "mélange" }, { "text": "filtre : sable" }, { "text": "verre : ?" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Dans le verre, avec l'eau", "correct": true, "match": ["dans le verre", "avec l'eau", "il est passé", "dans l'eau"] },
+            { "text": "Dans le filtre, avec le sable", "match": ["dans le filtre", "avec le sable"] },
+            { "text": "Nulle part", "match": ["nulle part", "disparu"] }
+          ]
+        },
+        "hints": [
+          "Le sel dissous fait-il encore des grains ?",
+          "Les morceaux de sel dissous sont bien plus petits que les trous du filtre. Que font-ils ?",
+          "Le thé sucré passe par une passoire très fine : le thé qui coule reste sucré. Et l'eau salée ?"
+        ],
+        "win": "Oui. Le sel dissous passe à travers le filtre avec l'eau."
+      },
+      {
+        "id": "final",
+        "skill": "sc.g5.matiere.separer-un-melange",
+        "figured_out": "Comment récupérer le sel",
+        "practise": "nommer le changement qui permet de récupérer un solide dissous",
+        "say": "L'assiette reste au soleil. Après quelques jours, il n'y a plus que du sel. Comment s'appelle ce changement d'état de l'eau ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "eau salée" }, { "text": "au soleil" }, { "text": "sel" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "filtration": "La filtration a retenu le sable, mais le sel passe le filtre. Ici, c'est l'eau qui part dans l'air.",
+            "fusion": "La fusion, c'est un solide qui devient liquide. Ici, l'eau était déjà liquide.",
+            "condensation": "C'est l'inverse : la vapeur d'eau redevient liquide."
+          }
+        },
+        "hints": [
+          "Pense à ce que devient l'eau d'une flaque quand le soleil tape.",
+          "L'eau liquide devient un gaz invisible qui part dans l'air. Le nom de ce changement vient du mot « vapeur ».",
+          "Le linge mouillé sèche sur le fil : son eau part dans l'air sans bouillir. Quel nom donne-t-on à ce départ de l'eau ?"
+        ],
+        "win": "Oui, l'évaporation. L'eau part dans l'air, et le sel reste dans l'assiette.",
+        "win_board": { "kind": "table", "head": ["on récupère", "méthode"], "rows": [["le sable", "filtration"], ["le sel", "évaporation"]] }
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec un autre mélange : des pâtes dans de l'eau.",
+        "board": { "kind": "cards", "cards": [{ "text": "eau" }, { "text": "pâtes" }] }
+      },
+      {
+        "say": "Les pâtes sont grosses et ne sont pas dissoutes. Une passoire les retient, et le liquide passe.",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "eau et pâtes" }, { "text": "passoire" }, { "text": "pâtes retenues" }] },
+        "show": { "focus": [1] }
+      },
+      {
+        "say": "On choisit la méthode d'après ce qu'on veut garder : ses grains sont-ils gros, petits ou dissous ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "eau et pâtes" }, { "text": "passoire" }, { "text": "pâtes retenues" }] },
+        "show": { "write": ["gros morceaux : une passoire"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "sc.g5.matiere.separer-un-melange",
+        "figured_out": "Séparer du fer et du sable",
+        "practise": "choisir un outil pour retirer du fer d'un mélange",
+        "say": "De la limaille de fer est mêlée à du sable sec. Quel objet permet de retirer le fer ?",
+        "board": { "kind": "cards", "cards": [{ "text": "limaille de fer" }, { "text": "sable sec" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "un filtre": "Les deux sont des grains secs. Cherche une propriété que seul le fer possède."
+          }
+        },
+        "hints": [
+          "Qu'est-ce qui distingue le fer du sable ?",
+          "Certains objets collés sur la porte d'un frigo tiennent au métal. Qu'ont-ils derrière eux ?",
+          "Des trombones en acier sont tombés parmi des bouts de papier : on les ramasse sans les toucher. Avec quoi ?"
+        ],
+        "win": "Oui, un aimant. Il attire le fer et laisse le sable."
+      },
+      {
+        "id": "review-2",
+        "skill": "sc.g5.matiere.separer-un-melange",
+        "figured_out": "Nommer la filtration",
+        "practise": "nommer la méthode qui retient la terre dans un filtre",
+        "say": "On verse de l'eau boueuse dans un filtre à café, et la terre reste dedans. Comment s'appelle cette méthode ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "eau boueuse" }, { "text": "filtre" }, { "text": "eau plus claire" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "évaporation": "L'évaporation fait partir l'eau dans l'air. Ici, l'eau coule à travers le papier."
+          }
+        },
+        "hints": [
+          "La terre n'est pas dissoute : elle peut être retenue.",
+          "Le nom de la méthode vient de l'objet que Karim utilise.",
+          "Dans une cafetière, la poudre reste en haut et le café coule. Quel nom donne-t-on à cette façon de séparer ?"
+        ],
+        "win": "Oui, la filtration. Le filtre retient la terre."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Malak a de la limaille de fer mêlée à du sable sec. Quel objet lui permet de retirer le fer sans trier à la main ?",
+        "rubric": ["Choisit un aimant.", "Sait que le fer est attiré et pas le sable."],
+        "answer_key": "un aimant",
+        "accept": ["aimant", "l'aimant", "avec un aimant"],
+        "hints": [
+          "Qu'est-ce qui distingue le fer du sable ?",
+          "Certains objets collés sur la porte d'un frigo tiennent au métal. Qu'ont-ils derrière eux ?",
+          "Des trombones en acier sont tombés parmi des bouts de papier : on les ramasse sans les toucher. Avec quoi ?"
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Karim verse de l'eau boueuse dans un filtre à café. La terre reste dans le filtre. Comment s'appelle cette méthode de séparation ?",
+        "rubric": ["Nomme la filtration."],
+        "answer_key": "la filtration",
+        "accept": ["filtration", "filtrer", "une filtration"],
+        "hints": [
+          "La terre n'est pas dissoute : elle peut être retenue.",
+          "Le nom de la méthode vient de l'objet que Karim utilise.",
+          "Dans une cafetière, la poudre reste en haut et le café coule. Quel nom donne-t-on à cette façon de séparer ?"
+        ]
+      }
+    ]
+  }
+}

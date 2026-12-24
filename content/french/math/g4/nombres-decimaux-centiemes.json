@@ -1,0 +1,274 @@
+{
+  "id": "ma.g4.fr.nombres-decimaux-centiemes",
+  "curriculum": "french",
+  "subject": "math",
+  "grade": 4,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [
+    { "system": "french", "code": "FR-MA-CM1-3" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Écrire avec une virgule un nombre formé d'unités, de dixièmes et de centièmes, y compris quand un rang est vide.",
+      "source_outcomes": ["Programme de mathématiques, CM1 : Nombres, calcul et résolution de problèmes, Les nombres décimaux"]
+    }
+  ],
+  "skills": ["ma.g4.decimaux.ecriture-a-virgule"],
+  "needs": [],
+  "explain": "Après la virgule viennent les dixièmes, puis les centièmes. Quand un rang est vide, on y écrit un zéro pour garder la place des autres chiffres.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Un nombre est formé de 3 unités et de 5 centièmes. Comment écrit-on ce nombre avec une virgule ?",
+      "rubric": [
+        "Sait que les dixièmes viennent juste après la virgule, puis les centièmes.",
+        "Écrit un zéro au rang des dixièmes, qui est vide."
+      ],
+      "answer_key": "3.05",
+      "key_check": "3+5/100",
+      "hints": [
+        "Il y a trois rangs à remplir : les unités, puis, après la virgule, les dixièmes et les centièmes.",
+        "Écris d'abord les unités et la virgule. Ensuite, demande-toi ce que tu mets au rang des dixièmes quand il n'y en a aucun.",
+        "Pour 2 unités et 8 centièmes, on écrit 2,08 : le zéro garde la place des dixièmes. Fais de même avec ton nombre."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "On écrit le chiffre des centièmes juste après la virgule : 3 unités et 5 centièmes deviennent 3,5.",
+      "exposing_question": "Dans 3,5, quel est le rang du chiffre 5 ?"
+    },
+    {
+      "wrong_idea": "On pense que le zéro après la virgule ne sert jamais à rien.",
+      "exposing_question": "Si on enlève le zéro de 2,08, le 8 vaut-il encore la même chose ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique à quoi sert le zéro dans le nombre que tu as écrit.",
+  "guided": {
+    "topic": "Unités, dixièmes, centièmes",
+    "opening": {
+      "say": "Devine d'abord. Un centième, est-ce plus grand ou plus petit qu'un dixième ?",
+      "board": { "kind": "bars", "bars": [{ "label": "1 unité", "parts": 1, "fills": [1] }] },
+      "options": [
+        { "text": "Plus grand", "reply": "D'accord, garde ton idée. On va couper l'unité pour vérifier.", "match": ["grand", "c'est plus grand", "plus gros"] },
+        { "text": "Plus petit", "reply": "D'accord, garde ton idée. On va couper l'unité et regarder.", "match": ["petit", "c'est plus petit"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. On va le voir en coupant l'unité.", "match": ["je sais pas", "sais pas", "aucune idée"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "dixieme",
+        "figured_out": "Un dixième, c'est une unité coupée en 10 parts égales",
+        "practise": "le sens du mot « dixième »",
+        "say": "Cette bande est une unité. Pour obtenir des dixièmes, en combien de parts égales faut-il la couper ?",
+        "board": { "kind": "bars", "bars": [{ "label": "1 unité", "parts": 1, "fills": [1] }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "10 parts", "correct": true, "match": ["dix", "en dix", "en dix parts", "10"] },
+            { "text": "2 parts", "match": ["deux", "en deux", "en deux parts"] },
+            { "text": "100 parts", "match": ["cent", "en cent", "en cent parts", "100"] }
+          ]
+        },
+        "hints": [
+          "Écoute bien le mot « dixième ». Quel nombre entends-tu au début ?",
+          "Quand on coupe en 4, chaque part est un quart. Quand on coupe en 8, chaque part est un huitième.",
+          "Une part d'une unité coupée en 5 est un cinquième. Et pour obtenir des dixièmes ?"
+        ],
+        "win": "Oui, en 10 parts égales. Chaque part est un dixième.",
+        "win_board": { "kind": "bars", "bars": [{ "label": "1 unité", "parts": 10, "fills": [1] }] }
+      },
+      {
+        "id": "centieme",
+        "skill": "ma.g4.decimaux.ecriture-a-virgule",
+        "figured_out": "Un dixième contient 10 centièmes",
+        "practise": "le lien entre dixièmes et centièmes",
+        "say": "Un centième, c'est une part d'une unité coupée en 100. Alors, dans un dixième, combien y a-t-il de centièmes ?",
+        "board": { "kind": "bars", "bars": [{ "label": "dixièmes", "parts": 10, "fills": [1] }, { "label": "centièmes", "parts": 100, "fills": [10] }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "10 centièmes", "correct": true, "match": ["dix", "dix centièmes", "10", "il y en a dix"] },
+            { "text": "100 centièmes", "match": ["cent", "cent centièmes", "100", "il y en a cent"] },
+            { "text": "1 centième", "match": ["un seul", "un centième", "1"] }
+          ]
+        },
+        "hints": [
+          "Compare les deux bandes. La partie coloriée a la même longueur sur les deux.",
+          "L'unité contient 100 centièmes et 10 dixièmes. Partage les 100 petites parts entre les 10 grandes.",
+          "Pour partager 30 billes entre 5 sacs, on cherche combien de fois 5 fait 30. Fais pareil avec les centièmes et les dixièmes."
+        ],
+        "win": "Oui, 10 centièmes. Un centième est donc bien plus petit qu'un dixième."
+      },
+      {
+        "id": "rang-vide",
+        "skill": "ma.g4.decimaux.ecriture-a-virgule",
+        "figured_out": "Notre nombre n'a aucun dixième",
+        "practise": "repérer un rang vide dans un nombre décimal",
+        "say": "Voici notre nombre : 3 unités et 5 centièmes. Y a-t-il des dixièmes à écrire, et combien ?",
+        "board": { "kind": "table", "rows": [["unités", "3"], ["centièmes", "5"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Aucun dixième", "correct": true, "match": ["aucun", "zéro", "0", "pas de dixième", "il n'y en a pas", "rien"] },
+            { "text": "5 dixièmes", "match": ["cinq dixièmes", "cinq", "5"] },
+            { "text": "3 dixièmes", "match": ["trois dixièmes", "trois", "3"] }
+          ]
+        },
+        "hints": [
+          "Relis le tableau ligne par ligne. De quels rangs parle-t-on ?",
+          "Il faudrait 10 centièmes pour faire 1 dixième. En a-t-on assez ici ?",
+          "Dans « 4 unités et 7 dixièmes », on ne parle pas des centièmes : il n'y en a pas. Et dans notre nombre, les dixièmes ?"
+        ],
+        "win": "Oui, aucun dixième. Retiens-le pour écrire le nombre."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g4.decimaux.ecriture-a-virgule",
+        "figured_out": "L'écriture à virgule du nombre",
+        "practise": "écrire un nombre décimal quand il n'y a pas de dixième",
+        "say": "À toi d'écrire notre nombre avec une virgule : 3 unités et 5 centièmes. Que trouves-tu ?",
+        "board": { "kind": "table", "rows": [["unités", "3"], ["centièmes", "5"]] },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "replies": {
+            "3.5": "Dans 3,5, le 5 est au rang des dixièmes. Or notre 5 compte des centièmes.",
+            "35": "Sans virgule, cela fait trente-cinq unités. Il faut séparer les unités du reste.",
+            "0.35": "Ici, le 3 compte des dixièmes. Or notre 3 compte des unités."
+          }
+        },
+        "hints": [
+          "Il y a trois rangs à remplir : les unités, puis, après la virgule, les dixièmes et les centièmes.",
+          "Écris d'abord les unités et la virgule. Ensuite, demande-toi ce que tu mets au rang des dixièmes quand il n'y en a aucun.",
+          "Pour 2 unités et 8 centièmes, on écrit 2,08 : le zéro garde la place des dixièmes. Fais de même avec ton nombre."
+        ],
+        "hint_shows": [null, null, { "write": ["2 unités et 8 centièmes : 2,08"] }],
+        "win": "Oui, 3,05. Trois unités, zéro dixième et cinq centièmes.",
+        "win_board": { "kind": "table", "head": ["unités", "dixièmes", "centièmes"], "rows": [["3", "0", "5"]] }
+      },
+      {
+        "id": "zero",
+        "skill": "ma.g4.decimaux.ecriture-a-virgule",
+        "figured_out": "Le zéro garde la place des dixièmes",
+        "practise": "expliquer à quoi sert un zéro après la virgule",
+        "say": "Dans 3,05, à quoi sert le zéro ?",
+        "board": { "kind": "table", "head": ["unités", "dixièmes", "centièmes"], "rows": [["3", "0", "5"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Il garde la place des dixièmes", "correct": true, "match": ["garde la place", "la place", "les dixièmes", "il n'y a pas de dixième", "pour que le 5 soit aux centièmes"] },
+            { "text": "Il ne sert à rien", "match": ["à rien", "rien du tout", "on peut l'enlever"] },
+            { "text": "Il rend le nombre plus grand", "match": ["plus grand", "le nombre grandit"] }
+          ]
+        },
+        "hints": [
+          "Imagine le nombre sans le zéro. Où irait le 5 ?",
+          "Sans le zéro, le 5 glisse juste après la virgule. Que vaudrait-il alors ?",
+          "Dans 407, le zéro tient la place des dizaines : sans lui, on lirait 47. Et après la virgule ?"
+        ],
+        "win": "Oui. Grâce au zéro, le 5 reste au rang des centièmes."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec un autre nombre : 1 unité et 9 centièmes.",
+        "board": { "kind": "table", "rows": [["unités", "1"], ["centièmes", "9"]] }
+      },
+      {
+        "say": "Je prépare les trois rangs. L'unité va à gauche de la virgule, et les 9 centièmes au deuxième rang après elle.",
+        "board": { "kind": "table", "head": ["unités", "dixièmes", "centièmes"], "rows": [["1", "", "9"]] }
+      },
+      {
+        "say": "Je n'ai aucun dixième, alors j'écris un zéro à ce rang.",
+        "board": { "kind": "table", "head": ["unités", "dixièmes", "centièmes"], "rows": [["1", "0", "9"]] }
+      },
+      {
+        "say": "Cela donne 1,09. À toi maintenant avec ton nombre.",
+        "board": { "kind": "table", "head": ["unités", "dixièmes", "centièmes"], "rows": [["1", "0", "9"]] },
+        "show": { "write": ["1 unité et 9 centièmes = 1,09"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g4.decimaux.ecriture-a-virgule",
+        "figured_out": "Unités, dixièmes, centièmes",
+        "practise": "écrire un nombre décimal quand il n'y a pas de dixième",
+        "say": "Cette question parle de « Unités, dixièmes, centièmes ». Que trouves-tu ?",
+        "board": { "kind": "table", "rows": [["centièmes", "7"], ["unités", "4"]] },
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "replies": {
+            "4.7": "Dans 4,7, le 7 compte des dixièmes. Ici, il compte des centièmes.",
+            "7.4": "Regarde bien les noms : lequel de ces deux chiffres compte les unités ?"
+          }
+        },
+        "hints": [
+          "Attention à l'ordre : on commence toujours par les unités.",
+          "Après la virgule, le premier rang est celui des dixièmes. Y en a-t-il dans ce nombre ?",
+          "Pour 2 unités et 8 centièmes, on écrit 2,08. Fais de même ici."
+        ],
+        "win": "Oui, 4,07. Le zéro garde la place des dixièmes."
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g4.decimaux.ecriture-a-virgule",
+        "figured_out": "Unités, dixièmes, centièmes",
+        "practise": "écrire un nombre décimal avec des dixièmes et des centièmes",
+        "say": "Cette question parle de « Unités, dixièmes, centièmes ». Que trouves-tu ?",
+        "board": { "kind": "table", "rows": [["unités", "2"], ["dixièmes", "6"], ["centièmes", "1"]] },
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "replies": {
+            "261": "Sans virgule, cela fait deux cent soixante et un. Où se placent les unités ?",
+            "2.16": "Les dixièmes viennent avant les centièmes. Regarde l'ordre des deux chiffres après la virgule."
+          }
+        },
+        "hints": [
+          "Commence par les unités, puis mets la virgule.",
+          "Après la virgule, écris d'abord les dixièmes, puis les centièmes.",
+          "Pour 5 unités, 3 dixièmes et 4 centièmes, on écrit 5,34. Fais de même ici."
+        ],
+        "win": "Oui, 2,61."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Un nombre est formé de 7 centièmes et de 4 unités. Comment l'écrit-on avec une virgule ?",
+        "rubric": [
+          "Commence par les unités, même si elles sont dites en dernier.",
+          "Écrit un zéro au rang des dixièmes."
+        ],
+        "answer_key": "4.07",
+        "key_check": "4+7/100",
+        "hints": [
+          "Attention à l'ordre : on commence toujours par les unités.",
+          "Après la virgule, le premier rang est celui des dixièmes. Y en a-t-il dans ce nombre ?",
+          "Pour 2 unités et 8 centièmes, on écrit 2,08. Fais de même ici."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Un nombre est formé de 2 unités, 6 dixièmes et 1 centième. Comment l'écrit-on avec une virgule ?",
+        "rubric": [
+          "Place les unités avant la virgule.",
+          "Écrit les dixièmes puis les centièmes après la virgule."
+        ],
+        "answer_key": "2.61",
+        "key_check": "2+6/10+1/100",
+        "hints": [
+          "Commence par les unités, puis mets la virgule.",
+          "Après la virgule, écris d'abord les dixièmes, puis les centièmes.",
+          "Pour 5 unités, 3 dixièmes et 4 centièmes, on écrit 5,34. Fais de même ici."
+        ]
+      }
+    ]
+  }
+}

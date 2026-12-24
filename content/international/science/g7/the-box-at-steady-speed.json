@@ -1,0 +1,220 @@
+{
+  "id": "sc.g7.intl.the-box-at-steady-speed",
+  "curriculum": "international",
+  "subject": "science",
+  "grade": 7,
+  "status": "draft",
+  "language": "en",
+  "systems": ["american", "british", "ib"],
+  "covers": [
+    { "system": "american", "code": "MS-PS2" },
+    { "system": "british", "code": "SC-KS3-PH-7" },
+    { "system": "british", "code": "SC-KS3-PH-8" },
+    { "system": "ib", "code": "MYP-SC-A" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Use balanced forces to work out an unknown force on an object moving at a steady speed in a straight line.",
+      "source_outcomes": ["NGSS MS-PS2-2", "England KS3 science, Physics: balanced forces, forces and motion", "IB MYP science, Knowing and understanding"]
+    }
+  ],
+  "skills": ["sc.g7.forces.balanced"],
+  "needs": [],
+  "explain": "When forces on an object balance, its motion does not change: it stays still, or keeps moving at the same speed in a straight line. So at a steady speed, friction matches the total push.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Adam and Mariam push a heavy box along a floor in the same direction. Adam pushes with 30 newtons and Mariam with 20 newtons. The box slides in a straight line at a steady speed. How big is the friction force on it, in newtons?",
+      "rubric": ["Adds the two pushes because they act the same way.", "Uses steady speed to say that friction balances the total push."],
+      "answer_key": "50",
+      "hints": [
+        "Steady speed in a straight line. What does that say about the forces forwards and backwards?",
+        "First find the total force pushing forwards, then think about what must cancel it.",
+        "A cart pushed forwards with 15 and 5 newtons rolls steadily, so the drag backwards is 20. Now do your box the same way."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "A moving object must have a bigger force forwards than backwards.",
+      "exposing_question": "If the forward force were bigger, would the box keep the same speed or speed up?"
+    }
+  ],
+  "explain_back": "In your own words, how can a box keep moving when the forces on it are balanced?",
+  "guided": {
+    "topic": "Balanced forces",
+    "opening": {
+      "say": "A guess first. It doesn't count. A box is sliding at a steady speed. Which is bigger, the push forwards or the friction backwards?",
+      "board": { "kind": "table", "head": ["Force", "Direction"], "rows": [["push", "forwards"], ["friction", "backwards"]] },
+      "options": [
+        { "text": "The push is bigger", "reply": "Okay, hold on to that guess. We'll test it.", "match": ["push", "push is bigger", "forwards"] },
+        { "text": "Neither one is bigger", "reply": "Okay, let's see whether the reasoning agrees.", "match": ["neither", "equal", "they are the same", "balanced"] },
+        { "text": "Not sure", "reply": "That's fine. We'll build it up.", "match": ["i don't know", "don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "together",
+        "skill": "sc.g7.forces.balanced",
+        "figured_out": "Pushes the same way add up",
+        "practise": "combining forces that act in one direction",
+        "say": "Adam and Mariam push the same way. How do we find the total push?",
+        "board": { "kind": "table", "head": ["Who", "Push", "Direction"], "rows": [["Adam", "30 N", "forwards"], ["Mariam", "20 N", "forwards"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Add the two forces", "correct": true, "match": ["add", "add them", "put them together", "plus"] },
+            { "text": "Take one from the other", "match": ["subtract", "take away", "minus"] },
+            { "text": "Use only the bigger one", "match": ["the bigger one", "only Adam"] }
+          ]
+        },
+        "hints": [
+          "Both pushes point the same way. Do they help or fight each other?",
+          "Two helpers pushing side by side have more effect than one. So what do we do with the numbers?",
+          "Two ropes pulling a sled the same way act like one stronger rope. How would you find its strength?"
+        ],
+        "win": "Yes. Forces in the same direction add together."
+      },
+      {
+        "id": "steady",
+        "skill": "sc.g7.forces.balanced",
+        "figured_out": "Steady speed means balanced forces",
+        "practise": "linking steady speed to balanced forces",
+        "say": "The box keeps the same speed in a straight line. What must be true about the forces along the floor?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "same speed" }, { "text": "same direction" }, { "text": "forces are ?" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "They are balanced", "correct": true, "match": ["balanced", "equal and opposite", "they cancel", "no resultant"] },
+            { "text": "Forwards is bigger", "match": ["forwards is bigger", "push is bigger"] },
+            { "text": "Backwards is bigger", "match": ["backwards is bigger", "friction is bigger"] }
+          ]
+        },
+        "hints": [
+          "What would the box do if one side were stronger? Would its speed stay the same?",
+          "A leftover force changes motion. Is the motion changing here?",
+          "A parachutist falling at one steady speed has weight down and air resistance up. Neither wins. What does that suggest for the box?"
+        ],
+        "win": "Right. No change in motion means no leftover force, so they balance."
+      },
+      {
+        "id": "final",
+        "skill": "sc.g7.forces.balanced",
+        "figured_out": "Friction matches the total push",
+        "practise": "working out an unknown force from balanced forces",
+        "say": "Adam pushes with 30 newtons and Mariam with 20. How big is the friction force?",
+        "board": { "kind": "table", "head": ["Force", "Size"], "rows": [["Adam pushes", "30 N"], ["Mariam pushes", "20 N"], ["friction", "?"]] },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "N",
+          "replies": {
+            "10": "You took one push from the other, but both push the same way. How big is their total?",
+            "30": "That is Adam's push only. Who else is pushing?"
+          }
+        },
+        "hints": [
+          "Steady speed in a straight line. What does that say about the forces forwards and backwards?",
+          "First find the total force pushing forwards, then think about what must cancel it.",
+          "A cart pushed forwards with 15 and 5 newtons rolls steadily, so the drag backwards is 20. Now do your box the same way."
+        ],
+        "hint_shows": [null, { "focus": [0, 1] }, null],
+        "win": "Yes, 50 newtons. Friction is as big as the two pushes together."
+      },
+      {
+        "id": "stop",
+        "figured_out": "Unbalanced forces change motion",
+        "practise": "predicting what happens when forces stop balancing",
+        "say": "Now both children let go while the box is still sliding. What happens, and why?",
+        "board": { "kind": "table", "head": ["Forwards", "Backwards"], "rows": [["no push", "friction"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Friction slows it down", "correct": true, "match": ["slows", "it slows down", "it stops", "friction stops it"] },
+            { "text": "It keeps the same speed", "match": ["same speed", "keeps going"] },
+            { "text": "It stops with no force", "match": ["no force", "stops by itself"] }
+          ]
+        },
+        "hints": [
+          "Which forces are left along the floor?",
+          "A force against the motion, with nothing to match it, changes the speed. Which way?",
+          "When you stop pedalling on a rough road, something acts against your wheels. What happens to your bicycle?"
+        ],
+        "win": "Exactly. Friction is now unbalanced, so it slows the box until it stops."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is a different case. A tug of war: Team A pulls left with 200 newtons and team B pulls right with 200 newtons.",
+        "board": { "kind": "table", "head": ["Team", "Pull", "Direction"], "rows": [["A", "200 N", "left"], ["B", "200 N", "right"]] }
+      },
+      {
+        "say": "The pulls are equal and opposite, so they cancel. The rope that was still stays still.",
+        "board": { "kind": "table", "head": ["Team", "Pull", "Direction"], "rows": [["A", "200 N", "left"], ["B", "200 N", "right"]] },
+        "show": { "write": ["balanced"] }
+      },
+      {
+        "say": "If team B pulled with 260 newtons, 60 newtons would be left over to the right, and the rope would start to move that way.",
+        "board": { "kind": "table", "head": ["Team", "Pull", "Direction"], "rows": [["A", "200 N", "left"], ["B", "260 N", "right"]] },
+        "show": { "focus": [1], "write": ["leftover force changes motion"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "sc.g7.forces.balanced",
+        "figured_out": "Forces at steady speed",
+        "practise": "working out an unknown force from balanced forces",
+        "say": "This one is about \"Balanced forces\". What do you get?",
+        "board": { "kind": "table", "head": ["Force", "Size"], "rows": [["dog 1 pull", "40 N"], ["dog 2 pull", "35 N"], ["drag", "?"]] },
+        "answer": { "type": "number", "question_id": "q2", "unit": "N" },
+        "hints": [
+          "The sled's speed does not change. What does that tell you?",
+          "Find the total pull first. The backwards force must cancel it.",
+          "A boat pushed by 60 and 30 newtons moves steadily, so the drag is 90. Use the same idea here."
+        ],
+        "win": "Yes, 75 newtons. At a steady speed the drag matches both pulls."
+      },
+      {
+        "id": "review-2",
+        "skill": "sc.g7.forces.balanced",
+        "figured_out": "Finding a leftover force",
+        "practise": "finding the resultant of opposite forces",
+        "say": "This one is about \"Balanced forces\". What do you get?",
+        "board": { "kind": "table", "head": ["Force", "Size", "Direction"], "rows": [["push", "70 N", "forwards"], ["friction", "45 N", "backwards"]] },
+        "answer": { "type": "number", "question_id": "q3", "unit": "N" },
+        "hints": [
+          "The two forces point opposite ways. Do they help each other?",
+          "Take the smaller force away from the bigger one.",
+          "With 9 newtons to the right and 4 to the left, 5 are left over to the right. Do the same with yours."
+        ],
+        "win": "Yes, 25 newtons forwards. So the box speeds up."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Two dogs pull a sled the same way along flat snow, with 40 newtons and 35 newtons. The sled goes in a straight line at a steady speed. How big is the total drag backwards, in newtons?",
+        "rubric": ["Adds the two pulls.", "Uses steady speed to say the drag matches that total."],
+        "answer_key": "75",
+        "hints": [
+          "The sled's speed does not change. What does that tell you?",
+          "Find the total pull first. The backwards force must cancel it.",
+          "A boat pushed by 60 and 30 newtons moves steadily, so the drag is 90. Use the same idea here."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "A box is pushed forwards with 70 newtons while friction pulls backwards with 45 newtons. How big is the leftover force, in newtons?",
+        "rubric": ["Sees the forces act in opposite directions.", "Finds the difference."],
+        "answer_key": "25",
+        "hints": [
+          "The two forces point opposite ways. Do they help each other?",
+          "Take the smaller force away from the bigger one.",
+          "With 9 newtons to the right and 4 to the left, 5 are left over to the right. Do the same with yours."
+        ]
+      }
+    ]
+  }
+}

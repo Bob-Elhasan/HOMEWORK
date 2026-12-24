@@ -1,0 +1,296 @@
+{
+  "id": "ma.g8.fr.equation-inconnue-des-deux-cotes",
+  "curriculum": "french",
+  "subject": "math",
+  "grade": 8,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [
+    { "system": "french", "code": "FR-MA-4E-1" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Résoudre une équation du premier degré avec l'inconnue dans les deux membres, et vérifier la solution.",
+      "source_outcomes": ["Programme de mathématiques, 4e : Thème A, Nombres et calculs"]
+    }
+  ],
+  "skills": ["ma.g8.algebre.equation-premier-degre"],
+  "needs": [],
+  "explain": "Résoudre une équation, c'est trouver la valeur de l'inconnue qui rend l'égalité vraie. On fait la même opération sur les deux membres pour regrouper les x d'un côté et les nombres de l'autre.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Résous l'équation : 5x moins 9 égale 2x plus 15. Quelle est la valeur de x ?",
+      "rubric": [
+        "Regroupe les x dans un seul membre et les nombres dans l'autre en faisant la même opération des deux côtés.",
+        "Divise par le coefficient de x et peut vérifier la solution."
+      ],
+      "answer_key": "8",
+      "key_check": "(15+9)/(5-2)",
+      "hints": [
+        "Il te reste trois x d'un côté et un nombre de l'autre. Comment obtenir un seul x ?",
+        "3x égale 24 veut dire que trois fois x vaut 24. Quelle opération défait une multiplication par 3 ?",
+        "Pour 4x égale 28, on divise les deux membres par 4 et on trouve x égale 7. Fais la même chose avec ton équation."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "On change un terme de côté sans changer son signe.",
+      "exposing_question": "Quelle opération fais-tu vraiment sur les deux membres ?"
+    },
+    {
+      "wrong_idea": "Dans 3x = 24, on soustrait 3 au lieu de diviser par 3.",
+      "exposing_question": "3x, est-ce x plus 3, ou 3 fois x ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique pourquoi on doit faire la même opération des deux côtés de l'égalité.",
+  "guided": {
+    "topic": "Équations : x des deux côtés",
+    "opening": {
+      "say": "Devine d'abord. Dans cette équation, peut-on trouver x en une seule opération ?",
+      "board": { "kind": "text", "lines": ["5x − 9 = 2x + 15"] },
+      "options": [
+        { "text": "Oui, une seule", "reply": "D'accord, garde ton idée. On va compter les opérations.", "match": ["oui", "une seule", "une opération"] },
+        { "text": "Non, il en faut plusieurs", "reply": "D'accord, garde ton idée. On va compter les étapes ensemble.", "match": ["non", "plusieurs", "il en faut plus"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. On va avancer étape par étape.", "match": ["je sais pas", "sais pas", "aucune idée"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "sens",
+        "figured_out": "Résoudre, c'est trouver x pour que l'égalité soit vraie",
+        "practise": "dire ce que signifie résoudre une équation",
+        "say": "Avant de calculer : que veut dire résoudre cette équation ?",
+        "board": { "kind": "table", "head": ["membre de gauche", "membre de droite"], "rows": [["5x − 9", "2x + 15"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Trouver x pour que les deux membres soient égaux", "correct": true, "match": ["égaux", "les deux côtés égaux", "égalité vraie", "la valeur de x"] },
+            { "text": "Trouver x pour que chaque membre soit égal à 0", "match": ["égal à zéro", "chaque membre égal à zéro", "donner zéro"] },
+            { "text": "Additionner tous les nombres", "match": ["additionner", "tout ajouter", "faire la somme"] }
+          ]
+        },
+        "hints": [
+          "Le signe égal sépare deux expressions. Que doit-on obtenir quand on remplace x par un nombre ?",
+          "La lettre x cache un nombre. On veut que la gauche et la droite donnent le même résultat.",
+          "Dans x plus 2 égale 9, résoudre, c'est chercher le nombre qui rend les deux côtés pareils. Et dans notre équation ?"
+        ],
+        "win": "Oui : on cherche la valeur de x qui rend les deux membres égaux."
+      },
+      {
+        "id": "regrouper",
+        "skill": "ma.g8.algebre.equation-premier-degre",
+        "figured_out": "On enlève 2x aux deux membres",
+        "practise": "regrouper les x dans un seul membre",
+        "say": "On veut les x d'un seul côté. Que faut-il faire pour ne plus avoir de x à droite ?",
+        "board": { "kind": "table", "head": ["membre de gauche", "membre de droite"], "rows": [["5x − 9", "2x + 15"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Soustraire 2x des deux côtés", "correct": true, "match": ["soustraire 2x", "enlever 2x", "retirer 2x", "moins 2x"] },
+            { "text": "Soustraire 2x à droite seulement", "match": ["à droite seulement", "seulement à droite", "d'un seul côté"] },
+            { "text": "Ajouter 2x des deux côtés", "match": ["ajouter 2x", "additionner 2x", "plus 2x"] }
+          ]
+        },
+        "hints": [
+          "Une égalité est comme une balance : que se passe-t-il si on retire un objet d'un seul plateau ?",
+          "À droite, il y a 2x en trop. Quelle opération les fait disparaître, sans rompre l'égalité ?",
+          "Pour 6x égale 4x plus 10, on retire 4x à gauche et à droite, et il reste 2x égale 10. Fais de même ici."
+        ],
+        "win": "Oui, des deux côtés, pour garder l'égalité."
+      },
+      {
+        "id": "nouvelle-equation",
+        "skill": "ma.g8.algebre.equation-premier-degre",
+        "figured_out": "Il reste 3x moins 9 égale 15",
+        "practise": "écrire la nouvelle équation après une opération sur les deux membres",
+        "say": "Tu as soustrait 2x des deux côtés. Quelle équation obtient-on ?",
+        "board": { "kind": "table", "head": ["membre de gauche", "membre de droite"], "rows": [["5x − 9", "2x + 15"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "3x − 9 = 15", "correct": true, "match": ["3x moins 9 égale 15", "trois x moins neuf égale quinze"] },
+            { "text": "7x − 9 = 15", "match": ["7x moins 9 égale 15", "sept x moins neuf égale quinze"] },
+            { "text": "3x − 9 = 4x + 15", "match": ["3x moins 9 égale 4x plus 15", "trois x moins neuf égale quatre x plus quinze"] }
+          ]
+        },
+        "hints": [
+          "Retire 2x à gauche, puis retire 2x à droite. Écris ce qui reste de chaque côté.",
+          "À gauche, on part de 5x et on retire 2x. À droite, on part de 2x et on retire 2x.",
+          "Pour 7x moins 1 égale 3x plus 9, on retire 3x des deux côtés : il reste 4x moins 1 égale 9. Fais de même ici."
+        ],
+        "win": "Oui, il reste 3x moins 9 égale 15.",
+        "win_board": { "kind": "table", "head": ["membre de gauche", "membre de droite"], "rows": [["3x − 9", "15"]] }
+      },
+      {
+        "id": "isoler",
+        "skill": "ma.g8.algebre.equation-premier-degre",
+        "figured_out": "On ajoute 9 aux deux membres",
+        "practise": "isoler le terme en x en faisant disparaître un nombre",
+        "say": "On a maintenant 3x moins 9 égale 15. Comment isoler 3x, c'est-à-dire le laisser tout seul à gauche ?",
+        "board": { "kind": "table", "head": ["membre de gauche", "membre de droite"], "rows": [["3x − 9", "15"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Ajouter 9 des deux côtés", "correct": true, "match": ["ajouter 9", "ajouter neuf", "plus 9", "plus neuf", "additionner 9"] },
+            { "text": "Soustraire 9 des deux côtés", "match": ["soustraire 9", "soustraire neuf", "enlever 9", "moins 9", "moins neuf"] },
+            { "text": "Diviser par 9 des deux côtés", "match": ["diviser par 9", "diviser par neuf", "divisé par 9"] }
+          ]
+        },
+        "hints": [
+          "À gauche, on retire 9 à 3x. Quelle opération annule un retrait ?",
+          "L'opération contraire de la soustraction, fais-la des deux côtés.",
+          "Pour 2x moins 4 égale 6, on ajoute 4 des deux côtés et on obtient 2x égale 10. Fais de même ici."
+        ],
+        "win": "Oui. On obtient 3x égale 24.",
+        "win_board": { "kind": "table", "head": ["membre de gauche", "membre de droite"], "rows": [["3x", "24"]] }
+      },
+      {
+        "id": "final",
+        "skill": "ma.g8.algebre.equation-premier-degre",
+        "figured_out": "La valeur de x",
+        "practise": "diviser les deux membres par le coefficient de x",
+        "say": "Nous y voilà : 3x égale 24. Quelle est la valeur de x ?",
+        "board": { "kind": "table", "head": ["membre de gauche", "membre de droite"], "rows": [["3x", "24"]] },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "replies": {
+            "21": "21, c'est 24 moins 3. Mais 3x veut dire 3 fois x.",
+            "27": "27, c'est 24 plus 3. Mais 3x veut dire 3 fois x.",
+            "72": "Tu as multiplié par 3. Il faut faire l'opération contraire."
+          }
+        },
+        "hints": [
+          "Il te reste trois x d'un côté et un nombre de l'autre. Comment obtenir un seul x ?",
+          "3x égale 24 veut dire que trois fois x vaut 24. Quelle opération défait une multiplication par 3 ?",
+          "Pour 4x égale 28, on divise les deux membres par 4 et on trouve x égale 7. Fais la même chose avec ton équation."
+        ],
+        "hint_shows": [null, { "write": ["3 × x = 24"] }, { "write": ["4x = 28, donc x = 7"] }],
+        "win": "Oui, x vaut 8 : on a divisé les deux membres par 3."
+      },
+      {
+        "id": "verifier",
+        "skill": "ma.g8.algebre.equation-premier-degre",
+        "figured_out": "On vérifie en remplaçant x dans les deux membres",
+        "practise": "vérifier la solution d'une équation",
+        "say": "Comment vérifier que 8 est bien la solution de l'équation de départ ?",
+        "board": { "kind": "text", "lines": ["5x − 9 = 2x + 15", "x = 8 ?"] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Remplacer x par 8 dans les deux membres", "correct": true, "match": ["remplacer", "remplacer x par 8", "dans les deux membres", "des deux côtés"] },
+            { "text": "Refaire le même calcul", "match": ["refaire", "recommencer", "même calcul"] },
+            { "text": "Remplacer x à gauche seulement", "match": ["à gauche seulement", "seulement à gauche", "un seul membre"] }
+          ]
+        },
+        "hints": [
+          "Une solution doit rendre l'égalité vraie. De quelle égalité parle-t-on ?",
+          "Il faut comparer deux résultats, un pour chaque côté du signe égal.",
+          "Pour x plus 4 égale 2x, avec x égale 4, on calcule 4 plus 4 à gauche et 2 fois 4 à droite : on compare. Et ici ?"
+        ],
+        "win": "Oui. À gauche, 40 moins 9 font 31. À droite, 16 plus 15 font 31. Les deux membres sont égaux."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec une autre équation : 6x moins 2 égale 4x plus 10.",
+        "board": { "kind": "table", "head": ["membre de gauche", "membre de droite"], "rows": [["6x − 2", "4x + 10"]] }
+      },
+      {
+        "say": "Je soustrais 4x des deux côtés. Il reste 2x moins 2 égale 10.",
+        "board": { "kind": "table", "head": ["membre de gauche", "membre de droite"], "rows": [["2x − 2", "10"]] },
+        "show": { "write": ["6x − 2 − 4x = 4x + 10 − 4x"] }
+      },
+      {
+        "say": "J'ajoute 2 des deux côtés : 2x égale 12.",
+        "board": { "kind": "table", "head": ["membre de gauche", "membre de droite"], "rows": [["2x", "12"]] }
+      },
+      {
+        "say": "Je divise les deux côtés par 2 : x vaut 6. À toi avec la tienne.",
+        "board": { "kind": "table", "head": ["membre de gauche", "membre de droite"], "rows": [["x", "6"]] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g8.algebre.equation-premier-degre",
+        "figured_out": "Équations : x des deux côtés",
+        "practise": "résoudre une équation avec x des deux côtés",
+        "say": "Cette question parle de « Équations : x des deux côtés ». Que trouves-tu ?",
+        "board": { "kind": "text", "lines": ["7x − 6 = 3x + 14"] },
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "replies": {
+            "2": "Regarde le signe devant le 6 : pour le faire disparaître, faut-il ajouter ou soustraire ?",
+            "20": "20 est la valeur de 4x. Il reste une étape."
+          }
+        },
+        "hints": [
+          "Commence par regrouper les x d'un seul côté.",
+          "Soustrais 3x des deux côtés, ajoute 6, puis divise par le nombre devant x.",
+          "Pour 6x moins 2 égale 4x plus 10 : on obtient 2x égale 12, donc x égale 6. Fais de même ici."
+        ],
+        "win": "Oui, x vaut 5. À gauche 29, à droite 29."
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g8.algebre.equation-premier-degre",
+        "figured_out": "Équations : x des deux côtés",
+        "practise": "résoudre une équation où l'un des membres contient x tout seul",
+        "say": "Cette question parle de « Équations : x des deux côtés ». Que trouves-tu ?",
+        "board": { "kind": "text", "lines": ["4x + 3 = x + 24"] },
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "replies": {
+            "9": "Regarde le signe devant le 3 : faut-il ajouter ou soustraire pour le faire disparaître ?",
+            "21": "21 est la valeur de 3x. Il reste une étape."
+          }
+        },
+        "hints": [
+          "Commence par regrouper les x d'un seul côté. Attention, x tout seul veut dire 1x.",
+          "Soustrais x des deux côtés, puis soustrais 3, puis divise par le nombre devant x.",
+          "Pour 3x plus 2 égale x plus 12 : on obtient 2x égale 10, donc x égale 5. Fais de même ici."
+        ],
+        "win": "Oui, x vaut 7. À gauche 31, à droite 31."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Résous l'équation : 7x moins 6 égale 3x plus 14. Quelle est la valeur de x ?",
+        "rubric": [
+          "Regroupe les x à gauche et les nombres à droite.",
+          "Divise par 4."
+        ],
+        "answer_key": "5",
+        "key_check": "(14+6)/(7-3)",
+        "hints": [
+          "Commence par regrouper les x d'un seul côté.",
+          "Soustrais 3x des deux côtés, ajoute 6, puis divise par le nombre devant x.",
+          "Pour 6x moins 2 égale 4x plus 10 : on obtient 2x égale 12, donc x égale 6. Fais de même ici."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Résous l'équation : 4x plus 3 égale x plus 24. Quelle est la valeur de x ?",
+        "rubric": [
+          "Regroupe les x à gauche et les nombres à droite.",
+          "Divise par 3."
+        ],
+        "answer_key": "7",
+        "key_check": "(24-3)/(4-1)",
+        "hints": [
+          "Commence par regrouper les x d'un seul côté. Attention, x tout seul veut dire 1x.",
+          "Soustrais x des deux côtés, puis soustrais 3, puis divise par le nombre devant x.",
+          "Pour 3x plus 2 égale x plus 12 : on obtient 2x égale 10, donc x égale 5. Fais de même ici."
+        ]
+      }
+    ]
+  }
+}

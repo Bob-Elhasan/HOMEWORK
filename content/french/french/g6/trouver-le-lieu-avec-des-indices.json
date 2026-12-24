@@ -1,0 +1,235 @@
+{
+  "id": "fr.g6.fr.trouver-le-lieu-avec-des-indices",
+  "curriculum": "french",
+  "subject": "french",
+  "grade": 6,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [{ "system": "french", "code": "FR-FR-6E-3" }],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Comprendre une information que le texte ne dit pas, en réunissant plusieurs indices.",
+      "source_outcomes": ["Programme de français, 6e : Lecture, Lire et comprendre seul des textes, des documents et des images"]
+    }
+  ],
+  "skills": ["fr.g6.lecture.information-implicite"],
+  "needs": [],
+  "explain": "Un texte ne dit pas toujours tout. On trouve une information cachée en réunissant plusieurs indices, puis on vérifie qu'ils vont tous avec la même idée.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Lis : « Lina pousse la porte sans faire de bruit. Autour d'elle, des rayons montent très haut. Chacun lit ou chuchote à sa table. Elle rend son roman et en choisit un autre. » Dans quel endroit se trouve Lina ?",
+      "rubric": [
+        "S'appuie sur plusieurs indices : les rayons, le silence, le roman rendu.",
+        "Propose un lieu où l'on emprunte des livres."
+      ],
+      "answer_key": "bibliothèque",
+      "accept": ["médiathèque", "CDI", "centre de documentation", "BCD", "biblio"],
+      "hints": [
+        "Aucun mot du texte ne nomme le lieu. Réunis les indices : que fait-on ici, et avec quoi ?",
+        "Cherche un endroit calme, avec des rayons de livres, où l'on rapporte un livre pour en prendre un autre.",
+        "Autre texte : « Le train siffle. Des voyageurs courent sur le quai. » Le train et le quai réunis font penser à une gare. Réunis de même les indices de Lina."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Si le texte ne nomme pas le lieu, on ne peut pas le savoir.",
+      "exposing_question": "Si on lit « quai », « train » et « voyageurs », a-t-on vraiment besoin du mot qui nomme l'endroit ?"
+    },
+    {
+      "wrong_idea": "Un seul indice suffit.",
+      "exposing_question": "Des rayons, on en voit aussi au supermarché. Quel autre indice permet de choisir ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique comment tu as trouvé un lieu que le texte ne nomme pas.",
+  "guided": {
+    "topic": "Lire entre les lignes",
+    "opening": {
+      "say": "Première idée : d'après toi, le texte donne-t-il le nom de l'endroit où se trouve Lina ?",
+      "board": { "kind": "text", "lines": ["Lina pousse la porte sans faire de bruit.", "Autour d'elle, des rayons montent très haut.", "Chacun lit ou chuchote à sa table.", "Elle rend son roman et en choisit un autre."] },
+      "options": [
+        { "text": "Oui, il le nomme", "reply": "D'accord, garde ton idée. On va relire pour vérifier.", "match": ["oui", "il le dit", "il le donne"] },
+        { "text": "Non, il faut le deviner", "reply": "D'accord, garde ton idée. On va relire pour vérifier.", "match": ["non", "on doit le deviner", "il ne le dit pas"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. On va relire ensemble.", "match": ["je sais pas", "sais pas", "aucune idée"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "silence",
+        "skill": "fr.g6.lecture.information-implicite",
+        "figured_out": "Dans ce lieu, on garde le calme",
+        "practise": "relier des détails d'un texte à l'ambiance d'un lieu",
+        "say": "Relis ces deux phrases du texte. Quelle ambiance y a-t-il dans cet endroit ?",
+        "board": { "kind": "text", "lines": ["Lina pousse la porte sans faire de bruit.", "Chacun lit ou chuchote à sa table."], "mark": ["sans faire de bruit", "chuchote"] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Très calme", "correct": true, "match": ["calme", "c'est calme", "silencieux", "c'est silencieux", "le silence", "tranquille"] },
+            { "text": "Très bruyante", "match": ["bruyant", "bruyante", "beaucoup de bruit", "agitée"] },
+            { "text": "Festive", "match": ["la fête", "c'est la fête", "joyeuse"] }
+          ]
+        },
+        "hints": [
+          "Regarde les mots soulignés.",
+          "Quand on chuchote, parle-t-on fort ou tout bas ? Pourquoi fait-on cela ?",
+          "« Le bébé dort, tout le monde marche sur la pointe des pieds » : on devine le silence. Que devine-t-on ici ?"
+        ],
+        "win": "Oui, c'est calme : « sans faire de bruit » et « chuchote » le montrent."
+      },
+      {
+        "id": "roman",
+        "skill": "fr.g6.lecture.information-implicite",
+        "figured_out": "Ici, les livres sont prêtés puis rendus",
+        "practise": "tirer une conclusion d'une action racontée dans un texte",
+        "say": "Lina « rend » un roman et en choisit un autre. Alors, dans cet endroit, que fait-on des livres ?",
+        "board": { "kind": "text", "lines": ["Elle rend son roman et en choisit un autre."], "mark": ["rend", "choisit"] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "On les emprunte", "correct": true, "match": ["emprunte", "emprunter", "on les prête", "on peut les emprunter"] },
+            { "text": "On les achète", "match": ["achète", "acheter", "on les vend"] },
+            { "text": "On les fabrique", "match": ["fabrique", "fabriquer", "on les imprime"] }
+          ]
+        },
+        "hints": [
+          "Rend-on une chose que l'on a payée pour la garder ?",
+          "Pour « rendre » un livre, il faut l'avoir reçu pour un moment seulement.",
+          "« Omar rend le ballon à son voisin » : le ballon était prêté. Et le roman de Lina ?"
+        ],
+        "win": "Oui. On rend ce qu'on a emprunté : le roman était prêté à Lina."
+      },
+      {
+        "id": "final",
+        "skill": "fr.g6.lecture.information-implicite",
+        "figured_out": "Le lieu où se trouve Lina",
+        "practise": "réunir plusieurs indices pour trouver une information non dite",
+        "say": "Réunis les indices : de hauts rayons, le calme, un livre emprunté et rendu. Où est Lina ?",
+        "board": { "kind": "cards", "cards": [{ "text": "de hauts rayons" }, { "text": "on chuchote" }, { "text": "on lit à sa table" }, { "text": "un roman rendu" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "librairie": "Il y a bien des livres là aussi. Mais on les achète, et Lina rend le sien.",
+            "supermarché": "On y trouve des rayons, c'est vrai. Mais qu'en est-il du silence et du roman rendu ?",
+            "salle de classe": "On y lit à des tables. Mais vérifie avec les hauts rayons et le roman rendu."
+          }
+        },
+        "hints": [
+          "Aucun mot du texte ne nomme le lieu. Réunis les indices : que fait-on ici, et avec quoi ?",
+          "Cherche un endroit calme, avec des rayons de livres, où l'on rapporte un livre pour en prendre un autre.",
+          "Autre texte : « Le train siffle. Des voyageurs courent sur le quai. » Le train et le quai réunis font penser à une gare. Réunis de même les indices de Lina."
+        ],
+        "hint_shows": [null, { "focus": [0, 3] }, { "write": ["train + quai = gare"] }],
+        "win": "Oui, une bibliothèque. Aucun mot ne le disait, tes indices l'ont montré : c'est une information implicite."
+      },
+      {
+        "id": "methode",
+        "figured_out": "Plusieurs indices valent mieux qu'un seul",
+        "practise": "vérifier une hypothèse avec plusieurs indices",
+        "say": "Dernière question. Pourquoi ne pas s'arrêter au premier indice, « des rayons » ?",
+        "board": { "kind": "text", "lines": ["des rayons"] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Plusieurs lieux ont des rayons", "correct": true, "match": ["plusieurs lieux", "d'autres lieux ont des rayons", "les magasins aussi ont des rayons", "il y en a ailleurs", "il y en a au supermarché"] },
+            { "text": "Les rayons ne comptent pas", "match": ["ça ne compte pas", "c'est inutile", "ça ne sert à rien"] }
+          ]
+        },
+        "hints": [
+          "Pense à l'endroit où ta famille fait les courses.",
+          "Un seul indice peut aller avec plusieurs endroits. Est-ce le cas de celui-ci ?",
+          "Le mot « table » seul peut faire penser à une cuisine, à un café ou à une classe. Qu'en est-il des rayons ?"
+        ],
+        "win": "Exactement. Bien lire, c'est croiser plusieurs indices avant de conclure."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec un autre texte. Lisons ces deux phrases.",
+        "board": { "kind": "text", "lines": ["Le train siffle.", "Des voyageurs courent sur le quai."] }
+      },
+      {
+        "say": "Le lieu n'est pas nommé. Je relève mes indices : le train, les voyageurs, le quai.",
+        "board": { "kind": "text", "lines": ["Le train siffle.", "Des voyageurs courent sur le quai."], "mark": ["train", "voyageurs", "quai"] }
+      },
+      {
+        "say": "Un seul endroit réunit les trois : la gare. Voilà comment on lit entre les lignes.",
+        "board": { "kind": "table", "head": ["indices", "conclusion"], "rows": [["train, quai", "la gare"]] },
+        "show": { "focus": [0] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "fr.g6.lecture.information-implicite",
+        "figured_out": "Lire entre les lignes",
+        "practise": "trouver un lieu non nommé à partir d'indices",
+        "say": "Cette question parle de « Lire entre les lignes ». Où se trouve Karim ?",
+        "board": { "kind": "text", "lines": ["Karim ajuste son bonnet de bain.", "Il saute du plongeoir.", "Ses lunettes le protègent du chlore."] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "mer": "À la mer, l'eau est salée et il n'y a pas de chlore. Relis le dernier indice.",
+            "salle de bain": "Peut-on sauter d'un plongeoir dans une salle de bain ?"
+          }
+        },
+        "hints": [
+          "Relève les mots qui sont des indices.",
+          "Cherche un endroit avec de l'eau, un plongeoir et du chlore.",
+          "« Le train siffle sur le quai » : le train et le quai font penser à une gare. Réunis de même tes indices."
+        ],
+        "win": "Oui, à la piscine : le plongeoir et le chlore le montrent."
+      },
+      {
+        "id": "review-2",
+        "skill": "fr.g6.lecture.information-implicite",
+        "figured_out": "Lire entre les lignes",
+        "practise": "trouver un magasin non nommé à partir d'indices",
+        "say": "Cette question parle de « Lire entre les lignes ». Où se trouve Mariam ?",
+        "board": { "kind": "text", "lines": ["Mariam demande deux baguettes.", "Derrière le comptoir, le four est chaud.", "Une bonne odeur de pain flotte."] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "cuisine": "Dans une cuisine, demande-t-on des baguettes à un comptoir ?"
+          }
+        },
+        "hints": [
+          "Relève les mots qui sont des indices.",
+          "Cherche un magasin où l'on cuit du pain dans un four.",
+          "« Le train siffle sur le quai » : le train et le quai font penser à une gare. Réunis de même tes indices."
+        ],
+        "win": "Oui, à la boulangerie : les baguettes, le four et l'odeur du pain."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Lis : « Karim ajuste son bonnet de bain. Il saute du plongeoir. Ses lunettes le protègent du chlore. » Où se trouve Karim ?",
+        "rubric": ["Réunit le bonnet, le plongeoir et le chlore."],
+        "answer_key": "piscine",
+        "hints": [
+          "Relève les mots qui sont des indices.",
+          "Cherche un endroit avec de l'eau, un plongeoir et du chlore.",
+          "« Le train siffle sur le quai » : le train et le quai font penser à une gare. Réunis de même tes indices."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Lis : « Mariam demande deux baguettes. Derrière le comptoir, le four est chaud. Une bonne odeur de pain flotte. » Où se trouve Mariam ?",
+        "rubric": ["Réunit les baguettes, le comptoir, le four et l'odeur du pain."],
+        "answer_key": "boulangerie",
+        "accept": ["chez le boulanger", "le boulanger", "boulangerie pâtisserie"],
+        "hints": [
+          "Relève les mots qui sont des indices.",
+          "Cherche un magasin où l'on cuit du pain dans un four.",
+          "« Le train siffle sur le quai » : le train et le quai font penser à une gare. Réunis de même tes indices."
+        ]
+      }
+    ]
+  }
+}

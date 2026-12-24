@@ -1,0 +1,265 @@
+{
+  "id": "sc.g8.fr.masse-et-transformation-chimique",
+  "curriculum": "french",
+  "subject": "science",
+  "grade": 8,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [{ "system": "french", "code": "FR-SC-C4-1" }],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Utiliser la conservation de la masse pour interpréter une transformation chimique qui produit un gaz.",
+      "source_outcomes": ["Programme de physique-chimie, 4e : Organisation et transformations de la matière"]
+    }
+  ],
+  "skills": ["sc.g8.matiere.conservation-de-la-masse"],
+  "needs": [],
+  "explain": "Au cours d'une transformation chimique, des réactifs disparaissent et des produits se forment, mais la masse totale se conserve. Si la balance affiche moins dans un récipient ouvert, c'est qu'un gaz est sorti.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "En classe, le professeur fait réagir du vinaigre et du bicarbonate de sodium dans une grande bouteille solide, prévue pour cela et bien fermée. Avant et après la réaction, la balance affiche 265 g. Puis il ouvre la bouteille : la balance n'affiche plus que 262,5 g. Quelle masse de gaz est sortie ? Ne le fais pas chez toi.",
+      "rubric": [
+        "Sait que la masse se conserve tant que rien ne sort.",
+        "Attribue la différence de masse au gaz échappé."
+      ],
+      "answer_key": "2.5",
+      "key_check": "265-262.5",
+      "hints": [
+        "Qu'est-ce qui a quitté la bouteille entre les deux dernières pesées ?",
+        "Compare la masse de la bouteille fermée après la réaction avec sa masse une fois ouverte : la différence est partie.",
+        "Une bouteille de soda pèse 530 g fermée. On l'ouvre et on attend : du gaz s'échappe. Elle pèse alors 528 g : 2 g de gaz sont sortis. Fais de même ici."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Un gaz ne pèse rien.",
+      "exposing_question": "Pourquoi la balance affiche-t-elle moins quand on laisse le gaz sortir ?"
+    },
+    {
+      "wrong_idea": "Quand une substance disparaît dans une réaction, de la matière est détruite.",
+      "exposing_question": "Dans la bouteille spéciale du professeur, encore fermée, que montre la balance avant et après la réaction ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique pourquoi la masse change seulement quand on ouvre la bouteille.",
+  "guided": {
+    "topic": "La conservation de la masse",
+    "opening": {
+      "say": "Une hypothèse d'abord. Une fois la bouteille du professeur ouverte, la balance affiche moins. Qu'est-il arrivé à ce qui manque ?",
+      "board": { "kind": "table", "head": ["bouteille", "balance"], "rows": [["fermée, après", "265 g"], ["ouverte", "moins"]] },
+      "options": [
+        { "text": "C'est parti dans l'air", "reply": "D'accord, garde ton hypothèse. On va raisonner.", "match": ["dans l'air", "parti", "envolé"] },
+        { "text": "Ça a été détruit", "reply": "D'accord, garde ton hypothèse. On va raisonner.", "match": ["détruit", "détruite"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. On va raisonner pas à pas.", "match": ["je sais pas", "sais pas", "aucune idée"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "bulles",
+        "no_example": true,
+        "skill": "sc.g8.matiere.conservation-de-la-masse",
+        "figured_out": "Les bulles sont un gaz produit",
+        "practise": "interpréter des bulles lors d'une réaction",
+        "say": "Quand le vinaigre touche le bicarbonate, des bulles apparaissent. Que sont ces bulles ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "vinaigre" }, { "text": "bicarbonate" }, { "text": "bulles" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Un gaz qui se forme", "correct": true, "match": ["un gaz", "du gaz", "dioxyde de carbone", "gaz carbonique"] },
+            { "text": "De la vapeur d'eau, le liquide bout", "match": ["vapeur", "vapeur d'eau", "ça bout", "le liquide bout"] },
+            { "text": "De l'air resté dans le bicarbonate", "match": ["de l'air", "air du bicarbonate"] }
+          ]
+        },
+        "hints": [
+          "Les bulles montent dans le liquide puis crèvent à la surface.",
+          "Qu'est-ce qui remplit une bulle : un solide, un liquide, ou autre chose ?",
+          "Si on souffle dans l'eau avec une paille, des bulles montent : ni solides ni liquides. Et celles de cette réaction, d'où viennent-elles ?"
+        ],
+        "win": "Oui, un gaz : ici, c'est du dioxyde de carbone. À la maison, on ne ferme jamais une bouteille où ça pétille : elle peut éclater."
+      },
+      {
+        "id": "nature",
+        "skill": "sc.g8.matiere.conservation-de-la-masse",
+        "figured_out": "C'est une transformation chimique",
+        "practise": "reconnaître une transformation chimique",
+        "say": "Une nouvelle substance est apparue. Comment appelle-t-on ce genre de changement ?",
+        "board": { "kind": "table", "head": ["avant", "après"], "rows": [["vinaigre", "nouveau gaz"], ["bicarbonate", "nouveau liquide"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Une transformation chimique", "correct": true, "match": ["transformation chimique", "une réaction chimique", "réaction chimique", "chimique"] },
+            { "text": "Une fusion", "match": ["fusion", "ça fond"] },
+            { "text": "Un simple mélange", "match": ["mélange", "un mélange"] }
+          ]
+        },
+        "hints": [
+          "Les substances de départ sont-elles encore les mêmes à la fin ?",
+          "Quand des réactifs disparaissent et que des produits nouveaux se forment, quel nom donne-t-on à cela ?",
+          "Un glaçon qui fond reste de l'eau : aucune espèce nouvelle. Ici, au contraire, une espèce nouvelle apparaît. Alors ?"
+        ],
+        "win": "Oui. Des réactifs donnent des produits : c'est une transformation chimique."
+      },
+      {
+        "id": "conservation",
+        "skill": "sc.g8.matiere.conservation-de-la-masse",
+        "figured_out": "La masse se conserve",
+        "practise": "appliquer la conservation de la masse quand rien ne sort",
+        "say": "Avec la bouteille spéciale du professeur fermée, la balance affiche 265 g avant et 265 g après. Que peut-on en conclure ?",
+        "board": { "kind": "table", "head": ["bouteille", "balance"], "rows": [["fermée, avant", "265 g"], ["fermée, après", "265 g"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "La masse totale se conserve", "correct": true, "match": ["se conserve", "conservée", "elle ne change pas", "la masse reste pareille", "même masse"] },
+            { "text": "Il n'y a pas eu de réaction", "match": ["pas de réaction", "rien ne s'est passé"] },
+            { "text": "Le gaz ne pèse rien", "match": ["ne pèse rien", "pas de masse"] }
+          ]
+        },
+        "hints": [
+          "Compare les deux lignes du tableau.",
+          "Rien n'entre et rien ne sort de la bouteille fermée. Que devient la quantité de matière pesée ?",
+          "Dans une boîte fermée, on casse un biscuit en miettes : la boîte pèse autant qu'avant. Que dit notre bouteille ?"
+        ],
+        "win": "Oui. La réaction a eu lieu, mais la masse totale se conserve. À ne pas refaire chez soi dans un récipient fermé : la pression du gaz peut le faire éclater."
+      },
+      {
+        "id": "final",
+        "skill": "sc.g8.matiere.conservation-de-la-masse",
+        "figured_out": "La masse du gaz sorti",
+        "practise": "calculer la masse d'un gaz échappé",
+        "say": "Le professeur ouvre la bouteille, et la balance descend à 262,5 g. Quelle masse de gaz est sortie ?",
+        "board": { "kind": "table", "head": ["bouteille", "balance"], "rows": [["fermée, après", "265 g"], ["ouverte", "262,5 g"]] },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "g",
+          "replies": {
+            "262.5": "262,5 g, c'est ce qui reste sur la balance. On cherche ce qui est parti.",
+            "527.5": "Tu as additionné les deux pesées. On cherche l'écart entre elles."
+          }
+        },
+        "hints": [
+          "Qu'est-ce qui a quitté la bouteille entre les deux dernières pesées ?",
+          "Compare la masse de la bouteille fermée après la réaction avec sa masse une fois ouverte : la différence est partie.",
+          "Une bouteille de soda pèse 530 g fermée. On l'ouvre et on attend : du gaz s'échappe. Elle pèse alors 528 g : 2 g de gaz sont sortis. Fais de même ici."
+        ],
+        "hint_shows": [null, { "focus": [0, 1] }, null],
+        "win": "Oui, 2,5 g. Ce gaz n'a pas été détruit : il est parti dans l'air."
+      },
+      {
+        "id": "pourquoi",
+        "no_example": true,
+        "skill": "sc.g8.matiere.conservation-de-la-masse",
+        "figured_out": "La matière sortie existe toujours",
+        "practise": "expliquer une masse qui diminue sans matière détruite",
+        "say": "Alors, pourquoi la balance affiche-t-elle moins une fois la bouteille ouverte ?",
+        "board": { "kind": "table", "head": ["bouteille", "balance"], "rows": [["fermée, après", "265 g"], ["ouverte", "262,5 g"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Du gaz a quitté la balance", "correct": true, "match": ["le gaz est parti", "le gaz est sorti", "le gaz s'est échappé", "le gaz", "parti dans l'air"] },
+            { "text": "De la matière a été détruite", "match": ["détruite", "elle a disparu", "destruction"] },
+            { "text": "La balance s'est trompée", "match": ["la balance", "une erreur"] }
+          ]
+        },
+        "hints": [
+          "Où est allé ce qui manque ?",
+          "La matière sortie n'est plus sur le plateau. Existe-t-elle encore ?",
+          "Un ballon qu'on dégonfle : l'air n'est plus dedans, mais il est dans la pièce. Et pour la bouteille ?"
+        ],
+        "win": "Exactement. La matière n'est pas détruite, elle a seulement quitté la bouteille."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre un autre cas. Un verre d'eau ouvert et un comprimé qui pétille pèsent 180 g ensemble. On lâche le comprimé dans l'eau.",
+        "board": { "kind": "table", "head": ["verre ouvert", "balance"], "rows": [["avant", "180 g"], ["après", "179 g"]] }
+      },
+      {
+        "say": "Le verre est ouvert : le gaz formé peut partir. La balance affiche donc moins après.",
+        "board": { "kind": "table", "head": ["verre ouvert", "balance"], "rows": [["avant", "180 g"], ["après", "179 g"]] },
+        "show": { "focus": [0, 1] }
+      },
+      {
+        "say": "180 moins 179, cela fait 1 : un gramme de gaz est parti dans l'air.",
+        "board": { "kind": "table", "head": ["verre ouvert", "balance"], "rows": [["avant", "180 g"], ["après", "179 g"]] },
+        "show": { "write": ["180 g - 179 g = 1 g"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "sc.g8.matiere.conservation-de-la-masse",
+        "figured_out": "Prévoir la masse quand rien ne sort",
+        "practise": "prévoir la masse après une réaction sans gaz",
+        "say": "Cette question parle de la conservation de la masse. Que trouves-tu ?",
+        "board": { "kind": "table", "head": ["mis sur la balance", "masse"], "rows": [["bécher et liquide", "152 g"], ["liquide ajouté", "3 g"]] },
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "unit": "g",
+          "replies": {
+            "152": "Le liquide ajouté est aussi dans le bécher. Il compte dans la masse.",
+            "149": "Rien n'est sorti du bécher. Faut-il retirer quelque chose ?"
+          }
+        },
+        "hints": [
+          "Aucun gaz ne se forme : quelque chose a-t-il quitté le bécher ?",
+          "La masse se conserve : la masse après est la somme de tout ce qu'on a mis.",
+          "Un verre de 200 g reçoit 10 g d'un autre liquide. Un solide se forme, sans gaz : la balance affiche 210 g. Fais pareil ici."
+        ],
+        "win": "Oui, 155 g : 152 et 3, la masse se conserve."
+      },
+      {
+        "id": "review-2",
+        "skill": "sc.g8.matiere.conservation-de-la-masse",
+        "figured_out": "Trouver la masse d'un gaz échappé",
+        "practise": "calculer la masse d'un gaz sorti d'un récipient ouvert",
+        "say": "Cette question parle de la conservation de la masse. Que trouves-tu ?",
+        "board": { "kind": "table", "head": ["verre ouvert", "balance"], "rows": [["avant", "302 g"], ["après", "298 g"]] },
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "unit": "g",
+          "replies": {
+            "600": "Tu as additionné les deux pesées. On cherche ce qui manque."
+          }
+        },
+        "hints": [
+          "Pourquoi la balance affiche-t-elle moins après ?",
+          "La masse qui manque est celle du gaz sorti : compare les deux pesées.",
+          "Un verre pèse 90 g avant et 88 g après : 2 g de gaz sont sortis. Fais de même ici."
+        ],
+        "win": "Oui, 4 g : c'est l'écart entre 302 g et 298 g."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "En classe, un bécher et son liquide pèsent 152 g. Le professeur y verse 3 g d'un autre liquide. Un solide se forme, mais aucun gaz. Quelle masse affiche la balance à la fin ?",
+        "rubric": ["Sait que la masse se conserve quand rien ne sort.", "Ajoute les deux masses."],
+        "answer_key": "155",
+        "key_check": "152+3",
+        "hints": [
+          "Aucun gaz ne se forme : quelque chose a-t-il quitté le bécher ?",
+          "La masse se conserve : la masse après est la somme de tout ce qu'on a mis.",
+          "Un verre de 200 g reçoit 10 g d'un autre liquide. Un solide se forme, sans gaz : la balance affiche 210 g. Fais pareil ici."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Dans un verre ouvert, une réaction produit des bulles. La balance affiche 302 g avant et 298 g après. Quelle masse de gaz est sortie ?",
+        "rubric": ["Attribue la différence de masse au gaz échappé."],
+        "answer_key": "4",
+        "key_check": "302-298",
+        "hints": [
+          "Pourquoi la balance affiche-t-elle moins après ?",
+          "La masse qui manque est celle du gaz sorti : compare les deux pesées.",
+          "Un verre pèse 90 g avant et 88 g après : 2 g de gaz sont sortis. Fais de même ici."
+        ]
+      }
+    ]
+  }
+}

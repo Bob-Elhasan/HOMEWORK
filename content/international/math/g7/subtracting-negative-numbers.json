@@ -1,0 +1,265 @@
+{
+  "id": "ma.g7.intl.subtracting-negative-numbers",
+  "curriculum": "international",
+  "subject": "math",
+  "grade": 7,
+  "status": "draft",
+  "language": "en",
+  "systems": ["american", "british", "ib"],
+  "covers": [
+    { "system": "american", "code": "7.NS.A" },
+    { "system": "british", "code": "MA-KS3-N-4" },
+    { "system": "ib", "code": "MYP-MA-NU" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Subtract a negative number by reading it as the change from one point to another on a number line.",
+      "source_outcomes": ["CCSS.MATH.CONTENT.7.NS.A.1.C", "England Key Stage 3, four operations with integers"]
+    }
+  ],
+  "skills": ["ma.g7.integers.subtract-negative"],
+  "needs": [],
+  "explain": "The change from a start number to an end number is end minus start. When the start is negative, subtracting it has the same effect as adding its opposite.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "On a mountain the temperature is negative 7 degrees at night. By noon it is 5 degrees. By how many degrees did it rise? Show it as a subtraction.",
+      "rubric": ["Writes the rise as 5 - (-7).", "Splits the journey at zero.", "Explains that subtracting -7 has the same effect as adding 7."],
+      "answer_key": "12",
+      "key_check": "5-(-7)",
+      "hints": [
+        "Picture the thermometer. Go from the night reading up to zero first, then keep going.",
+        "Find the size of each part: below zero to zero, then zero to the noon reading. Then join the two parts.",
+        "Another one: from -2 to 3 is 2 degrees up to zero and 3 more, so 3 minus negative 2 is 5. Now split yours at zero."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "To find the change from -7 to 5, take 7 away from 5.",
+      "exposing_question": "From -7, does a rise of only a couple of degrees even reach zero?"
+    },
+    {
+      "wrong_idea": "Subtracting always makes the result smaller.",
+      "exposing_question": "Is the gap from -7 up to 5 smaller than the noon reading itself?"
+    }
+  ],
+  "explain_back": "In your own words, why does subtracting a negative number work like adding? Use the number line.",
+  "guided": {
+    "topic": "Subtracting negatives",
+    "opening": {
+      "say": "Quick guess first. Is the rise bigger than 5 degrees, or smaller than 5 degrees?",
+      "board": { "kind": "numberline", "from": -9, "to": 7, "step": 1, "marks": [{ "at": -7, "label": "night" }, { "at": 5, "label": "noon" }] },
+      "options": [
+        { "text": "Bigger than 5", "reply": "Okay, keep that guess. The number line will test it.", "match": ["bigger", "more than 5", "greater"] },
+        { "text": "Smaller than 5", "reply": "Okay, hold that thought. Let's check it on the line.", "match": ["smaller", "less than 5"] },
+        { "text": "Not sure", "reply": "That's fine. The number line will show us.", "match": ["i don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "expression",
+        "skill": "ma.g7.integers.subtract-negative",
+        "figured_out": "A change is the end minus the start",
+        "practise": "writing a change as end minus start",
+        "say": "A change is where you finish minus where you start. Which subtraction gives this rise?",
+        "board": { "kind": "numberline", "from": -9, "to": 7, "step": 1, "marks": [{ "at": -7, "label": "night" }, { "at": 5, "label": "noon" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "5 minus negative 7", "correct": true, "match": ["five minus negative seven", "5 take away negative 7", "the first one"] },
+            { "text": "Negative 7 minus 5", "match": ["negative seven minus five", "the second one"] },
+            { "text": "5 minus 7", "match": ["five minus seven", "the third one"] }
+          ]
+        },
+        "hints": [
+          "Which reading came last? That is where we finish.",
+          "Write the finish first, then subtract the start. Keep the start's sign.",
+          "If a lift goes from floor 2 to floor 9, the change is 9 minus 2. Do the same with the two temperatures, signs included."
+        ],
+        "hint_shows": [{ "focus": [1] }, { "write": ["finish - start"] }, null],
+        "win": "Yes. Finish minus start: 5 minus negative 7."
+      },
+      {
+        "id": "to-zero",
+        "skill": "ma.g7.integers.subtract-negative",
+        "figured_out": "From -7 up to 0 is 7 degrees",
+        "practise": "finding the distance from a negative number to zero",
+        "say": "Split the journey at zero. How many degrees is it from negative 7 up to zero?",
+        "board": { "kind": "numberline", "from": -9, "to": 7, "step": 1, "marks": [{ "at": -7, "label": "night" }, { "at": 0, "label": "zero" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "0", "match": ["zero", "none"] },
+            { "text": "7", "correct": true, "match": ["seven"] },
+            { "text": "14", "match": ["fourteen"] }
+          ]
+        },
+        "hints": [
+          "Put your finger on the night mark. Count the steps until you reach zero.",
+          "Count the jumps between the marks, not the marks themselves.",
+          "From negative 3 up to zero you take 3 steps: to negative 2, negative 1, then 0. Now count from the night mark."
+        ],
+        "hint_shows": [{ "focus": [0] }, null, null],
+        "win": "Right, 7 degrees just to get back to zero."
+      },
+      {
+        "id": "join",
+        "figured_out": "The two parts of the rise add together",
+        "practise": "joining the two parts of a journey that crosses zero",
+        "say": "After zero we climb on to 5. What do we do with the two parts of the journey?",
+        "board": { "kind": "numberline", "from": -9, "to": 7, "step": 1, "marks": [{ "at": -7, "label": "night" }, { "at": 5, "label": "noon" }], "jumps": [{ "from": -7, "to": 0, "label": "part 1" }, { "from": 0, "to": 5, "label": "part 2" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Add them", "correct": true, "match": ["add", "plus", "put them together", "sum"] },
+            { "text": "Subtract one from the other", "match": ["subtract", "take away", "minus"] },
+            { "text": "Keep only the bigger one", "match": ["bigger one", "the biggest"] }
+          ]
+        },
+        "hints": [
+          "Did the temperature go up in both parts, or did it come back down?",
+          "Both parts move the same way. What do you do with two climbs, one after the other?",
+          "You climb 2 stairs, rest, then climb 4 more. Think how you find the whole climb, and use that here."
+        ],
+        "win": "Yes. Both parts go up, so we add them."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g7.integers.subtract-negative",
+        "figured_out": "How far the temperature rose",
+        "practise": "subtracting a negative number",
+        "say": "So what is 5 minus negative 7? How many degrees did it rise?",
+        "board": { "kind": "numberline", "from": -9, "to": 7, "step": 1, "marks": [{ "at": -7, "label": "night" }, { "at": 5, "label": "noon" }], "jumps": [{ "from": -7, "to": 0, "label": "part 1" }, { "from": 0, "to": 5, "label": "part 2" }] },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "degrees",
+          "replies": {
+            "2": "That is the gap between 7 and 5. The night was below zero, on the other side.",
+            "-2": "That is 5 minus 7. The start was negative 7, so keep its sign.",
+            "-12": "Check the sign. Did the temperature go up or down?",
+            "7": "That only takes us back to zero. There is still the climb to noon."
+          }
+        },
+        "hints": [
+          "Picture the thermometer. Go from the night reading up to zero first, then keep going.",
+          "Find the size of each part: below zero to zero, then zero to the noon reading. Then join the two parts.",
+          "Another one: from -2 to 3 is 2 degrees up to zero and 3 more, so 3 minus negative 2 is 5. Now split yours at zero."
+        ],
+        "win": "Yes, it rose 12 degrees. 5 minus negative 7 is 12."
+      },
+      {
+        "id": "rule",
+        "skill": "ma.g7.integers.subtract-negative",
+        "figured_out": "Subtracting -7 works like adding 7",
+        "practise": "saying why subtracting a negative works like adding",
+        "say": "Look at what you did. Taking away negative 7 from 5 gave the same as what?",
+        "board": { "kind": "text", "lines": ["5 - (-7) = 12"] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Adding 7", "correct": true, "match": ["add 7", "plus 7", "5 plus 7", "five plus seven", "adding seven", "add seven"] },
+            { "text": "Taking away 7", "match": ["take away 7", "minus 7", "subtract 7", "subtracting seven"] },
+            { "text": "Adding negative 7", "match": ["plus negative 7", "add negative seven"] }
+          ]
+        },
+        "hints": [
+          "Which sum with 5 and 7 lands on the same result?",
+          "Try each choice starting from 5, and see which one reaches your answer.",
+          "In a smaller case, 3 minus negative 2 lands on 5, and so does 3 plus 2. Now find the match for your numbers."
+        ],
+        "win": "Exactly. Subtracting negative 7 does the same job as adding 7."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is a smaller one. It was negative 2 degrees, and it warmed to 3 degrees. The rise is 3 minus negative 2.",
+        "board": { "kind": "numberline", "from": -5, "to": 5, "step": 1, "marks": [{ "at": -2, "label": "start" }, { "at": 3, "label": "finish" }] }
+      },
+      {
+        "say": "First I climb from negative 2 to zero. That is 2 degrees. Then from zero to 3 is 3 degrees.",
+        "board": { "kind": "numberline", "from": -5, "to": 5, "step": 1, "marks": [{ "at": -2, "label": "start" }, { "at": 3, "label": "finish" }], "jumps": [{ "from": -2, "to": 0, "label": "+2" }, { "from": 0, "to": 3, "label": "+3" }] }
+      },
+      {
+        "say": "2 and 3 make 5. So 3 minus negative 2 is 5, just like 3 plus 2.",
+        "board": { "kind": "text", "lines": ["3 - (-2) = 3 + 2 = 5"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g7.integers.subtract-negative",
+        "figured_out": "Subtracting negatives",
+        "practise": "subtracting a negative number",
+        "say": "This one is about \"Subtracting negatives\". What do you get?",
+        "board": { "kind": "text", "lines": ["6 - (-8)"] },
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "unit": "degrees",
+          "replies": {
+            "2": "That is the gap between 8 and 6. The start is below zero.",
+            "-2": "That is 6 minus 8. The start was negative 8, so keep its sign."
+          }
+        },
+        "hints": [
+          "How far is it from the start up to zero?",
+          "Find the climb to zero, then the climb after zero, and join them.",
+          "For 2 minus negative 3: 3 steps to zero and 2 more make 5. Now do the same with yours."
+        ],
+        "win": "Yes, 14 degrees."
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g7.integers.subtract-negative",
+        "figured_out": "Subtracting negatives",
+        "practise": "subtracting a negative number from a negative number",
+        "say": "This one is about \"Subtracting negatives\", with a twist. What do you get?",
+        "board": { "kind": "text", "lines": ["-3 - (-9)"] },
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "unit": "metres",
+          "replies": {
+            "12": "That crosses zero, but negative 3 is still below zero. Check where you finish.",
+            "-12": "That is negative 3 minus 9. The start was negative 9, so keep its sign."
+          }
+        },
+        "hints": [
+          "Start at the deeper point. Which way do you move to reach the finish?",
+          "Count the steps between the two points. You never reach zero this time.",
+          "For negative 1 minus negative 5: from negative 5 up to negative 1 is 4 steps, so it is 4. Now count yours."
+        ],
+        "win": "Yes, 6 metres up. Both points are below zero."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "At dawn it is negative 8 degrees. In the afternoon it is 6 degrees. Work out 6 minus negative 8, the rise in degrees.",
+        "rubric": ["Splits the change at zero.", "Treats subtracting -8 as adding 8."],
+        "answer_key": "14",
+        "key_check": "6-(-8)",
+        "hints": [
+          "How far is it from the start up to zero?",
+          "Find the climb to zero, then the climb after zero, and join them.",
+          "For 2 minus negative 3: 3 steps to zero and 2 more make 5. Now do the same with yours."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "A diver is at negative 9 metres and swims up to negative 3 metres. Work out negative 3 minus negative 9, the change in metres.",
+        "rubric": ["Sees that both points are below zero.", "Finds the upward change between them."],
+        "answer_key": "6",
+        "key_check": "-3-(-9)",
+        "hints": [
+          "Start at the deeper point. Which way do you move to reach the finish?",
+          "Count the steps between the two points. You never reach zero this time.",
+          "For negative 1 minus negative 5: from negative 5 up to negative 1 is 4 steps, so it is 4. Now count yours."
+        ]
+      }
+    ]
+  }
+}

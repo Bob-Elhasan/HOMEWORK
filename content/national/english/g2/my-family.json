@@ -1,0 +1,240 @@
+{
+  "id": "en.g2.nat.my-family",
+  "curriculum": "moe-eg",
+  "subject": "english",
+  "grade": 2,
+  "status": "draft",
+  "language": "en",
+  "systems": ["national"],
+  "covers": [
+    { "system": "national", "code": "EN2-T1-U4-V" },
+    { "system": "national", "code": "EN2-T1-U4-G" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Name people in the family and say who someone is with 'This is my ...'.",
+      "source_outcomes": ["English, Primary 2, term 1, unit 4 Everyday Life: family members", "English, Primary 2, term 1, unit 4: Who's this? This is my / your ..."]
+    }
+  ],
+  "skills": ["en.g2.family.members"],
+  "needs": [],
+  "explain": "Every person in a family has a family word, like mum, dad, brother or sister. We say: This is my brother.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Sara's mum has a mum too. Who is she to Sara? She is Sara's ...",
+      "rubric": ["Sees that she is the mother of Sara's mum.", "Uses the family word for a mother's mother."],
+      "answer_key": "grandma",
+      "accept": ["grandmother", "granny", "grand ma", "grand mother", "nana"],
+      "hints": [
+        "Think of the old lady in Sara's family.",
+        "It starts like the word green.",
+        "Karim's dad has a dad. Karim calls him grandpa. Now, what does Sara call her mum's mum?"
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Any woman in the family who is older is called mum.",
+      "exposing_question": "Sara has one mum. So what do we call the mum of her mum?"
+    }
+  ],
+  "explain_back": "Pick one person in Sara's family. Say it like Sara: This is my ...",
+  "guided": {
+    "topic": "My family",
+    "opening": {
+      "say": "Quick guess. Can Sara's mum have a mum too?",
+      "board": { "kind": "cards", "cards": [{ "text": "Sara", "note": "a girl" }, { "text": "mum", "note": "Sara's mum" }] },
+      "options": [
+        { "text": "Yes, she can", "reply": "Okay. Let's look.", "match": ["yes", "she can"] },
+        { "text": "No, she can't", "reply": "Okay. Let's see.", "match": ["no", "she can't"] },
+        { "text": "Not sure", "reply": "That's fine. We will find out.", "match": ["i don't know", "don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "brother",
+        "no_example": true,
+        "skill": "en.g2.family.members",
+        "figured_out": "A boy with the same mum and dad is a brother",
+        "practise": "using the word brother",
+        "say": "Adam is a boy. Adam and Sara have the same mum and dad. Adam is Sara's ...",
+        "board": { "kind": "cards", "cards": [{ "text": "Sara", "note": "a girl" }, { "text": "Adam", "note": "a boy" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Her brother", "correct": true, "match": ["brother", "a brother"] },
+            { "text": "Her dad", "match": ["dad", "father", "her father"] },
+            { "text": "Her mum", "match": ["mum", "mom", "mother", "her mother"] }
+          ]
+        },
+        "hints": [
+          "Look at the two cards.",
+          "Adam and Sara are in one family. Adam is a boy.",
+          "Nour is a girl. Omar and Nour have the same mum and dad. Nour is Omar's sister. Adam is a boy."
+        ],
+        "hint_shows": [{ "focus": [1] }, null, null],
+        "win": "Yes. Sara says: This is my brother."
+      },
+      {
+        "id": "mums-mum",
+        "figured_out": "A mum has a mum too",
+        "practise": "seeing who is who in a family",
+        "say": "This is Sara's mum. She has a mum too. Who is first in the line?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "?" }, { "text": "Sara's mum" }, { "text": "Sara" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Mum's mum", "correct": true, "match": ["her mum", "her mother", "my mum's mum", "grandma", "grandmother"] },
+            { "text": "Sara", "match": ["sarah"] },
+            { "text": "Adam", "match": ["the boy"] }
+          ]
+        },
+        "hints": [
+          "Look at the first box.",
+          "The line goes from the first box to Sara's mum, then to Sara.",
+          "Ali has a dad. His dad has a dad too. That is his dad's dad. Now think of Sara's mum."
+        ],
+        "hint_shows": [null, { "focus": [0] }, null],
+        "win": "Yes, her mum's mum."
+      },
+      {
+        "id": "final",
+        "skill": "en.g2.family.members",
+        "figured_out": "A mum's mum is a grandma",
+        "practise": "using the word grandma",
+        "say": "Look at Sara's mum's mum. She is Sara's ...",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "Mum's mum" }, { "text": "Sara's mum" }, { "text": "Sara" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "mum": "Sara's mum is in the middle. We want the mum of her mum.",
+            "mom": "Sara's mum is in the middle. We want the mum of her mum.",
+            "sister": "A sister is a girl with the same mum and dad. This lady is older.",
+            "aunt": "An aunt is the sister of a mum or a dad. This lady is a mum's mum."
+          }
+        },
+        "hints": [
+          "Think of the old lady in Sara's family.",
+          "It starts like the word green.",
+          "Karim's dad has a dad. Karim calls him grandpa. Now, what does Sara call her mum's mum?"
+        ],
+        "hint_shows": [{ "focus": [0] }, null, null],
+        "win": "Yes, grandma! A mum's mum is a grandma. A dad's mum is a grandma too.",
+        "win_board": { "kind": "steps", "shape": "line", "items": [{ "text": "grandma" }, { "text": "Sara's mum" }, { "text": "Sara" }] }
+      },
+      {
+        "id": "this-is",
+        "skill": "en.g2.family.members",
+        "figured_out": "We say: This is my ...",
+        "practise": "saying who someone is with This is my",
+        "say": "Sara has a photo of her grandma. We ask: Who's this? What does Sara say?",
+        "board": { "kind": "text", "lines": ["Who's this?", "___ my grandma."] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "This is my grandma", "correct": true, "match": ["this is my grandmother", "she is my grandma", "that is my grandma", "that's my grandma", "it's my grandma", "this is grandma"] },
+            { "text": "That is my bag", "match": ["bag"] },
+            { "text": "I am grandma", "match": ["i am", "i'm grandma"] }
+          ]
+        },
+        "hints": [
+          "Listen to the question: Who's this?",
+          "Sara tells us who is in the photo.",
+          "Omar has a photo of his brother. He says: This is my brother. Now help Sara."
+        ],
+        "win": "Yes. Sara says: This is my grandma."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let's look at Karim's family. This is Karim. This is his dad.",
+        "board": { "kind": "cards", "cards": [{ "text": "Karim", "note": "a boy" }, { "text": "dad", "note": "Karim's dad" }] }
+      },
+      {
+        "say": "Karim's dad has a brother. Who is he to Karim?",
+        "board": { "kind": "cards", "cards": [{ "text": "Karim", "note": "a boy" }, { "text": "dad", "note": "Karim's dad" }, { "text": "dad's brother", "note": "a man" }] },
+        "show": { "focus": [2] }
+      },
+      {
+        "say": "He is Karim's uncle. Karim says: This is my uncle.",
+        "board": { "kind": "cards", "cards": [{ "text": "Karim", "note": "a boy" }, { "text": "dad", "note": "Karim's dad" }, { "text": "uncle", "note": "dad's brother" }] },
+        "show": { "focus": [2], "write": ["This is my uncle."] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "en.g2.family.members",
+        "figured_out": "Family words",
+        "practise": "naming people in the family",
+        "say": "This one is about \"My family\". Omar's dad has a dad. He is Omar's ...",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "Dad's dad" }, { "text": "Omar's dad" }, { "text": "Omar" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "dad": "Omar's dad is in the middle. We want his dad.",
+            "uncle": "An uncle is the brother of a dad or a mum. This man is a dad's dad."
+          }
+        },
+        "hints": [
+          "He is an old man in the family.",
+          "It starts like the word green.",
+          "A mum's mum is grandma. Now think of the man: a dad's dad."
+        ],
+        "win": "Yes, grandpa. Omar says: This is my grandpa."
+      },
+      {
+        "id": "review-2",
+        "skill": "en.g2.family.members",
+        "figured_out": "Family words",
+        "practise": "naming people in the family",
+        "say": "This one is about \"My family\". Lina is a girl. Omar and Lina have the same mum and dad. Lina is Omar's ...",
+        "board": { "kind": "cards", "cards": [{ "text": "Omar", "note": "a boy" }, { "text": "Lina", "note": "a girl" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "brother": "A brother is a boy. Lina is a girl.",
+            "mum": "Lina is a child, like Omar. She is not a mum."
+          }
+        },
+        "hints": [
+          "Lina is a child in this family.",
+          "It starts like the word sun.",
+          "Adam is a boy, so he is a brother. Now, what is the word for a girl?"
+        ],
+        "win": "Yes, sister. This is my sister."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Omar's dad has a dad. Who is he to Omar? He is Omar's ...",
+        "rubric": ["Uses the family word for a father's father."],
+        "answer_key": "grandpa",
+        "accept": ["grandfather", "granddad", "grandad", "grand pa", "grand father"],
+        "hints": [
+          "He is an old man in the family.",
+          "It starts like the word green.",
+          "A mum's mum is grandma. Now think of the man: a dad's dad."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Lina is a girl. Omar and Lina have the same mum and dad. Lina is Omar's ...",
+        "rubric": ["Uses the family word for a girl with the same parents."],
+        "answer_key": "sister",
+        "accept": ["sis"],
+        "hints": [
+          "Lina is a child in this family.",
+          "It starts like the word sun.",
+          "Adam is a boy, so he is a brother. Now, what is the word for a girl?"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1179 @@
+{
+  "strand": "math.number",
+  "curriculum": "alsson-us-ccss-ngss",
+  "subject": "math",
+  "status": "draft",
+  "version": 1,
+  "items": [
+    {
+      "id": "pl.ma.us.number.l2.01",
+      "kind": "scored",
+      "level": 2,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.2.OA.B"
+      ],
+      "ask": "What is 8 plus 7?",
+      "choices": [
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "answer": "15"
+    },
+    {
+      "id": "pl.ma.us.number.l2.02",
+      "kind": "scored",
+      "level": 2,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.2.NBT.B"
+      ],
+      "ask": "What is 34 plus 25?",
+      "choices": [
+        "50",
+        "57",
+        "59",
+        "95"
+      ],
+      "answer": "59"
+    },
+    {
+      "id": "pl.ma.us.number.l2.03",
+      "kind": "scored",
+      "level": 2,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.2.OA.A"
+      ],
+      "ask": "You have 52 stickers and give away 20. How many are left?",
+      "choices": [
+        "30",
+        "32",
+        "50",
+        "72"
+      ],
+      "answer": "32"
+    },
+    {
+      "id": "pl.ma.us.number.l2.04",
+      "kind": "scored",
+      "level": 2,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.2.NBT.A"
+      ],
+      "ask": "Which number is 4 hundreds and 6 ones?",
+      "choices": [
+        "46",
+        "406",
+        "460",
+        "4006"
+      ],
+      "answer": "406"
+    },
+    {
+      "id": "pl.ma.us.number.l2.05",
+      "kind": "scored",
+      "level": 2,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.2.NBT.B"
+      ],
+      "ask": "What is 63 minus 28?",
+      "choices": [
+        "35",
+        "41",
+        "45",
+        "91"
+      ],
+      "answer": "35"
+    },
+    {
+      "id": "pl.ma.us.number.l2.06",
+      "kind": "scored",
+      "level": 2,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.2.OA.C"
+      ],
+      "ask": "There are 5 rows of chairs, with 3 chairs in each row. How many chairs is that?",
+      "choices": [
+        "8",
+        "12",
+        "15",
+        "53"
+      ],
+      "answer": "15"
+    },
+    {
+      "id": "pl.ma.us.number.l2.07",
+      "kind": "scored",
+      "level": 2,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.2.NBT.B"
+      ],
+      "ask": "What number is 10 more than 395?",
+      "choices": [
+        "385",
+        "396",
+        "405",
+        "495"
+      ],
+      "answer": "405"
+    },
+    {
+      "id": "pl.ma.us.number.l2.08",
+      "kind": "scored",
+      "level": 2,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.2.NBT.A"
+      ],
+      "ask": "Which number is the biggest: 298, 302 or 289?",
+      "choices": [
+        "298",
+        "302",
+        "289"
+      ],
+      "answer": "302",
+      "pick": true
+    },
+    {
+      "id": "pl.ma.us.number.l2.09",
+      "kind": "scored",
+      "level": 2,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.2.NBT.B"
+      ],
+      "ask": "What is 47 plus 38?",
+      "choices": [
+        "75",
+        "81",
+        "85",
+        "715"
+      ],
+      "answer": "85"
+    },
+    {
+      "id": "pl.ma.us.number.l2.10",
+      "kind": "scored",
+      "level": 2,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.2.OA.A"
+      ],
+      "ask": "Layla has 14 pencils. That is 6 more than Adam has. How many pencils does Adam have?",
+      "choices": [
+        "6",
+        "8",
+        "14",
+        "20"
+      ],
+      "answer": "8"
+    },
+    {
+      "id": "pl.ma.us.number.l3.01",
+      "kind": "scored",
+      "level": 3,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.3.OA.C"
+      ],
+      "ask": "What is 7 times 6?",
+      "choices": [
+        "13",
+        "36",
+        "42",
+        "48"
+      ],
+      "answer": "42"
+    },
+    {
+      "id": "pl.ma.us.number.l3.02",
+      "kind": "scored",
+      "level": 3,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.3.OA.A"
+      ],
+      "ask": "4 friends share 24 cookies equally. How many does each friend get?",
+      "choices": [
+        "6",
+        "8",
+        "20",
+        "28"
+      ],
+      "answer": "6"
+    },
+    {
+      "id": "pl.ma.us.number.l3.03",
+      "kind": "scored",
+      "level": 3,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.3.NBT.A"
+      ],
+      "ask": "What is 356 plus 278?",
+      "choices": [
+        "524",
+        "534",
+        "624",
+        "634"
+      ],
+      "answer": "634"
+    },
+    {
+      "id": "pl.ma.us.number.l3.04",
+      "kind": "scored",
+      "level": 3,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.3.NBT.A"
+      ],
+      "ask": "What is 500 minus 164?",
+      "choices": [
+        "336",
+        "346",
+        "446",
+        "464"
+      ],
+      "answer": "336"
+    },
+    {
+      "id": "pl.ma.us.number.l3.05",
+      "kind": "scored",
+      "level": 3,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.3.NF.A"
+      ],
+      "ask": "A cake is cut into 8 equal pieces and you eat 3. What fraction of the cake did you eat?",
+      "choices": [
+        "1/3",
+        "3/8",
+        "3/5",
+        "5/8"
+      ],
+      "answer": "3/8"
+    },
+    {
+      "id": "pl.ma.us.number.l3.06",
+      "kind": "scored",
+      "level": 3,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.3.NF.A"
+      ],
+      "ask": "Which is the biggest: 1/6, 1/3 or 1/4?",
+      "choices": [
+        "1/6",
+        "1/3",
+        "1/4"
+      ],
+      "answer": "1/3",
+      "pick": true
+    },
+    {
+      "id": "pl.ma.us.number.l3.07",
+      "kind": "scored",
+      "level": 3,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.3.NBT.A"
+      ],
+      "ask": "What is 268 rounded to the nearest hundred?",
+      "choices": [
+        "200",
+        "260",
+        "270",
+        "300"
+      ],
+      "answer": "300"
+    },
+    {
+      "id": "pl.ma.us.number.l3.08",
+      "kind": "scored",
+      "level": 3,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.3.OA.D"
+      ],
+      "ask": "You have 8 boxes with 5 pens in each. You give away 12 pens. How many are left?",
+      "choices": [
+        "25",
+        "28",
+        "40",
+        "52"
+      ],
+      "answer": "28"
+    },
+    {
+      "id": "pl.ma.us.number.l3.09",
+      "kind": "scored",
+      "level": 3,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.3.OA.A"
+      ],
+      "ask": "6 times what number makes 54?",
+      "choices": [
+        "8",
+        "9",
+        "48",
+        "60"
+      ],
+      "answer": "9"
+    },
+    {
+      "id": "pl.ma.us.number.l3.10",
+      "kind": "scored",
+      "level": 3,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.3.NBT.A"
+      ],
+      "ask": "What is 4 times 70?",
+      "choices": [
+        "28",
+        "74",
+        "110",
+        "280"
+      ],
+      "answer": "280"
+    },
+    {
+      "id": "pl.ma.us.number.l4.01",
+      "kind": "scored",
+      "level": 4,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.4.NBT.B"
+      ],
+      "ask": "What is 23 times 4?",
+      "choices": [
+        "27",
+        "82",
+        "92",
+        "812"
+      ],
+      "answer": "92"
+    },
+    {
+      "id": "pl.ma.us.number.l4.02",
+      "kind": "scored",
+      "level": 4,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.4.NF.A"
+      ],
+      "ask": "Which fraction is the same amount as 1/2: 2/8, 4/8 or 4/6?",
+      "choices": [
+        "2/8",
+        "4/8",
+        "4/6"
+      ],
+      "answer": "4/8",
+      "pick": true
+    },
+    {
+      "id": "pl.ma.us.number.l4.03",
+      "kind": "scored",
+      "level": 4,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.4.NF.B"
+      ],
+      "ask": "What is 2/7 plus 3/7?",
+      "choices": [
+        "1/7",
+        "5/14",
+        "5/7",
+        "6/7"
+      ],
+      "answer": "5/7"
+    },
+    {
+      "id": "pl.ma.us.number.l4.04",
+      "kind": "scored",
+      "level": 4,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.4.NBT.B"
+      ],
+      "ask": "What is 96 divided by 4?",
+      "choices": [
+        "21",
+        "24",
+        "32",
+        "92"
+      ],
+      "answer": "24"
+    },
+    {
+      "id": "pl.ma.us.number.l4.05",
+      "kind": "scored",
+      "level": 4,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.4.NF.A"
+      ],
+      "ask": "Which is the biggest: 3/8, 3/10 or 3/5?",
+      "choices": [
+        "3/8",
+        "3/10",
+        "3/5"
+      ],
+      "answer": "3/5",
+      "pick": true
+    },
+    {
+      "id": "pl.ma.us.number.l4.06",
+      "kind": "scored",
+      "level": 4,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.4.OA.A"
+      ],
+      "ask": "17 children go on a trip by car. Each car takes 4 children. How many cars do they need?",
+      "choices": [
+        "4",
+        "5",
+        "13",
+        "68"
+      ],
+      "answer": "5"
+    },
+    {
+      "id": "pl.ma.us.number.l4.07",
+      "kind": "scored",
+      "level": 4,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.4.NF.C"
+      ],
+      "ask": "What is 7/10 as a decimal?",
+      "choices": [
+        "0.07",
+        "0.7",
+        "7",
+        "7.1"
+      ],
+      "answer": "0.7"
+    },
+    {
+      "id": "pl.ma.us.number.l4.08",
+      "kind": "scored",
+      "level": 4,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.4.NF.B"
+      ],
+      "ask": "What is 4 times 2/9?",
+      "choices": [
+        "2/36",
+        "8/36",
+        "6/9",
+        "8/9"
+      ],
+      "answer": "8/9"
+    },
+    {
+      "id": "pl.ma.us.number.l4.09",
+      "kind": "scored",
+      "level": 4,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.4.OA.A"
+      ],
+      "ask": "A pen costs 15 pounds. A book costs 6 times as much. How much is the book?",
+      "choices": [
+        "21",
+        "60",
+        "75",
+        "90"
+      ],
+      "answer": "90"
+    },
+    {
+      "id": "pl.ma.us.number.l4.10",
+      "kind": "scored",
+      "level": 4,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.4.NBT.B"
+      ],
+      "ask": "What is 5002 minus 1468?",
+      "choices": [
+        "3534",
+        "3644",
+        "4466",
+        "4534"
+      ],
+      "answer": "3534"
+    },
+    {
+      "id": "pl.ma.us.number.l5.01",
+      "kind": "scored",
+      "level": 5,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NF.A"
+      ],
+      "ask": "What is 1/2 plus 1/3?",
+      "choices": [
+        "1/6",
+        "2/6",
+        "2/5",
+        "5/6"
+      ],
+      "answer": "5/6"
+    },
+    {
+      "id": "pl.ma.us.number.l5.02",
+      "kind": "scored",
+      "level": 5,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NBT.B"
+      ],
+      "ask": "What is 0.4 plus 0.35?",
+      "choices": [
+        "0.39",
+        "0.75",
+        "0.79",
+        "7.5"
+      ],
+      "answer": "0.75"
+    },
+    {
+      "id": "pl.ma.us.number.l5.03",
+      "kind": "scored",
+      "level": 5,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NF.A"
+      ],
+      "ask": "What is 3/4 minus 1/8?",
+      "choices": [
+        "2/8",
+        "1/4",
+        "2/4",
+        "5/8"
+      ],
+      "answer": "5/8"
+    },
+    {
+      "id": "pl.ma.us.number.l5.04",
+      "kind": "scored",
+      "level": 5,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NBT.A"
+      ],
+      "ask": "What is 6.2 times 10?",
+      "choices": [
+        "6.2",
+        "60.2",
+        "62",
+        "620"
+      ],
+      "answer": "62"
+    },
+    {
+      "id": "pl.ma.us.number.l5.05",
+      "kind": "scored",
+      "level": 5,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NF.B"
+      ],
+      "ask": "3 friends share 2 pizzas equally. How much pizza does each friend get?",
+      "choices": [
+        "1/3",
+        "1/2",
+        "2/3",
+        "3/2"
+      ],
+      "answer": "2/3"
+    },
+    {
+      "id": "pl.ma.us.number.l5.06",
+      "kind": "scored",
+      "level": 5,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NF.B"
+      ],
+      "ask": "What is 1/2 of 3/5?",
+      "choices": [
+        "3/10",
+        "3/7",
+        "4/7",
+        "6/5"
+      ],
+      "answer": "3/10"
+    },
+    {
+      "id": "pl.ma.us.number.l5.07",
+      "kind": "scored",
+      "level": 5,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NF.B"
+      ],
+      "ask": "How many halves are there in 4?",
+      "choices": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "answer": "8"
+    },
+    {
+      "id": "pl.ma.us.number.l5.08",
+      "kind": "scored",
+      "level": 5,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NBT.A"
+      ],
+      "ask": "Which is the biggest: 0.58, 0.6 or 0.09?",
+      "choices": [
+        "0.58",
+        "0.6",
+        "0.09"
+      ],
+      "answer": "0.6",
+      "pick": true
+    },
+    {
+      "id": "pl.ma.us.number.l5.09",
+      "kind": "scored",
+      "level": 5,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NBT.B"
+      ],
+      "ask": "What is 144 divided by 12?",
+      "choices": [
+        "11",
+        "12",
+        "14",
+        "132"
+      ],
+      "answer": "12"
+    },
+    {
+      "id": "pl.ma.us.number.l5.10",
+      "kind": "scored",
+      "level": 5,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NBT.B"
+      ],
+      "ask": "What is 2.5 times 4?",
+      "choices": [
+        "1",
+        "6.5",
+        "8.2",
+        "10"
+      ],
+      "answer": "10"
+    },
+    {
+      "id": "pl.ma.us.number.l6.01",
+      "kind": "scored",
+      "level": 6,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.6.RP.A"
+      ],
+      "ask": "What is 30% of 50?",
+      "choices": [
+        "15",
+        "20",
+        "35",
+        "80"
+      ],
+      "answer": "15"
+    },
+    {
+      "id": "pl.ma.us.number.l6.02",
+      "kind": "scored",
+      "level": 6,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.6.NS.A"
+      ],
+      "ask": "How many times does 1/6 fit into 2/3?",
+      "choices": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answer": "4"
+    },
+    {
+      "id": "pl.ma.us.number.l6.03",
+      "kind": "scored",
+      "level": 6,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.6.NS.C"
+      ],
+      "ask": "It is 3 degrees outside. Then it gets 8 degrees colder. What is the temperature now?",
+      "choices": [
+        "-11",
+        "-5",
+        "5",
+        "11"
+      ],
+      "answer": "-5"
+    },
+    {
+      "id": "pl.ma.us.number.l6.04",
+      "kind": "scored",
+      "level": 6,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.6.RP.A"
+      ],
+      "ask": "3 notebooks cost 24 pounds. How much do 5 notebooks cost?",
+      "choices": [
+        "26",
+        "29",
+        "32",
+        "40"
+      ],
+      "answer": "40"
+    },
+    {
+      "id": "pl.ma.us.number.l6.05",
+      "kind": "scored",
+      "level": 6,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.6.RP.A"
+      ],
+      "ask": "You mix 2 cups of juice with every 5 cups of water. How much juice goes with 15 cups of water?",
+      "choices": [
+        "3",
+        "6",
+        "10",
+        "12"
+      ],
+      "answer": "6"
+    },
+    {
+      "id": "pl.ma.us.number.l6.06",
+      "kind": "scored",
+      "level": 6,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.6.NS.C"
+      ],
+      "ask": "Which number is the smallest: -7, -2 or 3?",
+      "choices": [
+        "-7",
+        "-2",
+        "3"
+      ],
+      "answer": "-7",
+      "pick": true
+    },
+    {
+      "id": "pl.ma.us.number.l6.07",
+      "kind": "scored",
+      "level": 6,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.6.NS.B"
+      ],
+      "ask": "What is the biggest number that divides exactly into both 12 and 18?",
+      "choices": [
+        "2",
+        "3",
+        "6",
+        "36"
+      ],
+      "answer": "6"
+    },
+    {
+      "id": "pl.ma.us.number.l6.08",
+      "kind": "scored",
+      "level": 6,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.6.NS.B"
+      ],
+      "ask": "What is 0.6 times 0.2?",
+      "choices": [
+        "0.012",
+        "0.12",
+        "0.8",
+        "1.2"
+      ],
+      "answer": "0.12"
+    },
+    {
+      "id": "pl.ma.us.number.l6.09",
+      "kind": "scored",
+      "level": 6,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.6.RP.A"
+      ],
+      "ask": "A car goes 150 kilometres in 3 hours at the same speed. How far does it go in 1 hour?",
+      "choices": [
+        "30",
+        "50",
+        "147",
+        "450"
+      ],
+      "answer": "50"
+    },
+    {
+      "id": "pl.ma.us.number.l6.10",
+      "kind": "scored",
+      "level": 6,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.6.NS.B"
+      ],
+      "ask": "What is 7.2 divided by 0.9?",
+      "choices": [
+        "0.8",
+        "6.3",
+        "8",
+        "80"
+      ],
+      "answer": "8"
+    },
+    {
+      "id": "pl.ma.us.number.l7.01",
+      "kind": "scored",
+      "level": 7,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.7.NS.A"
+      ],
+      "ask": "What is -6 plus 10?",
+      "choices": [
+        "-16",
+        "-4",
+        "4",
+        "16"
+      ],
+      "answer": "4"
+    },
+    {
+      "id": "pl.ma.us.number.l7.02",
+      "kind": "scored",
+      "level": 7,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.7.NS.A"
+      ],
+      "ask": "What is -3 times -5?",
+      "choices": [
+        "-15",
+        "-8",
+        "8",
+        "15"
+      ],
+      "answer": "15"
+    },
+    {
+      "id": "pl.ma.us.number.l7.03",
+      "kind": "scored",
+      "level": 7,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.7.RP.A"
+      ],
+      "ask": "A 200 pound shirt is 15% off. What do you pay?",
+      "choices": [
+        "30",
+        "170",
+        "185",
+        "215"
+      ],
+      "answer": "170"
+    },
+    {
+      "id": "pl.ma.us.number.l7.04",
+      "kind": "scored",
+      "level": 7,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.7.NS.A"
+      ],
+      "ask": "What is 5 minus -3?",
+      "choices": [
+        "-8",
+        "-2",
+        "2",
+        "8"
+      ],
+      "answer": "8"
+    },
+    {
+      "id": "pl.ma.us.number.l7.05",
+      "kind": "scored",
+      "level": 7,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.7.RP.A"
+      ],
+      "ask": "You walk 1/2 a kilometre in 1/4 of an hour. How many kilometres is that in 1 hour?",
+      "choices": [
+        "1/8",
+        "3/4",
+        "1",
+        "2"
+      ],
+      "answer": "2"
+    },
+    {
+      "id": "pl.ma.us.number.l7.06",
+      "kind": "scored",
+      "level": 7,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.7.NS.A"
+      ],
+      "ask": "What is -1/2 plus 1/4?",
+      "choices": [
+        "-3/4",
+        "-1/4",
+        "1/4",
+        "3/4"
+      ],
+      "answer": "-1/4"
+    },
+    {
+      "id": "pl.ma.us.number.l7.07",
+      "kind": "scored",
+      "level": 7,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.7.RP.A"
+      ],
+      "ask": "A price goes from 80 pounds to 100 pounds. By what percent did it go up?",
+      "choices": [
+        "20%",
+        "25%",
+        "80%",
+        "125%"
+      ],
+      "answer": "25%"
+    },
+    {
+      "id": "pl.ma.us.number.l7.08",
+      "kind": "scored",
+      "level": 7,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.7.NS.A"
+      ],
+      "ask": "What is -24 divided by 6?",
+      "choices": [
+        "-30",
+        "-18",
+        "-4",
+        "4"
+      ],
+      "answer": "-4"
+    },
+    {
+      "id": "pl.ma.us.number.l7.09",
+      "kind": "scored",
+      "level": 7,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.7.RP.A"
+      ],
+      "ask": "On a map, 1 centimetre stands for 5 kilometres. Two towns are 3.5 centimetres apart. How many kilometres is that?",
+      "choices": [
+        "8.5",
+        "15",
+        "17.5",
+        "35"
+      ],
+      "answer": "17.5"
+    },
+    {
+      "id": "pl.ma.us.number.l7.10",
+      "kind": "scored",
+      "level": 7,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.7.NS.A"
+      ],
+      "ask": "The temperature drops from -2 degrees to -9 degrees. How many degrees did it drop?",
+      "choices": [
+        "-7",
+        "2",
+        "7",
+        "11"
+      ],
+      "answer": "7"
+    },
+    {
+      "id": "pl.ma.us.number.l2.c01",
+      "kind": "closing",
+      "level": 2,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.2.OA.A"
+      ],
+      "ask": "There are 12 people on a bus and 5 more get on. How many now?",
+      "choices": [
+        "7",
+        "16",
+        "17",
+        "125"
+      ],
+      "answer": "17",
+      "hints": [
+        "More people are getting on. Does the number go up or down?",
+        "Start at 12 and count on, one for each new person.",
+        "Try a smaller bus: 10 people and 3 more makes 13. Do yours the same way."
+      ]
+    },
+    {
+      "id": "pl.ma.us.number.l2.c02",
+      "kind": "closing",
+      "level": 2,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.2.OA.A"
+      ],
+      "ask": "You have 20 beads and use 6 of them. How many are left?",
+      "choices": [
+        "4",
+        "14",
+        "16",
+        "26"
+      ],
+      "answer": "14",
+      "hints": [
+        "You used some up. Will you have more than 20 or fewer?",
+        "Start at 20 and count back, one for each bead you use.",
+        "With 10 beads, using 3 leaves 7. Do yours the same way."
+      ]
+    },
+    {
+      "id": "pl.ma.us.number.l3.c01",
+      "kind": "closing",
+      "level": 3,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.3.OA.A"
+      ],
+      "ask": "4 bags have 5 oranges in each. How many oranges is that?",
+      "choices": [
+        "9",
+        "15",
+        "20",
+        "45"
+      ],
+      "answer": "20",
+      "hints": [
+        "Picture the bags. How many oranges are in just one?",
+        "Count in 5s, once for each bag.",
+        "With 2 bags of 5, you count 5, 10. Keep going for all your bags."
+      ]
+    },
+    {
+      "id": "pl.ma.us.number.l3.c02",
+      "kind": "closing",
+      "level": 3,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.3.OA.A"
+      ],
+      "ask": "You share 18 pencils equally into 3 cups. How many go in each cup?",
+      "choices": [
+        "6",
+        "9",
+        "15",
+        "21"
+      ],
+      "answer": "6",
+      "hints": [
+        "Every cup gets the same number. What could you try first?",
+        "Count in 3s until you reach 18. How many counts was that?",
+        "12 pencils in 3 cups is 4 in each, because 3 times 4 is 12. Do yours the same way."
+      ]
+    },
+    {
+      "id": "pl.ma.us.number.l4.c01",
+      "kind": "closing",
+      "level": 4,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.4.NF.B"
+      ],
+      "ask": "What is 1/5 plus 2/5?",
+      "choices": [
+        "1/5",
+        "3/10",
+        "2/5",
+        "3/5"
+      ],
+      "answer": "3/5",
+      "hints": [
+        "Both are fifths, so the pieces are the same size.",
+        "Count the pieces. The size of a piece stays the same.",
+        "1/8 plus 4/8 is 5/8. Do yours the same way."
+      ]
+    },
+    {
+      "id": "pl.ma.us.number.l4.c02",
+      "kind": "closing",
+      "level": 4,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.4.NBT.B"
+      ],
+      "ask": "What is 30 times 3?",
+      "choices": [
+        "33",
+        "60",
+        "90",
+        "900"
+      ],
+      "answer": "90",
+      "hints": [
+        "Think of 30 as 3 tens.",
+        "Count in 30s, once for each of the 3.",
+        "20 times 4 is 8 tens, so that one is 80. Do yours the same way."
+      ]
+    },
+    {
+      "id": "pl.ma.us.number.l5.c01",
+      "kind": "closing",
+      "level": 5,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NBT.B"
+      ],
+      "ask": "What is 0.5 plus 0.2?",
+      "choices": [
+        "0.07",
+        "0.52",
+        "0.7",
+        "7"
+      ],
+      "answer": "0.7",
+      "hints": [
+        "Both numbers are tenths.",
+        "How many tenths is each one? Put the tenths together.",
+        "0.3 plus 0.1 is 3 tenths and 1 tenth, so 0.4. Do yours the same way."
+      ]
+    },
+    {
+      "id": "pl.ma.us.number.l5.c02",
+      "kind": "closing",
+      "level": 5,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.5.NF.B"
+      ],
+      "ask": "What is half of 1/2?",
+      "choices": [
+        "1/4",
+        "1/3",
+        "1",
+        "2/2"
+      ],
+      "answer": "1/4",
+      "hints": [
+        "Picture half a pizza. Now cut that piece in two.",
+        "How many pieces that size would make a whole pizza?",
+        "Half of 1/3 is 1/6, because 6 of those pieces make a whole. Do yours the same way."
+      ]
+    },
+    {
+      "id": "pl.ma.us.number.l6.c01",
+      "kind": "closing",
+      "level": 6,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.6.RP.A"
+      ],
+      "ask": "What is 50% of 80?",
+      "choices": [
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "answer": "40",
+      "hints": [
+        "50% has a simpler name. What part of the whole is it?",
+        "Split 80 into 2 equal parts.",
+        "50% of 60 is 30, because 60 splits into 30 and 30. Do yours the same way."
+      ]
+    },
+    {
+      "id": "pl.ma.us.number.l6.c02",
+      "kind": "closing",
+      "level": 6,
+      "source_outcomes": [
+        "CCSS.MATH.CONTENT.6.RP.A"
+      ],
+      "ask": "2 pens cost 10 pounds. How much do 4 pens cost?",
+      "choices": [
+        "12",
+        "14",
+        "20",
+        "40"
+      ],
+      "answer": "20",
+      "hints": [
+        "How many times as many pens is it?",
+        "Think of 4 pens as 2 packs of 2 pens.",
+        "If 3 pens cost 9 pounds, then 6 pens cost 18. Do yours the same way."
+      ]
+    }
+  ]
+}

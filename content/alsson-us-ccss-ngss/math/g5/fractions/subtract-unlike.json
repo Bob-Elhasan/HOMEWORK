@@ -4,6 +4,27 @@
   "subject": "math",
   "grade": 5,
   "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "5.NF.A"
+    },
+    {
+      "system": "british",
+      "code": "MA-Y6-F-2"
+    },
+    {
+      "system": "ib",
+      "code": "PYP-MA-NU"
+    }
+  ],
+  "order": 20,
   "learning_objectives": [
     {
       "text": "Subtract fractions with unlike denominators and check the result by adding back.",
@@ -35,8 +56,9 @@
       "hints": [
         "Start with the orange pieces, then cover up as many as the family drank.",
         "All the pieces are twelfths, so the bottom number stays.",
-        "You have 9 twelfths. Take 4 twelfths away, and keep calling them twelfths."
-      ]
+        "Another one: 7 ninths take away 3 ninths. 7 take away 3 is 4, so 4 ninths are left. Now do your twelfths the same way."
+      ],
+      "key_check": "3/4-1/3"
     }
   ],
   "misconceptions": [
@@ -116,7 +138,8 @@
                 "yeah",
                 "it can",
                 "right",
-                "correct"
+                "correct",
+                "it can be right"
               ]
             },
             {
@@ -131,7 +154,12 @@
                 "not right",
                 "too much",
                 "too many",
-                "too big"
+                "too big",
+                "wasnt even 1",
+                "wasnt one full jug",
+                "less than one",
+                "it started less",
+                "thats more than"
               ]
             }
           ]
@@ -139,9 +167,16 @@
         "hints": [
           "How full was the jug at the start?",
           "The jug started less than full. Then the family drank some.",
-          "We started with less than 1 jug and took some away. Can we end with 2?"
+          "Another case: a glass is half full and you drink a little. 3 full glasses left would mean juice came from nowhere. Now test 2/1 the same way."
         ],
-        "win": "Good checking. Taking away can only leave us with less."
+        "hint_shows": [
+          {
+            "edge": "3/4"
+          },
+          null,
+          null
+        ],
+        "win": "Good checking. The family drank some juice, so there must be less than before."
       },
       {
         "id": "common",
@@ -194,7 +229,17 @@
         "hints": [
           "Count in 4s, then count in 3s. Which number shows up in both?",
           "Try each choice. Does it split into 4 equal groups?",
-          "Now check the same choice for 3 equal groups. Only one number does both."
+          "Another pair: for 2 and 7, we count in 2s and in 7s until both say 14. Now count in 4s and in 3s for yours."
+        ],
+        "hint_shows": [
+          {
+            "write": [
+              "4, 8, ...",
+              "3, 6, 9, ..."
+            ]
+          },
+          null,
+          null
         ],
         "win": "Twelve works for both. Now the bars are cut into twelfths.",
         "win_bars": [
@@ -265,7 +310,22 @@
         "hints": [
           "Count the coloured pieces on the orange bar.",
           "Each fourth got cut into 3 small pieces. The jug had 3 fourths.",
-          "1 fourth is 3 twelfths. So 3 fourths is 3 and 3 and 3."
+          "Another one: 3 fifths in tenths. 1 fifth is 2 tenths, so 3 fifths is 2 and 2 and 2, which is 6 tenths. Now do the same with your fourths."
+        ],
+        "hint_shows": [
+          {
+            "count": {
+              "bar": "3/4",
+              "to": 3
+            }
+          },
+          {
+            "groups": {
+              "bar": "3/4",
+              "of": 3
+            }
+          },
+          null
         ],
         "win": "Yes, 9 twelfths."
       },
@@ -319,14 +379,29 @@
         "hints": [
           "Count the coloured pieces on the teal bar.",
           "Share 12 small pieces into 3 equal groups. How many in one group?",
-          "Count in 4s to reach 12. How many jumps did you make, and how big was each jump?"
+          "Another one: 10 small pieces shared into 5 equal groups gives 2 in each. Now share 12 into 3 equal groups."
+        ],
+        "hint_shows": [
+          {
+            "count": {
+              "bar": "1/3",
+              "to": 1
+            }
+          },
+          {
+            "groups": {
+              "bar": "1/3",
+              "of": 4
+            }
+          },
+          null
         ],
         "win": "Right, 4 twelfths. Now both bars use the same piece."
       },
       {
         "id": "final",
         "skill": "ma.g5.fractions.subtract-unlike",
-        "figured_out": "The homework answer",
+        "figured_out": "The lesson's question",
         "practise": "taking away once the pieces match",
         "say": "The pieces match now. So what fraction of the jug is left?",
         "bars": [
@@ -357,7 +432,17 @@
         "hints": [
           "Start with the orange pieces, then cover up as many as the family drank.",
           "All the pieces are twelfths, so the bottom number stays.",
-          "You have 9 twelfths. Take 4 twelfths away, and keep calling them twelfths."
+          "Another one: 7 ninths take away 3 ninths. 7 take away 3 is 4, so 4 ninths are left. Now do your twelfths the same way."
+        ],
+        "hint_shows": [
+          {
+            "count": {
+              "bar": "1/3",
+              "to": 4
+            }
+          },
+          null,
+          null
         ],
         "win": "You got it! 5/12. That's a bit less than half a jug.",
         "win_bars": [
@@ -400,7 +485,9 @@
               "text": "Do the same sum again, faster.",
               "match": [
                 "again",
-                "faster"
+                "faster",
+                "do it again",
+                "do the sum again"
               ]
             },
             {
@@ -410,7 +497,14 @@
                 "add",
                 "add it back",
                 "add back",
-                "put it back"
+                "put it back",
+                "add 1/3",
+                "add one third",
+                "add a third",
+                "plus 1/3",
+                "put the juice back",
+                "pour it back",
+                "add it"
               ]
             },
             {
@@ -425,9 +519,112 @@
         "hints": [
           "If you pour the juice back in, how full should the jug be?",
           "Taking away and adding undo each other.",
-          "5 twelfths and 4 twelfths together. Is that what we started with?"
+          "Another one: 9 take away 4 leaves 5. We check with 5 plus 4, which gives 9 again. Now check your jug the same way."
         ],
         "win": "That's a check you can use on any homework. Now write it in your notebook in your own words."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let me show you one with different numbers. Half a bottle, and we drink 1/3 of a bottle.",
+        "bars": [
+          {
+            "label": "1/2",
+            "parts": 2,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "1/3",
+            "parts": 3,
+            "fills": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "say": "The pieces don't match, so we can't take one from the other yet.",
+        "bars": [
+          {
+            "label": "1/2",
+            "parts": 2,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "1/3",
+            "parts": 3,
+            "fills": [
+              0,
+              1
+            ]
+          }
+        ],
+        "show": {
+          "point": [
+            {
+              "bar": "1/2",
+              "piece": 0
+            },
+            {
+              "bar": "1/3",
+              "piece": 0
+            }
+          ]
+        }
+      },
+      {
+        "say": "I cut both into sixths. Half is 3 sixths, and a third is 2 sixths.",
+        "bars": [
+          {
+            "label": "1/2",
+            "parts": 6,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "1/3",
+            "parts": 6,
+            "fills": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "say": "Now take 2 sixths away. 1 sixth is left.",
+        "bars": [
+          {
+            "label": "Left",
+            "parts": 6,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "show": {
+          "write": [
+            "3/6 - 2/6 = 1/6"
+          ]
+        }
+      },
+      {
+        "say": "Now try yours the same way.",
+        "bars": [
+          {
+            "label": "Left",
+            "parts": 6,
+            "fills": [
+              1
+            ]
+          }
+        ]
       }
     ],
     "reviews": [
@@ -465,7 +662,7 @@
         "hints": [
           "What number can both 5 and 2 divide into?",
           "Cut both into tenths. 4/5 is 8 tenths. How many tenths is 1/2?",
-          "Take 5 tenths away from 8 tenths, and keep calling them tenths."
+          "Another one: 1/2 take away 1/8. Half is 4 eighths, and 4 take away 1 leaves 3 eighths. Now do yours in tenths."
         ],
         "win": "Yes, 3/10 of a metre.",
         "win_bars": [
@@ -512,7 +709,7 @@
         "hints": [
           "What number can both 6 and 4 divide into?",
           "Cut both into twelfths. 5/6 is 10 twelfths. How many twelfths is 1/4?",
-          "Take 3 twelfths away from 10 twelfths, and keep calling them twelfths."
+          "Another one: 2/3 take away 2/9. 2 thirds is 6 ninths, and 6 take away 2 leaves 4 ninths. Now do yours in twelfths."
         ],
         "win": "Yes, 7/12 of a bag.",
         "win_bars": [
@@ -537,8 +734,9 @@
         "hints": [
           "What number can both 5 and 2 divide into?",
           "Cut both into tenths. 4/5 is 8 tenths. How many tenths is 1/2?",
-          "Take 5 tenths away from 8 tenths, and keep calling them tenths."
-        ]
+          "Another one: 1/2 take away 1/8. Half is 4 eighths, and 4 take away 1 leaves 3 eighths. Now do yours in tenths."
+        ],
+        "key_check": "4/5-1/2"
       },
       {
         "id": "q3",
@@ -550,8 +748,9 @@
         "hints": [
           "What number can both 6 and 4 divide into?",
           "Cut both into twelfths. 5/6 is 10 twelfths. How many twelfths is 1/4?",
-          "Take 3 twelfths away from 10 twelfths, and keep calling them twelfths."
-        ]
+          "Another one: 2/3 take away 2/9. 2 thirds is 6 ninths, and 6 take away 2 leaves 4 ninths. Now do yours in twelfths."
+        ],
+        "key_check": "5/6-1/4"
       }
     ]
   }

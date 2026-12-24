@@ -4,6 +4,23 @@
   "subject": "math",
   "grade": 5,
   "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "5.NF.B"
+    },
+    {
+      "system": "ib",
+      "code": "PYP-MA-NU"
+    }
+  ],
+  "order": 50,
   "learning_objectives": [
     {
       "text": "Divide a whole number by a unit fraction and explain why the result is bigger.",
@@ -31,8 +48,9 @@
       "hints": [
         "Every metre makes 4 bows. How many metres are there?",
         "You had 8 bows after 2 metres. Add the last metre.",
-        "Count in 4s, once for each metre."
-      ]
+        "Another one: 4 metres, and bows of half a metre. Each metre gives 2 bows, so count 2, 4, 6, 8: that is 8 bows. Now count yours."
+      ],
+      "key_check": "3/(1/4)"
     }
   ],
   "misconceptions": [
@@ -123,7 +141,10 @@
               "match": [
                 "how many fit",
                 "how many fourths",
-                "fit"
+                "fit",
+                "how many bows",
+                "how many pieces",
+                "how many times"
               ]
             },
             {
@@ -131,7 +152,8 @@
               "match": [
                 "take away",
                 "minus",
-                "subtract"
+                "subtract",
+                "minus 1/4"
               ]
             },
             {
@@ -139,7 +161,8 @@
               "match": [
                 "together",
                 "add",
-                "plus"
+                "plus",
+                "plus 1/4"
               ]
             }
           ]
@@ -147,7 +170,7 @@
         "hints": [
           "Imagine cutting the ribbon, one bow at a time. What are you counting?",
           "Each cut makes one more bow. You stop when the ribbon runs out.",
-          "You count pieces that are 1/4 of a metre long. So what are you finding out?"
+          "Another one: 2 metres of string, and each tag uses 1/5 of a metre. We ask how many fifths fit in 2 metres. Now ask it about your ribbon."
         ],
         "win": "Yes. We count how many short pieces fit in the long ribbon."
       },
@@ -193,7 +216,7 @@
         "hints": [
           "Each bow uses 1/4 of a metre. Cut 1 metre into pieces that long.",
           "If you cut a metre into fourths, how many pieces do you get?",
-          "It takes this many fourths to make 1 whole. Think of a pizza cut into fourths."
+          "Another one: each bow uses 1/6 of a metre. 1 metre cuts into 6 sixths, so it makes 6 bows. Now cut your metre for your size of bow."
         ],
         "win": "Right, 4 bows from every metre.",
         "win_bars": [
@@ -255,14 +278,31 @@
         "hints": [
           "Count the pieces on both bars.",
           "4 bows from the first metre. How many more from the second?",
-          "4 and another 4."
+          "Another one: if 1 metre makes 5 bows, then 2 metres make 5 and 5, which is 10. Now do the same with your metres."
+        ],
+        "hint_shows": [
+          {
+            "count": {
+              "bar": "Metre 1",
+              "to": 4
+            }
+          },
+          {
+            "point": [
+              {
+                "bar": "Metre 2",
+                "piece": 0
+              }
+            ]
+          },
+          null
         ],
         "win": "Yes, 8. One metre to go."
       },
       {
         "id": "final",
         "skill": "ma.g5.fractions.divide-unit",
-        "figured_out": "The homework answer",
+        "figured_out": "The lesson's question",
         "practise": "dividing by a fraction",
         "say": "So how many bows from all 3 metres?",
         "bars": [
@@ -301,7 +341,7 @@
         "hints": [
           "Every metre makes 4 bows. How many metres are there?",
           "You had 8 bows after 2 metres. Add the last metre.",
-          "Count in 4s, once for each metre."
+          "Another one: 4 metres, and bows of half a metre. Each metre gives 2 bows, so count 2, 4, 6, 8: that is 8 bows. Now count yours."
         ],
         "win": "You got it! 12 bows. So 3 divided by 1/4 is 12."
       },
@@ -351,7 +391,14 @@
                 "smaller",
                 "more fit",
                 "more of them fit",
-                "small pieces"
+                "small pieces",
+                "pieces are small",
+                "pieces are smaller",
+                "pieces are shorter",
+                "less than a metre",
+                "more pieces",
+                "more bows",
+                "fit more"
               ]
             },
             {
@@ -366,9 +413,123 @@
         "hints": [
           "What would happen if each bow used a whole metre?",
           "Short pieces or long pieces: which fit more times?",
-          "Each bow is only part of a metre. So does 1 metre hold one bow, or more?"
+          "Another one: a tank fills only 2 big buckets, but many small cups. Now think about your bows."
         ],
         "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let me show you one with different numbers. 2 bars of chocolate, and each child gets 1/3 of a bar.",
+        "bars": [
+          {
+            "label": "Bar 1",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Bar 2",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "say": "Cut the first bar into thirds. That feeds 3 children.",
+        "bars": [
+          {
+            "label": "Bar 1",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Bar 2",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "show": {
+          "count": {
+            "bar": "Bar 1",
+            "to": 3
+          }
+        }
+      },
+      {
+        "say": "The second bar feeds 3 more.",
+        "bars": [
+          {
+            "label": "Bar 1",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Bar 2",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          }
+        ],
+        "show": {
+          "count": {
+            "bar": "Bar 2",
+            "to": 3
+          }
+        }
+      },
+      {
+        "say": "3 and 3 is 6. So 6 thirds fit inside 2 bars.",
+        "bars": [
+          {
+            "label": "Bar 1",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Bar 2",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          }
+        ],
+        "show": {
+          "write": [
+            "2 bars cut into thirds: 6"
+          ]
+        }
+      },
+      {
+        "say": "Now try yours the same way.",
+        "bars": [
+          {
+            "label": "Bar 1",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Bar 2",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          }
+        ]
       }
     ],
     "reviews": [
@@ -406,7 +567,7 @@
         "hints": [
           "How many glasses can you fill from just 1 litre?",
           "5 fifths make 1 whole litre. So 1 litre fills 5 glasses.",
-          "5 glasses from the first litre, and 5 more from the second."
+          "Another one: 3 litres, and jugs of half a litre. Each litre fills 2 jugs, so count 2, 4, 6. Now do the same with your glasses."
         ],
         "win": "Yes, 10 glasses.",
         "win_bars": [
@@ -474,7 +635,7 @@
         "hints": [
           "How many children can share just 1 loaf?",
           "3 thirds make 1 whole loaf. So 1 loaf feeds 3 children.",
-          "Count in 3s, once for each loaf."
+          "Another one: 3 loaves, and each child gets 1/5 of a loaf. Each loaf feeds 5, so count 5, 10, 15. Now do the same with your loaves."
         ],
         "win": "Yes, 12 children.",
         "win_bars": [
@@ -520,8 +681,9 @@
         "hints": [
           "How many glasses can you fill from just 1 litre?",
           "5 fifths make 1 whole litre. So 1 litre fills 5 glasses.",
-          "5 glasses from the first litre, and 5 more from the second."
-        ]
+          "Another one: 3 litres, and jugs of half a litre. Each litre fills 2 jugs, so count 2, 4, 6. Now do the same with your glasses."
+        ],
+        "key_check": "2/(1/5)"
       },
       {
         "id": "q3",
@@ -533,8 +695,9 @@
         "hints": [
           "How many children can share just 1 loaf?",
           "3 thirds make 1 whole loaf. So 1 loaf feeds 3 children.",
-          "Count in 3s, once for each loaf."
-        ]
+          "Another one: 3 loaves, and each child gets 1/5 of a loaf. Each loaf feeds 5, so count 5, 10, 15. Now do the same with your loaves."
+        ],
+        "key_check": "4/(1/3)"
       }
     ]
   }

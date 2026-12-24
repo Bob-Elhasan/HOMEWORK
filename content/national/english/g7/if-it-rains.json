@@ -1,0 +1,239 @@
+{
+  "id": "en.g7.nat.if-it-rains",
+  "curriculum": "moe-eg",
+  "subject": "english",
+  "grade": 7,
+  "status": "draft",
+  "language": "en",
+  "systems": ["national"],
+  "covers": [{ "system": "national", "code": "EN7-T1-U4-G" }],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Build a first conditional sentence about a possible future: if with the present simple, then will with the verb.",
+      "source_outcomes": ["English, Preparatory 1, term 1, unit 4 Smart Choices: first conditional"]
+    }
+  ],
+  "skills": ["en.g7.grammar.first-conditional"],
+  "needs": [],
+  "explain": "The first conditional talks about something that may happen and its result. After if we use the present simple, and in the result we use will and the verb.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Omar and Ali want to play football tomorrow, but it may rain. Finish their plan in the first conditional: If ..., we ___ at home. (stay)",
+      "rubric": ["Sees that the sentence is about a possible future.", "Keeps the present simple after if.", "Builds the result with will and the verb stay."],
+      "answer_key": "will stay",
+      "accept": ["we'll stay", "ll stay", "shall stay", "will have to stay"],
+      "hints": [
+        "The gap is in the result part, the part that happens after the condition.",
+        "The result looks to the future. It needs a future helper, then the plain verb.",
+        "If Seif studies, he will pass. There, pass got a helper in front. Do the same with stay."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Both halves of an if sentence about the future need the future helper.",
+      "exposing_question": "In If it rains tomorrow, which form is rains, present or future?"
+    }
+  ],
+  "explain_back": "Explain to a friend which tense goes after if, and what goes in the result.",
+  "guided": {
+    "topic": "If it happens...",
+    "opening": {
+      "say": "Quick guess. We are talking about tomorrow. Which is better after if: it rains, or it will rain?",
+      "board": { "kind": "text", "lines": ["If ___ tomorrow, ..."] },
+      "options": [
+        { "text": "it rains", "reply": "Okay, keep that guess. We will check it.", "match": ["rains", "the first one"] },
+        { "text": "it will rain", "reply": "Okay, keep that guess. We will test it.", "match": ["will rain", "the second one"] },
+        { "text": "Not sure", "reply": "That's fine. We will build the sentence piece by piece.", "match": ["i don't know", "don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "time",
+        "skill": "en.g7.grammar.first-conditional",
+        "figured_out": "The sentence is about something that may happen",
+        "practise": "seeing that a first conditional is about a possible future",
+        "say": "Think about Omar's plan. Is the rain something that happened, or something that may happen?",
+        "board": { "kind": "text", "lines": ["Omar: Let's play football tomorrow.", "Ali: It may rain!"] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "It may happen", "correct": true, "match": ["may happen", "maybe it happens", "in the future", "tomorrow"] },
+            { "text": "It happened yesterday", "match": ["yesterday", "happened", "in the past"] },
+            { "text": "It happens every day", "match": ["every day", "always"] }
+          ]
+        },
+        "hints": [
+          "Look for the word that tells you when.",
+          "Ali says it may rain. Is he sure?",
+          "If I say the bus may be late on Sunday, Sunday has not come yet and I am not sure. Now think about Ali."
+        ],
+        "hint_shows": [{ "focus": [0] }, { "focus": [1] }, null],
+        "win": "Yes. It is possible, not certain, and it is in the future."
+      },
+      {
+        "id": "condition",
+        "skill": "en.g7.grammar.first-conditional",
+        "figured_out": "After if we use the present simple",
+        "practise": "using the present simple after if",
+        "say": "Now the if part. We talk about tomorrow. Which form of rain goes after if?",
+        "board": { "kind": "table", "head": ["Condition", "Result"], "rows": [["If ...", "..."]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "If it rains", "correct": true, "match": ["it rains", "rains"] },
+            { "text": "If it rained", "match": ["it rained", "rained"] },
+            { "text": "If it will rain", "match": ["it will rain", "will rain"] }
+          ]
+        },
+        "hints": [
+          "This pattern surprises many people: after if, we do not use a future helper.",
+          "After if we use the present simple, even when we mean tomorrow.",
+          "We say: If Nour calls, not if Nour will call. Now choose the rain part."
+        ],
+        "hint_shows": [null, { "focus": [0] }, null],
+        "win": "Right. If it rains. Present form, even though we mean tomorrow."
+      },
+      {
+        "id": "helper",
+        "no_example": true,
+        "figured_out": "The result part takes will",
+        "practise": "choosing the helper for the result",
+        "say": "Now the result part. It happens later, in the future. Which helper shows that?",
+        "board": { "kind": "table", "head": ["Condition", "Result"], "rows": [["If it rains", "?"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "will", "correct": true, "match": ["we will"] },
+            { "text": "did", "match": ["we did"] },
+            { "text": "does", "match": ["we does"] }
+          ]
+        },
+        "hints": [
+          "Think about how you talk about next week.",
+          "The rain comes first. Staying at home comes after it. Which helper talks about later?",
+          "In Did you sleep well?, did points back to last night. Now find the helper that points to tomorrow."
+        ],
+        "win": "Yes. Will points to the future."
+      },
+      {
+        "id": "final",
+        "skill": "en.g7.grammar.first-conditional",
+        "figured_out": "If it rains tomorrow, we will stay at home",
+        "practise": "building the result part of a first conditional",
+        "say": "Now finish the sentence. If it rains tomorrow, we ... at home. Use stay.",
+        "board": { "kind": "text", "lines": ["If it rains tomorrow,", "we ___ at home. (stay)"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "stayed": "That is the past. The rain has not come yet.",
+            "stays": "That s goes with he, she or it, in the present. We need the future with we.",
+            "are staying": "That sounds like a fixed plan. Here the result depends on the rain. Which helper fits?",
+            "stay": "Good verb. The result is in the future, so what goes before it?"
+          }
+        },
+        "hints": [
+          "The gap is in the result part, the part that happens after the condition.",
+          "The result looks to the future. It needs a future helper, then the plain verb.",
+          "If Seif studies, he will pass. There, pass got a helper in front. Do the same with stay."
+        ],
+        "hint_shows": [{ "focus": [1] }, null, null],
+        "win": "Great. If it rains tomorrow, we will stay at home.",
+        "win_board": { "kind": "table", "head": ["Condition", "Result"], "rows": [["If it rains", "we will stay"]] }
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is another one. Hana may get up late, and the bus comes at seven.",
+        "board": { "kind": "clock", "hour": 7, "minute": 0 }
+      },
+      {
+        "say": "First the condition, with a present verb: If Hana gets up late.",
+        "board": { "kind": "text", "lines": ["If Hana gets up late, ..."], "mark": ["gets"] },
+        "show": { "write": ["If + present"] }
+      },
+      {
+        "say": "Then the result, with will and the plain verb: she will miss the bus.",
+        "board": { "kind": "text", "lines": ["If Hana gets up late,", "she will miss the bus."], "mark": ["will miss"] },
+        "show": { "write": ["result: will + verb"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "en.g7.grammar.first-conditional",
+        "figured_out": "The first conditional",
+        "practise": "building the result part of a first conditional",
+        "say": "This one is about \"If it happens\". What goes in the gap?",
+        "board": { "kind": "text", "lines": ["If Adam practises,", "he ___ the match. (win)"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "wins": "That is the present. The result comes later.",
+            "won": "That is the past. The match has not been played yet.",
+            "win": "Good verb. The result is in the future, so what goes before it?"
+          }
+        },
+        "hints": [
+          "This is the result part.",
+          "Use the future helper, then the plain verb.",
+          "If you plant a seed, it will grow. Do the same with win."
+        ],
+        "win": "Yes. If Adam practises, he will win the match."
+      },
+      {
+        "id": "review-2",
+        "skill": "en.g7.grammar.first-conditional",
+        "figured_out": "The first conditional",
+        "practise": "building the result part of a first conditional",
+        "say": "This one is about \"If it happens\". What goes in the gap?",
+        "board": { "kind": "text", "lines": ["If we leave now,", "we ___ early. (arrive)"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "arrived": "That is the past. We have not left yet.",
+            "arrives": "That s goes with he, she or it. And the result is in the future.",
+            "arrive": "Good verb. The result is in the future, so what goes before it?"
+          }
+        },
+        "hints": [
+          "This is the result part.",
+          "Use the future helper, then the plain verb.",
+          "If Lina asks, her dad will help. Do the same with arrive."
+        ],
+        "win": "Yes. If we leave now, we will arrive early."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Finish in the first conditional: If Adam practises, he ___ the match. (win)",
+        "rubric": ["Builds the result with the future helper and the plain verb."],
+        "answer_key": "will win",
+        "accept": ["he'll win", "ll win"],
+        "hints": [
+          "This is the result part.",
+          "Use the future helper, then the plain verb.",
+          "If you plant a seed, it will grow. Do the same with win."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Finish in the first conditional: If we leave now, we ___ early. (arrive)",
+        "rubric": ["Builds the result with the future helper and the plain verb."],
+        "answer_key": "will arrive",
+        "accept": ["we'll arrive", "ll arrive"],
+        "hints": [
+          "This is the result part.",
+          "Use the future helper, then the plain verb.",
+          "If Lina asks, her dad will help. Do the same with arrive."
+        ]
+      }
+    ]
+  }
+}

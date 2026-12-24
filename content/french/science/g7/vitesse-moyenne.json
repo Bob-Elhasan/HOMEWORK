@@ -1,0 +1,541 @@
+{
+  "id": "sc.g7.fr.vitesse-moyenne",
+  "curriculum": "french",
+  "subject": "science",
+  "grade": 7,
+  "status": "draft",
+  "language": "fr",
+  "systems": [
+    "french"
+  ],
+  "covers": [
+    {
+      "system": "french",
+      "code": "FR-SC-C4-2"
+    }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Calculer la vitesse d'un mouvement en mètres par seconde à partir d'une distance et d'une durée.",
+      "source_outcomes": [
+        "Programme de physique-chimie, 5e : Mouvement et interactions"
+      ]
+    }
+  ],
+  "skills": [
+    "sc.g7.mouvement.calculer-une-vitesse"
+  ],
+  "needs": [],
+  "explain": "La vitesse se calcule en divisant la distance parcourue par la durée du trajet : v = d / t. Avec des mètres et des secondes, on l'obtient en mètres par seconde.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Adam va à l'école à pied. Il parcourt 360 mètres en 4 minutes, toujours à la même allure. Quelle est sa vitesse en mètres par seconde ?",
+      "rubric": [
+        "Convertit la durée en secondes.",
+        "Divise la distance par la durée et donne l'unité."
+      ],
+      "answer_key": "1.5",
+      "key_check": "360/(4*60)",
+      "hints": [
+        "La vitesse demandée est en mètres par seconde : en quelle unité faut-il la durée ?",
+        "Convertis les minutes, puis demande-toi combien de mètres Adam fait pendant chaque seconde : distance divisée par durée.",
+        "Un cycliste fait 600 m en 2 minutes, soit 120 secondes. Sa vitesse est 600 divisé par 120, c'est-à-dire 5 m/s. Fais de même pour Adam."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "On divise la distance par la durée en minutes et on annonce des mètres par seconde.",
+      "exposing_question": "En une minute, combien de secondes passent ?"
+    },
+    {
+      "wrong_idea": "La vitesse est la distance multipliée par la durée.",
+      "exposing_question": "Si le même trajet prend plus de temps, va-t-on plus vite ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique ce que veut dire la vitesse d'Adam en mètres par seconde.",
+  "guided": {
+    "topic": "Calculer une vitesse",
+    "opening": {
+      "say": "Devine d'abord. En une seule seconde de marche, est-ce qu'Adam avance de moins d'un mètre, ou de plus d'un mètre ?",
+      "board": {
+        "kind": "table",
+        "head": [
+          "distance",
+          "durée"
+        ],
+        "rows": [
+          [
+            "360 m",
+            "4 min"
+          ]
+        ]
+      },
+      "options": [
+        {
+          "text": "Moins d'un mètre",
+          "reply": "D'accord, garde ton estimation. Le calcul va la tester.",
+          "match": [
+            "moins"
+          ]
+        },
+        {
+          "text": "Plus d'un mètre",
+          "reply": "D'accord, garde ton estimation. Le calcul va la tester.",
+          "match": [
+            "plus"
+          ]
+        },
+        {
+          "text": "Je ne sais pas",
+          "reply": "Pas de souci. On va le calculer.",
+          "match": [
+            "je sais pas",
+            "sais pas",
+            "aucune idée"
+          ]
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "sens",
+        "skill": "sc.g7.mouvement.calculer-une-vitesse",
+        "figured_out": "La vitesse : la distance faite par seconde",
+        "practise": "dire ce que représente une vitesse en m/s",
+        "say": "Que nous dit une vitesse exprimée en mètres par seconde ?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "mètres par seconde",
+            "m/s"
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "La distance faite à chaque seconde",
+              "correct": true,
+              "match": [
+                "mètres en une seconde",
+                "distance en une seconde",
+                "distance par seconde",
+                "combien de mètres par seconde"
+              ]
+            },
+            {
+              "text": "La durée de tout le trajet",
+              "match": [
+                "la durée",
+                "le temps total",
+                "le temps du trajet"
+              ]
+            },
+            {
+              "text": "La longueur de toute la route",
+              "match": [
+                "la longueur",
+                "la route",
+                "la distance totale"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Lis l'unité mot par mot : mètres, par, seconde.",
+          "« Par seconde » veut dire « pour chaque seconde ».",
+          "Des bonbons à 3 livres par paquet : c'est le prix de chaque paquet. Que disent alors des mètres par seconde ?"
+        ],
+        "win": "Oui. C'est la distance parcourue pendant chaque seconde."
+      },
+      {
+        "id": "secondes",
+        "skill": "sc.g7.mouvement.calculer-une-vitesse",
+        "figured_out": "4 minutes, c'est 240 secondes",
+        "practise": "convertir des minutes en secondes",
+        "say": "La durée est donnée en minutes. Combien de secondes font 4 minutes ?",
+        "board": {
+          "kind": "table",
+          "head": [
+            "durée",
+            "secondes"
+          ],
+          "rows": [
+            [
+              "1 min",
+              "60 s"
+            ],
+            [
+              "4 min",
+              "?"
+            ]
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "240 secondes",
+              "correct": true,
+              "match": [
+                "240",
+                "deux cent quarante"
+              ]
+            },
+            {
+              "text": "40 secondes",
+              "match": [
+                "40",
+                "quarante"
+              ]
+            },
+            {
+              "text": "400 secondes",
+              "match": [
+                "400",
+                "quatre cents"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Une minute contient 60 secondes.",
+          "Ajoute 60 secondes pour chaque minute, ou multiplie.",
+          "Pour 3 minutes, on calcule 3 fois 60, ce qui donne 180 secondes. Et pour 4 minutes ?"
+        ],
+        "win": "Oui, 240 secondes."
+      },
+      {
+        "id": "operation",
+        "skill": "sc.g7.mouvement.calculer-une-vitesse",
+        "figured_out": "On divise la distance par la durée",
+        "practise": "choisir l'opération qui donne une vitesse",
+        "say": "Pour trouver les mètres faits à chaque seconde, quel calcul faut-il faire ?",
+        "board": {
+          "kind": "table",
+          "head": [
+            "distance",
+            "durée"
+          ],
+          "rows": [
+            [
+              "360 m",
+              "240 s"
+            ]
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "La distance divisée par la durée",
+              "correct": true,
+              "match": [
+                "distance divisée par la durée",
+                "distance divisé par le temps",
+                "360 divisé par 240",
+                "on divise la distance"
+              ]
+            },
+            {
+              "text": "La distance fois la durée",
+              "match": [
+                "fois",
+                "on multiplie",
+                "multiplier"
+              ]
+            },
+            {
+              "text": "La durée divisée par la distance",
+              "match": [
+                "durée divisée par la distance",
+                "temps divisé par la distance",
+                "240 divisé par 360"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "On veut partager les mètres entre les secondes.",
+          "Chaque seconde reçoit la même part de la distance. Quelle opération fait des parts égales ?",
+          "Une voiture fait 20 mètres en 2 secondes : chaque seconde en reçoit 10. Quel calcul a-t-on fait ?"
+        ],
+        "win": "Oui. v = d / t : la distance divisée par la durée.",
+        "no_example": true
+      },
+      {
+        "id": "final",
+        "skill": "sc.g7.mouvement.calculer-une-vitesse",
+        "figured_out": "La vitesse d'Adam",
+        "practise": "calculer une vitesse en mètres par seconde",
+        "say": "À toi le calcul. Quelle est la vitesse d'Adam, en mètres par seconde ?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "v = d / t",
+            "d = 360 m",
+            "t = 240 s"
+          ]
+        },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "m/s",
+          "replies": {
+            "90": "90, c'est le nombre de mètres par minute. Il faut diviser par la durée en secondes.",
+            "86400": "Tu as multiplié. La vitesse s'obtient en divisant la distance par la durée."
+          }
+        },
+        "hints": [
+          "La vitesse demandée est en mètres par seconde : en quelle unité faut-il la durée ?",
+          "Convertis les minutes, puis demande-toi combien de mètres Adam fait pendant chaque seconde : distance divisée par durée.",
+          "Un cycliste fait 600 m en 2 minutes, soit 120 secondes. Sa vitesse est 600 divisé par 120, c'est-à-dire 5 m/s. Fais de même pour Adam."
+        ],
+        "hint_shows": [
+          {
+            "focus": [
+              2
+            ]
+          },
+          {
+            "focus": [
+              0
+            ]
+          },
+          null
+        ],
+        "win": "Oui, 1,5 mètre par seconde. À chaque seconde, Adam avance d'un mètre et demi."
+      },
+      {
+        "id": "sens-resultat",
+        "skill": "sc.g7.mouvement.calculer-une-vitesse",
+        "figured_out": "Moins de temps, donc plus de vitesse",
+        "practise": "comparer deux vitesses sur le même trajet",
+        "say": "Demain, Adam fait le même trajet en 3 minutes. Que devient sa vitesse ?",
+        "board": {
+          "kind": "table",
+          "head": [
+            "jour",
+            "distance",
+            "durée"
+          ],
+          "rows": [
+            [
+              "hier",
+              "360 m",
+              "4 min"
+            ],
+            [
+              "demain",
+              "360 m",
+              "3 min"
+            ]
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Elle augmente",
+              "correct": true,
+              "match": [
+                "augmente",
+                "plus grande",
+                "il va plus vite",
+                "plus vite"
+              ]
+            },
+            {
+              "text": "Elle diminue",
+              "match": [
+                "diminue",
+                "plus petite",
+                "il va moins vite",
+                "moins vite"
+              ]
+            },
+            {
+              "text": "Elle ne change pas",
+              "match": [
+                "ne change pas",
+                "pareil",
+                "la même"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "La distance est la même. Et la durée, comment change-t-elle ?",
+          "Si chaque seconde doit couvrir une plus grande part du trajet, avance-t-on davantage ?",
+          "Deux élèves courent la même longueur : celui qui arrive le premier a couru comment ? Pense au trajet d'Adam."
+        ],
+        "win": "Oui, elle augmente : le même trajet en moins de temps."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec un bus : il parcourt 600 mètres en 1 minute.",
+        "board": {
+          "kind": "table",
+          "head": [
+            "distance",
+            "durée"
+          ],
+          "rows": [
+            [
+              "600 m",
+              "1 min"
+            ]
+          ]
+        }
+      },
+      {
+        "say": "Je convertis d'abord : 1 minute, c'est 60 secondes.",
+        "board": {
+          "kind": "table",
+          "head": [
+            "distance",
+            "durée"
+          ],
+          "rows": [
+            [
+              "600 m",
+              "60 s"
+            ]
+          ]
+        },
+        "show": {
+          "write": [
+            "1 min = 60 s"
+          ]
+        }
+      },
+      {
+        "say": "Je divise la distance par la durée : 600 divisé par 60, cela fait 10 mètres par seconde.",
+        "board": {
+          "kind": "table",
+          "head": [
+            "distance",
+            "durée"
+          ],
+          "rows": [
+            [
+              "600 m",
+              "60 s"
+            ]
+          ]
+        },
+        "show": {
+          "write": [
+            "v = 600 / 60 = 10 m/s"
+          ]
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "sc.g7.mouvement.calculer-une-vitesse",
+        "figured_out": "Calculer une vitesse",
+        "practise": "calculer une vitesse à partir de mètres et de secondes",
+        "say": "Cette question parle de la vitesse. Que trouves-tu ?",
+        "board": {
+          "kind": "table",
+          "head": [
+            "distance",
+            "durée"
+          ],
+          "rows": [
+            [
+              "100 m",
+              "25 s"
+            ]
+          ]
+        },
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "unit": "m/s",
+          "replies": {
+            "2500": "Tu as multiplié. Il faut diviser la distance par la durée."
+          }
+        },
+        "hints": [
+          "Quelle distance Lina fait-elle en une seconde ?",
+          "Divise la distance par la durée : v = d / t.",
+          "Un chat fait 30 m en 10 s : 30 divisé par 10 donne 3 m/s. Fais pareil ici."
+        ],
+        "win": "Oui, 4 m/s : 100 divisé par 25."
+      },
+      {
+        "id": "review-2",
+        "skill": "sc.g7.mouvement.calculer-une-vitesse",
+        "figured_out": "Convertir puis diviser",
+        "practise": "convertir la durée avant de calculer une vitesse",
+        "say": "Cette question parle de la vitesse. Que trouves-tu ?",
+        "board": {
+          "kind": "table",
+          "head": [
+            "distance",
+            "durée"
+          ],
+          "rows": [
+            [
+              "960 m",
+              "2 min"
+            ]
+          ]
+        },
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "unit": "m/s",
+          "replies": {
+            "480": "480, ce sont des mètres par minute. Convertis d'abord la durée en secondes."
+          }
+        },
+        "hints": [
+          "En quelle unité faut-il mettre la durée ?",
+          "Convertis les minutes en secondes, puis divise la distance par ce nombre.",
+          "Un vélo fait 300 m en 1 minute, soit 60 s : 300 divisé par 60 donne 5 m/s. Fais pareil ici."
+        ],
+        "win": "Oui, 8 m/s : 960 divisé par 120."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Lina court 100 mètres en 25 secondes, à allure régulière. Quelle est sa vitesse en mètres par seconde ?",
+        "rubric": [
+          "Divise la distance par la durée.",
+          "Donne l'unité."
+        ],
+        "answer_key": "4",
+        "key_check": "100/25",
+        "hints": [
+          "Quelle distance Lina fait-elle en une seconde ?",
+          "Divise la distance par la durée : v = d / t.",
+          "Un chat fait 30 m en 10 s : 30 divisé par 10 donne 3 m/s. Fais pareil ici."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Un bus parcourt 960 mètres en 2 minutes, à vitesse constante. Quelle est sa vitesse en mètres par seconde ?",
+        "rubric": [
+          "Convertit les minutes en secondes.",
+          "Divise la distance par la durée."
+        ],
+        "answer_key": "8",
+        "key_check": "960/(2*60)",
+        "hints": [
+          "En quelle unité faut-il mettre la durée ?",
+          "Convertis les minutes en secondes, puis divise la distance par ce nombre.",
+          "Un vélo fait 300 m en 1 minute, soit 60 s : 300 divisé par 60 donne 5 m/s. Fais pareil ici."
+        ]
+      }
+    ]
+  }
+}

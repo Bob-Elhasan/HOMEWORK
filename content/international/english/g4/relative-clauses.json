@@ -1,0 +1,447 @@
+{
+  "id": "en.g4.intl.relative-clauses",
+  "curriculum": "international",
+  "subject": "english",
+  "grade": 4,
+  "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "L.4.1"
+    },
+    {
+      "system": "british",
+      "code": "EN-Y56-GR-6"
+    },
+    {
+      "system": "ib",
+      "code": "PYP-LA-WR"
+    }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Find a relative clause, the noun it tells about, and the word that begins it.",
+      "source_outcomes": [
+        "CCSS L.4.1 Grammar: relative pronouns and relative adverbs",
+        "England Year 5 English, Relative clauses",
+        "IB PYP language, Writing"
+      ]
+    }
+  ],
+  "skills": [
+    "en.g4.grammar.relative-clause"
+  ],
+  "needs": [],
+  "explain": "A relative clause is an extra part that tells us more about a noun. It begins with a relative word that links it to that noun.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "\"The girl who won the race is my cousin.\" One part of this sentence could be lifted out. What is the word that begins that part?",
+      "rubric": [
+        "Finds the extra part of the sentence.",
+        "Names the word at its start, not the noun or the verb."
+      ],
+      "answer_key": "who",
+      "key_in_prompt": true,
+      "hints": [
+        "Look inside the extra part, at the place it begins.",
+        "Take out the extra part to get a short sentence. Then read only the first word of what you took out.",
+        "In \"The boy that sits by me is funny\", the extra part is \"that sits by me\". It begins with that. Now check the girl sentence."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "The word who is only used to ask a question.",
+      "exposing_question": "In the girl sentence, is anyone asking anything?"
+    }
+  ],
+  "explain_back": "In your own words, what does a relative clause do in a sentence?",
+  "guided": {
+    "topic": "Relative clauses",
+    "opening": {
+      "say": "Quick guess first. Can we add more about a person without starting a new sentence?",
+      "board": {
+        "kind": "text",
+        "lines": [
+          "The girl is my cousin.",
+          "She won the race."
+        ]
+      },
+      "options": [
+        {
+          "text": "Yes, we can",
+          "reply": "Okay, keep that guess. We'll try it.",
+          "match": [
+            "yes",
+            "we can"
+          ]
+        },
+        {
+          "text": "No, we need two",
+          "reply": "Okay, let's test that idea together.",
+          "match": [
+            "no",
+            "we need two",
+            "two sentences"
+          ]
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. We'll find out together.",
+          "match": [
+            "i don't know",
+            "maybe"
+          ]
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "about",
+        "figured_out": "Both ideas are about the girl",
+        "practise": "seeing what two sentences share",
+        "say": "Here are two short sentences. The second one says She. Who is she?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "The girl is my cousin.",
+            "She won the race."
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "The girl",
+              "match": [
+                "girl",
+                "the girl"
+              ],
+              "correct": true
+            },
+            {
+              "text": "The race",
+              "match": [
+                "race"
+              ]
+            },
+            {
+              "text": "A boy",
+              "match": [
+                "boy",
+                "a boy"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "She stands in for someone we have just met.",
+          "Read the first sentence again. Is there a person in it?",
+          "In \"Ali has a kite. He flies it\", the word he points back to Ali. Now find who she points back to."
+        ],
+        "win": "Yes, the girl. So we can join both ideas into one sentence."
+      },
+      {
+        "id": "extra",
+        "skill": "en.g4.grammar.relative-clause",
+        "figured_out": "The extra part can be taken out",
+        "practise": "finding the extra part of a sentence",
+        "say": "Now it is one sentence. We can lift a part out and still have: The girl is my cousin. What did we lift out?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "The girl who won the race is my cousin."
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "who won the race",
+              "match": [
+                "who won the race"
+              ],
+              "correct": true
+            },
+            {
+              "text": "the girl",
+              "match": [
+                "girl",
+                "the girl"
+              ]
+            },
+            {
+              "text": "my cousin",
+              "match": [
+                "cousin",
+                "my cousin",
+                "is my cousin"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Compare the short sentence with the long one, word by word.",
+          "Cover the words you hear in the short sentence. What is left showing?",
+          "\"The boy in blue is Ali\" can lose \"in blue\" and still be a sentence. Now compare your sentences."
+        ],
+        "win": "Right. We can lift that part out and still have a sentence."
+      },
+      {
+        "id": "noun",
+        "skill": "en.g4.grammar.relative-clause",
+        "figured_out": "The extra part tells about the noun before it",
+        "practise": "finding the noun a clause tells about",
+        "say": "The extra part sits right after one noun and tells us about it. What is that noun?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "The girl who won the race is my cousin."
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "girl",
+              "match": [
+                "girl",
+                "the girl"
+              ],
+              "correct": true
+            },
+            {
+              "text": "race",
+              "match": [
+                "race",
+                "the race"
+              ]
+            },
+            {
+              "text": "cousin",
+              "match": [
+                "cousin",
+                "my cousin"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "A noun names a person, place or thing. Look just before the extra part.",
+          "Ask which person we learn more about.",
+          "In \"The boy that I met was kind\", the words that I met tell about the boy, just before them. Now look at your sentence."
+        ],
+        "win": "Yes. It tells us more about the girl."
+      },
+      {
+        "id": "final",
+        "skill": "en.g4.grammar.relative-clause",
+        "figured_out": "A relative word begins the extra part",
+        "practise": "naming the word that begins a relative clause",
+        "say": "The extra part begins with a word that links it back to the girl. What is that word?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "The girl who won the race is my cousin."
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "girl": "Girl is the noun we learn about. The word we want comes just after it.",
+            "won": "Won is the action. Look at the word just before it."
+          }
+        },
+        "hints": [
+          "Look inside the extra part, at the place it begins.",
+          "Take out the extra part to get a short sentence. Then read only the first word of what you took out.",
+          "In \"The boy that sits by me is funny\", the extra part is \"that sits by me\". It begins with that. Now check the girl sentence."
+        ],
+        "win": "Yes, who! It points back to the girl and begins the extra part."
+      },
+      {
+        "id": "job",
+        "skill": "en.g4.grammar.relative-clause",
+        "figured_out": "Found the relative clause in a new sentence",
+        "practise": "finding the relative clause in a new sentence",
+        "say": "Here is a new sentence. Which part is the relative clause?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "The boy who lost his bag is sad."
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "who lost his bag",
+              "match": [
+                "who lost his bag"
+              ],
+              "correct": true
+            },
+            {
+              "text": "The boy",
+              "match": [
+                "boy",
+                "the boy"
+              ]
+            },
+            {
+              "text": "is sad",
+              "match": [
+                "sad",
+                "is sad"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Find the noun first. What comes just after it?",
+          "Lift a part out. Do you still have a whole sentence?",
+          "In \"The cat that naps all day is ours\", the relative clause is \"that naps all day\". Now try the boy."
+        ],
+        "win": "Yes. It begins with a relative word and tells us about the boy."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is another one. Start with a short sentence: The cake is tasty.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "The cake is tasty."
+          ]
+        }
+      },
+      {
+        "say": "We add an extra part right after the noun cake, to say the one we mean.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "The cake that Mum baked is tasty."
+          ],
+          "mark": [
+            "that Mum baked"
+          ]
+        },
+        "show": {
+          "focus": [
+            0
+          ]
+        }
+      },
+      {
+        "say": "The word that begins it links the part to cake. All of that extra part is a relative clause.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "The cake that Mum baked is tasty."
+          ],
+          "mark": [
+            "that Mum baked"
+          ]
+        },
+        "show": {
+          "write": [
+            "cake + that Mum baked"
+          ]
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "en.g4.grammar.relative-clause",
+        "figured_out": "Finding the word that begins a clause",
+        "practise": "naming the word that begins a relative clause",
+        "say": "This one is about \"Relative clauses\". What is the word?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "The book which has a torn cover is mine."
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "book": "Book is the noun we learn about. The word we want comes just after it."
+          }
+        },
+        "hints": [
+          "Find the part that tells us more about the book. Look at the place it begins.",
+          "Say \"The book is mine\" first. Then read only the first word of the part you left out.",
+          "In \"The cat that naps all day is ours\", the extra part begins with that. Now check the book sentence."
+        ],
+        "win": "Yes, which. It links the extra part to the book."
+      },
+      {
+        "id": "review-2",
+        "skill": "en.g4.grammar.relative-clause",
+        "figured_out": "A clause about a place",
+        "practise": "naming the word that begins a relative clause",
+        "say": "This one is about \"Relative clauses\". What is the word?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "This is the park where we play football."
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "park": "Park is the noun we learn about. The word we want comes just after it."
+          }
+        },
+        "hints": [
+          "Find the part that tells us more about the park. Look at the place it begins.",
+          "\"We play football\" could stand alone. What word ties it to the park?",
+          "In \"I remember the day when we moved\", the word when ties the extra part to day. Now check the park sentence."
+        ],
+        "win": "Yes, where. It links the extra part to a place, the park."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "\"The book which has a torn cover is mine.\" What is the word that begins the extra part about the book?",
+        "rubric": [
+          "Names the relative word, not the noun."
+        ],
+        "answer_key": "which",
+        "key_in_prompt": true,
+        "hints": [
+          "Find the part that tells us more about the book. Look at the place it begins.",
+          "Say \"The book is mine\" first. Then read only the first word of the part you left out.",
+          "In \"The cat that naps all day is ours\", the extra part begins with that. Now check the book sentence."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "\"This is the park where we play football.\" What is the word that begins the extra part about the park?",
+        "rubric": [
+          "Names the relative word for a place."
+        ],
+        "answer_key": "where",
+        "key_in_prompt": true,
+        "hints": [
+          "Find the part that tells us more about the park. Look at the place it begins.",
+          "\"We play football\" could stand alone. What word ties it to the park?",
+          "In \"I remember the day when we moved\", the word when ties the extra part to day. Now check the park sentence."
+        ]
+      }
+    ]
+  }
+}

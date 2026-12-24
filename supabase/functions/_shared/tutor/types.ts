@@ -25,7 +25,7 @@ export interface LessonQuestion {
 }
 
 export type AgeBand = "g2-3" | "g4-5" | "g6-8";
-export type Locale = "en" | "ar";
+export type Locale = "en" | "ar" | "fr";
 
 export type Phase = "question" | "explain_back" | "done" | "paused";
 

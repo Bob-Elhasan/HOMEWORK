@@ -4,6 +4,27 @@
   "subject": "math",
   "grade": 5,
   "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "5.NF.B"
+    },
+    {
+      "system": "british",
+      "code": "MA-Y6-F-5"
+    },
+    {
+      "system": "ib",
+      "code": "PYP-MA-NU"
+    }
+  ],
+  "order": 30,
   "learning_objectives": [
     {
       "text": "Read a fraction as a division: a things shared by b people is a/b each.",
@@ -31,8 +52,9 @@
       "hints": [
         "How many pizzas do you take a piece from?",
         "Every piece you take is a fourth. So count your fourths.",
-        "You have 1 fourth, and 1 fourth, and 1 fourth. Count them, and keep calling them fourths."
-      ]
+        "Another one: you take a seventh from each of 2 pies. 1 seventh and 1 seventh make 2 sevenths. Now count your fourths the same way."
+      ],
+      "key_check": "3/4"
     }
   ],
   "misconceptions": [
@@ -122,7 +144,8 @@
               "match": [
                 "yes",
                 "yeah",
-                "they can"
+                "they can",
+                "everyone can"
               ]
             },
             {
@@ -133,7 +156,10 @@
                 "nope",
                 "not enough",
                 "cant",
-                "less"
+                "less",
+                "not everyone",
+                "someone gets nothing",
+                "one is left out"
               ]
             }
           ]
@@ -141,7 +167,7 @@
         "hints": [
           "Give the first friend a pizza. Then the second. Keep going.",
           "After 3 friends, how many pizzas are left?",
-          "One friend would get nothing, and that is not equal. So can everyone have a whole one?"
+          "Another case: 2 cakes and 5 children. Give a whole cake to one child, then one to the next. The cakes are gone and 3 children wait. Now try yours."
         ],
         "win": "Right. So each share has to be less than 1."
       },
@@ -182,14 +208,17 @@
               "match": [
                 "2",
                 "two",
-                "half"
+                "half",
+                "in half",
+                "halves"
               ]
             },
             {
               "text": "Into 3 pieces",
               "match": [
                 "3",
-                "three"
+                "three",
+                "thirds"
               ]
             },
             {
@@ -207,7 +236,19 @@
         "hints": [
           "Think about just the first pizza. How many people want a piece of it?",
           "Every friend should get 1 piece from it, with nothing left over.",
-          "4 friends, 1 piece each. So how many pieces?"
+          "Another one: 5 friends share a pie. We cut it into 5 pieces, 1 for each friend. Now count the friends who share your pizzas."
+        ],
+        "hint_shows": [
+          {
+            "point": [
+              {
+                "bar": "Pizza 1",
+                "piece": 0
+              }
+            ]
+          },
+          null,
+          null
         ],
         "win": "Yes. One piece for each friend, from every pizza.",
         "win_bars": [
@@ -280,14 +321,24 @@
         "hints": [
           "How many equal pieces is the pizza cut into?",
           "2 equal pieces are called halves. What about 4?",
-          "The number of equal pieces gives the name. This pizza has 4."
+          "Another one: a cake cut into 5 equal pieces gives fifths, so 1 piece is a fifth. Now name your piece from the number of pieces."
+        ],
+        "hint_shows": [
+          {
+            "count": {
+              "bar": "Pizza 1",
+              "to": 4
+            }
+          },
+          null,
+          null
         ],
         "win": "Right, a fourth of a pizza."
       },
       {
         "id": "final",
         "skill": "ma.g5.fractions.fraction-as-division",
-        "figured_out": "The homework answer",
+        "figured_out": "The lesson's question",
         "practise": "sharing things into equal fractions",
         "say": "You take a piece like that from every pizza. How much pizza is that altogether?",
         "bars": [
@@ -324,7 +375,27 @@
         "hints": [
           "How many pizzas do you take a piece from?",
           "Every piece you take is a fourth. So count your fourths.",
-          "You have 1 fourth, and 1 fourth, and 1 fourth. Count them, and keep calling them fourths."
+          "Another one: you take a seventh from each of 2 pies. 1 seventh and 1 seventh make 2 sevenths. Now count your fourths the same way."
+        ],
+        "hint_shows": [
+          {
+            "point": [
+              {
+                "bar": "Pizza 1",
+                "piece": 0
+              },
+              {
+                "bar": "Pizza 2",
+                "piece": 0
+              },
+              {
+                "bar": "Pizza 3",
+                "piece": 0
+              }
+            ]
+          },
+          null,
+          null
         ],
         "win": "You got it! 3/4 of a pizza each. That's less than 1, just like we said.",
         "win_bars": [
@@ -365,20 +436,23 @@
             {
               "text": "5/2",
               "match": [
-                "five halves"
+                "five halves",
+                "5 halves"
               ]
             },
             {
               "text": "2/5",
               "correct": true,
               "match": [
-                "two fifths"
+                "two fifths",
+                "2 fifths"
               ]
             },
             {
               "text": "2/7",
               "match": [
-                "two sevenths"
+                "two sevenths",
+                "2 sevenths"
               ]
             }
           ]
@@ -386,9 +460,129 @@
         "hints": [
           "Will each friend get more than 1 pizza, or less?",
           "Cut each pizza into 5. Everyone takes 1 piece from each.",
-          "There are 2 pizzas, so you get 2 pieces. What size is each piece?"
+          "Another one: 7 friends share 3 pies. Cut each pie into 7, and everyone takes 1 piece from each, so 3 sevenths. Now do the same with yours."
+        ],
+        "hint_shows": [
+          null,
+          {
+            "point": [
+              {
+                "bar": "Pizza 1",
+                "piece": 0
+              },
+              {
+                "bar": "Pizza 2",
+                "piece": 0
+              }
+            ]
+          },
+          null
         ],
         "win": "You spotted the pattern: the things go on top, the people go underneath. Now write it in your notebook in your own words."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let me show you one with different numbers. 2 pies, and 3 friends to share them.",
+        "bars": [
+          {
+            "label": "Pie 1",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Pie 2",
+            "parts": 1,
+            "fills": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "say": "Cut each pie into 3, one piece for each friend.",
+        "bars": [
+          {
+            "label": "Pie 1",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Pie 2",
+            "parts": 3,
+            "fills": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "say": "Here is what the first friend takes: 1 piece from every pie.",
+        "bars": [
+          {
+            "label": "Pie 1",
+            "parts": 3,
+            "fills": [
+              1
+            ]
+          },
+          {
+            "label": "Pie 2",
+            "parts": 3,
+            "fills": [
+              1
+            ]
+          }
+        ],
+        "show": {
+          "point": [
+            {
+              "bar": "Pie 1",
+              "piece": 0
+            },
+            {
+              "bar": "Pie 2",
+              "piece": 0
+            }
+          ]
+        }
+      },
+      {
+        "say": "Put those together. That's 2 thirds of a pie each.",
+        "bars": [
+          {
+            "label": "Each",
+            "parts": 3,
+            "fills": [
+              2
+            ]
+          }
+        ],
+        "show": {
+          "count": {
+            "bar": "Each",
+            "to": 2
+          },
+          "write": [
+            "2 pies, 3 friends: 2/3"
+          ]
+        }
+      },
+      {
+        "say": "Now try yours the same way.",
+        "bars": [
+          {
+            "label": "Each",
+            "parts": 3,
+            "fills": [
+              2
+            ]
+          }
+        ]
       }
     ],
     "reviews": [
@@ -446,7 +640,7 @@
         "hints": [
           "Will each runner get more than 1 bottle, or less?",
           "Split each bottle into one equal part for every runner. What is one part called?",
-          "Everyone gets a sixth of each bottle, and there are 5 bottles. Count the sixths."
+          "Another one: 4 cakes for 5 children. Everyone gets a fifth of each cake, so 4 fifths. Now do the same with your bottles."
         ],
         "win": "Yes, 5/6 of a bottle each.",
         "win_bars": [
@@ -499,7 +693,7 @@
         "hints": [
           "Will each child get more than 1 cake, or less?",
           "Cut each cake into one equal piece for every child. What is one piece called?",
-          "Everyone gets an eighth of each cake, and there are 3 cakes. Count the eighths."
+          "Another one: 2 pies for 7 children. Everyone gets a seventh of each pie, so 2 sevenths. Now do the same with your cakes."
         ],
         "win": "Yes, 3/8 of a cake each.",
         "win_bars": [
@@ -524,8 +718,9 @@
         "hints": [
           "Will each runner get more than 1 bottle, or less?",
           "Split each bottle into one equal part for every runner. What is one part called?",
-          "Everyone gets a sixth of each bottle, and there are 5 bottles. Count the sixths."
-        ]
+          "Another one: 4 cakes for 5 children. Everyone gets a fifth of each cake, so 4 fifths. Now do the same with your bottles."
+        ],
+        "key_check": "5/6"
       },
       {
         "id": "q3",
@@ -537,8 +732,9 @@
         "hints": [
           "Will each child get more than 1 cake, or less?",
           "Cut each cake into one equal piece for every child. What is one piece called?",
-          "Everyone gets an eighth of each cake, and there are 3 cakes. Count the eighths."
-        ]
+          "Another one: 2 pies for 7 children. Everyone gets a seventh of each pie, so 2 sevenths. Now do the same with your cakes."
+        ],
+        "key_check": "3/8"
       }
     ]
   }

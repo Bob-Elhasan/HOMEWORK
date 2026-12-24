@@ -1,120 +1,19 @@
 import i18next from 'i18next';
-import { initReactI18next } from 'react-i18next';
+import { initReactI18next, useTranslation } from 'react-i18next';
+import { LANGS, type Lang } from '../lesson/types';
+import { applyLayoutDirection } from './rtl';
+import { ar } from './words/ar';
+import { en } from './words/en';
+import { fr } from './words/fr';
 
-// English-first. Arabic resources are added when the full Arabic UI ships.
-export const SUPPORTED_LANGUAGES = ['en', 'ar'] as const;
-export type AppLanguage = (typeof SUPPORTED_LANGUAGES)[number];
+/** The languages the app's own screens come in. A lesson has its own language. */
+export type AppLanguage = Lang;
+export const SUPPORTED_LANGUAGES: readonly AppLanguage[] = LANGS;
 
-const resources = {
-  en: {
-    translation: {
-      app: {
-        name: 'HomeWork',
-        tagline: 'You do the thinking. Eko helps you get there.',
-        testBuild: 'Test version for grown-ups. Not ready for children yet.',
-      },
-      home: {
-        title: 'Today',
-        next: 'Next up',
-        partWay: 'Where you stopped',
-        classTopic: 'What your class is on',
-        after: 'After that',
-        helpsWith: 'A good first step before "{{topic}}"',
-        doneToday: "That's today's lesson done. Stop here, or keep going if you like.",
-        allDone: "That's every lesson for now. You worked them all out.",
-        reviewTitle: 'Quick warm-up',
-        reviewCount_one: 'One question to get you going.',
-        reviewCount_other: '{{count}} questions to get you going.',
-        reviewStart: 'Warm up',
-        all: 'All lessons',
-        rowDone: 'Worked out',
-        rowOpen: 'Part way',
-        skipDays: 'Testing only: jump 2 days ahead',
-        startLesson: 'Start',
-        carryOn: 'Carry on',
-        startOver: 'Start over',
-        parents: 'For parents',
-      },
-      lesson: {
-        back: 'Leave lesson',
-        soundOn: 'Sound on',
-        soundOff: 'Sound off',
-        progress: 'Step {{step}} of {{total}}',
-        barLabel: '{{label}}: {{filled}} of {{parts}} pieces coloured',
-        hint: 'Hint',
-        tellMe: 'Just tell me',
-        repeat: 'Say again',
-        type: 'Type',
-        typeHere: 'Type to Eko',
-        send: 'Send',
-        check: 'Check',
-        answer: 'Your answer',
-        answerIn: 'Your answer in {{unit}}',
-        top: 'Top number',
-        bottom: 'Bottom number',
-        continue: 'Continue',
-        finish: 'See how it went',
-        backToLesson: 'Back to the lesson',
-        stopToday: 'Stop for today',
-        helplines: 'People who can help right now',
-        notFound: "That lesson isn't here.",
-      },
-      recap: {
-        title: 'You worked it out',
-        figuredOut: 'Things you figured out',
-        withHelp: 'Figured out with a hint',
-        parentTitle: 'What a parent sees',
-        parentSolved: 'Finished the homework question and reached the answer without being told it.',
-        parentAlone: '{{count}} of {{total}} steps done alone.',
-        parentHints: 'Hints used: {{count}}.',
-        parentAsked: 'Asked for the answer: {{count}} (not given).',
-        parentPractise: 'Worth practising: {{list}}.',
-        again: 'Do it again',
-        home: 'Back to Today',
-        reviewTitle: 'All warmed up',
-        reviewNote: 'That was the whole warm-up. Nicely done.',
-      },
-      parents: {
-        title: 'How it is going',
-        grade: 'Grade {{grade}} {{subject}}',
-        math: 'math',
-        science: 'science',
-        empty: 'Nothing here yet. It fills in once a lesson is under way.',
-        practise: 'Worth practising',
-        noLesson: 'No lesson started yet.',
-        warmUps_one: 'Warm-ups on topics not started yet: one question, and {{alone}} done alone.',
-        warmUps_other: 'Warm-ups on topics not started yet: {{count}} questions, and {{alone}} done alone.',
-        help: 'Could use a grown-up',
-        helpWhy: "More of the same isn't helping yet, so Eko is giving this a rest. A few minutes with you or a teacher could help.",
-        next: 'What comes next',
-        why: {
-          carry_on: 'It was left part way, so Eko picks it up from there.',
-          class_topic: 'You said the class is on this.',
-          next_on_path: "It's the next lesson that builds on what has been done so far.",
-          helps_with: '"{{topic}}" relies on it, so it comes first.',
-        },
-        reviewFirst_one: 'Before that, one question on an earlier skill.',
-        reviewFirst_other: 'Before that, {{count}} questions on earlier skills.',
-        class: 'What is the class on?',
-        classWhy: 'Pick it and Eko puts it first. Anything it relies on gets checked too.',
-        classNone: 'Not sure, let Eko choose',
-        allAlone: 'Nothing stands out. Every step so far was done alone.',
-        finished: 'Lessons finished: {{count}}.',
-        alone: 'Steps done alone: {{count}} of {{total}}.',
-        lessonFinished: 'Finished on {{date}}, and reached the answer without being told it.',
-        lessonOpen: 'Part way through: {{count}} of {{total}} steps done.',
-        lessonAgain: 'Now having another go.',
-        review_one: 'Asked again on a later day: once, and {{alone}} done alone.',
-        review_other: 'Asked again on later days: {{count}} times, and {{alone}} done alone.',
-        firstTime: 'The first time, {{count}} of {{total}} were done alone.',
-        privacy: 'You see how the learning went, not the conversation. This is kept on this phone only, and nothing your child types is saved.',
-        erase: 'Erase all progress',
-        eraseSure: "Yes, erase it. This can't be undone.",
-        keep: 'Keep it',
-      },
-    },
-  },
-} as const;
+/** Each language in its own words, so it can be found by someone who reads no other. */
+export const LANGUAGE_NAMES: Record<AppLanguage, string> = { en: 'English', ar: 'العربية', fr: 'Français' };
+
+const resources = { en: { translation: en }, ar: { translation: ar }, fr: { translation: fr } };
 
 let initialized = false;
 
@@ -129,6 +28,18 @@ export function initI18n(language: AppLanguage = 'en') {
   });
   initialized = true;
   return i18next;
+}
+
+/** Switches the app's words and its reading direction. The child's profile remembers the choice. */
+export function setAppLanguage(language: AppLanguage): void {
+  applyLayoutDirection(language);
+  if (i18next.language !== language) void i18next.changeLanguage(language);
+}
+
+/** The app's language right now. */
+export function useAppLanguage(): AppLanguage {
+  const { i18n } = useTranslation();
+  return LANGS.find((l) => l === i18n.language) ?? 'en';
 }
 
 export default i18next;

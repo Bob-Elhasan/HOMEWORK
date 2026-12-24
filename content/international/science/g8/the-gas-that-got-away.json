@@ -1,0 +1,220 @@
+{
+  "id": "sc.g8.intl.the-gas-that-got-away",
+  "curriculum": "international",
+  "subject": "science",
+  "grade": 8,
+  "status": "draft",
+  "language": "en",
+  "systems": ["american", "british", "ib"],
+  "covers": [
+    { "system": "american", "code": "MS-PS1" },
+    { "system": "british", "code": "SC-KS3-CH-4" },
+    { "system": "ib", "code": "MYP-SC-C" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Use conservation of mass to explain an apparent loss of mass in a reaction that makes a gas, and to work out the mass of the gas.",
+      "source_outcomes": ["NGSS MS-PS1-5", "England KS3 science, Chemistry: chemical reactions and conservation of mass", "IB MYP science, Processing and evaluating"]
+    }
+  ],
+  "skills": ["sc.g8.reactions.mass-conservation"],
+  "needs": [],
+  "explain": "A chemical reaction rearranges atoms; it does not make or destroy them. If an open container gets lighter, some of the product has left, often as a gas. The missing mass is the mass of what escaped.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Hana puts an open cup holding 100 g of vinegar on a scale, then adds 4 g of baking soda. It fizzes. When the fizzing stops, the liquid in the cup weighs 102 g, not counting the cup. Nothing splashed out. How many grams of gas left the cup?",
+      "rubric": ["Adds the masses of the two starting materials.", "Uses conservation of mass: the difference from the final mass is the gas that escaped."],
+      "answer_key": "2",
+      "hints": [
+        "Atoms do not vanish. So what should the total have been if nothing left?",
+        "Find the mass that went in altogether, then compare it with the mass still in the cup.",
+        "If 50 g and 3 g go into an open beaker and 52 g stays, then 53 went in and 1 g floated off. Do the same with Hana's numbers."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Mass is destroyed when something fizzes and the reading drops.",
+      "exposing_question": "If the bubbles carry something out of the cup, where has that mass gone?"
+    }
+  ],
+  "explain_back": "In your own words, why did the cup end up lighter than what you put in, without breaking any rule of science?",
+  "guided": {
+    "topic": "Mass in a fizzing reaction",
+    "opening": {
+      "say": "A guess first. It doesn't count. Vinegar and baking soda fizz in an open cup, and it ends up lighter than what went in. Why, do you think?",
+      "board": { "kind": "cards", "cards": [{ "text": "vinegar", "note": "100 g" }, { "text": "baking soda", "note": "4 g" }] },
+      "options": [
+        { "text": "Something left the cup", "reply": "Okay, keep that guess. We'll check it.", "match": ["something left", "it left", "escaped", "went into the air"] },
+        { "text": "Some matter was destroyed", "reply": "Okay, let's test that against the numbers.", "match": ["destroyed", "it disappeared", "vanished", "it's gone"] },
+        { "text": "Not sure", "reply": "That's fine. The numbers will help us.", "match": ["i don't know", "don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "bubbles",
+        "figured_out": "The bubbles are a new gas",
+        "practise": "spotting that a reaction has made a gas",
+        "say": "Hana sees lots of bubbles. What are the bubbles?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "vinegar" }, { "text": "+ baking soda" }, { "text": "fizzing" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "A gas made by reaction", "correct": true, "match": ["a gas", "gas", "new gas", "carbon dioxide"] },
+            { "text": "Boiling water", "match": ["boiling", "steam"] },
+            { "text": "Air trapped in the powder", "match": ["trapped air", "air in the powder", "just air"] }
+          ]
+        },
+        "hints": [
+          "The cup did not get hot enough to boil. What else makes bubbles?",
+          "A reaction can make a new substance. What state is it in if it rises as bubbles?",
+          "A fizzy drink has bubbles that rise and pop at the top. What are those bubbles full of?"
+        ],
+        "win": "Yes. The reaction makes carbon dioxide gas, which rises and leaves the cup."
+      },
+      {
+        "id": "total",
+        "skill": "sc.g8.reactions.mass-conservation",
+        "figured_out": "All atoms that went in still exist",
+        "practise": "using conservation of mass for a starting total",
+        "say": "A reaction rearranges atoms. What must be true about the total mass of everything, gas included?",
+        "board": { "kind": "table", "head": ["", "Mass"], "rows": [["vinegar", "100 g"], ["baking soda", "4 g"], ["all products", "?"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Same as what went in", "correct": true, "match": ["same as before", "same", "stays the same", "it is conserved"] },
+            { "text": "Smaller, atoms are lost", "match": ["smaller", "atoms are lost", "less"] },
+            { "text": "Bigger, gas is extra", "match": ["bigger", "extra", "more"] }
+          ]
+        },
+        "hints": [
+          "Think about what happens to atoms in a reaction. Do any disappear?",
+          "If every atom that started is still somewhere, how does the total compare?",
+          "Take a model of blocks apart and build something else. Count the blocks again. What do you notice?"
+        ],
+        "hint_shows": [null, { "focus": [2] }, null],
+        "win": "Right. Mass is conserved. Every atom is still somewhere."
+      },
+      {
+        "id": "final",
+        "skill": "sc.g8.reactions.mass-conservation",
+        "figured_out": "Missing mass is the gas that left",
+        "practise": "working out the mass of an escaped gas",
+        "say": "The cup holds 102 grams after fizzing. How many grams of gas left it?",
+        "board": { "kind": "table", "head": ["Before", "After"], "rows": [["100 g vinegar", "102 g in cup"], ["4 g baking soda", "gas: ?"]] },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "g",
+          "replies": {
+            "102": "That is what stayed in the cup. What was the total before anything left?",
+            "104": "That is everything that went in. How much of it is still in the cup?",
+            "4": "Some of the baking soda's atoms stayed in the liquid. Compare the total before with the total after."
+          }
+        },
+        "hints": [
+          "Atoms do not vanish. So what should the total have been if nothing left?",
+          "Find the mass that went in altogether, then compare it with the mass still in the cup.",
+          "If 50 g and 3 g go into an open beaker and 52 g stays, then 53 went in and 1 g floated off. Do the same with Hana's numbers."
+        ],
+        "hint_shows": [null, { "focus": [0, 1] }, null],
+        "win": "Yes, 2 grams. The mass did not vanish. It left the cup as gas."
+      },
+      {
+        "id": "check",
+        "figured_out": "A reaction with no gas can test the idea",
+        "practise": "choosing a safe, fair check for lost mass",
+        "say": "A friend says reacting can destroy mass. Which safe test, in an open cup, would check that?",
+        "board": { "kind": "table", "head": ["Set up", "Gas can escape?"], "rows": [["fizzing cup", "yes"], ["new test", "?"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Weigh a reaction with no gas", "correct": true, "match": ["no gas", "no bubbles", "makes no gas", "without gas", "no fizz"] },
+            { "text": "Use a bigger open cup", "match": ["bigger cup"] },
+            { "text": "Stir it more quickly", "match": ["stir"] }
+          ]
+        },
+        "hints": [
+          "In the fizzing cup, something got away. What kind of reaction would let nothing get away?",
+          "Choose a reaction where everything new stays in the open cup, then compare before and after.",
+          "To check whether melting ice loses mass, weigh it in a cup before and after. Nothing floats off. Which reaction is like that?"
+        ],
+        "win": "Exactly. With no gas to leave, the open cup reads the same before and after. Never close a fizzing bottle at home: it can burst."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is another case, the other way round. Iron wool rusts in the air and gets heavier.",
+        "board": { "kind": "table", "head": ["", "Mass"], "rows": [["iron wool", "10 g"], ["after rusting", "more"]] }
+      },
+      {
+        "say": "The iron joined with oxygen and a little water from the air. The extra mass is what came in.",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "iron" }, { "text": "+ oxygen" }, { "text": "rust" }] },
+        "show": { "focus": [1] }
+      },
+      {
+        "say": "Nothing was created. In an open container, look for what came in or what left, then add it all up.",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "iron" }, { "text": "+ oxygen" }, { "text": "rust" }] },
+        "show": { "write": ["count what came in or left"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "sc.g8.reactions.mass-conservation",
+        "figured_out": "Finding the mass of an escaped gas",
+        "practise": "working out the mass of an escaped gas",
+        "say": "This one is about \"Mass in a fizzing reaction\". What do you get?",
+        "board": { "kind": "table", "head": ["Before", "After"], "rows": [["150 g liquid", "153 g left"], ["5 g powder", "gas: ?"]] },
+        "answer": { "type": "number", "question_id": "q2", "unit": "g" },
+        "hints": [
+          "Start with everything that went into the flask.",
+          "The gas is the difference between what went in and what stayed.",
+          "If 30 g and 6 g go in and 31 g stays, then 36 went in and 5 g left. Use your own numbers the same way."
+        ],
+        "win": "Yes, 2 grams. That is the gas that escaped."
+      },
+      {
+        "id": "review-2",
+        "skill": "sc.g8.reactions.mass-conservation",
+        "figured_out": "Mass in a reaction with no gas",
+        "practise": "using conservation of mass when no gas forms",
+        "say": "This one is about \"Mass in a fizzing reaction\". What do you get?",
+        "board": { "kind": "table", "head": ["Open beaker", "Mass"], "rows": [["first liquid", "60 g"], ["second liquid", "3 g"], ["after", "?"]] },
+        "answer": { "type": "number", "question_id": "q3", "unit": "g" },
+        "hints": [
+          "No gas forms. Did anything leave the beaker?",
+          "Nothing leaves, so the total mass stays what it was at the start.",
+          "A beaker with 40 g of one liquid gets 2 g of another. A solid forms, no gas, and it holds 42 g. Now add yours."
+        ],
+        "win": "Yes, 63 grams. No gas formed, so nothing left the beaker."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "A powder of 5 g is added to 150 g of liquid in an open flask. A gas bubbles off. Afterwards the contents weigh 153 g. How many grams of gas left?",
+        "rubric": ["Adds the starting masses.", "Takes away what is left."],
+        "answer_key": "2",
+        "hints": [
+          "Start with everything that went into the flask.",
+          "The gas is the difference between what went in and what stayed.",
+          "If 30 g and 6 g go in and 31 g stays, then 36 went in and 5 g left. Use your own numbers the same way."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "In a lab, a teacher adds 3 g of one liquid to 60 g of another in an open beaker. A solid forms, but no gas. Nothing splashes out. What is the total mass of the contents afterwards, in grams?",
+        "rubric": ["Sees that no gas forms, so nothing leaves the beaker.", "Adds the two starting masses."],
+        "answer_key": "63",
+        "hints": [
+          "No gas forms. Did anything leave the beaker?",
+          "Nothing leaves, so the total mass stays what it was at the start.",
+          "A beaker with 40 g of one liquid gets 2 g of another. A solid forms, no gas, and it holds 42 g. Now add yours."
+        ]
+      }
+    ]
+  }
+}

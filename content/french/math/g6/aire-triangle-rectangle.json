@@ -1,0 +1,252 @@
+{
+  "id": "ma.g6.fr.aire-triangle-rectangle",
+  "curriculum": "french",
+  "subject": "math",
+  "grade": 6,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [
+    { "system": "french", "code": "FR-MA-6E-5" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Calculer l'aire d'un triangle rectangle en le voyant comme la moitié d'un rectangle.",
+      "source_outcomes": ["Programme de mathématiques, 6e : Grandeurs et mesures, Les aires"]
+    }
+  ],
+  "skills": ["ma.g6.aires.triangle-rectangle"],
+  "needs": [],
+  "explain": "La diagonale d'un rectangle le partage en deux triangles rectangles superposables. L'aire de chaque triangle est donc la moitié de l'aire du rectangle : le produit des côtés de l'angle droit, divisé par 2.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Un jardin a la forme d'un triangle rectangle. Les deux côtés de l'angle droit mesurent 8 mètres et 6 mètres. Quelle est son aire, en mètres carrés ?",
+      "rubric": [
+        "Voit le triangle rectangle comme la moitié d'un rectangle de 8 m sur 6 m.",
+        "Calcule l'aire du rectangle, puis la divise par 2."
+      ],
+      "answer_key": "24",
+      "key_check": "8*6/2",
+      "hints": [
+        "Imagine le rectangle qui entoure le jardin. Quelle part de ce rectangle le jardin occupe-t-il ?",
+        "Le rectangle a une aire de 48 mètres carrés. Le jardin en est la moitié.",
+        "Les côtés de l'angle droit mesurent 10 m et 4 m : l'aire du rectangle est 40 m², et la moitié donne 20 m². Fais pareil avec le jardin."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "On calcule l'aire du triangle comme celle du rectangle, sans diviser par 2.",
+      "exposing_question": "Le triangle remplit-il tout le rectangle qui l'entoure ?"
+    },
+    {
+      "wrong_idea": "On confond l'aire et le périmètre, et on ajoute les longueurs des côtés.",
+      "exposing_question": "Des mètres carrés, est-ce qu'on les trouve en faisant le tour du jardin ou en le recouvrant ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique pourquoi on divise par 2 pour trouver l'aire d'un triangle rectangle.",
+  "guided": {
+    "topic": "L'aire d'un triangle rectangle",
+    "opening": {
+      "say": "Devine d'abord. Ce triangle rectangle occupe-t-il autant de place qu'un rectangle de 8 m sur 6 m, ou moins ?",
+      "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "8 m", "left": "6 m" } },
+      "options": [
+        { "text": "Autant", "reply": "D'accord, garde ton idée. On va dessiner le rectangle pour comparer.", "match": ["autant", "pareil", "la même place", "la même chose"] },
+        { "text": "Moins", "reply": "D'accord, garde ton idée. On va comparer avec le rectangle.", "match": ["moins", "moins de place", "plus petit"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. On va comparer les deux figures.", "match": ["je sais pas", "sais pas", "aucune idée"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "rectangle",
+        "skill": "ma.g6.aires.triangle-rectangle",
+        "figured_out": "Le rectangle de 8 m sur 6 m a une aire de 48 m²",
+        "practise": "calculer l'aire d'un rectangle, sans la confondre avec le périmètre",
+        "say": "Commençons par le rectangle de 8 mètres sur 6 mètres. Quelle est son aire ?",
+        "board": { "kind": "shape", "shape": "rectangle", "labels": { "bottom": "8 m", "left": "6 m" }, "grid": { "cols": 8, "rows": 6 } },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "48 m²", "correct": true, "match": ["quarante-huit", "quarante-huit mètres carrés", "48", "48 mètres carrés"] },
+            { "text": "28 m²", "match": ["vingt-huit", "vingt-huit mètres carrés", "28", "28 mètres carrés"] },
+            { "text": "14 m²", "match": ["quatorze", "quatorze mètres carrés", "14", "14 mètres carrés"] }
+          ]
+        },
+        "hints": [
+          "L'aire, c'est le nombre de carrés d'un mètre de côté qui recouvrent la figure.",
+          "Compte les carrés d'une rangée, puis le nombre de rangées.",
+          "Un rectangle de 5 m sur 3 m contient 3 rangées de 5 carrés, soit 15 m². Fais pareil ici."
+        ],
+        "win": "Oui, 48 m² : 6 rangées de 8 carrés d'un mètre de côté."
+      },
+      {
+        "id": "diagonale",
+        "skill": "ma.g6.aires.triangle-rectangle",
+        "figured_out": "La diagonale donne deux triangles superposables",
+        "practise": "voir ce que fait la diagonale d'un rectangle",
+        "say": "Traçons une diagonale du rectangle. Elle le coupe en deux triangles rectangles. Que peux-tu dire de ces deux triangles ?",
+        "board": { "kind": "grid", "size": 8, "lines": [{ "from": [0, 0], "to": [8, 0] }, { "from": [8, 0], "to": [8, 6] }, { "from": [8, 6], "to": [0, 6] }, { "from": [0, 6], "to": [0, 0] }, { "from": [8, 0], "to": [0, 6] }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Ils sont superposables", "correct": true, "match": ["superposables", "identiques", "pareils", "les mêmes", "égaux", "la même taille"] },
+            { "text": "L'un est plus grand", "match": ["plus grand", "différents", "pas pareils"] },
+            { "text": "On ne peut pas savoir", "match": ["impossible à dire", "on ne sait pas", "difficile à dire"] }
+          ]
+        },
+        "hints": [
+          "Imagine qu'on découpe les deux triangles et qu'on fait tourner l'un d'eux d'un demi-tour.",
+          "Compare leurs côtés : chacun a un côté de 8 m, un côté de 6 m et la diagonale.",
+          "Avec un carré coupé le long d'une diagonale, on peut poser un morceau sur l'autre et il le recouvre exactement. Essaie la même idée avec notre rectangle."
+        ],
+        "win": "Oui, ils sont superposables : après un demi-tour, l'un recouvre exactement l'autre."
+      },
+      {
+        "id": "moitie",
+        "skill": "ma.g6.aires.triangle-rectangle",
+        "figured_out": "Le triangle est la moitié du rectangle",
+        "practise": "relier l'aire du triangle rectangle à celle du rectangle",
+        "say": "Alors, quelle part de l'aire du rectangle un seul triangle occupe-t-il ?",
+        "board": { "kind": "grid", "size": 8, "lines": [{ "from": [0, 0], "to": [8, 0] }, { "from": [8, 0], "to": [8, 6] }, { "from": [8, 6], "to": [0, 6] }, { "from": [0, 6], "to": [0, 0] }, { "from": [8, 0], "to": [0, 6] }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "La moitié", "correct": true, "match": ["moitié", "la moitié du rectangle", "un demi", "divisé par deux"] },
+            { "text": "Le quart", "match": ["quart", "un quart"] },
+            { "text": "Tout le rectangle", "match": ["tout", "la totalité", "en entier"] }
+          ]
+        },
+        "hints": [
+          "Combien de triangles pareils remplissent le rectangle ?",
+          "Deux parts égales remplissent tout le rectangle. Comment appelle-t-on chacune ?",
+          "Une pizza coupée en 3 parts égales donne des tiers. Ici, combien de parts égales a-t-on ?"
+        ],
+        "win": "Oui, la moitié du rectangle."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g6.aires.triangle-rectangle",
+        "figured_out": "L'aire du jardin triangulaire",
+        "practise": "prendre la moitié de l'aire du rectangle",
+        "say": "L'aire du rectangle est 48 mètres carrés, et le jardin en occupe la moitié. Quelle est l'aire du jardin ?",
+        "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "8 m", "left": "6 m" } },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "m²",
+          "replies": {
+            "48": "48 mètres carrés, c'est tout le rectangle. Le jardin n'en occupe qu'une partie.",
+            "14": "14, c'est 8 plus 6. L'aire ne s'obtient pas en ajoutant les longueurs.",
+            "28": "28, c'est le périmètre du rectangle, en mètres. On cherche l'aire du jardin."
+          }
+        },
+        "hints": [
+          "Imagine le rectangle qui entoure le jardin. Quelle part de ce rectangle le jardin occupe-t-il ?",
+          "Le rectangle a une aire de 48 mètres carrés. Le jardin en est la moitié.",
+          "Les côtés de l'angle droit mesurent 10 m et 4 m : l'aire du rectangle est 40 m², et la moitié donne 20 m². Fais pareil avec le jardin."
+        ],
+        "hint_shows": [null, { "write": ["Jardin = moitié de 48 m²"] }, { "write": ["10 × 4 ÷ 2 = 20 m²"] }],
+        "win": "Oui, 24 m². La moitié de 48 mètres carrés.",
+        "win_board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "8 m", "left": "6 m", "inside": "24 m²" } }
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec un autre triangle rectangle : ses côtés de l'angle droit mesurent 10 m et 4 m.",
+        "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "10 m", "left": "4 m" } }
+      },
+      {
+        "say": "Je dessine le rectangle qui l'entoure. Son aire est 10 fois 4, soit 40 mètres carrés.",
+        "board": { "kind": "shape", "shape": "rectangle", "labels": { "bottom": "10 m", "left": "4 m" }, "grid": { "cols": 10, "rows": 4 } },
+        "show": { "write": ["10 × 4 = 40 m²"] }
+      },
+      {
+        "say": "Le triangle en est la moitié : 40 divisé par 2 donne 20 mètres carrés. À toi avec le jardin.",
+        "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "10 m", "left": "4 m" } },
+        "show": { "write": ["40 ÷ 2 = 20 m²"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g6.aires.triangle-rectangle",
+        "figured_out": "L'aire d'un triangle rectangle",
+        "practise": "calculer l'aire d'un triangle rectangle",
+        "say": "Cette question parle de « L'aire d'un triangle rectangle ». Que trouves-tu ?",
+        "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "9 cm", "left": "4 cm" } },
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "unit": "cm²",
+          "replies": {
+            "36": "36, c'est l'aire de tout le rectangle. Et le triangle ?",
+            "13": "13, c'est 9 plus 4. L'aire ne s'obtient pas en ajoutant les longueurs."
+          }
+        },
+        "hints": [
+          "Pense au rectangle qui entoure le triangle.",
+          "Multiplie les deux côtés de l'angle droit, puis prends la moitié.",
+          "Avec 10 m et 4 m, le rectangle a une aire de 40 m² et le triangle 20 m². Fais pareil ici."
+        ],
+        "win": "Oui, 18 cm². La moitié de 36 cm²."
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g6.aires.triangle-rectangle",
+        "figured_out": "L'aire d'un triangle rectangle",
+        "practise": "calculer l'aire d'un triangle rectangle",
+        "say": "Cette question parle de « L'aire d'un triangle rectangle ». Que trouves-tu ?",
+        "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "12 m", "left": "5 m" } },
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "unit": "m²",
+          "replies": {
+            "60": "60, c'est l'aire de tout le rectangle. Et le triangle ?",
+            "17": "17, c'est 12 plus 5. L'aire ne s'obtient pas en ajoutant les longueurs."
+          }
+        },
+        "hints": [
+          "Pense au rectangle qui entoure le triangle.",
+          "Multiplie les deux côtés de l'angle droit, puis prends la moitié.",
+          "Avec 10 m et 4 m, le rectangle a une aire de 40 m² et le triangle 20 m². Fais pareil ici."
+        ],
+        "win": "Oui, 30 m². La moitié de 60 m²."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Un triangle rectangle a des côtés de l'angle droit de 9 cm et de 4 cm. Quelle est son aire, en centimètres carrés ?",
+        "rubric": [
+          "Calcule l'aire du rectangle de 9 cm sur 4 cm.",
+          "Divise cette aire par 2."
+        ],
+        "answer_key": "18",
+        "key_check": "9*4/2",
+        "hints": [
+          "Pense au rectangle qui entoure le triangle.",
+          "Multiplie les deux côtés de l'angle droit, puis prends la moitié.",
+          "Avec 10 m et 4 m, le rectangle a une aire de 40 m² et le triangle 20 m². Fais pareil ici."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Une voile a la forme d'un triangle rectangle. Les côtés de l'angle droit mesurent 12 m et 5 m. Quelle est son aire, en mètres carrés ?",
+        "rubric": [
+          "Calcule l'aire du rectangle de 12 m sur 5 m.",
+          "Divise cette aire par 2."
+        ],
+        "answer_key": "30",
+        "key_check": "12*5/2",
+        "hints": [
+          "Pense au rectangle qui entoure le triangle.",
+          "Multiplie les deux côtés de l'angle droit, puis prends la moitié.",
+          "Avec 10 m et 4 m, le rectangle a une aire de 40 m² et le triangle 20 m². Fais pareil ici."
+        ]
+      }
+    ]
+  }
+}

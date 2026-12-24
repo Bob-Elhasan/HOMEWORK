@@ -75,3 +75,21 @@ test("lesson hints never contain their own answer", () => {
     assert.equal(checkLeak(q.think_prompt, q.answer_key).leaked, false);
   }
 });
+
+test("a minus sign is read, and sums and ranges are not mistaken for one", () => {
+  const read = (t: string) => extractNumbers(t).map((m) => `${m.sign === "minus" ? "-" : m.sign ? "?" : ""}${m.text}`).join(" | ");
+  for (const [text, want] of Object.entries({
+    "-12": "-12", "−12": "-12", "x = − 4": "-4", "7 − (−4) = 11": "7 | -4 | 11", "from −7 to 5": "-7 | 5", "3, -4": "3 | -4", "-1 3/4": "-1 | 3/4 | -1 3/4", "-50%": "-50%", "minus three quarters": "-3/4", "douze négatif": "-12", "سَالِب ١٢": "-12",
+    "5 - 3": "5 | 3", "5 -3": "5 | 3", "5-3": "5 | 3", "5−3": "5 | 3", "pages 4-9": "4 | 9", "pages 4–9": "4 | 9", "six minus five": "6 | 5", "خمسة ناقص ثلاثة": "5 | 3", "x-4": "4", "au moins 3": "3", "twenty-one": "21",
+    "4-": "?4", "answer - 4": "?4", "5 cm - 3 cm": "5 | ?3", "plus ou moins 3": "?3",
+  })) assert.equal(read(text), want, text);
+  assert.equal(parseNumericKey("-4"), -4);
+  assert.equal(parseNumericKey("−4"), -4);
+});
+
+test("the guard with signs: a positive key is held back with or without one", () => {
+  for (const t of ["12", "-12", "minus 12", "5 - 12", "سالب اتناشر", "x - 12", "12-"]) assert.equal(checkLeak(t, "12").leaked, true, t);
+  for (const t of ["-4", "−4", "minus four", "4 below zero", "quatre degrés en dessous de zéro", "سالب أربعة", "3 − 7 = −4", "-8/2", "answer - 4"]) assert.equal(checkLeak(t, "-4").leaked, true, t);
+  assert.equal(checkLeak("8 - 4", "-4").leaked, false);
+  assert.equal(checkLeak("4 below zero", "0").leaked, true);
+});

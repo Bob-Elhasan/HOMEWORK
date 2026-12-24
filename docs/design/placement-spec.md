@@ -269,7 +269,7 @@ The raw response log is kept so that `learning-analytics-scientist` can re-score
 
 ### 8.2 What the parent sees
 A "starting point" card, never a score:
-- Wording pattern (final copy by `product-designer`, checked against `docs/school/ethics-checklist.md`): "Starting point in {strand label}: Ibi is starting with {school grade word, e.g. Primary 3} work. This comes from a short check, not a test. Ibi will check it again over the next two sessions."
+- Wording pattern (final copy by `product-designer`, checked against `docs/school/ethics-checklist.md`): "Starting point in {strand label}: Eko is starting with {school grade word, e.g. Primary 3} work. This comes from a short check, not a test. Eko will check it again over the next two sessions."
 - The band is shown as the grade of work, using the school's grade words, not as "below grade". This is an estimate from five items or fewer; it must not read as a verdict.
 - Confidence in plain words: `low` and `medium` show "early estimate"; `high` shows "checked over three sessions". No percentages, no item counts, no comparison with other children.
 - Item content and per-item outcomes are not shown to the parent (it would expose items and invite coaching).
@@ -306,7 +306,7 @@ After each re-check, pool all scored evidence from sessions 1 to 3 (re-check ite
 - At most one level of change per session.
 - Upgrades are deliberately easier than downgrades, because the short check is known to lean low and a shy "I don't know" should not push a child down.
 - Hint levels from ordinary lessons in sessions 2 and 3 on this strand add to `e(L)` at the lesson's level with the same mapping as 6.3, capped at 0.5 per session. They can never trigger a change on their own.
-- Every change is logged in `placement_changes` and updates the parent card ("Ibi moved the starting point to Primary 4 work after more practice").
+- Every change is logged in `placement_changes` and updates the parent card ("Eko moved the starting point to Primary 4 work after more practice").
 
 **Confidence after session 3:** `high` if no change happened in session 3 and at least 75% (working value) of at least 4 re-check items agree with the final `start_level` (agree means `correct` at or below it, a miss above it). Otherwise `medium`. Then `status = settled`.
 

@@ -1,0 +1,234 @@
+{
+  "id": "fr.g5.fr.accord-sujet-verbe",
+  "curriculum": "french",
+  "subject": "french",
+  "grade": 5,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [{ "system": "french", "code": "FR-FR-CM2-30" }],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Accorder le verbe avec son sujet, même quand un autre nom s'intercale entre le noyau du groupe sujet et le verbe.",
+      "source_outcomes": ["Programme de français, CM2 : Grammaire et orthographe grammaticale, Accorder le sujet et le verbe"]
+    }
+  ],
+  "skills": ["fr.g5.orthographe.accord-sujet-verbe"],
+  "needs": [],
+  "explain": "Le verbe s'accorde avec son sujet. Dans un long groupe sujet, c'est le noyau qui commande l'accord, pas le nom le plus proche du verbe.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Conjugue « dormir » au présent : « Les chats de ma voisine ___ sur le canapé. »",
+      "rubric": [
+        "Trouve le groupe sujet et son noyau « chats ».",
+        "Accorde le verbe au pluriel, sans se laisser tromper par « voisine »."
+      ],
+      "answer_key": "dorment",
+      "hints": [
+        "Cherche d'abord qui dort : le mot principal du sujet est-il au singulier ou au pluriel ?",
+        "Remplace tout le groupe sujet par un pronom, puis conjugue « dormir » avec ce pronom.",
+        "Dans « Les clés de la maison brillent », le noyau est « clés » : on remplace par « elles » et on écrit « brillent ». Fais pareil avec les chats."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Le verbe s'accorde avec le nom placé juste avant lui.",
+      "exposing_question": "Dans « Les clés de la maison brillent », est-ce la maison qui brille ?"
+    },
+    {
+      "wrong_idea": "Au pluriel, on met un « s » à la fin du verbe.",
+      "exposing_question": "Dans « ils chantent », quelles sont les dernières lettres du verbe ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique comment tu trouves avec quel mot le verbe s'accorde.",
+  "guided": {
+    "topic": "L'accord du verbe avec son sujet",
+    "opening": {
+      "say": "Devine d'abord. Dans « Les chats de ma voisine », le verbe suivra-t-il « chats » ou « voisine » ?",
+      "board": { "kind": "text", "lines": ["Les chats de ma voisine ___", "sur le canapé."] },
+      "options": [
+        { "text": "Il suivra « chats »", "reply": "D'accord, garde ton idée. On va la vérifier.", "match": ["chats", "les chats", "le mot chats"] },
+        { "text": "Il suivra « voisine »", "reply": "D'accord, garde ton idée. On va la vérifier.", "match": ["voisine", "ma voisine", "le mot voisine"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. On va mener l'enquête ensemble.", "match": ["je sais pas", "sais pas", "aucune idée"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "groupe-sujet",
+        "figured_out": "Le sujet est tout un groupe de mots",
+        "practise": "délimiter le groupe sujet avec la question « Qui est-ce qui ? »",
+        "say": "Qui est-ce qui est sur le canapé ? Trouve le groupe sujet en entier.",
+        "board": { "kind": "text", "lines": ["Les chats de ma voisine ___", "sur le canapé."] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Les chats de ma voisine", "correct": true, "match": ["les chats de la voisine", "tous les chats de ma voisine"] },
+            { "text": "ma voisine", "match": ["seulement ma voisine", "la voisine"] },
+            { "text": "le canapé", "match": ["sur le canapé", "canapé"] }
+          ]
+        },
+        "hints": [
+          "Commence par « Ce sont... » et finis par « qui sont sur le canapé ».",
+          "Le canapé est l'endroit. Cherche qui s'y installe, avec tous les mots qui vont ensemble.",
+          "Dans « Les clés de la maison brillent », le sujet est tout le groupe « Les clés de la maison ». Fais pareil ici."
+        ],
+        "win": "Oui : « Les chats de ma voisine ». C'est le groupe sujet."
+      },
+      {
+        "id": "noyau",
+        "skill": "fr.g5.orthographe.accord-sujet-verbe",
+        "figured_out": "Le noyau du sujet est « chats »",
+        "practise": "trouver le noyau d'un groupe sujet",
+        "say": "Dans ce groupe, un mot est le nom noyau : il commande tout. Lequel ?",
+        "board": { "kind": "text", "lines": ["Les chats de ma voisine"] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "chats", "correct": true, "match": ["les chats", "chat"] },
+            { "text": "voisine", "match": ["ma voisine", "voisin"] }
+          ]
+        },
+        "hints": [
+          "Le noyau, c'est le nom qu'on ne peut pas enlever.",
+          "Essaie d'enlever « de ma voisine ». Que reste-t-il, et de qui parle-t-on ?",
+          "Dans « Les clés de la maison », on peut dire « Les clés » tout court : le noyau est « clés ». Et ici ?"
+        ],
+        "win": "Oui, « chats ». « de ma voisine » dit seulement à qui ils sont."
+      },
+      {
+        "id": "pronom",
+        "skill": "fr.g5.orthographe.accord-sujet-verbe",
+        "figured_out": "Le groupe sujet se remplace par « ils »",
+        "practise": "remplacer un groupe sujet par un pronom pour accorder le verbe",
+        "say": "Par quel pronom peut-on remplacer « Les chats de ma voisine » ?",
+        "board": { "kind": "cards", "cards": [{ "text": "nous" }, { "text": "ils" }, { "text": "elles" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "ils", "correct": true, "match": ["ils au pluriel", "ils avec un s"] },
+            { "text": "elles", "match": ["elles au pluriel", "elles avec un s"] },
+            { "text": "nous", "match": ["le pronom nous"] }
+          ]
+        },
+        "hints": [
+          "Le noyau est « chats » : un seul chat ou plusieurs ? Masculin ou féminin ?",
+          "« chats » est un nom masculin au pluriel. Choisis le pronom qui va avec.",
+          "« Les clés de la maison » devient « elles », car « clés » est féminin pluriel. Et « chats » ?"
+        ],
+        "win": "Oui, « ils ». Le verbe sera au pluriel."
+      },
+      {
+        "id": "final",
+        "skill": "fr.g5.orthographe.accord-sujet-verbe",
+        "figured_out": "Le verbe « dormir » accordé avec « chats »",
+        "practise": "accorder le verbe avec le noyau du groupe sujet",
+        "say": "Maintenant, conjugue « dormir » au présent avec ce sujet. Quel mot complète la phrase ?",
+        "board": { "kind": "text", "lines": ["Les chats de ma voisine ___", "sur le canapé."], "mark": ["chats"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "dorme": "À l'oreille, c'est juste. Avec « ils », quelles lettres écrit-on à la fin ?",
+            "dort": "« dort » va avec un sujet au singulier. Est-ce la voisine qui est sur le canapé ?",
+            "dormirent": "« dormirent » raconte le passé. La consigne demande le présent.",
+            "dormons": "« dormons » va avec « nous ». Ici, quel pronom as-tu trouvé ?"
+          }
+        },
+        "hints": [
+          "Cherche d'abord qui dort : le mot principal du sujet est-il au singulier ou au pluriel ?",
+          "Remplace tout le groupe sujet par un pronom, puis conjugue « dormir » avec ce pronom.",
+          "Dans « Les clés de la maison brillent », le noyau est « clés » : on remplace par « elles » et on écrit « brillent ». Fais pareil avec les chats."
+        ],
+        "hint_shows": [{ "write": ["noyau : chats"] }, { "write": ["ils ___"] }, { "write": ["Les clés de la maison brillent."] }],
+        "win": "Oui, « dorment ». Le noyau « chats » est au pluriel : on écrit « ent » à la fin.",
+        "win_board": { "kind": "text", "lines": ["Les chats de ma voisine dorment", "sur le canapé."], "mark": ["chats", "dorment"] }
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec une autre phrase : « Le bouquet de roses sent bon. »",
+        "board": { "kind": "text", "lines": ["Le bouquet de roses sent bon."] }
+      },
+      {
+        "say": "Qui est-ce qui sent bon ? Le bouquet de roses. Le noyau est « bouquet ».",
+        "board": { "kind": "text", "lines": ["Le bouquet de roses sent bon."], "mark": ["bouquet"] }
+      },
+      {
+        "say": "Je remplace par « il ». J'écris donc « sent », au singulier, même si « roses » est juste avant.",
+        "board": { "kind": "table", "head": ["noyau", "pronom", "verbe"], "rows": [["bouquet", "il", "sent"]] },
+        "show": { "focus": [0] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "fr.g5.orthographe.accord-sujet-verbe",
+        "figured_out": "L'accord du verbe avec son sujet",
+        "practise": "accorder un verbe quand un nom au singulier le précède",
+        "say": "Cette question parle de « L'accord du verbe avec son sujet ». Quel mot complète la phrase ?",
+        "board": { "kind": "text", "lines": ["Les élèves de ma classe ___", "le bus. (prendre, au présent)"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "prend": "« prend » va avec un sujet au singulier. Cherche le noyau du groupe sujet."
+          }
+        },
+        "hints": [
+          "Qui est-ce qui monte dans le bus ? Trouve le noyau.",
+          "Remplace le groupe sujet par un pronom, puis conjugue.",
+          "Dans « Les clés de la maison brillent », le noyau « clés » commande le verbe. Fais pareil ici."
+        ],
+        "win": "Oui, « prennent » : le noyau « élèves » est au pluriel."
+      },
+      {
+        "id": "review-2",
+        "skill": "fr.g5.orthographe.accord-sujet-verbe",
+        "figured_out": "L'accord du verbe avec son sujet",
+        "practise": "accorder un verbe quand un nom au pluriel le précède",
+        "say": "Cette question parle de « L'accord du verbe avec son sujet ». Quel mot complète la phrase ?",
+        "board": { "kind": "text", "lines": ["La sœur de mes amis ___", "à l'heure. (venir, au présent)"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "viennent": "« viennent » irait avec « mes amis ». Cherche le noyau du groupe sujet."
+          }
+        },
+        "hints": [
+          "Qui est-ce qui arrive à l'heure ? Trouve le noyau.",
+          "Remplace le groupe sujet par un pronom, puis conjugue.",
+          "Dans « Le bouquet de roses sent bon », le noyau « bouquet » commande le verbe. Fais pareil ici."
+        ],
+        "win": "Oui, « vient » : le noyau « sœur » est au singulier."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Conjugue « prendre » au présent : « Les élèves de ma classe ___ le bus. »",
+        "rubric": ["Accorde le verbe avec le noyau « élèves », au pluriel."],
+        "answer_key": "prennent",
+        "hints": [
+          "Qui est-ce qui monte dans le bus ? Trouve le noyau.",
+          "Remplace le groupe sujet par un pronom, puis conjugue.",
+          "Dans « Les clés de la maison brillent », le noyau « clés » commande le verbe. Fais pareil ici."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Conjugue « venir » au présent : « La sœur de mes amis ___ à l'heure. »",
+        "rubric": ["Accorde le verbe avec le noyau « sœur », au singulier."],
+        "answer_key": "vient",
+        "hints": [
+          "Qui est-ce qui arrive à l'heure ? Trouve le noyau.",
+          "Remplace le groupe sujet par un pronom, puis conjugue.",
+          "Dans « Le bouquet de roses sent bon », le noyau « bouquet » commande le verbe. Fais pareil ici."
+        ]
+      }
+    ]
+  }
+}

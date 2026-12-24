@@ -1,0 +1,261 @@
+{
+  "id": "fr.g7.fr.reconnaitre-un-temps-compose",
+  "curriculum": "french",
+  "subject": "french",
+  "grade": 7,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [{ "system": "french", "code": "FR-FR-5E-24" }],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Identifier un temps composé en observant le temps de l'auxiliaire et la présence du participe passé.",
+      "source_outcomes": ["Programme de français, 5e : Grammaire et orthographe grammaticale, Maitriser la composition des formes verbales pour identifier un temps et le conjuguer"]
+    }
+  ],
+  "skills": ["fr.g7.conjugaison.temps-composes"],
+  "needs": [],
+  "explain": "Un temps composé réunit un auxiliaire (avoir ou être) et un participe passé. Le temps de l'auxiliaire permet de nommer le temps composé.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "« Nous avions fini notre exposé avant la sonnerie. » À quel temps est conjugué le verbe « finir » dans cette phrase ?",
+      "rubric": [
+        "Repère l'auxiliaire « avoir » et le participe passé « fini ».",
+        "Reconnaît que l'auxiliaire est à l'imparfait et en déduit le nom du temps composé."
+      ],
+      "answer_key": "plus-que-parfait",
+      "accept": ["plus que parfait de l'indicatif"],
+      "hints": [
+        "Regarde d'abord l'auxiliaire seul, « avions » : à quel temps est-il ?",
+        "Chaque temps composé correspond à un temps simple de l'auxiliaire. Lequel correspond à l'imparfait ?",
+        "Dans « vous aurez fini », l'auxiliaire est au futur : le temps composé est le futur antérieur. Fais le même raisonnement avec « avions »."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Comme « avions » est à l'imparfait, toute la forme « avions fini » est à l'imparfait.",
+      "exposing_question": "À l'imparfait, combien de mots faut-il pour conjuguer « finir » ?"
+    },
+    {
+      "wrong_idea": "Dès qu'il y a un participe passé, c'est le passé composé.",
+      "exposing_question": "Entre « nous avons fini » et « nous avions fini », qu'est-ce qui change ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique comment tu reconnais le nom d'un temps composé.",
+  "guided": {
+    "topic": "Reconnaître un temps composé",
+    "opening": {
+      "say": "Première intuition : « nous avions fini » parle-t-il du passé, du présent ou du futur ?",
+      "board": { "kind": "text", "lines": ["Nous avions fini notre exposé", "avant la sonnerie."] },
+      "options": [
+        { "text": "Du passé", "reply": "D'accord, garde cette idée. Voyons comment le verbe est construit.", "match": ["le passé", "passé"] },
+        { "text": "Du présent", "reply": "D'accord, garde cette idée. Regardons le verbe de près.", "match": ["le présent", "présent"] },
+        { "text": "Du futur", "reply": "D'accord, garde cette idée. Regardons le verbe de près.", "match": ["le futur", "futur"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. Le verbe va nous renseigner.", "match": ["je sais pas", "sais pas", "aucune idée"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "deux-mots",
+        "no_example": true,
+        "skill": "fr.g7.conjugaison.temps-composes",
+        "figured_out": "La forme réunit un auxiliaire et un participe passé",
+        "practise": "distinguer un temps simple d'un temps composé",
+        "say": "Observe « avions fini ». De quoi cette forme verbale est-elle faite ?",
+        "board": { "kind": "text", "lines": ["nous avions fini"], "mark": ["avions", "fini"] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Un auxiliaire et un participe passé", "correct": true, "match": ["auxiliaire et participe", "auxiliaire avec un participe passé", "l'auxiliaire et le participe"] },
+            { "text": "Deux verbes à l'infinitif", "match": ["deux infinitifs", "l'infinitif"] },
+            { "text": "Un seul verbe simple", "match": ["un temps simple", "un seul mot", "un verbe simple"] }
+          ]
+        },
+        "hints": [
+          "Compte les mots de la forme verbale, puis demande-toi le rôle de chacun.",
+          "Le premier mot aide à conjuguer. Le second garde le sens de « finir ».",
+          "Dans « tu as chanté », « as » aide à conjuguer et « chanté » donne le sens. Et ici ?"
+        ],
+        "win": "Oui : un auxiliaire, « avions », et un participe passé, « fini ». C'est un temps composé."
+      },
+      {
+        "id": "quel-auxiliaire",
+        "no_example": true,
+        "figured_out": "L'auxiliaire est « avoir »",
+        "practise": "reconnaître l'infinitif de l'auxiliaire",
+        "say": "De quel verbe vient la forme « avions » ?",
+        "board": { "kind": "cards", "cards": [{ "text": "avoir" }, { "text": "être" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "avoir", "correct": true, "match": ["le verbe avoir", "du verbe avoir", "c'est avoir"] },
+            { "text": "être", "match": ["le verbe être", "du verbe être", "c'est être"] }
+          ]
+        },
+        "hints": [
+          "Conjugue les deux verbes avec « nous » dans ta tête.",
+          "Cherche lequel des deux peut donner « nous avions ».",
+          "« nous étions » vient d'un verbe, « nous avions » vient de l'autre. Lequel ?"
+        ],
+        "win": "Oui, « avions » vient du verbe « avoir »."
+      },
+      {
+        "id": "temps-auxiliaire",
+        "skill": "fr.g7.conjugaison.temps-composes",
+        "figured_out": "L'auxiliaire « avions » est à l'imparfait",
+        "practise": "identifier le temps de l'auxiliaire",
+        "say": "Prends l'auxiliaire tout seul. « Nous avions » : à quel temps est-ce ?",
+        "board": { "kind": "text", "lines": ["nous avions"], "mark": ["ions"] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "À l'imparfait", "correct": true, "match": ["imparfait", "c'est l'imparfait"] },
+            { "text": "Au présent", "match": ["présent", "c'est le présent"] },
+            { "text": "Au futur", "match": ["futur", "c'est le futur"] }
+          ]
+        },
+        "hints": [
+          "Conjugue « avoir » avec « nous » aujourd'hui, demain, puis autrefois. Où entends-tu « avions » ?",
+          "La terminaison « ions » est celle d'un temps du passé que tu connais bien.",
+          "« Nous chantions » et « nous avions » ont la même terminaison. Quel est ce temps ?"
+        ],
+        "win": "Oui, « avions » est à l'imparfait."
+      },
+      {
+        "id": "final",
+        "skill": "fr.g7.conjugaison.temps-composes",
+        "figured_out": "Le nom du temps de « avions fini »",
+        "practise": "nommer un temps composé à partir du temps de l'auxiliaire",
+        "say": "Complète le tableau dans ta tête. Auxiliaire à l'imparfait et participe passé : quel est ce temps composé ?",
+        "board": { "kind": "table", "head": ["auxiliaire", "temps composé"], "rows": [["au présent", "passé composé"], ["au futur", "futur antérieur"], ["à l'imparfait", "?"]] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "imparfait": "L'imparfait, c'est le temps de l'auxiliaire seul. Avec le participe, le temps a un autre nom.",
+            "passé composé": "Au passé composé, on dit « nous avons fini ». Ici, on a « avions ».",
+            "futur antérieur": "Au futur antérieur, on dit « nous aurons fini ». Ici, on a « avions »."
+          }
+        },
+        "hints": [
+          "Regarde d'abord l'auxiliaire seul, « avions » : à quel temps est-il ?",
+          "Chaque temps composé correspond à un temps simple de l'auxiliaire. Lequel correspond à l'imparfait ?",
+          "Dans « vous aurez fini », l'auxiliaire est au futur : le temps composé est le futur antérieur. Fais le même raisonnement avec « avions »."
+        ],
+        "hint_shows": [{ "focus": [2] }, null, { "write": ["aurez fini : futur antérieur"] }],
+        "win": "Oui, le plus-que-parfait : l'auxiliaire à l'imparfait, puis le participe passé.",
+        "win_board": { "kind": "table", "head": ["auxiliaire", "temps composé"], "rows": [["à l'imparfait", "plus-que-parfait"]] }
+      },
+      {
+        "id": "sens",
+        "figured_out": "Ce temps marque une action finie avant une autre",
+        "practise": "expliquer la valeur d'antériorité d'un temps composé",
+        "say": "Et pour le sens : dans notre phrase, que montre « avions fini » ?",
+        "board": { "kind": "text", "lines": ["Nous avions fini notre exposé", "avant la sonnerie."], "mark": ["avions fini"] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Une action finie avant une autre", "correct": true, "match": ["avant une autre", "une action finie avant", "c'est fini avant la sonnerie", "avant la sonnerie"] },
+            { "text": "Une action qui aura lieu demain", "match": ["demain", "dans le futur"] },
+            { "text": "Une action en train de se faire", "match": ["en train de se faire", "maintenant"] }
+          ]
+        },
+        "hints": [
+          "Relis la phrase : il y a la fin du travail et la sonnerie. Lequel vient en premier ?",
+          "Quand la sonnerie retentit, le travail est-il encore à faire ?",
+          "« J'avais dîné quand il a téléphoné » : le dîner vient en premier. Et dans notre phrase ?"
+        ],
+        "win": "Oui : le travail était terminé avant la sonnerie."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec une autre forme : « nous aurions fini ».",
+        "board": { "kind": "text", "lines": ["nous aurions fini"] }
+      },
+      {
+        "say": "Il y a deux mots : l'auxiliaire « avoir » et le participe passé « fini ».",
+        "board": { "kind": "text", "lines": ["nous aurions fini"], "mark": ["aurions", "fini"] }
+      },
+      {
+        "say": "« aurions » est au conditionnel présent. Alors la forme entière est au conditionnel passé.",
+        "board": { "kind": "table", "head": ["auxiliaire", "temps composé"], "rows": [["conditionnel présent", "conditionnel passé"]] },
+        "show": { "focus": [0] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "fr.g7.conjugaison.temps-composes",
+        "figured_out": "Reconnaître un temps composé",
+        "practise": "identifier un temps composé avec un auxiliaire au futur",
+        "say": "Cette question parle de « Reconnaître un temps composé ». Quel est ce temps ?",
+        "board": { "kind": "text", "lines": ["Tu auras terminé."], "mark": ["auras"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "futur simple": "Au futur simple, il n'y a qu'un mot. Ici, il y en a deux.",
+            "futur": "L'auxiliaire est au futur. Avec le participe, quel est le nom complet du temps ?"
+          }
+        },
+        "hints": [
+          "À quel temps est l'auxiliaire « auras » ?",
+          "L'auxiliaire est au futur. Cherche le temps composé qui lui correspond.",
+          "Avec l'auxiliaire au conditionnel, « tu aurais terminé » est au conditionnel passé. Fais pareil avec « auras »."
+        ],
+        "win": "Oui, le futur antérieur : l'auxiliaire est au futur."
+      },
+      {
+        "id": "review-2",
+        "skill": "fr.g7.conjugaison.temps-composes",
+        "figured_out": "Reconnaître un temps composé",
+        "practise": "identifier un temps composé avec un auxiliaire au présent",
+        "say": "Cette question parle de « Reconnaître un temps composé ». Quel est ce temps ?",
+        "board": { "kind": "text", "lines": ["Elle a chanté."], "mark": ["a"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "présent": "L'auxiliaire seul est au présent. Avec le participe, le temps a un autre nom."
+          }
+        },
+        "hints": [
+          "À quel temps est l'auxiliaire « a » ?",
+          "L'auxiliaire est au présent. Cherche le temps composé qui lui correspond.",
+          "Avec l'auxiliaire au conditionnel, « elle aurait chanté » est au conditionnel passé. Fais pareil avec « a »."
+        ],
+        "win": "Oui, le passé composé : l'auxiliaire est au présent."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "« Tu auras terminé. » À quel temps est conjugué le verbe « terminer » dans cette phrase ?",
+        "rubric": ["Reconnaît un auxiliaire au futur suivi d'un participe passé."],
+        "answer_key": "futur antérieur",
+        "accept": ["futur antérieur de l'indicatif"],
+        "hints": [
+          "À quel temps est l'auxiliaire « auras » ?",
+          "L'auxiliaire est au futur. Cherche le temps composé qui lui correspond.",
+          "Avec l'auxiliaire au conditionnel, « tu aurais terminé » est au conditionnel passé. Fais pareil avec « auras »."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "« Elle a chanté. » À quel temps est conjugué le verbe « chanter » dans cette phrase ?",
+        "rubric": ["Reconnaît un auxiliaire au présent suivi d'un participe passé."],
+        "answer_key": "passé composé",
+        "accept": ["passé composé de l'indicatif"],
+        "hints": [
+          "À quel temps est l'auxiliaire « a » ?",
+          "L'auxiliaire est au présent. Cherche le temps composé qui lui correspond.",
+          "Avec l'auxiliaire au conditionnel, « elle aurait chanté » est au conditionnel passé. Fais pareil avec « a »."
+        ]
+      }
+    ]
+  }
+}

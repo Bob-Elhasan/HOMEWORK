@@ -1,0 +1,540 @@
+{
+  "id": "en.g2.intl.prefix-un",
+  "curriculum": "international",
+  "subject": "english",
+  "grade": 2,
+  "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "L.2.4"
+    },
+    {
+      "system": "british",
+      "code": "EN-Y34-TR-1"
+    },
+    {
+      "system": "ib",
+      "code": "PYP-LA-RE"
+    }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Add the prefix un- to a word and say how the meaning changes.",
+      "source_outcomes": [
+        "CCSS L.2.4 Work out word meanings: prefixes and root words",
+        "England Year 3 English, Prefixes and suffixes",
+        "IB PYP language, Reading"
+      ]
+    }
+  ],
+  "skills": [
+    "en.g2.words.prefix-un"
+  ],
+  "needs": [],
+  "explain": "Un- is a prefix, a word part we put at the front of a word. It can mean not, as in unhappy, or it can mean to undo something, as in unlock.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Omar tied his shoes. Later he pulled the laces loose. Put a word part in front of \"tied\" to tell how his shoes are now. What is the new word?",
+      "rubric": [
+        "Uses the prefix un-.",
+        "Joins it to the front of tied."
+      ],
+      "answer_key": "untied",
+      "accept": [
+        "un tied"
+      ],
+      "hints": [
+        "Think of the little part we saw at the front of unhappy.",
+        "Say our word part first, then say tied right after it, as one word.",
+        "Nour buttoned her coat. Then she opened all the buttons. Button gets our part in front: unbutton. Now try it with tied."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Any word that starts with the letters u and n has the prefix un-.",
+      "exposing_question": "If we take un off the word uncle, is there a real word left that makes sense?"
+    }
+  ],
+  "explain_back": "Tell me in your own words what un can do to a word.",
+  "guided": {
+    "topic": "The prefix un-",
+    "opening": {
+      "say": "Quick guess first. Can a tiny word part at the front change what a word means?",
+      "board": {
+        "kind": "cards",
+        "cards": [
+          {
+            "text": "happy"
+          },
+          {
+            "text": "unhappy"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "Yes, it can",
+          "reply": "Okay, keep that guess. We'll check it.",
+          "match": [
+            "yes",
+            "it can"
+          ]
+        },
+        {
+          "text": "No, it can't",
+          "reply": "Okay, let's look closely and test that.",
+          "match": [
+            "no",
+            "it can not",
+            "it cannot"
+          ]
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. We'll find out together.",
+          "match": [
+            "i don't know",
+            "maybe"
+          ]
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "spot",
+        "no_example": true,
+        "figured_out": "The new part is un",
+        "practise": "spotting a part added to the front of a word",
+        "say": "Look at the two cards. What was added to the front of happy?",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "happy"
+            },
+            {
+              "text": "unhappy"
+            }
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "un",
+              "match": [
+                "un",
+                "the un",
+                "u n"
+              ],
+              "correct": true
+            },
+            {
+              "text": "py",
+              "match": [
+                "py",
+                "p y"
+              ]
+            },
+            {
+              "text": "hap",
+              "match": [
+                "hap"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Read both cards slowly. Which sounds are new?",
+          "The new part comes before the h.",
+          "In the words do and redo, the new part is re, at the front. Now check the front of the second card."
+        ],
+        "win": "Yes, un. A part we add to the front of a word is called a prefix."
+      },
+      {
+        "id": "mean",
+        "skill": "en.g2.words.prefix-un",
+        "figured_out": "Un can mean not",
+        "practise": "saying what a word with un means",
+        "say": "A boy is unhappy. What does that tell us about him?",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "happy"
+            },
+            {
+              "text": "unhappy"
+            }
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "He is not happy",
+              "match": [
+                "not happy",
+                "he's not happy",
+                "he is sad",
+                "sad"
+              ],
+              "correct": true
+            },
+            {
+              "text": "He is very happy",
+              "match": [
+                "very happy",
+                "really happy"
+              ]
+            },
+            {
+              "text": "He is happy again",
+              "match": [
+                "happy again"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Picture his face. Is he smiling?",
+          "The part at the front turns the word around.",
+          "If a box is unopened, nobody has opened it yet. Now try the same idea with happy."
+        ],
+        "win": "Right. Unhappy means not happy."
+      },
+      {
+        "id": "undo",
+        "skill": "en.g2.words.prefix-un",
+        "figured_out": "Un can also mean to undo",
+        "practise": "using un to mean the opposite action",
+        "say": "Omar locked his toy box. Now he unlocks it. What is he doing?",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "lock"
+            },
+            {
+              "text": "unlock"
+            }
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Opening the lock",
+              "match": [
+                "opening the lock",
+                "opening it",
+                "opening it with a key",
+                "open it"
+              ],
+              "correct": true
+            },
+            {
+              "text": "Locking it more",
+              "match": [
+                "locking it more",
+                "locking it again"
+              ]
+            },
+            {
+              "text": "Closing the box",
+              "match": [
+                "closing",
+                "closing the box",
+                "closing it",
+                "shutting it"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Think about what a key does when you want the toys.",
+          "The part at the front makes you do the reverse of lock.",
+          "To unpack a bag is to take the things back out. It undoes packing. Now what undoes locking?"
+        ],
+        "win": "Yes. Unlock undoes lock. So un can mean to do the reverse."
+      },
+      {
+        "id": "final",
+        "skill": "en.g2.words.prefix-un",
+        "figured_out": "Un changes tied to untied",
+        "practise": "building a new word with un",
+        "say": "Omar's laces were tied. Now they are loose. Use our word part with tied. What is the new word?",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "tied",
+              "note": "laces in a bow"
+            },
+            {
+              "text": "laces pulled",
+              "note": "now loose"
+            }
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "tied": "That was before he pulled the laces. Now put our little part in front of it.",
+            "loose": "Loose is a good word for it. Now use tied, with our little part in front."
+          }
+        },
+        "hints": [
+          "Think of the little part we saw at the front of unhappy.",
+          "Say our word part first, then say tied right after it, as one word.",
+          "Nour buttoned her coat. Then she opened all the buttons. Button gets our part in front: unbutton. Now try it with tied."
+        ],
+        "hint_shows": [
+          null,
+          {
+            "focus": [
+              0
+            ]
+          },
+          null
+        ],
+        "win": "Yes, untied! Un in front of tied undoes the bow.",
+        "win_board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "tied"
+            },
+            {
+              "text": "untied"
+            }
+          ]
+        }
+      },
+      {
+        "id": "trick",
+        "figured_out": "Not every un is a prefix",
+        "practise": "checking that a real word is left without un",
+        "say": "Now a tricky one. In which word does un mean not?",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "uncle"
+            },
+            {
+              "text": "unkind"
+            },
+            {
+              "text": "under"
+            }
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "unkind",
+              "match": [
+                "unkind",
+                "un kind"
+              ],
+              "correct": true
+            },
+            {
+              "text": "uncle",
+              "match": [
+                "uncle"
+              ]
+            },
+            {
+              "text": "under",
+              "match": [
+                "under"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Cover the first two letters of each card. What is left?",
+          "A real word should be left, and it should still make sense.",
+          "In unwell, take away un and you see well. So unwell means not well. Now test each card like that."
+        ],
+        "win": "Good checking. Unkind means not kind. Uncle and under are just whole words."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is another one. Mariam wraps a present in paper.",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "present"
+            },
+            {
+              "text": "wrap",
+              "note": "paper goes on"
+            }
+          ]
+        }
+      },
+      {
+        "say": "Her friend takes the paper off. We add un to wrap, and get unwrap.",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "wrap",
+              "note": "paper goes on"
+            },
+            {
+              "text": "unwrap",
+              "note": "paper comes off"
+            }
+          ]
+        },
+        "show": {
+          "focus": [
+            1
+          ]
+        }
+      },
+      {
+        "say": "So find the action word, then add un at the front to undo it.",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "wrap",
+              "note": "paper goes on"
+            },
+            {
+              "text": "unwrap",
+              "note": "paper comes off"
+            }
+          ]
+        },
+        "show": {
+          "write": [
+            "un + wrap = unwrap"
+          ]
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "en.g2.words.prefix-un",
+        "figured_out": "Building words with un",
+        "practise": "building a new word with un",
+        "say": "This one is about \"The prefix un-\". What is the new word?",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "zip",
+              "note": "Sara's bag is shut"
+            },
+            {
+              "text": "pull it open"
+            }
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "open": "Open is what happens. Now say it using zip, with our little part in front."
+          }
+        },
+        "hints": [
+          "Think of the little part we saw at the front of unhappy.",
+          "Say our word part first, then say zip right after it, as one word.",
+          "Nour buttoned her coat. Then she opened all the buttons. Button gets our part in front: unbutton. Now try it with zip."
+        ],
+        "win": "Yes, unzip. It undoes the zip."
+      },
+      {
+        "id": "review-2",
+        "skill": "en.g2.words.prefix-un",
+        "figured_out": "Building words with un",
+        "practise": "building a new word with un",
+        "say": "This one is about \"The prefix un-\". What is the new word?",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "fair",
+              "note": "everyone gets a turn"
+            },
+            {
+              "text": "not fair",
+              "note": "one child gets all"
+            }
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "not fair": "That is what it means. Now say it as one word, with our little part."
+          }
+        },
+        "hints": [
+          "Think of the little part we saw at the front of unhappy.",
+          "Unhappy means not happy. Do the same thing to the word fair.",
+          "Some floors are not even. We can call them uneven. That is our part, then even. Now try it with fair."
+        ],
+        "win": "Yes, unfair. It means not fair."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Sara's bag has a zip. It is shut, and she wants to open it. Use a word part with \"zip\". What will she do to the zip?",
+        "rubric": [
+          "Adds un- to the front of zip."
+        ],
+        "answer_key": "unzip",
+        "accept": [
+          "unzip it",
+          "unzipping",
+          "un zip"
+        ],
+        "hints": [
+          "Think of the little part we saw at the front of unhappy.",
+          "Say our word part first, then say zip right after it, as one word.",
+          "Nour buttoned her coat. Then she opened all the buttons. Button gets our part in front: unbutton. Now try it with zip."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "In a game, one child gets all the turns. That is not fair. Say \"not fair\" in one word.",
+        "rubric": [
+          "Adds un- to the front of fair."
+        ],
+        "answer_key": "unfair",
+        "accept": [
+          "un fair"
+        ],
+        "hints": [
+          "Think of the little part we saw at the front of unhappy.",
+          "Unhappy means not happy. Do the same thing to the word fair.",
+          "Some floors are not even. We can call them uneven. That is our part, then even. Now try it with fair."
+        ]
+      }
+    ]
+  }
+}

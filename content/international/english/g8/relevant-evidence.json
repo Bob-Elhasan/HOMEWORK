@@ -1,0 +1,508 @@
+{
+  "id": "en.g8.intl.relevant-evidence",
+  "curriculum": "international",
+  "subject": "english",
+  "grade": 8,
+  "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "RI.8.8"
+    },
+    {
+      "system": "british",
+      "code": "EN-KS3-RE-5"
+    },
+    {
+      "system": "ib",
+      "code": "MYP-LL-A"
+    }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Judge whether each reason in a short argument really supports the claim.",
+      "source_outcomes": [
+        "CCSS RI.8.8 Evaluate an argument and spot irrelevant evidence",
+        "England Key Stage 3 English, Inference and evidence from the text",
+        "IB MYP Language and literature, criterion A, Analysing"
+      ]
+    }
+  ],
+  "skills": [
+    "en.g8.reading.relevant-evidence"
+  ],
+  "needs": [],
+  "explain": "A claim is what a writer wants us to accept. Evidence is relevant only if it gives us a reason to accept that claim. A true statement can still be irrelevant.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Nour, Adam and Sara each give a reason for the claim on the board. Whose reason would you leave out of this argument?",
+      "rubric": [
+        "Judges each reason against the claim, not on whether it is true.",
+        "Picks the reason that gives no cause to accept the claim."
+      ],
+      "answer_key": "Adam",
+      "key_in_prompt": true,
+      "hints": [
+        "For each reason, ask: if this is true, why would it make anyone agree with the claim?",
+        "Finish this sentence with each reason in turn: the library should stay open because ... Listen for the one that does not follow.",
+        "Claim: we need new footballs. \"Ours are burst\" supports it. \"The pitch is by the gate\" may be true but changes nothing. Now test the library reasons."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "If a statement is true and mentions the topic, it is good evidence.",
+      "exposing_question": "A reason can be true and name the library. Does that alone tell us why it should stay open?"
+    }
+  ],
+  "explain_back": "In your own words, how do you decide whether a piece of evidence is relevant?",
+  "guided": {
+    "topic": "Relevant evidence",
+    "opening": {
+      "say": "Quick guess first. If a reason is true, does that automatically make it good evidence?",
+      "board": {
+        "kind": "text",
+        "lines": [
+          "Claim: keep the library open after school.",
+          "Nour: some of us have no quiet room at home.",
+          "Adam: the library won a design prize.",
+          "Sara: we could get help with homework there."
+        ]
+      },
+      "options": [
+        {
+          "text": "Yes, true is enough",
+          "reply": "Okay, hold that view. We're about to test it.",
+          "match": [
+            "yes",
+            "true is enough"
+          ]
+        },
+        {
+          "text": "No, it needs more",
+          "reply": "Okay, let's work out what else it needs.",
+          "match": [
+            "no",
+            "it needs more",
+            "not enough"
+          ]
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. This library debate will help you decide.",
+          "match": [
+            "i don't know",
+            "maybe"
+          ]
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "claim",
+        "figured_out": "The claim is what the argument wants us to accept",
+        "practise": "stating the claim of an argument",
+        "say": "Start with the claim. What is this argument asking for?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Claim: keep the library open after school.",
+            "Nour: some of us have no quiet room at home.",
+            "Adam: the library won a design prize.",
+            "Sara: we could get help with homework there."
+          ],
+          "mark": [
+            "keep the library open after school"
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Longer opening for the library",
+              "match": [
+                "keep the library open",
+                "open after school",
+                "library open after school",
+                "stay open"
+              ],
+              "correct": true
+            },
+            {
+              "text": "A prize for the library",
+              "match": [
+                "a prize",
+                "prize for the library",
+                "a design prize"
+              ]
+            },
+            {
+              "text": "A quieter home",
+              "match": [
+                "quieter home",
+                "quiet at home"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Read the first line on the board again.",
+          "A claim says what should happen. Separate it from the reasons underneath.",
+          "In \"We should have a longer break, because we are tired\", the claim is the part before because. Now find yours."
+        ],
+        "win": "Yes. Everything else has to be judged against that claim."
+      },
+      {
+        "id": "test",
+        "no_example": true,
+        "skill": "en.g8.reading.relevant-evidence",
+        "figured_out": "Relevant evidence helps to prove the claim",
+        "practise": "choosing the right test for a piece of evidence",
+        "say": "Which question should we ask to decide whether a reason is relevant?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Claim: keep the library open after school.",
+            "Nour: some of us have no quiet room at home.",
+            "Adam: the library won a design prize.",
+            "Sara: we could get help with homework there."
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Does it help prove the claim?",
+              "match": [
+                "help prove the claim",
+                "does it support the claim",
+                "support the claim",
+                "helps the claim",
+                "prove the claim"
+              ],
+              "correct": true
+            },
+            {
+              "text": "Is it a true fact?",
+              "match": [
+                "is it true",
+                "a true fact"
+              ]
+            },
+            {
+              "text": "Does it mention the topic?",
+              "match": [
+                "mention the topic",
+                "mentions the library"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Think about why a writer gives reasons at all.",
+          "\"Libraries have doors\" is true and on the topic. Would it change your mind about anything?",
+          "A lawyer may state many true things about a day. The judge only cares about those that bear on the case. Now pick your test."
+        ],
+        "win": "Right. Truth and topic are not enough. The reason has to push us towards the claim."
+      },
+      {
+        "id": "nour",
+        "no_example": true,
+        "skill": "en.g8.reading.relevant-evidence",
+        "figured_out": "A reason that shows a need supports the claim",
+        "practise": "explaining how a reason supports a claim",
+        "say": "Test Nour's reason. How is it linked to the claim?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Claim: keep the library open after school.",
+            "Nour: some of us have no quiet room at home.",
+            "Adam: the library won a design prize.",
+            "Sara: we could get help with homework there."
+          ],
+          "mark": [
+            "no quiet room at home"
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "It shows a need",
+              "match": [
+                "a need",
+                "shows a need",
+                "they need it",
+                "need a quiet place",
+                "somewhere quiet"
+              ],
+              "correct": true
+            },
+            {
+              "text": "It is off the topic",
+              "match": [
+                "off topic",
+                "off the topic",
+                "nothing to do with it",
+                "no link"
+              ]
+            },
+            {
+              "text": "It argues against it",
+              "match": [
+                "against",
+                "argues against"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Ask what an open library could give a pupil with a noisy home.",
+          "Picture a pupil with nowhere calm to work at five o'clock. What changes if the library is open?",
+          "For the claim \"we need a bus stop here\", the fact that many people walk far shows why it matters. Now link Nour's reason the same way."
+        ],
+        "win": "Yes. It shows a need that an open library would meet."
+      },
+      {
+        "id": "final",
+        "skill": "en.g8.reading.relevant-evidence",
+        "figured_out": "A true statement can be irrelevant evidence",
+        "practise": "spotting the reason that does not support a claim",
+        "say": "Now apply your test to the other reasons too. Whose reason does nothing to support the claim?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Claim: keep the library open after school.",
+            "Nour: some of us have no quiet room at home.",
+            "Adam: the library won a design prize.",
+            "Sara: we could get help with homework there."
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "nour": "Nour's reason shows a need for a quiet place. Which reason gives no cause to stay open?",
+            "sara": "Sara's reason names something pupils would gain. Which reason gives no gain and shows no need?"
+          }
+        },
+        "hints": [
+          "For each reason, ask: if this is true, why would it make anyone agree with the claim?",
+          "Finish this sentence with each reason in turn: the library should stay open because ... Listen for the one that does not follow.",
+          "Claim: we need new footballs. \"Ours are burst\" supports it. \"The pitch is by the gate\" may be true but changes nothing. Now test the library reasons."
+        ],
+        "win": "Yes, Adam's. A prize tells us the building is good. It doesn't tell us why it should stay open later."
+      },
+      {
+        "id": "why",
+        "no_example": true,
+        "figured_out": "Irrelevant evidence does not bear on the claim",
+        "practise": "saying why evidence is irrelevant",
+        "say": "Suppose the library really did win that prize. Why is it still weak evidence here?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Claim: keep the library open after school.",
+            "Nour: some of us have no quiet room at home.",
+            "Adam: the library won a design prize.",
+            "Sara: we could get help with homework there."
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "True, but not relevant",
+              "match": [
+                "not relevant",
+                "irrelevant",
+                "it doesn't support the claim",
+                "does not support the claim",
+                "nothing to do with the claim"
+              ],
+              "correct": true
+            },
+            {
+              "text": "Because it is false",
+              "match": [
+                "it is false",
+                "it's false",
+                "not true"
+              ]
+            },
+            {
+              "text": "Because it is too short",
+              "match": [
+                "too short",
+                "short"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "We supposed it is true. So which idea can you already rule out?",
+          "Would the case for opening late be any weaker without the prize?",
+          "If I argue for a school trip and say my shoes are new, you may believe me and still see no reason for a trip."
+        ],
+        "win": "Exactly. Evidence can be true and still irrelevant. Always test it against the claim."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is a different argument, about a park.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Claim: the park needs more bins.",
+            "Ali: litter piles up by the benches.",
+            "Mariam: the park gate is very old."
+          ],
+          "mark": [
+            "more bins"
+          ]
+        }
+      },
+      {
+        "say": "Ali says litter piles up. That shows a problem that more bins could help to solve, so it is relevant.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Claim: the park needs more bins.",
+            "Ali: litter piles up by the benches.",
+            "Mariam: the park gate is very old."
+          ],
+          "mark": [
+            "litter piles up"
+          ]
+        },
+        "show": {
+          "focus": [
+            1
+          ]
+        }
+      },
+      {
+        "say": "Mariam says the gate is old. It may well be, but bins will not change that and it gives no cause to add them. It is irrelevant.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Claim: the park needs more bins.",
+            "Ali: litter piles up by the benches.",
+            "Mariam: the park gate is very old."
+          ],
+          "mark": [
+            "gate is very old"
+          ]
+        },
+        "show": {
+          "focus": [
+            2
+          ],
+          "write": [
+            "true is not the same as relevant"
+          ]
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "en.g8.reading.relevant-evidence",
+        "figured_out": "Spotting irrelevant evidence",
+        "practise": "spotting the reason that does not support a claim",
+        "say": "This one is about \"Relevant evidence\". Whose reason does not support the claim?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Claim: our class should grow a garden.",
+            "Hana: we could watch how plants grow.",
+            "Seif: gardens are in many famous paintings.",
+            "Lina: we would have fresh herbs to share."
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "hana": "Hana's reason names something the class would learn. Look for a reason with no link.",
+            "lina": "Lina's reason names something the class would gain. Look for a reason with no link."
+          }
+        },
+        "hints": [
+          "For each reason, ask: if this is true, why would it make anyone agree with the claim?",
+          "Finish this sentence with each reason in turn: we should grow a garden because ... Listen for the one that does not follow.",
+          "Claim: we should visit a museum. \"We can see old objects\" supports it. \"My bag is heavy\" may be true but changes nothing. Now test the garden reasons."
+        ],
+        "win": "Yes, Seif's. Famous paintings give our class no reason to grow a garden."
+      },
+      {
+        "id": "review-2",
+        "skill": "en.g8.reading.relevant-evidence",
+        "figured_out": "Spotting irrelevant evidence",
+        "practise": "spotting the reason that does not support a claim",
+        "say": "This one is about \"Relevant evidence\". Whose reason does not support the claim?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Claim: we need a water break in PE.",
+            "Malak: running in the heat makes us thirsty.",
+            "Karim: our PE lesson moved to Tuesday.",
+            "Youssef: a drink helps us keep going."
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "malak": "Malak's reason shows why a break is needed. Look for a reason with no link.",
+            "youssef": "Youssef's reason shows what a break would do. Look for a reason with no link."
+          }
+        },
+        "hints": [
+          "For each reason, ask: if this is true, why would it make anyone agree with the claim?",
+          "Finish this sentence with each reason in turn: we need a water break because ... Listen for the one that does not follow.",
+          "Claim: we need more shade. \"The yard is very hot at noon\" supports it. \"The bell is loud\" may be true but changes nothing. Now test the PE reasons."
+        ],
+        "win": "Yes, Karim's. The day of the lesson gives no cause for a break."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Hana, Seif and Lina each give a reason for the claim on the board. Whose reason does not support the claim?",
+        "rubric": [
+          "Judges each reason against the claim."
+        ],
+        "answer_key": "Seif",
+        "key_in_prompt": true,
+        "hints": [
+          "For each reason, ask: if this is true, why would it make anyone agree with the claim?",
+          "Finish this sentence with each reason in turn: we should grow a garden because ... Listen for the one that does not follow.",
+          "Claim: we should visit a museum. \"We can see old objects\" supports it. \"My bag is heavy\" may be true but changes nothing. Now test the garden reasons."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Malak, Karim and Youssef each give a reason for the claim on the board. Whose reason does not support the claim?",
+        "rubric": [
+          "Judges each reason against the claim."
+        ],
+        "answer_key": "Karim",
+        "key_in_prompt": true,
+        "hints": [
+          "For each reason, ask: if this is true, why would it make anyone agree with the claim?",
+          "Finish this sentence with each reason in turn: we need a water break because ... Listen for the one that does not follow.",
+          "Claim: we need more shade. \"The yard is very hot at noon\" supports it. \"The bell is loud\" may be true but changes nothing. Now test the PE reasons."
+        ]
+      }
+    ]
+  }
+}

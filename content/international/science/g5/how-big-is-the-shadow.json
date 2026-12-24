@@ -1,0 +1,220 @@
+{
+  "id": "sc.g5.intl.how-big-is-the-shadow",
+  "curriculum": "international",
+  "subject": "science",
+  "grade": 5,
+  "status": "draft",
+  "language": "en",
+  "systems": ["british", "ib"],
+  "covers": [
+    { "system": "british", "code": "SC-Y6-LI-1" },
+    { "system": "british", "code": "SC-Y6-LI-3" },
+    { "system": "ib", "code": "PYP-SC-FE" }
+  ],
+  "order": 20,
+  "learning_objectives": [
+    {
+      "text": "Use the idea that light travels in straight lines to explain the shape and size of a shadow.",
+      "source_outcomes": ["England Year 6 science, Light: light travels in straight lines, and why shadows have the same shape as the objects", "IB PYP science, Forces and energy"]
+    }
+  ],
+  "skills": ["sc.g5.light.shadows"],
+  "needs": [],
+  "explain": "Light travels in straight lines. An object blocks some of those lines, so a shadow forms behind it, with the object's shape. Lines from a small lamp spread apart as they go.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "A tiny bulb is level with the bottom of a card that is 4 cm tall. The card stands 10 cm from the bulb, and a wall is 20 cm from the bulb. How tall, in cm, is the card's shadow on the wall?",
+      "rubric": ["Draws or imagines a straight line from the bulb past the top of the card.", "Sees that after twice the distance the line has risen twice as high."],
+      "answer_key": "8",
+      "hints": [
+        "Follow one straight line from the bulb, just over the top of the card, to the wall.",
+        "The wall is how many times as far from the bulb as the card? The line keeps climbing at the same rate.",
+        "A card 3 cm tall at 5 cm, with a wall at 15 cm, is three times as far, so the shadow is 9 cm. Now compare your two distances."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "A shadow is always the same size as the object.",
+      "exposing_question": "Move your hand closer to a torch and look at the wall. Does its shadow stay the same size?"
+    }
+  ],
+  "explain_back": "In your own words, why does the shadow have the card's shape, and why can it be bigger than the card?",
+  "guided": {
+    "topic": "Light and shadows",
+    "opening": {
+      "say": "A guess first. It doesn't count. A small lamp shines on a card, with a wall behind. How does the shadow's size compare with the card?",
+      "board": { "kind": "steps", "shape": "line", "items": [{ "text": "small lamp" }, { "text": "card" }, { "text": "wall" }] },
+      "options": [
+        { "text": "Bigger than the card", "reply": "Okay, keep that guess. We'll check it with lines.", "match": ["bigger", "larger", "taller"] },
+        { "text": "Exactly its size", "reply": "Okay, let's test that idea with lines.", "match": ["same size", "exactly", "the same", "equal"] },
+        { "text": "Not sure", "reply": "That's fine. A drawing will help us.", "match": ["i don't know", "don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "straight",
+        "skill": "sc.g5.light.shadows",
+        "figured_out": "Light travels in straight lines",
+        "practise": "saying how light travels",
+        "say": "Three cards each have a small hole. You only see a torch through them when the holes are lined up. What does that show about light?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "torch" }, { "text": "hole 1" }, { "text": "hole 2" }, { "text": "hole 3" }, { "text": "eye" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "It goes in straight lines", "correct": true, "match": ["straight", "straight lines", "in a line", "it can't bend round"] },
+            { "text": "It bends round corners", "match": ["bends", "round corners", "curves"] },
+            { "text": "It stops at every card", "match": ["stops"] }
+          ]
+        },
+        "hints": [
+          "If one card is moved sideways, the torch is hidden. Why can the light not reach you then?",
+          "The light would need to turn to go round the card. Does it?",
+          "Looking down a straight pipe you see the far end, but not through a bent one. What does that tell you about the path light takes?"
+        ],
+        "win": "Yes. Light travels in straight lines, so it cannot curve round a card."
+      },
+      {
+        "id": "shadow",
+        "skill": "sc.g5.light.shadows",
+        "figured_out": "A shadow is where light is blocked",
+        "practise": "explaining how a shadow forms",
+        "say": "So why is there a dark patch on the wall behind the card?",
+        "board": { "kind": "grid", "size": 8, "points": [{ "x": 0, "y": 0, "label": "bulb" }, { "x": 4, "y": 2, "label": "top" }], "lines": [{ "from": [4, 0], "to": [4, 2] }, { "from": [8, 0], "to": [8, 7] }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "The card blocks the light", "correct": true, "match": ["blocks", "blocked", "card is in the way", "light cannot get through"] },
+            { "text": "The card gives out darkness", "match": ["gives out darkness", "makes dark"] },
+            { "text": "The wall is darker there", "match": ["wall is dark", "paint"] }
+          ]
+        },
+        "hints": [
+          "What happens to a straight line of light that hits the card?",
+          "The light cannot go round the card. So which part of the wall gets none?",
+          "An umbrella keeps sunlight off you, so there is shade under it. What is the card doing?"
+        ],
+        "win": "Right. The card stops some straight lines, so that part of the wall stays dark."
+      },
+      {
+        "id": "final",
+        "skill": "sc.g5.light.shadows",
+        "figured_out": "Lines from a lamp spread apart",
+        "practise": "using straight lines to find a shadow's size",
+        "say": "The card is 4 cm tall, 10 cm from the bulb. The wall is 20 cm from the bulb. How tall is the shadow, in cm?",
+        "board": { "kind": "table", "head": ["", "From bulb", "Height"], "rows": [["card", "10 cm", "4 cm"], ["shadow", "20 cm", "?"]] },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "cm",
+          "replies": {
+            "4": "That is the card's height. The line past its top keeps climbing after the card. How far does it still travel?",
+            "14": "Think in times, not in adding. How many times as far is the wall as the card?"
+          }
+        },
+        "hints": [
+          "Follow one straight line from the bulb, just over the top of the card, to the wall.",
+          "The wall is how many times as far from the bulb as the card? The line keeps climbing at the same rate.",
+          "A card 3 cm tall at 5 cm, with a wall at 15 cm, is three times as far, so the shadow is 9 cm. Now compare your two distances."
+        ],
+        "hint_shows": [null, { "focus": [0, 1] }, null],
+        "win": "Yes, 8 cm. Twice as far from the bulb, so the shadow is twice as tall.",
+        "win_board": { "kind": "grid", "size": 8, "points": [{ "x": 0, "y": 0, "label": "bulb" }, { "x": 4, "y": 2, "label": "top" }, { "x": 8, "y": 4, "label": "shadow" }], "lines": [{ "from": [0, 0], "to": [8, 4] }, { "from": [4, 0], "to": [4, 2] }, { "from": [8, 0], "to": [8, 4] }] }
+      },
+      {
+        "id": "move",
+        "figured_out": "Nearer the lamp means a bigger shadow",
+        "practise": "predicting how a shadow changes",
+        "say": "Last one. Keep the bulb and wall still. Slide the card closer to the bulb. What happens to the shadow?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "bulb" }, { "text": "card moves left" }, { "text": "wall stays" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "It grows", "correct": true, "match": ["grows", "bigger", "taller", "larger"] },
+            { "text": "It shrinks", "match": ["shrinks", "smaller", "shorter"] },
+            { "text": "It does not change", "match": ["no change", "the same", "does not change"] }
+          ]
+        },
+        "hints": [
+          "Picture the line from the bulb over the top of the card. Is it now steeper or flatter?",
+          "A steeper line reaches higher up the wall by the time it gets there.",
+          "Hold your hand near a torch, then far from it, and watch the wall. Which way makes your hand's shadow fill more of it?"
+        ],
+        "win": "Yes. A card near the bulb blocks a wider spread of light, so the shadow grows."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is another one. A tiny bulb is level with the bottom of a stick 2 cm tall, 6 cm away. A wall is 18 cm from the bulb.",
+        "board": { "kind": "table", "head": ["", "From bulb", "Height"], "rows": [["stick", "6 cm", "2 cm"], ["shadow", "18 cm", "?"]] }
+      },
+      {
+        "say": "The wall is three times as far as the stick. So the straight line climbs three times as high by the time it reaches the wall.",
+        "board": { "kind": "table", "head": ["", "From bulb", "Height"], "rows": [["stick", "6 cm", "2 cm"], ["shadow", "18 cm", "?"]] },
+        "show": { "focus": [1] }
+      },
+      {
+        "say": "Three times 2 gives a shadow 6 cm tall. Compare the two distances first, then stretch the height the same way.",
+        "board": { "kind": "table", "head": ["", "From bulb", "Height"], "rows": [["stick", "6 cm", "2 cm"], ["shadow", "18 cm", "6 cm"]] },
+        "show": { "write": ["3 times as far", "3 times as tall"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "sc.g5.light.shadows",
+        "figured_out": "Shadow size from straight lines",
+        "practise": "using straight lines to find a shadow's size",
+        "say": "This one is about \"Light and shadows\". What do you get?",
+        "board": { "kind": "table", "head": ["", "From bulb", "Height"], "rows": [["toy", "15 cm", "5 cm"], ["shadow", "30 cm", "?"]] },
+        "answer": { "type": "number", "question_id": "q2", "unit": "cm" },
+        "hints": [
+          "Compare the two distances from the bulb.",
+          "The wall is twice as far as the toy, so what happens to the height?",
+          "A stick 1 cm tall at 4 cm casts a 3 cm shadow on a wall at 12 cm, three times as far. Now use your distances."
+        ],
+        "win": "Yes, 10 cm. Twice as far, twice as tall."
+      },
+      {
+        "id": "review-2",
+        "skill": "sc.g5.light.shadows",
+        "figured_out": "Shadow size from straight lines",
+        "practise": "using straight lines to find a shadow's size",
+        "say": "This one is about \"Light and shadows\". What do you get?",
+        "board": { "kind": "table", "head": ["", "From bulb", "Height"], "rows": [["card", "10 cm", "3 cm"], ["shadow", "40 cm", "?"]] },
+        "answer": { "type": "number", "question_id": "q3", "unit": "cm" },
+        "hints": [
+          "How many of the card's distances fit into the wall's distance?",
+          "The wall is four times as far, so the line climbs four times as high.",
+          "A stick 2 cm tall at 5 cm casts a 4 cm shadow on a wall at 10 cm, twice as far. Now use your distances."
+        ],
+        "win": "Yes, 12 cm. Four times as far, four times as tall."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "A tiny bulb is level with the bottom of a toy 5 cm tall, 15 cm away. A wall is 30 cm from the bulb. How tall, in cm, is the shadow?",
+        "rubric": ["Compares the two distances.", "Doubles the height."],
+        "answer_key": "10",
+        "hints": [
+          "Compare the two distances from the bulb.",
+          "The wall is twice as far as the toy, so what happens to the height?",
+          "A stick 1 cm tall at 4 cm casts a 3 cm shadow on a wall at 12 cm, three times as far. Now use your distances."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "A tiny bulb is level with the bottom of a card 3 cm tall, 10 cm away. A wall is 40 cm from the bulb. How tall, in cm, is the shadow?",
+        "rubric": ["Compares the two distances.", "Makes the height four times as big."],
+        "answer_key": "12",
+        "hints": [
+          "How many of the card's distances fit into the wall's distance?",
+          "The wall is four times as far, so the line climbs four times as high.",
+          "A stick 2 cm tall at 5 cm casts a 4 cm shadow on a wall at 10 cm, twice as far. Now use your distances."
+        ]
+      }
+    ]
+  }
+}

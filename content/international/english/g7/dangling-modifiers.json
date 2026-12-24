@@ -1,0 +1,466 @@
+{
+  "id": "en.g7.intl.dangling-modifiers",
+  "curriculum": "international",
+  "subject": "english",
+  "grade": 7,
+  "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "L.7.1"
+    },
+    {
+      "system": "british",
+      "code": "EN-KS3-WR-7"
+    },
+    {
+      "system": "ib",
+      "code": "MYP-LL-D"
+    }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Spot an opening phrase that describes the wrong noun, and repair the sentence.",
+      "source_outcomes": [
+        "CCSS L.7.1 Grammar: phrases and clauses, misplaced and dangling modifiers",
+        "England Key Stage 3 English, Proofread grammar, punctuation and spelling",
+        "IB MYP Language and literature, criterion D, Using language"
+      ]
+    }
+  ],
+  "skills": [
+    "en.g7.grammar.dangling-modifier"
+  ],
+  "needs": [],
+  "explain": "An opening phrase with no subject of its own describes the noun right after the comma. If that noun cannot do the action, the modifier is left dangling.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "\"Running to catch the bus, the bag slipped off Lina's shoulder.\" As written, the bag seems to be running. Who should be named right after the comma instead?",
+      "rubric": [
+        "Sees that the opening phrase describes the noun after the comma.",
+        "Names the one who was really running."
+      ],
+      "answer_key": "Lina",
+      "key_in_prompt": true,
+      "hints": [
+        "Ask who in this sentence has legs and a bus to catch.",
+        "Find the person hiding inside the words after the comma. A thing they own has taken their place at the front.",
+        "\"Walking home, the rain soaked Omar.\" Rain did not walk, so we write: \"Walking home, Omar got soaked.\" Now find the walker, or runner, in your sentence."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "If readers can guess the meaning, the order of the words does not matter.",
+      "exposing_question": "If we read only the words as written, who is doing the running?"
+    }
+  ],
+  "explain_back": "In your own words, how do you check that an opening phrase describes the right noun?",
+  "guided": {
+    "topic": "Dangling modifiers",
+    "opening": {
+      "say": "Quick guess first. Is there anything wrong with this sentence?",
+      "board": {
+        "kind": "text",
+        "lines": [
+          "Running to catch the bus,",
+          "the bag slipped off Lina's shoulder."
+        ]
+      },
+      "options": [
+        {
+          "text": "Yes, something is wrong",
+          "reply": "Okay, keep that in mind. Let's find out.",
+          "match": [
+            "yes",
+            "something is wrong"
+          ]
+        },
+        {
+          "text": "No, it is fine",
+          "reply": "Okay, let's look at it closely and test that.",
+          "match": [
+            "no",
+            "it is fine",
+            "it's fine"
+          ]
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. We'll take it apart together.",
+          "match": [
+            "i don't know",
+            "maybe"
+          ]
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "nobody",
+        "figured_out": "The opening phrase names nobody",
+        "practise": "checking whether an opening phrase names its subject",
+        "say": "Look at the words before the comma: Running to catch the bus. Do they tell us who is running?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Running to catch the bus,",
+            "the bag slipped off Lina's shoulder."
+          ],
+          "mark": [
+            "Running to catch the bus"
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "No, nobody is named",
+              "match": [
+                "no",
+                "nobody",
+                "it doesn't say",
+                "no one"
+              ],
+              "correct": true
+            },
+            {
+              "text": "Yes, the words name a person",
+              "match": [
+                "yes",
+                "it does"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Read only the marked words. Listen for a name, or a word like she or he.",
+          "The phrase has an action. Ask whether it has anyone to do it.",
+          "In \"After eating lunch\", we hear an action but no eater. Now check the marked words the same way."
+        ],
+        "win": "Right. The phrase has an action but no one to do it, so it borrows a noun from what comes next."
+      },
+      {
+        "id": "next",
+        "skill": "en.g7.grammar.dangling-modifier",
+        "figured_out": "The phrase describes the noun after the comma",
+        "practise": "finding which noun a modifier attaches to",
+        "say": "An opening phrase like this describes the noun right after the comma. Here, which noun is that?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Running to catch the bus,",
+            "the bag slipped off Lina's shoulder."
+          ],
+          "mark": [
+            "Running to catch the bus"
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "The bag",
+              "match": [
+                "bag",
+                "the bag"
+              ],
+              "correct": true
+            },
+            {
+              "text": "The bus",
+              "match": [
+                "bus",
+                "the bus"
+              ]
+            },
+            {
+              "text": "The shoulder",
+              "match": [
+                "shoulder",
+                "the shoulder"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Put your finger on the comma, then read on.",
+          "We want the first naming word after the comma, the thing the sentence is about.",
+          "In \"Smiling, the baker handed me bread\", the word smiling goes with baker, the first noun after the comma. Now do yours."
+        ],
+        "win": "Yes, the bag. So the sentence hands the running to the bag."
+      },
+      {
+        "id": "problem",
+        "skill": "en.g7.grammar.dangling-modifier",
+        "figured_out": "A modifier with the wrong noun is dangling",
+        "practise": "saying what is wrong with a sentence",
+        "say": "So what is the problem with the sentence as it is written?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Running to catch the bus,",
+            "the bag slipped off Lina's shoulder."
+          ],
+          "mark": [
+            "Running to catch the bus"
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "It says the bag was running",
+              "match": [
+                "the bag is running",
+                "bag was running",
+                "bag is running",
+                "the bag runs"
+              ],
+              "correct": true
+            },
+            {
+              "text": "It has no verb",
+              "match": [
+                "no verb",
+                "there is no verb"
+              ]
+            },
+            {
+              "text": "It needs a question mark",
+              "match": [
+                "question mark",
+                "needs a question mark"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Join the marked phrase to the noun you just found, and picture it.",
+          "Read the marked words, then say the first noun after the comma. Who seems to be doing the action?",
+          "\"Barking at the gate, the postman saw the dog.\" That sounds as if the postman barked. Now picture your sentence that way."
+        ],
+        "win": "Exactly. Bags cannot run. The modifier is left dangling, with no right noun to describe."
+      },
+      {
+        "id": "final",
+        "skill": "en.g7.grammar.dangling-modifier",
+        "figured_out": "The real doer belongs after the comma",
+        "practise": "naming who an opening phrase should describe",
+        "say": "One way to repair it is to put the runner straight after the comma. Who is that?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Running to catch the bus,",
+            "the bag slipped off Lina's shoulder."
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "the bag": "The bag is what we have now, and it cannot run. Who was carrying it?",
+            "the bus": "The bus is what someone wants to catch. Who is trying to catch it?",
+            "shoulder": "A shoulder does not run for a bus by itself. Name the whole person.",
+            "Lina's bag": "That is a thing that belongs to someone. Name the person only.",
+            "Lina's shoulder": "That is a thing that belongs to someone. Name the person only.",
+            "she": "Right person. Now use her name, so the reader knows who.",
+            "the girl": "Right person. Now use her name, so the reader knows who."
+          }
+        },
+        "hints": [
+          "Ask who in this sentence has legs and a bus to catch.",
+          "Find the person hiding inside the words after the comma. A thing they own has taken their place at the front.",
+          "\"Walking home, the rain soaked Omar.\" Rain did not walk, so we write: \"Walking home, Omar got soaked.\" Now find the walker, or runner, in your sentence."
+        ],
+        "win": "Yes, Lina! She is the one running, so her name should follow the comma."
+      },
+      {
+        "id": "repair",
+        "figured_out": "A repaired sentence names the doer after the comma",
+        "practise": "choosing the correct repair of a sentence",
+        "say": "Now pick the sentence that is properly repaired.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Running to catch the bus, ___"
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Lina dropped her bag.",
+              "match": [
+                "lina dropped her bag",
+                "she dropped her bag",
+                "dropped her bag"
+              ],
+              "correct": true
+            },
+            {
+              "text": "the bag fell from Lina.",
+              "match": [
+                "the bag fell from lina",
+                "the bag fell"
+              ]
+            },
+            {
+              "text": "Lina's shoulder lost the bag.",
+              "match": [
+                "lina's shoulder lost the bag",
+                "shoulder lost the bag"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Look at the very first noun in each ending.",
+          "Ask of each first noun: can this run for a bus, all by itself?",
+          "To fix \"Reading in bed, the lamp fell\", we write \"Reading in bed, I knocked the lamp over.\" Now test the three endings."
+        ],
+        "win": "Yes. Lina comes right after the comma, so the running is hers. Watch out: Lina's shoulder is still a shoulder. Another repair is to name her before the comma: As Lina ran."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is a different one. As written, this says the pyramids were looking out of a window.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Looking out of the window,",
+            "the pyramids amazed Adam."
+          ],
+          "mark": [
+            "Looking out of the window"
+          ]
+        }
+      },
+      {
+        "say": "Who was really looking? Adam was. So he has to come straight after the comma.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Looking out of the window,",
+            "the pyramids amazed Adam."
+          ],
+          "mark": [
+            "Adam"
+          ]
+        },
+        "show": {
+          "write": [
+            "the doer goes after the comma"
+          ]
+        }
+      },
+      {
+        "say": "Repaired: Looking out of the window, Adam was amazed by the pyramids.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Looking out of the window,",
+            "Adam was amazed by the pyramids."
+          ],
+          "mark": [
+            "Adam"
+          ]
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "en.g7.grammar.dangling-modifier",
+        "figured_out": "Finding the real doer",
+        "practise": "repairing a dangling modifier",
+        "say": "This one is about \"Dangling modifiers\". Who should follow the comma?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Chewing a sandwich,",
+            "the phone surprised Youssef."
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "the phone": "A phone cannot chew. Who in the sentence can?"
+          }
+        },
+        "hints": [
+          "Ask who in this sentence has a mouth and a sandwich.",
+          "Look past the first thing named after the comma. Who could really be chewing?",
+          "\"Singing loudly, the door hid Ali.\" A door cannot sing, so Ali must follow the comma. Now find the one who can chew."
+        ],
+        "win": "Yes, Youssef. He is the one chewing, not the phone."
+      },
+      {
+        "id": "review-2",
+        "skill": "en.g7.grammar.dangling-modifier",
+        "figured_out": "Finding the real doer",
+        "practise": "repairing a dangling modifier",
+        "say": "This one is about \"Dangling modifiers\". Who should follow the comma?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Tired after the match,",
+            "the sofa looked perfect to Mariam."
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "the sofa": "A sofa cannot be tired after a match. Who can?"
+          }
+        },
+        "hints": [
+          "Ask who in this sentence can feel tired.",
+          "A piece of furniture does not play matches. Look further along for the one who does.",
+          "\"Thirsty from the walk, the juice tempted Seif.\" Juice is not thirsty, so Seif must follow the comma. Now find the tired one in yours."
+        ],
+        "win": "Yes, Mariam. She is the tired one, not the sofa."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "\"Chewing a sandwich, the phone surprised Youssef.\" Who should be named right after the comma to repair it?",
+        "rubric": [
+          "Names the one who was really chewing."
+        ],
+        "answer_key": "Youssef",
+        "key_in_prompt": true,
+        "hints": [
+          "Ask who in this sentence has a mouth and a sandwich.",
+          "Look past the first thing named after the comma. Who could really be chewing?",
+          "\"Singing loudly, the door hid Ali.\" A door cannot sing, so Ali must follow the comma. Now find the one who can chew."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "\"Tired after the match, the sofa looked perfect to Mariam.\" Who should be named right after the comma to repair it?",
+        "rubric": [
+          "Names the one who was really tired."
+        ],
+        "answer_key": "Mariam",
+        "key_in_prompt": true,
+        "hints": [
+          "Ask who in this sentence can feel tired.",
+          "A piece of furniture does not play matches. Look further along for the one who does.",
+          "\"Thirsty from the walk, the juice tempted Seif.\" Juice is not thirsty, so Seif must follow the comma. Now find the tired one in yours."
+        ]
+      }
+    ]
+  }
+}

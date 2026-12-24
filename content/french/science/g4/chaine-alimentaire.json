@@ -1,0 +1,240 @@
+{
+  "id": "sc.g4.fr.chaine-alimentaire",
+  "curriculum": "french",
+  "subject": "science",
+  "grade": 4,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [{ "system": "french", "code": "FR-SC-CM1-6" }],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Lire une chaîne alimentaire et prévoir l'effet de la disparition d'un être vivant sur un autre.",
+      "source_outcomes": ["Programme de sciences et technologie, CM1 : Les êtres vivants dans leur environnement, Les écosystèmes"]
+    }
+  ],
+  "skills": ["sc.g4.ecosystemes.chaine-alimentaire"],
+  "needs": [],
+  "explain": "Dans une chaîne alimentaire, la flèche veut dire « est mangé par ». Un végétal vert est un producteur. Si un animal disparaît, ce qu'il mangeait est moins chassé et peut devenir plus nombreux.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Dans un champ près du Nil : l'herbe est mangée par les criquets, les criquets par les grenouilles, les grenouilles par les hérons. Si les grenouilles disparaissent, les criquets seront-ils d'abord plus nombreux ou moins nombreux ?",
+      "rubric": [
+        "Voit que les grenouilles mangent les criquets.",
+        "Déduit que les criquets sont moins chassés."
+      ],
+      "answer_key": "plus nombreux",
+      "accept": ["davantage", "ils augmentent", "augmentent", "leur nombre augmente", "plus de criquets"],
+      "key_in_prompt": true,
+      "hints": [
+        "Qui mangeait les criquets avant ?",
+        "Sans les grenouilles, est-ce que les criquets sont encore chassés par elles, ou laissés tranquilles ? Pense à leurs petits.",
+        "Dans une maison, les chats chassent les souris. Les chats s'en vont : les souris font leurs petits tranquillement. Fais le même raisonnement pour les criquets."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "La flèche veut dire « mange ».",
+      "exposing_question": "L'herbe peut-elle manger un criquet ?"
+    },
+    {
+      "wrong_idea": "La disparition d'un animal ne change rien pour les autres.",
+      "exposing_question": "Qui mangeait les criquets, et qui va les manger maintenant ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique pourquoi la disparition d'un animal peut changer le nombre d'un autre.",
+  "guided": {
+    "topic": "La chaîne alimentaire",
+    "opening": {
+      "say": "Devine d'abord. Si un seul animal disparaît d'un champ, est-ce que cela change quelque chose pour les autres ?",
+      "board": { "kind": "steps", "shape": "line", "items": [{ "text": "herbe" }, { "text": "criquet" }, { "text": "grenouille" }, { "text": "héron" }] },
+      "options": [
+        { "text": "Oui, ça change", "reply": "D'accord, garde ton idée. On va suivre la chaîne.", "match": ["oui"] },
+        { "text": "Non, rien du tout", "reply": "D'accord, garde ton idée. On va suivre la chaîne.", "match": ["non", "rien"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. La chaîne va nous aider.", "match": ["je sais pas", "sais pas", "aucune idée"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "fleche",
+        "skill": "sc.g4.ecosystemes.chaine-alimentaire",
+        "figured_out": "La flèche veut dire « est mangé par »",
+        "practise": "lire le sens des flèches d'une chaîne alimentaire",
+        "say": "Regarde la flèche entre l'herbe et le criquet. Que veut-elle dire ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "herbe" }, { "text": "criquet" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "L'herbe est mangée par le criquet", "correct": true, "match": ["est mangée", "mangée par le criquet", "le criquet mange l'herbe", "le criquet la mange"] },
+            { "text": "L'herbe mange le criquet", "match": ["l'herbe le mange", "l'herbe mange"] },
+            { "text": "L'herbe habite sur le criquet", "match": ["elle habite", "habite sur le criquet"] }
+          ]
+        },
+        "hints": [
+          "Dans ce champ, qui peut avoir faim : l'herbe ou le criquet ?",
+          "La flèche part de la nourriture et va vers celui qui s'en sert.",
+          "Dans « carotte, puis lapin », la flèche va de la carotte au lapin, car le lapin la croque. Et avec le criquet ?"
+        ],
+        "win": "Oui. La flèche veut dire « est mangé par »."
+      },
+      {
+        "id": "producteur",
+        "skill": "sc.g4.ecosystemes.chaine-alimentaire",
+        "figured_out": "L'herbe est le producteur",
+        "practise": "reconnaître le producteur, au début de la chaîne",
+        "say": "Un producteur fabrique sa propre matière grâce à la lumière. Dans la chaîne, qui est le producteur ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "herbe" }, { "text": "criquet" }, { "text": "grenouille" }, { "text": "héron" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "L'herbe", "correct": true, "match": ["herbe", "la plante"] },
+            { "text": "Le criquet", "match": ["criquet", "les criquets"] },
+            { "text": "Le héron", "match": ["héron", "les hérons"] }
+          ]
+        },
+        "hints": [
+          "Le producteur ne mange aucun autre être vivant de la chaîne.",
+          "Cherche celui qui n'a aucune flèche qui arrive vers lui.",
+          "Dans « blé, puis poule », c'est le blé le producteur : c'est un végétal vert. Et dans notre champ ?"
+        ],
+        "win": "Oui, l'herbe. Les végétaux verts sont des producteurs."
+      },
+      {
+        "id": "qui-mange",
+        "skill": "sc.g4.ecosystemes.chaine-alimentaire",
+        "figured_out": "Les grenouilles mangent les criquets",
+        "practise": "trouver qui mange qui dans une chaîne",
+        "say": "Dans cette chaîne, qui mange les criquets ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "herbe" }, { "text": "criquet" }, { "text": "grenouille" }, { "text": "héron" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "La grenouille", "correct": true, "match": ["grenouille", "les grenouilles"] },
+            { "text": "L'herbe", "match": ["herbe"] },
+            { "text": "Le héron", "match": ["héron", "les hérons"] }
+          ]
+        },
+        "hints": [
+          "La flèche qui part du criquet arrive chez qui ?",
+          "Lis la flèche après le criquet avec les mots « est mangé par ».",
+          "Dans « feuille, chenille, oiseau », la flèche part de la chenille vers l'oiseau : il la mange. Fais pareil avec le criquet."
+        ],
+        "hint_shows": [{ "focus": [1] }, null, null],
+        "win": "Oui, la grenouille mange les criquets."
+      },
+      {
+        "id": "final",
+        "skill": "sc.g4.ecosystemes.chaine-alimentaire",
+        "figured_out": "Ce qui arrive aux criquets sans grenouilles",
+        "practise": "prévoir l'effet d'une disparition dans une chaîne",
+        "say": "Imagine que les grenouilles disparaissent. Au début, que va-t-il arriver au nombre de criquets ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "herbe" }, { "text": "criquet" }, { "text": "?" }, { "text": "héron" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "moins nombreux": "Les grenouilles mangeaient les criquets. Sans elles, qui les chasse dans la chaîne ?"
+          }
+        },
+        "hints": [
+          "Qui mangeait les criquets avant ?",
+          "Sans les grenouilles, est-ce que les criquets sont encore chassés par elles, ou laissés tranquilles ? Pense à leurs petits.",
+          "Dans une maison, les chats chassent les souris. Les chats s'en vont : les souris font leurs petits tranquillement. Fais le même raisonnement pour les criquets."
+        ],
+        "win": "Oui, plus nombreux. Moins de chasseurs, donc plus de criquets. Et ensuite, ils mangeront davantage d'herbe."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec une autre chaîne : la salade, l'escargot, puis le hérisson.",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "salade" }, { "text": "escargot" }, { "text": "hérisson" }] }
+      },
+      {
+        "say": "La salade est mangée par l'escargot, et l'escargot est mangé par le hérisson.",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "salade" }, { "text": "escargot" }, { "text": "hérisson" }] },
+        "show": { "write": ["flèche = est mangé par"] }
+      },
+      {
+        "say": "Si la salade manque, l'escargot a du mal à se nourrir. Un changement au début touche la suite.",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "?" }, { "text": "escargot" }, { "text": "hérisson" }] },
+        "show": { "focus": [1] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "sc.g4.ecosystemes.chaine-alimentaire",
+        "figured_out": "Reconnaître un producteur",
+        "practise": "reconnaître le producteur d'une chaîne",
+        "say": "Regarde cette chaîne. Quel être vivant est le producteur ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "trèfle" }, { "text": "lapin" }, { "text": "renard" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "le lapin": "Le lapin mange un végétal. Il ne fabrique pas sa matière avec la lumière.",
+            "le renard": "Le renard mange le lapin. Cherche au début de la chaîne."
+          }
+        },
+        "hints": [
+          "Lequel est un végétal vert ?",
+          "Le producteur est au début de la chaîne, avant ceux qui mangent.",
+          "Dans « maïs, mulot, chouette », le producteur est le maïs, un végétal. Et dans ta chaîne ?"
+        ],
+        "win": "Oui, le trèfle. C'est un végétal vert : il produit sa propre matière."
+      },
+      {
+        "id": "review-2",
+        "skill": "sc.g4.ecosystemes.chaine-alimentaire",
+        "figured_out": "L'effet d'un manque de nourriture",
+        "practise": "prévoir l'effet quand la nourriture manque",
+        "say": "Imagine que le blé disparaît. Que va-t-il arriver au nombre de souris ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "blé" }, { "text": "souris" }, { "text": "chouette" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "plus nombreuses": "Sans blé, que mangent les souris ? Réfléchis encore."
+          }
+        },
+        "hints": [
+          "Que mangent les souris dans cette chaîne ?",
+          "Quand la nourriture manque, les animaux survivent-ils bien ?",
+          "Si les feuilles d'un arbre manquent, les chenilles ont faim et beaucoup ne grandissent pas. Fais le même raisonnement ici."
+        ],
+        "win": "Oui, moins nombreuses. Sans nourriture, les souris survivent mal."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Voici une chaîne alimentaire : le trèfle est mangé par le lapin, le lapin est mangé par le renard. Quel être vivant est le producteur ?",
+        "rubric": ["Choisit le végétal vert, au début de la chaîne."],
+        "answer_key": "le trèfle",
+        "accept": ["trèfle", "un trèfle"],
+        "key_in_prompt": true,
+        "hints": [
+          "Lequel est un végétal vert ?",
+          "Le producteur est au début de la chaîne, avant ceux qui mangent.",
+          "Dans « maïs, mulot, chouette », le producteur est le maïs, un végétal. Et dans ta chaîne ?"
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Voici une chaîne : le blé est mangé par les souris, les souris par la chouette. Si le blé disparaît, les souris seront-elles plus nombreuses ou moins nombreuses ?",
+        "rubric": ["Voit que les souris n'ont plus leur nourriture.", "Déduit qu'elles seront moins nombreuses."],
+        "answer_key": "moins nombreuses",
+        "accept": ["moins nombreux", "elles diminuent", "diminuent", "leur nombre diminue", "moins de souris"],
+        "key_in_prompt": true,
+        "hints": [
+          "Que mangent les souris dans cette chaîne ?",
+          "Quand la nourriture manque, les animaux survivent-ils bien ?",
+          "Si les feuilles d'un arbre manquent, les chenilles ont faim et beaucoup ne grandissent pas. Fais le même raisonnement ici."
+        ]
+      }
+    ]
+  }
+}

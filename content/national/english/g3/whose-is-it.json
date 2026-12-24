@@ -1,0 +1,237 @@
+{
+  "id": "en.g3.nat.whose-is-it",
+  "curriculum": "moe-eg",
+  "subject": "english",
+  "grade": 3,
+  "status": "draft",
+  "language": "en",
+  "systems": ["national"],
+  "covers": [{ "system": "national", "code": "EN3-T1-U2-G" }],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Use my, his and her to say who something belongs to.",
+      "source_outcomes": ["English, Primary 3, term 1, unit 2 My Family and I: possessives (my, his, her)"]
+    }
+  ],
+  "skills": ["en.g3.grammar.possessives"],
+  "needs": [],
+  "explain": "The word before a thing tells us who has it. My is for me, his is for a boy or a man, her is for a girl or a woman.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Sara has a red bag. Omar shows you the bag. He says: This is ___ bag. Which word goes in the gap?",
+      "rubric": ["Sees that the bag is Sara's, not Omar's.", "Picks the word for something that belongs to a girl."],
+      "answer_key": "her",
+      "hints": [
+        "Think about who has the bag. Is it a boy or a girl?",
+        "We have one word for a boy's things and one word for a girl's things.",
+        "Karim has a kite. We say: This is his kite. Now the bag is Sara's. Which word fits a girl?"
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "The word changes with the person who is speaking about the thing.",
+      "exposing_question": "Omar is talking, but who has the bag?"
+    }
+  ],
+  "explain_back": "How do you know which word to use before a thing?",
+  "guided": {
+    "topic": "Who has it?",
+    "opening": {
+      "say": "Quick guess. Omar talks about Sara's bag. Does he say: my bag?",
+      "board": { "kind": "cards", "cards": [{ "text": "Omar", "note": "a boy" }, { "text": "Sara", "note": "has a red bag" }] },
+      "options": [
+        { "text": "Yes", "reply": "Okay, keep that guess. We will check it.", "match": ["yeah", "he says my"] },
+        { "text": "No", "reply": "Okay, keep that idea. We will check it.", "match": ["nope", "he doesn't"] },
+        { "text": "Not sure", "reply": "That's fine. We will find out together.", "match": ["i don't know", "don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "mine",
+        "skill": "en.g3.grammar.possessives",
+        "figured_out": "My is for my own things",
+        "practise": "using my for their own things",
+        "say": "Omar has a book. It is Omar's own book. What does Omar say?",
+        "board": { "kind": "text", "lines": ["Omar: This is ___ book."] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "my", "correct": true, "match": ["my book", "this is my book"] },
+            { "text": "your", "match": ["your book"] },
+            { "text": "his", "match": ["his book"] }
+          ]
+        },
+        "hints": [
+          "Omar is talking about himself.",
+          "Hold up your own pencil. What do you say?",
+          "You have a pen. I talk to you and say: This is your pen. Now Omar has the book, and Omar is talking."
+        ],
+        "win": "Yes. This is my book. My is for my own things.",
+        "win_board": { "kind": "text", "lines": ["Omar: This is my book."], "mark": ["my"] }
+      },
+      {
+        "id": "owner",
+        "figured_out": "First we ask who has the thing",
+        "practise": "finding who a thing belongs to",
+        "say": "Omar talks about the red bag now. Who has the red bag?",
+        "board": { "kind": "cards", "cards": [{ "text": "Omar", "note": "a boy" }, { "text": "Sara", "note": "has a red bag" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Sara", "correct": true, "match": ["sarah", "the girl"] },
+            { "text": "Omar", "match": ["the boy"] }
+          ]
+        },
+        "hints": [
+          "Read the small words on the two cards.",
+          "One card has the words red bag. Whose name is on that card?",
+          "Ali has a ball and Nour has a hat. Who has the hat? Nour does. Now find the red bag."
+        ],
+        "hint_shows": [null, { "focus": [1] }, null],
+        "win": "Yes, Sara. So the bag is not Omar's bag."
+      },
+      {
+        "id": "boy",
+        "skill": "en.g3.grammar.possessives",
+        "figured_out": "His is for a boy",
+        "practise": "using his for a boy's things",
+        "say": "Ali is a boy. He has a ball. We show Ali's ball. What do we say?",
+        "board": { "kind": "text", "lines": ["Ali has a ball.", "This is ___ ball."] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "his", "correct": true, "match": ["his ball", "this is his ball"] },
+            { "text": "my", "match": ["my ball"] },
+            { "text": "your", "match": ["your ball"] }
+          ]
+        },
+        "hints": [
+          "Think about who has the ball.",
+          "Ali is a boy. Which word goes with he?",
+          "You have a car. I talk to you and say: This is your car. But now we talk about Ali, not to Ali. Which word goes with he?"
+        ],
+        "win": "Right. This is his ball. His goes with he.",
+        "win_board": { "kind": "table", "head": ["Who?", "Word"], "rows": [["I", "my"], ["he", "his"]] }
+      },
+      {
+        "id": "final",
+        "skill": "en.g3.grammar.possessives",
+        "figured_out": "Her is for a girl",
+        "practise": "using her for a girl's things",
+        "say": "Now back to Sara's red bag. Omar says: This is ... bag. Which word?",
+        "board": { "kind": "text", "lines": ["Sara has a red bag.", "Omar: This is ___ bag."] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "my": "My is for Omar's own things. This bag is Sara's.",
+            "his": "His is for a boy. Is Sara a boy?",
+            "your": "Your is when we talk to Sara. Omar is talking to you about Sara.",
+            "she": "She is Sara. Before the word bag we need another word.",
+            "sara": "Yes, the bag is Sara's. Now say it with one small word, not with the name.",
+            "hers": "Very close. Hers stands alone. Before the word bag we need the shorter word."
+          }
+        },
+        "hints": [
+          "Think about who has the bag. Is it a boy or a girl?",
+          "We have one word for a boy's things and one word for a girl's things.",
+          "Karim has a kite. We say: This is his kite. Now the bag is Sara's. Which word fits a girl?"
+        ],
+        "hint_shows": [{ "focus": [0] }, null, null],
+        "win": "Yes! This is her bag. Her is for a girl.",
+        "win_board": { "kind": "table", "head": ["Who?", "Word"], "rows": [["I", "my"], ["he", "his"], ["she", "her"]] }
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Look at this. Mum has a phone. Lina talks to Mum about it.",
+        "board": { "kind": "text", "lines": ["Mum has a phone.", "Lina talks to Mum."] }
+      },
+      {
+        "say": "First, who has the phone? Mum. Who is Lina talking to? Mum.",
+        "board": { "kind": "text", "lines": ["Mum has a phone.", "Lina talks to Mum."] },
+        "show": { "focus": [0] }
+      },
+      {
+        "say": "So Lina says: This is your phone. First find who has it, then pick the word.",
+        "board": { "kind": "text", "lines": ["Lina: This is your phone."], "mark": ["your"] },
+        "show": { "write": ["Who has it? Then pick the word."] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "en.g3.grammar.possessives",
+        "figured_out": "My, his and her",
+        "practise": "choosing the word that shows who has something",
+        "say": "This one is about \"Who has it?\". Adam has a new bike. Which word?",
+        "board": { "kind": "text", "lines": ["Adam has a new bike.", "This is ___ bike."] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "her": "Her is for a girl. Is Adam a girl?",
+            "my": "It is not our bike. It is Adam's bike.",
+            "he": "He is Adam. Before the word bike we need another word."
+          }
+        },
+        "hints": [
+          "Adam has the bike. Is Adam a boy or a girl?",
+          "Think of the word that goes with he.",
+          "If the doll is yours, you say my doll. But Adam is a boy. Which word goes with he?"
+        ],
+        "win": "Yes. This is his bike."
+      },
+      {
+        "id": "review-2",
+        "skill": "en.g3.grammar.possessives",
+        "figured_out": "My, his and her",
+        "practise": "choosing the word that shows who has something",
+        "say": "This one is about \"Who has it?\". Malak has a blue hat. Which word?",
+        "board": { "kind": "text", "lines": ["Malak has a blue hat.", "This is ___ hat."] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "his": "His is for a boy. Is Malak a boy?",
+            "my": "It is not our hat. It is Malak's hat.",
+            "she": "She is Malak. Before the word hat we need another word."
+          }
+        },
+        "hints": [
+          "Malak has the hat. Is Malak a boy or a girl?",
+          "Think of the word that goes with she.",
+          "If the hat is yours, you say my hat. But Malak is a girl. Which word goes with she?"
+        ],
+        "win": "Yes. This is her hat."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Adam has a new bike. You show the bike to a friend. This is ___ bike. Which word goes in the gap?",
+        "rubric": ["Picks the word for something that belongs to a boy."],
+        "answer_key": "his",
+        "hints": [
+          "Adam has the bike. Is Adam a boy or a girl?",
+          "Think of the word that goes with he.",
+          "If the doll is yours, you say my doll. But Adam is a boy. Which word goes with he?"
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Malak is a girl. She has a blue hat. This is ___ hat. Which word goes in the gap?",
+        "rubric": ["Picks the word for something that belongs to a girl."],
+        "answer_key": "her",
+        "hints": [
+          "Malak has the hat. Is Malak a boy or a girl?",
+          "Think of the word that goes with she.",
+          "If the hat is yours, you say my hat. But Malak is a girl. Which word goes with she?"
+        ]
+      }
+    ]
+  }
+}

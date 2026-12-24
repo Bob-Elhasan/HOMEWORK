@@ -1,0 +1,261 @@
+{
+  "id": "ma.g3.intl.area-of-a-rectangle",
+  "curriculum": "international",
+  "subject": "math",
+  "grade": 3,
+  "status": "draft",
+  "language": "en",
+  "systems": ["american", "british", "ib"],
+  "covers": [
+    { "system": "american", "code": "3.MD.C" },
+    { "system": "british", "code": "MA-Y4-M-3" },
+    { "system": "ib", "code": "PYP-MA-ME" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Find the area of a rectangle by counting its squares in equal rows.",
+      "source_outcomes": ["CCSS.MATH.CONTENT.3.MD.C.7", "England Year 4, area by counting squares"]
+    }
+  ],
+  "skills": ["ma.g3.area.rows-of-squares"],
+  "needs": [],
+  "explain": "Area is the number of squares that cover a shape, with no gaps and no overlaps. In a rectangle every row holds the same number of squares, so we can count by rows.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Nour covers a mat with square tiles. She makes 4 rows, with 7 tiles in each row. What is the area of the mat, in squares?",
+      "rubric": ["Sees that area means all the squares inside.", "Counts 4 equal rows of 7."],
+      "answer_key": "28",
+      "key_check": "4*7",
+      "hints": [
+        "One row holds 7 squares. How many rows like that are there?",
+        "Count in 7s, and say one number for each row.",
+        "Another mat has 3 rows of 5. We count 5, 10, 15, so its area is 15. Now count Nour's rows in 7s."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "The area is the two side lengths added together, or the squares around the edge.",
+      "exposing_question": "Are there any squares in the middle of the mat that you did not count?"
+    }
+  ],
+  "explain_back": "In your own words, why can we count rows to find the area of a rectangle?",
+  "guided": {
+    "topic": "Area: rows of squares",
+    "opening": {
+      "say": "Quick guess first. To find the area of this mat, do we need to count the squares one by one?",
+      "board": { "kind": "shape", "shape": "rectangle", "labels": { "top": "7 in a row", "left": "4 rows" }, "grid": { "cols": 7, "rows": 4 } },
+      "options": [
+        { "text": "Yes, one by one", "reply": "Okay, keep that guess. We'll look for other ways too.", "match": ["yes", "one by one", "we have to"] },
+        { "text": "No, there's a quicker way", "reply": "Okay, let's hunt for that quicker way.", "match": ["no", "quicker way", "faster way"] },
+        { "text": "Not sure", "reply": "That's fine. We'll find out together.", "match": ["i don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "meaning",
+        "figured_out": "Area is the space inside a shape",
+        "practise": "telling area apart from the distance around a shape",
+        "say": "Nour wants the area of the mat. Which part of the mat is that?",
+        "board": { "kind": "shape", "shape": "rectangle", "labels": { "top": "7 in a row", "left": "4 rows" }, "grid": { "cols": 7, "rows": 4 } },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "All the space inside", "correct": true, "match": ["inside", "all the squares", "the space inside", "what covers it"] },
+            { "text": "The line around the edge", "match": ["edge", "around", "the outside", "the border"] },
+            { "text": "Just one side", "match": ["one side", "a side"] }
+          ]
+        },
+        "hints": [
+          "Think about the tiles. Where does Nour put them?",
+          "The tiles cover the mat. Area tells us how much gets covered.",
+          "For a page, the frame you draw goes around it, but the paint fills it. Area is like the paint. Which part of the mat is that?"
+        ],
+        "win": "Yes. Area is all the space inside, measured in squares."
+      },
+      {
+        "id": "rows",
+        "skill": "ma.g3.area.rows-of-squares",
+        "figured_out": "Every row has the same number of squares",
+        "practise": "seeing that a rectangle is made of equal rows",
+        "say": "Look at the top row and then the bottom row. What can you say about them?",
+        "board": { "kind": "shape", "shape": "rectangle", "labels": { "top": "7 in a row", "left": "4 rows" }, "grid": { "cols": 7, "rows": 4 } },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "They have the same number", "correct": true, "match": ["same", "equal", "both have 7", "both have seven"] },
+            { "text": "The top one has more", "match": ["top has more", "top is bigger"] },
+            { "text": "The bottom one has more", "match": ["bottom has more", "bottom is bigger"] }
+          ]
+        },
+        "hints": [
+          "The question says how many tiles are in each row.",
+          "Each row goes from one side of the mat to the other. Is one row longer?",
+          "In a chocolate bar with 2 rows of 3 pieces, each row has 3. Now compare the rows on the mat."
+        ],
+        "win": "Right. Every row holds the same number of squares."
+      },
+      {
+        "id": "quick",
+        "skill": "ma.g3.area.rows-of-squares",
+        "figured_out": "We can add one row again and again",
+        "practise": "counting squares row by row",
+        "say": "So how can we count all the tiles quickly?",
+        "board": { "kind": "dots", "groups": [{ "count": 7, "label": "row 1" }, { "count": 7, "label": "row 2" }, { "count": 7, "label": "row 3" }, { "count": 7, "label": "row 4" }], "per_row": 7 },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Add 7 once for each row", "correct": true, "match": ["7 for each row", "seven for each row", "count in sevens", "count by sevens", "4 times 7", "four times seven", "4 sevens", "four sevens", "multiply", "times"] },
+            { "text": "Add 7 and 4", "match": ["7 plus 4", "seven plus four", "7 and 4", "seven and four"] },
+            { "text": "Count only the edge tiles", "match": ["edge", "around"] }
+          ]
+        },
+        "hints": [
+          "How many tiles are in the first row? And in the next one?",
+          "Each row adds the same amount. Think about how many rows there are.",
+          "With 3 rows of 2, we count 2, 4, 6. One jump for each row. How would that work on the mat?"
+        ],
+        "hint_shows": [{ "focus": [0, 1] }, null, null],
+        "win": "Yes. Each row adds another 7."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g3.area.rows-of-squares",
+        "figured_out": "The area of Nour's mat",
+        "practise": "finding the area of a rectangle from its rows",
+        "say": "4 rows, with 7 tiles in each row. What is the area of the mat, in squares?",
+        "board": { "kind": "shape", "shape": "rectangle", "labels": { "top": "7 in a row", "left": "4 rows" }, "grid": { "cols": 7, "rows": 4 } },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "squares",
+          "replies": {
+            "11": "That adds the rows and the tiles in one row. There are 4 whole rows of 7.",
+            "22": "That's the distance around the edge. Area counts the squares inside.",
+            "21": "That's 3 rows of 7. Is there one more row?",
+            "14": "That's 2 rows. How many rows does Nour make?"
+          }
+        },
+        "hints": [
+          "One row holds 7 squares. How many rows like that are there?",
+          "Count in 7s, and say one number for each row.",
+          "Another mat has 3 rows of 5. We count 5, 10, 15, so its area is 15. Now count Nour's rows in 7s."
+        ],
+        "win": "Yes, 28 squares! You counted the whole mat row by row."
+      },
+      {
+        "id": "turn",
+        "figured_out": "Turning a shape keeps its area",
+        "practise": "knowing that turning a shape does not change its area",
+        "say": "Last one. Nour turns the mat sideways. What happens to the area?",
+        "board": { "kind": "shape", "shape": "rectangle", "labels": { "top": "4 in a row", "left": "7 rows" }, "grid": { "cols": 4, "rows": 7 } },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "It stays the same", "correct": true, "match": ["same", "stays", "nothing changes", "it doesn't change"] },
+            { "text": "It gets bigger", "match": ["bigger", "more"] },
+            { "text": "It gets smaller", "match": ["smaller", "less"] }
+          ]
+        },
+        "hints": [
+          "Did Nour add any tiles, or take any away?",
+          "The rows look different now, but think about the tiles themselves.",
+          "Turn a book on the table. Its cover still hides the same amount of table. What about the mat?"
+        ],
+        "win": "Exactly. Same tiles, same area. 4 rows of 7 and 7 rows of 4 match."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let me show you a smaller tray. It has 3 rows of squares, and 5 squares in each row.",
+        "board": { "kind": "shape", "shape": "rectangle", "labels": { "top": "5 in a row", "left": "3 rows" }, "grid": { "cols": 5, "rows": 3 } }
+      },
+      {
+        "say": "I count one whole row at a time: 5, then 10, then 15.",
+        "board": { "kind": "dots", "groups": [{ "count": 5, "label": "row 1" }, { "count": 5, "label": "row 2" }, { "count": 5, "label": "row 3" }], "per_row": 5 },
+        "show": { "write": ["5, 10, 15"] }
+      },
+      {
+        "say": "So the area of the tray is 15 squares. 3 rows of 5 is 3 times 5.",
+        "board": { "kind": "shape", "shape": "rectangle", "labels": { "top": "5 in a row", "left": "3 rows" }, "grid": { "cols": 5, "rows": 3 } },
+        "show": { "write": ["3 × 5 = 15"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g3.area.rows-of-squares",
+        "figured_out": "Area of a rectangle",
+        "practise": "finding the area of a rectangle from its rows",
+        "say": "This one is about \"Area: rows of squares\". What do you get?",
+        "board": { "kind": "shape", "shape": "rectangle", "labels": { "top": "6 in a row", "left": "5 rows" }, "grid": { "cols": 6, "rows": 5 } },
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "unit": "squares",
+          "replies": {
+            "11": "That adds 5 and 6. Think about 5 whole rows of 6.",
+            "22": "That goes around the edge. Count the squares inside."
+          }
+        },
+        "hints": [
+          "How many squares are in one row, and how many rows are there?",
+          "Count in 6s, one number for each row.",
+          "A box top with 3 rows of 4 has 4, 8, 12, so 12 squares. Now count the rows of this one in 6s."
+        ],
+        "win": "Yes, 30 squares."
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g3.area.rows-of-squares",
+        "figured_out": "Area of a rectangle",
+        "practise": "finding the area of a rectangle from its rows",
+        "say": "This one is about \"Area: rows of squares\". What do you get?",
+        "board": { "kind": "shape", "shape": "rectangle", "labels": { "top": "9 in a row", "left": "3 rows" }, "grid": { "cols": 9, "rows": 3 } },
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "unit": "squares",
+          "replies": {
+            "12": "That adds 3 and 9. There are 3 whole rows of 9.",
+            "24": "That goes around the edge. Count the squares inside."
+          }
+        },
+        "hints": [
+          "How many rows are there, and how long is each one?",
+          "Count in 9s, one number for each row.",
+          "A shelf with 4 rows of 5 squares has 5, 10, 15, 20, so 20. Now count the rows of this one in 9s."
+        ],
+        "win": "Yes, 27 squares."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Ali sticks square stamps on a card. He makes 5 rows, with 6 stamps in each row. What is the area he covers, in squares?",
+        "rubric": ["Counts 5 equal rows of 6."],
+        "answer_key": "30",
+        "key_check": "5*6",
+        "hints": [
+          "How many squares are in one row, and how many rows are there?",
+          "Count in 6s, one number for each row.",
+          "A box top with 3 rows of 4 has 4, 8, 12, so 12 squares. Now count the rows of this one in 6s."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Hana covers a tray with square biscuits. She makes 3 rows, with 9 biscuits in each row. What is the area of the tray, in squares?",
+        "rubric": ["Counts 3 equal rows of 9."],
+        "answer_key": "27",
+        "key_check": "3*9",
+        "hints": [
+          "How many rows are there, and how long is each one?",
+          "Count in 9s, one number for each row.",
+          "A shelf with 4 rows of 5 squares has 5, 10, 15, 20, so 20. Now count the rows of this one in 9s."
+        ]
+      }
+    ]
+  }
+}

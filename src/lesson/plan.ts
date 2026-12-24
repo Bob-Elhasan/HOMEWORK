@@ -7,9 +7,6 @@ import type { StepLog } from './engine.ts';
 import { freshReviews, openRun, type Progress } from './progress.ts';
 import type { GuidedLesson, GuidedStep } from './types.ts';
 
-// Until onboarding asks the child's grade.
-export const GRADE = 5;
-
 /** One spare question, and the lesson it belongs to. */
 export interface Spare {
   lesson: GuidedLesson;
@@ -32,7 +29,7 @@ export interface TodayPlan {
 export function skillsOf(lessons: GuidedLesson[], p: Progress): Map<string, Skill> {
   const toTry = (steps: GuidedStep[], row: StepLog, on: string): Try[] => {
     const step = steps.find((s) => s.id === row.id);
-    return step?.skill ? [{ skill: step.skill, on, kind: kindOf(row), pickOne: step.answer.type === 'choice' }] : [];
+    return step?.skill ? [{ skill: step.skill, on, kind: kindOf(row), pickOne: step.answer.type === 'choice' && !row.spoken }] : [];
   };
   const rows = lessons.flatMap((l) => (p.lessons[l.id] ? [{ guided: l.guided, row: p.lessons[l.id] }] : []));
   return skillsFrom([
@@ -65,7 +62,13 @@ function spareFor(skill: string, lessons: GuidedLesson[], p: Progress, today: st
   return daysBetween(days.at(-1)!, today) >= rest ? oldest.spare : undefined;
 }
 
-export function planToday(lessons: GuidedLesson[], p: Progress, today: string): TodayPlan {
+/** The child's grade, and the starting point if the quick check has one. */
+export interface PlanFor {
+  grade: number;
+  startLevel?: number;
+}
+
+export function planToday(lessons: GuidedLesson[], p: Progress, today: string, { grade, startLevel }: PlanFor): TodayPlan {
   const find = (id: string | undefined) => lessons.find((l) => l.id === id);
   const spares = new Map(
     [...new Set(lessons.flatMap((l) => l.skills))].flatMap((skill) => {
@@ -87,7 +90,8 @@ export function planToday(lessons: GuidedLesson[], p: Progress, today: string): 
     open,
     classLesson: p.classLesson,
     askable: new Set(spares.keys()),
-    grade: GRADE,
+    grade,
+    startLevel,
     today,
   });
 
@@ -110,6 +114,8 @@ export function planToday(lessons: GuidedLesson[], p: Progress, today: string): 
 /** Packs the spare questions into a short lesson of their own. */
 export function buildReview(spares: Spare[]): { lesson: GuidedLesson; from: string[] } {
   const steps = spares.map(({ lesson, step: { answer, ...step } }): GuidedStep => ({
+    // Its own example if it has one, or else the lesson's shared one.
+    worked_example: lesson.guided.worked_example,
     ...step,
     answer: answer.type === 'choice' ? answer : { ...answer, question_id: `${lesson.id}/${answer.question_id}` },
   }));

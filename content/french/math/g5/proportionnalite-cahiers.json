@@ -1,0 +1,257 @@
+{
+  "id": "ma.g5.fr.proportionnalite-cahiers",
+  "curriculum": "french",
+  "subject": "math",
+  "grade": 5,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [
+    { "system": "french", "code": "FR-MA-CM2-16" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Résoudre un problème de proportionnalité en passant par la valeur d'une unité.",
+      "source_outcomes": ["Programme de mathématiques, CM2 : La proportionnalité"]
+    }
+  ],
+  "skills": ["ma.g5.proportionnalite.retour-unite"],
+  "needs": [],
+  "explain": "Quand le prix est proportionnel au nombre d'objets, on peut d'abord trouver le prix d'un seul objet, puis multiplier par le nombre d'objets voulu.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Au magasin, tous les cahiers ont le même prix. 4 cahiers coûtent 36 livres égyptiennes. Combien coûtent 7 cahiers ?",
+      "rubric": [
+        "Trouve le prix d'un cahier en partageant 36 livres en 4.",
+        "Multiplie le prix d'un cahier par 7."
+      ],
+      "answer_key": "63",
+      "key_check": "36/4*7",
+      "hints": [
+        "Tu connais le prix d'un seul cahier. Combien de fois faut-il payer ce prix ?",
+        "Un cahier coûte 9 livres, et tu en veux 7. Quelle opération fais-tu ?",
+        "Si un stylo coûte 6 livres, alors 8 stylos coûtent 8 fois 6, soit 48 livres. Fais de même avec les cahiers."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "On ajoute la même chose des deux côtés : 3 cahiers de plus, donc 3 livres de plus, soit 39 livres.",
+      "exposing_question": "Un cahier de plus coûte-t-il seulement 1 livre ?"
+    },
+    {
+      "wrong_idea": "On multiplie directement le prix de 4 cahiers par 7.",
+      "exposing_question": "36 livres, est-ce le prix d'un cahier ou de plusieurs cahiers ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique pourquoi on a d'abord cherché le prix d'un seul cahier.",
+  "guided": {
+    "topic": "La proportionnalité : le prix d'un objet",
+    "opening": {
+      "say": "Devine d'abord. 7 cahiers coûtent-ils plus de 36 livres, ou moins de 36 livres ?",
+      "board": { "kind": "table", "head": ["cahiers", "prix en livres"], "rows": [["4", "36"], ["7", "?"]] },
+      "options": [
+        { "text": "Plus de 36 livres", "reply": "D'accord, garde ton idée. On va vérifier par le calcul.", "match": ["plus", "plus de trente-six", "plus cher", "plus que 36"] },
+        { "text": "Moins de 36 livres", "reply": "D'accord, garde ton idée. On va voir avec le calcul.", "match": ["moins", "moins de trente-six", "moins cher", "moins que 36"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. On va avancer pas à pas.", "match": ["je sais pas", "sais pas", "aucune idée"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "double",
+        "skill": "ma.g5.proportionnalite.retour-unite",
+        "figured_out": "Deux fois plus de cahiers, deux fois plus cher",
+        "practise": "voir que le prix suit le nombre d'objets",
+        "say": "4 cahiers coûtent 36 livres. Si on en achète deux fois plus, que devient le prix ?",
+        "board": { "kind": "table", "head": ["cahiers", "prix en livres"], "rows": [["4", "36"], ["8", "?"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Il double", "correct": true, "match": ["double", "le double", "deux fois plus", "deux fois plus cher", "72"] },
+            { "text": "Il augmente de 4 livres", "match": ["plus 4", "40 livres", "4 de plus", "quatre de plus"] },
+            { "text": "Il ne change pas", "match": ["pareil", "le même", "ne change pas"] }
+          ]
+        },
+        "hints": [
+          "Imagine deux paquets identiques de 4 cahiers. Combien paies-tu ?",
+          "Pour le deuxième paquet, tu paies encore le même prix que pour le premier.",
+          "Si 2 gâteaux coûtent 10 livres, 4 gâteaux coûtent 10 livres et encore 10 livres. Et pour les cahiers ?"
+        ],
+        "win": "Oui, le prix double. Le prix et le nombre de cahiers vont ensemble : ils sont proportionnels."
+      },
+      {
+        "id": "unite",
+        "skill": "ma.g5.proportionnalite.retour-unite",
+        "figured_out": "Un cahier coûte 9 livres",
+        "practise": "trouver le prix d'un seul objet avec une division",
+        "say": "7 n'est pas un multiple de 4. Cherchons donc le prix d'un seul cahier. Combien coûte-t-il ?",
+        "board": { "kind": "table", "head": ["cahiers", "prix en livres"], "rows": [["4", "36"], ["1", "?"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "9 livres", "correct": true, "match": ["neuf", "neuf livres", "9"] },
+            { "text": "32 livres", "match": ["trente-deux", "trente-deux livres", "32"] },
+            { "text": "40 livres", "match": ["quarante", "quarante livres", "40"] }
+          ]
+        },
+        "hints": [
+          "Les 36 livres se partagent entre les cahiers. Entre combien de cahiers ?",
+          "Partage le prix en 4 parts égales : quelle opération est-ce ?",
+          "Si 3 gommes coûtent 15 livres, une gomme coûte 15 divisé par 3, soit 5 livres. Fais pareil avec les cahiers."
+        ],
+        "hint_shows": [{ "focus": [0] }, null, null],
+        "win": "Oui, 9 livres. Car 4 fois 9 font 36."
+      },
+      {
+        "id": "operation",
+        "skill": "ma.g5.proportionnalite.retour-unite",
+        "figured_out": "Pour 7 cahiers, on multiplie le prix d'un cahier par 7",
+        "practise": "passer du prix d'un objet au prix de plusieurs",
+        "say": "Un cahier coûte 9 livres. Pour passer de 1 cahier à 7 cahiers, que fait-on au prix ?",
+        "board": { "kind": "table", "head": ["cahiers", "prix en livres"], "rows": [["1", "9"], ["7", "?"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "On le multiplie par 7", "correct": true, "match": ["fois 7", "fois sept", "multiplier", "multiplie", "on multiplie"] },
+            { "text": "On ajoute 6 livres", "match": ["plus 6", "ajouter 6", "ajoute six", "plus six"] },
+            { "text": "On ajoute 7 livres", "match": ["plus 7", "ajouter 7", "ajoute sept", "plus sept"] }
+          ]
+        },
+        "hints": [
+          "Il y a 7 fois plus de cahiers. Que doit faire le prix ?",
+          "Chaque nouveau cahier coûte 9 livres, pas 1 livre.",
+          "Si un billet coûte 20 livres, pour 3 billets on paie 3 fois 20. Et pour 7 cahiers ?"
+        ],
+        "win": "Oui, on multiplie par 7, comme le nombre de cahiers."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g5.proportionnalite.retour-unite",
+        "figured_out": "Le prix de 7 cahiers",
+        "practise": "finir un problème de proportionnalité avec la multiplication",
+        "say": "À toi de finir. Combien de livres coûtent les 7 cahiers ?",
+        "board": { "kind": "table", "head": ["cahiers", "prix en livres"], "rows": [["4", "36"], ["1", "9"], ["7", "?"]] },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "livres",
+          "replies": {
+            "39": "39, c'est 36 plus 3. Mais un cahier de plus coûte bien plus qu'une livre.",
+            "16": "16, c'est 9 plus 7. Il faut payer 9 livres pour chacun des 7 cahiers.",
+            "252": "Tu as multiplié le prix de 4 cahiers par 7. Pars plutôt du prix d'un seul cahier."
+          }
+        },
+        "hints": [
+          "Tu connais le prix d'un seul cahier. Combien de fois faut-il payer ce prix ?",
+          "Un cahier coûte 9 livres, et tu en veux 7. Quelle opération fais-tu ?",
+          "Si un stylo coûte 6 livres, alors 8 stylos coûtent 8 fois 6, soit 48 livres. Fais de même avec les cahiers."
+        ],
+        "hint_shows": [{ "focus": [1] }, { "write": ["1 cahier : 9 livres"] }, null],
+        "win": "Oui, 63 livres. Un cahier à 9 livres, pris 7 fois.",
+        "win_board": { "kind": "table", "head": ["cahiers", "prix en livres"], "rows": [["4", "36"], ["1", "9"], ["7", "63"]] }
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec des stylos. 5 stylos identiques coûtent 30 livres. Je cherche le prix de 8 stylos.",
+        "board": { "kind": "table", "head": ["stylos", "prix en livres"], "rows": [["5", "30"], ["8", "?"]] }
+      },
+      {
+        "say": "D'abord un seul stylo : je partage 30 en 5, cela fait 6 livres.",
+        "board": { "kind": "table", "head": ["stylos", "prix en livres"], "rows": [["5", "30"], ["1", "6"], ["8", "?"]] },
+        "show": { "write": ["30 ÷ 5 = 6"] }
+      },
+      {
+        "say": "Ensuite 8 stylos : 8 fois 6 font 48 livres.",
+        "board": { "kind": "table", "head": ["stylos", "prix en livres"], "rows": [["5", "30"], ["1", "6"], ["8", "48"]] },
+        "show": { "write": ["8 × 6 = 48"] }
+      },
+      {
+        "say": "À toi avec les cahiers, dans le même ordre.",
+        "board": { "kind": "table", "head": ["stylos", "prix en livres"], "rows": [["5", "30"], ["1", "6"], ["8", "48"]] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g5.proportionnalite.retour-unite",
+        "figured_out": "La proportionnalité : le prix d'un objet",
+        "practise": "résoudre un problème de prix proportionnels",
+        "say": "Cette question parle de « La proportionnalité ». Que trouves-tu ?",
+        "board": { "kind": "table", "head": ["glaces", "prix en livres"], "rows": [["3", "45"], ["5", "?"]] },
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "unit": "livres",
+          "replies": {
+            "47": "47, c'est 45 plus 2. Mais une glace de plus coûte bien plus qu'une livre.",
+            "225": "Tu as multiplié le prix de 3 glaces par 5. Cherche d'abord le prix d'une glace."
+          }
+        },
+        "hints": [
+          "Cherche d'abord le prix d'une seule glace.",
+          "Partage 45 livres en 3, puis prends ce prix 5 fois.",
+          "Si 2 ballons coûtent 40 livres, un ballon coûte 20 livres, et 3 ballons coûtent 60 livres. Fais pareil ici."
+        ],
+        "win": "Oui, 75 livres. Une glace coûte 15 livres."
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g5.proportionnalite.retour-unite",
+        "figured_out": "La proportionnalité : la farine d'une recette",
+        "practise": "adapter une recette à un nombre de personnes",
+        "say": "Cette question parle de « La proportionnalité ». Que trouves-tu ?",
+        "board": { "kind": "table", "head": ["personnes", "farine en g"], "rows": [["6", "300"], ["8", "?"]] },
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "unit": "g",
+          "replies": {
+            "302": "302, c'est 300 plus 2. Une personne de plus mange bien plus qu'un gramme.",
+            "2400": "Tu as multiplié la farine de 6 personnes par 8. Cherche d'abord la farine pour une personne."
+          }
+        },
+        "hints": [
+          "Cherche d'abord la farine pour une seule personne.",
+          "Partage 300 grammes en 6, puis prends cette quantité 8 fois.",
+          "Si 2 verres demandent 30 grammes de sucre, 1 verre en demande 15, et 5 verres en demandent 75. Fais pareil ici."
+        ],
+        "win": "Oui, 400 g. Il faut 50 g de farine par personne."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Toutes les glaces ont le même prix. 3 glaces coûtent 45 livres. Combien coûtent 5 glaces ?",
+        "rubric": [
+          "Trouve le prix d'une glace.",
+          "Multiplie ce prix par 5."
+        ],
+        "answer_key": "75",
+        "key_check": "45/3*5",
+        "hints": [
+          "Cherche d'abord le prix d'une seule glace.",
+          "Partage 45 livres en 3, puis prends ce prix 5 fois.",
+          "Si 2 ballons coûtent 40 livres, un ballon coûte 20 livres, et 3 ballons coûtent 60 livres. Fais pareil ici."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Pour une recette, il faut 300 g de farine pour 6 personnes. Combien de grammes de farine faut-il pour 8 personnes ?",
+        "rubric": [
+          "Trouve la quantité de farine pour une personne.",
+          "Multiplie cette quantité par 8."
+        ],
+        "answer_key": "400",
+        "key_check": "300/6*8",
+        "hints": [
+          "Cherche d'abord la farine pour une seule personne.",
+          "Partage 300 grammes en 6, puis prends cette quantité 8 fois.",
+          "Si 2 verres demandent 30 grammes de sucre, 1 verre en demande 15, et 5 verres en demandent 75. Fais pareil ici."
+        ]
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 // What the phone remembers: how far a child got, and how each step went.
 // Pure functions. Storage lives in progress-store.ts.
 //
-// Only step counts and days are kept. Nothing a child types is saved, and a
+// Only step counts and days are kept. Nothing a child says or types is saved, and a
 // safety pause leaves no trace: it is saved as the step the child was on, so a
 // parent sees an ordinary short session (docs/safety/distress-script.md, 5).
 
@@ -38,8 +38,6 @@ export interface Progress {
 
 export const EMPTY: Progress = { version: 1, lessons: {} };
 
-/** True until a child has done something that was saved. */
-export const isNewHere = (p: Progress) => Object.keys(p.lessons).length === 0;
 /** The first run plus this many recent ones are kept. */
 const RECENT_RUNS = 9;
 const RECENT_REVIEWS = 20;
@@ -93,7 +91,7 @@ function readLog(v: unknown): StepLog[] | undefined {
   if (!Array.isArray(v)) return undefined;
   const rows = v.map((r) =>
     isRecord(r) && typeof r.id === 'string' && count(r.hints) && count(r.wrongTries) && count(r.askedForAnswer) && typeof r.solved === 'boolean'
-      ? { id: r.id, hints: r.hints, wrongTries: r.wrongTries, askedForAnswer: r.askedForAnswer, solved: r.solved }
+      ? { id: r.id, hints: r.hints, wrongTries: r.wrongTries, askedForAnswer: r.askedForAnswer, solved: r.solved, ...(r.spoken === true && { spoken: true as const }) }
       : undefined,
   );
   return rows.every((r) => r !== undefined) ? rows : undefined;

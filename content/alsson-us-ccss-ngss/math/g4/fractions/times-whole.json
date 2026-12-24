@@ -4,6 +4,27 @@
   "subject": "math",
   "grade": 4,
   "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "4.NF.B"
+    },
+    {
+      "system": "british",
+      "code": "MA-Y5-F-5"
+    },
+    {
+      "system": "ib",
+      "code": "PYP-MA-NU"
+    }
+  ],
+  "order": 30,
   "learning_objectives": [
     {
       "text": "Multiply a fraction by a whole number, including answers bigger than 1.",
@@ -33,8 +54,9 @@
       "hints": [
         "Count the coloured pieces across all 4 days.",
         "Every piece is a fifth, every day. So the bottom number stays.",
-        "Count in 2s, once for each day, and keep calling them fifths."
-      ]
+        "Another one: 2 sevenths a day for 3 days. Count 2, 4, 6, so 6 sevenths. Now count your fifths, once for each day."
+      ],
+      "key_check": "4*2/5"
     }
   ],
   "misconceptions": [
@@ -147,7 +169,11 @@
                 "add it four times",
                 "four times",
                 "again and again",
-                "2/5 four times"
+                "2/5 four times",
+                "two fifths four times",
+                "add two fifths four times",
+                "2/5 plus 2/5 plus 2/5 plus 2/5",
+                "2/5 2/5 2/5 2/5"
               ]
             },
             {
@@ -161,7 +187,7 @@
         "hints": [
           "What does Yusuf walk on day 1? And on day 2?",
           "Each day adds the same distance again.",
-          "There is one bar for each day. Add what each bar shows."
+          "Another one: 1/7 of a road each day for 3 days is 1/7 + 1/7 + 1/7. Now write Yusuf's days the same way."
         ],
         "win": "Yes. The same distance, added once for every day."
       },
@@ -214,7 +240,17 @@
         "hints": [
           "Count the coloured pieces on both bars.",
           "Day 1 has 2 coloured pieces. Day 2 has the same.",
-          "2 fifths and another 2 fifths. How many fifths?"
+          "Another one: 3 sevenths a day for 2 days is 3 sevenths and 3 sevenths, which is 6 sevenths. Now do the same with your fifths."
+        ],
+        "hint_shows": [
+          {
+            "count": {
+              "bar": "Day 1",
+              "to": 2
+            }
+          },
+          null,
+          null
         ],
         "win": "Right, 4 fifths. Nearly a whole kilometre already."
       },
@@ -249,7 +285,8 @@
               "match": [
                 "yes",
                 "further",
-                "more"
+                "more",
+                "its further"
               ]
             },
             {
@@ -267,14 +304,21 @@
         "hints": [
           "Look at where the colour stops on each bar.",
           "The second bar has more pieces, but are they the same size?",
-          "Smaller pieces, same length. So did the friend add any walking?"
+          "Another case: 2/6 has bigger numbers than 1/3, but it reaches no further along the bar. Its pieces are just smaller. Now check 8/20 against day 1."
+        ],
+        "hint_shows": [
+          {
+            "edge": "Day 1"
+          },
+          null,
+          null
         ],
         "win": "Good eye. 8/20 is just 2/5 cut smaller, so it's still 1 day."
       },
       {
         "id": "final",
         "skill": "ma.g4.fractions.multiply-whole",
-        "figured_out": "The homework answer",
+        "figured_out": "The lesson's question",
         "practise": "multiplying a fraction by a whole number",
         "say": "So how far is it after all 4 days?",
         "bars": [
@@ -318,7 +362,17 @@
         "hints": [
           "Count the coloured pieces across all 4 days.",
           "Every piece is a fifth, every day. So the bottom number stays.",
-          "Count in 2s, once for each day, and keep calling them fifths."
+          "Another one: 2 sevenths a day for 3 days. Count 2, 4, 6, so 6 sevenths. Now count your fifths, once for each day."
+        ],
+        "hint_shows": [
+          {
+            "count": {
+              "bar": "Day 1",
+              "to": 2
+            }
+          },
+          null,
+          null
         ],
         "win": "You got it! 8/5. That's 1 whole kilometre and 3/5 more.",
         "win_bars": [
@@ -377,7 +431,12 @@
                 "five fifths",
                 "more than 5",
                 "more than five",
-                "top is bigger"
+                "top is bigger",
+                "5 fifths is one whole",
+                "more than one whole",
+                "the top is bigger",
+                "bigger than 5",
+                "bigger than the bottom"
               ]
             },
             {
@@ -391,9 +450,104 @@
         "hints": [
           "How many fifths fill the first bar?",
           "The first bar is full. Is anything left over?",
-          "Compare the top number with how many pieces make 1 whole."
+          "Another one: 4 thirds. 3 thirds fill 1 whole and 1 third is left over, so it is more than 1. Now do the same with your fifths."
+        ],
+        "hint_shows": [
+          {
+            "count": {
+              "bar": "Km 1",
+              "to": 5
+            }
+          },
+          {
+            "point": [
+              {
+                "bar": "Km 2",
+                "piece": 0
+              }
+            ]
+          },
+          null
         ],
         "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let me show you one with different numbers. A snail crawls 3/7 of a garden each day.",
+        "bars": [
+          {
+            "label": "Mon",
+            "parts": 7,
+            "fills": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "say": "It does the same again on Tuesday.",
+        "bars": [
+          {
+            "label": "Mon",
+            "parts": 7,
+            "fills": [
+              3
+            ]
+          },
+          {
+            "label": "Tue",
+            "parts": 7,
+            "fills": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "say": "Put the days end to end. Every piece is still a seventh.",
+        "bars": [
+          {
+            "label": "Both",
+            "parts": 7,
+            "fills": [
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "say": "Count in 3s, once for each day. That's 6 sevenths.",
+        "bars": [
+          {
+            "label": "Both",
+            "parts": 7,
+            "fills": [
+              6
+            ]
+          }
+        ],
+        "show": {
+          "groups": {
+            "bar": "Both",
+            "of": 3
+          },
+          "write": [
+            "3, 6 sevenths"
+          ]
+        }
+      },
+      {
+        "say": "Now try yours the same way.",
+        "bars": [
+          {
+            "label": "Both",
+            "parts": 7,
+            "fills": [
+              6
+            ]
+          }
+        ]
       }
     ],
     "reviews": [
@@ -437,7 +591,7 @@
         "hints": [
           "Count the coloured pieces across all 3 cakes.",
           "Every piece is a fourth of a cup, so the bottom number stays.",
-          "Count in 3s, once for each cake, and keep calling them fourths."
+          "Another one: 2/5 of a cup for each of 3 cakes. Count 2, 4, 6, so 6 fifths. Now count your fourths, once for each cake."
         ],
         "win": "Yes, 9/4 cups. That's 2 whole cups and 1/4 more.",
         "win_bars": [
@@ -518,7 +672,7 @@
         "hints": [
           "Count the coloured pieces across all 5 bags.",
           "Every piece is a third of a kilo, so the bottom number stays.",
-          "Count in 2s, once for each bag, and keep calling them thirds."
+          "Another one: 3/5 of a kilo in each of 2 bags. Count 3, 6, so 6 fifths. Now count your thirds, once for each bag."
         ],
         "win": "Yes, 10/3 kilos. That's 3 whole kilos and 1/3 more.",
         "win_bars": [
@@ -564,8 +718,9 @@
         "hints": [
           "Count the coloured pieces across all 3 cakes.",
           "Every piece is a fourth of a cup, so the bottom number stays.",
-          "Count in 3s, once for each cake, and keep calling them fourths."
-        ]
+          "Another one: 2/5 of a cup for each of 3 cakes. Count 2, 4, 6, so 6 fifths. Now count your fourths, once for each cake."
+        ],
+        "key_check": "3*3/4"
       },
       {
         "id": "q3",
@@ -577,8 +732,9 @@
         "hints": [
           "Count the coloured pieces across all 5 bags.",
           "Every piece is a third of a kilo, so the bottom number stays.",
-          "Count in 2s, once for each bag, and keep calling them thirds."
-        ]
+          "Another one: 3/5 of a kilo in each of 2 bags. Count 3, 6, so 6 fifths. Now count your thirds, once for each bag."
+        ],
+        "key_check": "5*2/3"
       }
     ]
   }
