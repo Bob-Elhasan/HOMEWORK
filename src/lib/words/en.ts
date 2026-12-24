@@ -270,7 +270,7 @@ export const en = {
     download: 'Get the speech pack',
     /** At the app's own web address the page itself turns the voice into words, on the device. */
     page: 'Eko is built for talking. You can also tap and type, and the lessons are the same. Here your voice is turned into words inside this page, on your own device. The sound never leaves it and no recording is kept. You can change this any time.',
-    cannotPage: "Eko can't listen here yet: either not in this language, or this browser won't let a page use the microphone. Tap and type instead. Nothing else changes.",
+    cannotPage: "Eko can't listen here yet: either not in this language, or this browser or device can't do it. Tap and type instead. Nothing else changes.",
     needsDownloadPage: "Eko's ears are a free speech pack of about 60 MB, fetched once. Wi-Fi is best.",
     downloading: 'Getting the speech pack: {{percent}}%',
   },

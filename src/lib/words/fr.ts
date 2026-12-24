@@ -262,7 +262,7 @@ const words = {
     needsDownload: "Ce téléphone a d'abord besoin de son pack vocal gratuit. Le Wi-Fi est préférable.",
     download: 'Obtenir le pack vocal',
     page: "Eko est conçu pour être utilisé à voix haute. Vous pouvez aussi toucher et écrire, et les leçons sont les mêmes. Ici, votre voix est transformée en mots dans cette page, sur votre propre appareil. Le son ne quitte pas l'appareil et aucun enregistrement n'est gardé. Vous pouvez changer cela à tout moment.",
-    cannotPage: "Eko ne peut pas encore écouter ici : soit pas dans cette langue, soit ce navigateur ne laisse pas une page utiliser le micro. Touchez et écrivez à la place. Rien d'autre ne change.",
+    cannotPage: "Eko ne peut pas encore écouter ici : soit pas dans cette langue, soit ce navigateur ou cet appareil ne le permet pas. Touchez et écrivez à la place. Rien d'autre ne change.",
     needsDownloadPage: "Les oreilles d'Eko sont un pack vocal gratuit d'environ 60 Mo, téléchargé une seule fois. Le Wi-Fi est préférable.",
     downloading: 'Téléchargement du pack vocal : {{percent}} %',
   },

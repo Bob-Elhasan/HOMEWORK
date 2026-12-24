@@ -5,7 +5,13 @@
 <title>StudyBuddy: test version for grown-ups</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>html,body{height:100%}body{margin:0;overflow:hidden;background:#fff;color-scheme:light}#root{display:flex;height:100%;flex:1}</style>
+<!-- A phone turns long numbers into phone links. In a sum that is wrong. -->
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<!-- The picture and the name a phone uses when the page is put on its home screen. -->
+<meta name="apple-mobile-web-app-title" content="StudyBuddy">
+<link rel="icon" href="{{BASE}}/icon.png">
+<link rel="apple-touch-icon" href="{{BASE}}/icon.png">
+<style>html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;overflow:hidden;background:#fff;color-scheme:light}#root{display:flex;height:100%;flex:1}</style>
 </head>
 <body>
 <script>
@@ -16,6 +22,14 @@
   var mine = location.pathname.slice(0, base.length);
   if (base && mine !== base && mine.toLowerCase() === base.toLowerCase()) location.replace(base + location.pathname.slice(base.length) + location.search + location.hash);
 })();
+// An iPhone slides the page up to make room for its keyboard, and does not
+// always slide it back. The page never scrolls, so the top is where it belongs.
+document.addEventListener('focusout', function () {
+  setTimeout(function () {
+    var on = document.activeElement && document.activeElement.tagName;
+    if (on !== 'INPUT' && on !== 'TEXTAREA' && on !== 'SELECT') window.scrollTo(0, 0);
+  }, 60);
+});
 </script>
 <div id="root"></div>
 <script src="{{APP}}"></script>

@@ -28,9 +28,21 @@ const ears = new Map();
 
 function load(lang) {
   if (!ears.has(lang)) {
-    const made = packs().then(({ models }) => {
+    const made = packs().then(({ models, room }) => {
       const model = models[lang];
       if (!model) throw new Error('no_pack');
+      // Before anything big is fetched: will this device give the engine the
+      // room it is going to ask for? Small and older phones refuse, iPhones
+      // above all, and then the whole pack would be fetched for nothing. This
+      // asks for exactly what the engine asks for (scripts/build-site.mjs
+      // reads it out of the engine) and lets go of it at once.
+      if (room) {
+        try {
+          new WebAssembly.Memory(room);
+        } catch (e) {
+          throw new Error(`no_engine_room (${why(e)})`);
+        }
+      }
       /** file -> [fetched, size] */
       const files = new Map();
       return pipeline('automatic-speech-recognition', model.dir, {
