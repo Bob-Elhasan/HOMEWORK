@@ -54,13 +54,16 @@ Search engines are told to stay away, in the page and in `robots.txt`.
 
 ## Publishing it
 
-`.github/workflows/web-version.yml` builds the site and puts it on the `gh-pages` branch. GitHub's free hosting shows that branch at `https://<owner>.github.io/<repository>/`.
+`.github/workflows/web-version.yml` builds the site and hands it to GitHub's free web hosting, which shows it at `https://<owner>.github.io/<repository>/`. The built files are in no branch of this repository.
 
-- It runs only when asked: by hand (Actions, Web version, Run workflow), or when the last commit of a push has `[web]` in its message. A merge by itself changes nothing a visitor sees.
-- The hosting is switched on once, by the owner: Settings, Pages, Deploy from a branch, `gh-pages`, Save.
+- It runs when something is merged into `main`. So what is merged is what people with the code see.
+- It also runs by hand (Actions, Web version, Run workflow), and from a work branch when the last commit of a push has `[web]` in its message. GitHub decides which branches may publish. `main` always may.
+- The owner switches the hosting on once: Settings, Pages, Source, GitHub Actions. Until then the run builds the site, says so, and puts nothing on the web.
 - `version.txt` on the site says which commit is live.
 
 To build it by hand: `npm run build:site -- <folder> --base /<repository> --door scripts/site/door.json`. Any plain web host can serve the folder, as long as it answers an unknown address with `404.html`.
+
+Do not put the built site in a branch. GitHub's scanner for leaked passwords takes a line of the open-source speech engine for a key and refuses the push. It is not a key, and the route above does not need a branch.
 
 ## Limits
 

@@ -1,29 +1,31 @@
 name: Web version
 
-# Builds the web version that people open with a code, and hands it to
-# GitHub's free web hosting, which shows whatever is on the gh-pages branch.
-# How it works and how to change the code: docs/design/web-version.md.
+# Builds the web version that people open with a code and puts it on GitHub's
+# free web hosting. How it works and how to change the code:
+# docs/design/web-version.md.
 #
-# It runs only when asked: by hand (Actions, Web version, Run workflow), or
-# when the last commit of a push has [web] in its message. A merge by itself
-# changes nothing that a visitor sees.
+# It runs when something is merged into main, when the last commit of a push
+# to a work branch has [web] in its message, and by hand (Actions, Web
+# version, Run workflow). GitHub decides which branches may publish: main
+# always may.
 on:
   workflow_dispatch:
   push:
     branches: [main, "claude/**"]
 
-permissions:
-  contents: write
-  pages: write
-
 concurrency:
   group: web-version
 
 jobs:
-  site:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web]')
+  build:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web]')
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      hosting: ${{ steps.hosting.outputs.on }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,29 +34,42 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Build the site, behind its access code
-        run: npm run build:site -- dist/site --base "/${{ github.event.repository.name }}" --door scripts/site/door.json
-      - name: Put it on the gh-pages branch
-        working-directory: dist/site
-        env:
-          TOKEN: ${{ github.token }}
         run: |
-          # Without this file the hosting would run the site through a builder it does not need.
-          touch .nojekyll
+          npm run build:site -- dist/site --base "/${{ github.event.repository.name }}" --door scripts/site/door.json
           # Says which version is live.
-          printf '%s\n' "$GITHUB_SHA" > version.txt
-          git init -q -b gh-pages
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Web version from ${GITHUB_SHA::7}"
-          # The branch holds this one commit and nothing else, so old copies do not pile up.
-          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
-      - name: Ask the hosting to show it
+          printf '%s\n' "$GITHUB_SHA" > dist/site/version.txt
+      - name: Is the hosting switched on?
+        id: hosting
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null 2>&1; then
-            echo "The hosting was asked to show the new version."
+          kind=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || true)
+          if [ "$kind" = "workflow" ]; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::The site is ready on the gh-pages branch. The hosting is not switched on yet: Settings, Pages, Deploy from a branch, gh-pages, Save."
+            echo "::notice::The site built fine and is not on the web. The owner switches the hosting on once: Settings, Pages, Source, GitHub Actions."
           fi
+      - name: Hand the site over
+        if: steps.hosting.outputs.on == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.live.outputs.page_url }}
+    steps:
+      - name: Put it on the web
+        id: live
+        if: needs.build.outputs.hosting == 'true'
+        uses: actions/deploy-pages@v4
+      - name: Not switched on yet
+        if: needs.build.outputs.hosting != 'true'
+        run: echo "::notice::Nothing was put on the web. The hosting is not switched on yet."
