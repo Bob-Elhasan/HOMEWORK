@@ -266,3 +266,65 @@ These views were not fully accepted. Members were not asked again after the deci
 | Founder | Answer the nine choices in part 10 | The answers are written down |
 
 **What the chair checked, and did not.** The chair read all the positions, all the challenges, and the detailed findings needed for this decision. The chair did not run the app, look at the screens or re-read the lessons. The fixes were still being made when this was written, so these minutes do not say they are finished.
+
+---
+
+## Addendum: what happened after the decision (same day, written at about 18:15 Cairo time)
+
+**Who wrote this.** The tech lead, an AI, not the chair. The council did not meet again. Nothing here changes the decision: the founder may see the test build, and no child uses it yet. Every reviewer named below is one of the school's AI personas. No human teacher, specialist or lawyer has read anything.
+
+### 1. The members who vetoed re-read the corrected lessons
+
+Each member read the corrected version exactly as it will be shown, and answered in writing. Their own words are in `docs/school/council/2026-12-24-findings/`, in the files whose names start with `reread-`.
+
+| Lesson | Vetoed by | Answer |
+|---|---|---|
+| Grade 2 national math, adding with regrouping | Dr. Kamel | Hold lifted. Every table now reads tens, then ones |
+| Grade 3 French math, multiplying by splitting | Dr. Kamel | Hold lifted |
+| Grade 8 international science, the gas that got away | Dr. Shafik | Hold lifted |
+| Grade 8 French science, mass in a chemical change | Dr. Shafik and Dr. Tantawy | Both lifted, as the rule asks |
+| Grade 6 social studies, farming and water | Dr. Sabry | Hold lifted |
+| Grade 7 social studies, rain and plants in Africa | Dr. Sabry | Hold lifted |
+| Grade 8 social studies, the independent states in Egypt | Dr. Sabry | Hold lifted, with the label in her own words (see part 3) |
+| Grade 2 national English, My family | Dr. Ghoneim | Hold lifted |
+| Grade 7 Islamic religion, self-control | Dr. El-Feky | Hold lifted. May go to one qualified teacher |
+| Grade 5 Christian religion, washing feet | Dr. Guirguis | Hold lifted. May go to one qualified teacher |
+| Grades 2, 3 and 4 Christian religion | Dr. Ghoneim | Holds lifted, and Dr. Guirguis agreed to send them |
+
+The holds and the releases are written in `src/lesson/held.ts`, each release tied to the exact version the member read. If a lesson changes, its hold comes back by itself.
+
+**One lesson is held now.** Grade 8 Christian religion, on forgiving without violence. Dr. Guirguis cleared its text, but it goes to nobody until the curriculum data engineer confirms the source book and its year in writing. It is left out of the Christian reading set.
+
+**One lesson was not fixed, and then was.** Dr. Kamel marked Grade 5 dividing by a unit fraction NOT FIXED: the third hint of step 5 said the reason as a general rule. The sentence she named was removed and nothing else. She read the step again and marked it FIXED (`reread2-hod-math.md`).
+
+### 2. The three members who were given a wrong fact
+
+Dr. El-Feky, Dr. Guirguis and Dr. Ghoneim were told the right fact: the founder's page is private to his own account. All three still accept the chair's ruling. Religion text stays out of the page, because a phone can be handed over and a screenshot can travel. The drafts go as reading documents to one qualified teacher of each faith.
+
+### 3. Corrections made after the re-read
+
+- **Arabic safety lines.** Dr. Abdel-Aziz judged the safety pause in Arabic NOT fit to show as written. It hinted that help would come, and «ذنبكْ» can be voiced as to a boy or as to a girl. His six corrections are pasted in exactly, and so are his corrections to eight app lines. "It is not your fault" is now «ليس ذنب مَن يحكي». With those in, he judged it fit for grown-up testers only. The safety test now refuses «ذنبك» and «حتى تأتي المساعدة».
+- **The Grade 8 history label.** Dr. Sabry replaced the label, because the old one named a later step's answer. It now reads: «يغطي ترتيب الدول وتواريخها ومدنها الجديدة وأثرًا من آثارها فقط. باقي الملامح الحضارية لم تُشرح بعد.» The longest allowed label went from 90 to 120 letters to fit her words.
+- **Religion lessons and the shared example.** Dr. Guirguis found that the app still played the shared example at typed steps of religion lessons, against the ruling in the hints part of these minutes. The app now plays none at any step of a religion lesson.
+- **"Do not share."** Dr. El-Feky asked for the warning on every lesson of a religion reading set, not only at the top. Done.
+- **Sentences Dr. Ghoneim called untrue.** The helplines box now says where the numbers came from and that nobody has called them. The line under a finished subject now speaks of that subject only. The school system page now says most topics have no lesson yet. The web preview no longer says anything stays "on this phone".
+- **One sentence differs from her words.** She asked for "Your child can talk to Eko, or tap and type. The lessons are the same." in place of "Eko works best out loud." The app now says: "Eko is built for talking. Your child can also tap and type, and the lessons are the same." The reason: on the same day the founder wrote that the goal is to interact fully with voice. The new sentence states how Eko is designed and claims no result. She has not read it, and can veto it.
+- **New Arabic lines.** Dr. Abdel-Aziz read the six Arabic lines written for these corrections. He changed one, and it is in (`reread2-hod-arabic.md`).
+
+### 4. The numbers the founder gets
+
+- 104 lessons were written. The page holds **90**. The 14 left out are the religion drafts. No ordinary lesson is on hold.
+- The religion reading sets: Islamic, 7 lessons. Christian, 6 lessons, because Grade 8 waits.
+- Every automatic check passes: 371 tests, the lesson check on all 104 lessons, and the catalog checks. The check for a children's build fails on purpose, and shows 0 lessons for children.
+- The page was walked on a phone-sized screen in English and Arabic: first screen, Today, a lesson, the safety pause in both languages, the religion waiting line, the Grade 8 label and the parents' page. No errors.
+
+### 5. Still open, for people and not for tonight
+
+- **Examples that give a later answer away (Dr. Barakat).** At an earlier step, the shared example can say the answer of a later step: national English Grades 5 to 8, and computer lessons for Grades 5, 7 and 8. He missed it in round 1. Fix before any child sees these.
+- **Third hints (Dr. Kamel).** The claim "the third hint is a different worked case in all ten older lessons" is FALSE. No arithmetic is wrong in the 73 hints she read, but Grade 4 adding like fractions (step 3) and Grade 6 percent (step 1) give no real worked case, and two spare questions let the child copy the top number. Nobody may make that claim to the founder or to anyone else.
+- **Science (Dr. Shafik, Dr. Tantawy).** One curriculum heading is still wrong for international Grade 8. In French Grade 8, "never close a fizzing bottle" is too broad, and one line nearly answers the next step.
+- **Religion.** Each head left a list of questions for the human teacher of that faith. For Islamic Grade 8, a hidden rule still counts "he stays silent" as a wrong answer, although the fixer's note says it does not.
+- **Arabic.** Dr. Abdel-Aziz left six questions for a human Arabic specialist. The first: will a child of seven understand that «مَن يحكي» means them?
+- **Noticing danger.** On fresh lines that were not used for tuning, the safety check missed 22 of 65 danger lines at first, about one in three, and 5 of 65 after the plain ones were fixed. It gave 3 false alarms in 83. Nobody is behind the pause. The helpline numbers come from public web pages and nobody has called them.
+- **Voice.** The founder tried the page on his Android phone inside the Claude app. A page there is not allowed to use the microphone, so he could only tap and type. He wrote that the goal is to interact fully with voice. The phone app listens on the phone itself and opens the microphone by itself after Eko speaks, but it has never run on a real phone. An Android test build was made the same evening for the founder alone.
+- **Everything in the Actions table above** that names a human: teachers, the child protection professional, the lawyer, the religion teachers.
