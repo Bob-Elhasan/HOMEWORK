@@ -160,7 +160,7 @@ export function LessonScreen({ lesson, start, onChange, end }: Props) {
         {!paused && (
           <View style={[styles.homework, s.explain && styles.example]}>
             <Text style={styles.question}>{s.explain ? t('lesson.example') : currentQuestion(lesson, s).think_prompt}</Text>
-            <BoardView board={board} show={show} touch={asking && !s.explain} />
+            <BoardView board={board} show={show} touch={asking && !s.explain} lang={lang} />
           </View>
         )}
 
