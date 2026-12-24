@@ -7,7 +7,7 @@ import { isSigned } from '../lesson/tracks';
 import type { GuidedLesson } from '../lesson/types';
 import { ideasForChild } from '../path/ideas';
 import { Button } from './Button';
-import { DraftsNote } from './Drafts';
+import { DraftLabel, DraftsNote } from './Drafts';
 import { Ideas } from './Ideas';
 import { Text } from './Text';
 import { color, font, MAX_WIDTH } from './theme';
@@ -34,7 +34,12 @@ export function Recap({ lesson, state, onAgain, onHome }: Props) {
       </View>
       <View style={styles.body}>
         <Ideas ideas={ideas} />
-        {!isSigned(lesson) && <DraftsNote />}
+        {!isSigned(lesson) && (
+          <View style={styles.draft}>
+            <DraftLabel lesson={lesson} />
+            <DraftsNote />
+          </View>
+        )}
         <Button kind="primary" label={t('recap.home')} onPress={onHome} />
         <Button label={t('recap.again')} onPress={onAgain} />
       </View>
@@ -47,5 +52,6 @@ const styles = StyleSheet.create({
   sky: { alignItems: 'center', backgroundColor: color.sky, paddingHorizontal: 20, overflow: 'hidden' },
   sand: { position: 'absolute', bottom: 0, start: 0, end: 0, height: 46, backgroundColor: color.sand },
   title: { fontFamily: font.title, fontSize: 34, lineHeight: 42, color: color.ink, textAlign: 'center' },
+  draft: { gap: 6 },
   body: { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', padding: 20, gap: 18 },
 });

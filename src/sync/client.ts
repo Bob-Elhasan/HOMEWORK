@@ -124,8 +124,8 @@ export function createClient({ url, anonKey, token, fetch: send = fetch, timeout
     async lessons(system: System, grade: number): Promise<Reply<GuidedLesson[]>> {
       const r = await call<{ body: GuidedLesson }[]>('GET', `lessons?select=body&status=eq.published&grade=eq.${grade}&systems=cs.${seg(JSON.stringify([system]))}&order=id`);
       if (r.status !== 'ok') return r;
-      // Published means the reader it was waiting for has signed it off.
-      return { status: 'ok', value: r.value.map(({ body: { review_needed: _, ...lesson } }) => lesson) };
+      // Just as they were signed. Leaving anything out would change the fingerprint and cancel the signature.
+      return { status: 'ok', value: r.value.map(({ body }) => body) };
     },
   };
 }

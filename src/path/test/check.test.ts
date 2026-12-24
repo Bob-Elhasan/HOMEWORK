@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { markAnswer } from '../answer.ts';
+import { markAnswer, markSpoken } from '../answer.ts';
 import { addAnswer, checkDue, endSession, newCheck, nextUp, pickItem, startingPoint, type CheckItem, type CheckLog, type Outcome } from '../check.ts';
 import { LESSONS } from '../../lesson/test/all-lessons.ts';
 
@@ -155,7 +155,7 @@ test('answers are understood however they are said', () => {
     ['l2.02', '59', 'correct'], ['l2.02', 'fifty nine', 'correct'], ['l2.02', "it's 34 plus 25 so fifty-nine", 'correct'], ['l2.02', 'sixty', 'wrong'],
     ['l3.05', 'three eighths', 'correct'], ['l3.05', '3 out of 8', 'correct'], ['l3.05', 'eight thirds', 'wrong'],
     ['l4.02', 'four eighths', 'correct'], ['l4.02', 'two eighths', 'wrong'], ['l4.02', 'one half', null],
-    ['l6.03', 'minus five', 'correct'], ['l6.03', 'negative 5', 'correct'], ['l6.03', "it's -5", 'correct'], ['l6.03', 'five', 'wrong'], ['l6.03', '8 - 5', 'wrong'],
+    ['l6.03', 'minus five', 'correct'], ['l6.03', 'negative 5', 'correct'], ['l6.03', "it's -5", 'correct'], ['l6.03', 'five', 'wrong'], ['l6.03', '8 - 5', null], ['l6.03', '3 - 8 = -5', 'correct'],
     ['l6.06', 'minus seven', 'correct'], ['l6.06', '3', 'wrong'],
     ['l7.06', 'negative a quarter', 'correct'], ['l7.06', 'one quarter', 'wrong'], ['l7.07', '25', 'correct'], ['l7.07', 'twenty five percent', 'correct'],
     ['l7.09', '17.5', 'correct'], ['l7.09', 'seventeen and a half', 'correct'],
@@ -163,4 +163,33 @@ test('answers are understood however they are said', () => {
   ];
   for (const [id, said, want] of cases) assert.equal(markAnswer(at(id), said), want, `${id}: ${said}`);
   for (const item of ITEMS) for (const c of item.choices) assert.equal(markAnswer(item, c), c === item.answer ? 'correct' : 'wrong');
+});
+
+/** A question whose answer is 28, as in "a rectangle 7 cm by 4 cm". */
+const AREA: CheckItem = { id: 'x', kind: 'scored', level: 3, source_outcomes: [], ask: 'x', choices: ['11', '22', '28', '5'], answer: '28' };
+
+test('a unit or a reason never spoils a right answer, and an unclear answer is never marked', () => {
+  const both: Record<string, Outcome | null> = {
+    '28': 'correct', '28 cm2': 'correct', '28 cm²': 'correct', '28 cm^2': 'correct', '28cm': 'correct', '28 square centimetres': 'correct', '28 سم²': 'correct', "it's 28": 'correct',
+    '28 because 7x4': 'correct', '28 because 7 x 4 = 28': 'correct', '7 x 4 = 28': 'correct', '28 because my teacher told me': 'correct', '28 car 7 fois 4': 'correct', '28 عشان 7 في 4': 'correct',
+    '5 or 28': null, '28 or 5': null, 'not 28': null, "it isn't 28": null, '7 x 4': null, 'more than 28': null, '5, 28': null, 'مش 28': null, purple: null,
+    '11': 'wrong', '11 because 7 + 4': 'wrong', '22 cm': 'wrong',
+    "I don't know because it is hard": 'dont_know',
+  };
+  for (const [said, want] of Object.entries(both)) assert.deepEqual([markAnswer(AREA, said), markSpoken(AREA, said)], [want, want], said);
+  const eighth: CheckItem = { ...AREA, choices: ['1/8', '2', '3/8'], answer: '1/8' };
+  for (const said of ['1/8 or 2', '2 or 1/8', '1/8 or 3/8', 'not 1/8']) assert.deepEqual([markAnswer(eighth, said), markSpoken(eighth, said)], [null, null], said);
+  // Not one of the choices: a miss when typed, and maybe a mishearing when spoken.
+  assert.deepEqual([markAnswer(AREA, '30'), markSpoken(AREA, '30')], ['wrong', null]);
+});
+
+test('the same holds for every question in the check', () => {
+  for (const item of ITEMS) {
+    const other = item.choices.find((c) => c !== item.answer)!;
+    for (const mark of [markAnswer, markSpoken]) {
+      assert.equal(mark(item, `${item.answer} because I counted`), 'correct', `${item.id}: ${item.answer}`);
+      assert.equal(mark(item, `${other} because I counted`), 'wrong', `${item.id}: ${other}`);
+      for (const said of [`${other} or ${item.answer}`, `${item.answer} or ${other}`, `not ${item.answer}`]) assert.equal(mark(item, said), null, `${item.id}: ${said}`);
+    }
+  }
 });

@@ -137,7 +137,9 @@ function readPart(raw: string, fraction: boolean, unit?: string): NumberGiven {
   const only = denied && said.some((w) => /^(غير|الا)$/.test(w));
   if (denied && !only) return {};
   const kept = numbersOnly(raw, unit);
-  const { text, found } = scanNumbers(spokenMath(kept.text));
+  const { text, found: every } = scanNumbers(spokenMath(kept.text));
+  // "2 or 1/8" is two answers, not 2 1/8.
+  const found = every.filter((n) => n.mention.kind !== 'mixed' || !text.slice(n.from, n.to).split(' ').some((w) => EITHER.test(w)));
   // "2 3/4" is read as 2, as 3/4 and as both together. The longest counts. "5 out of 10" in Arabic has readings that disagree.
   const longest = found.filter((n) => !n.mention.aside && !found.some((o) => o.from <= n.from && o.to >= n.to && o.to - o.from > n.to - n.from));
   const numbers = longest.filter((n, i) => longest[i + 1]?.from !== n.from).map((n) => ({ ...n, split: longest.filter((o) => o.from === n.from).length > 1 }));
@@ -149,10 +151,10 @@ function readPart(raw: string, fraction: boolean, unit?: string): NumberGiven {
   const guess = numbers.at(-1)!.mention;
 
   let picked = numbers.map((_, i) => i).filter((i) => !inSum[i]);
-  // Fractions are often said with whole numbers around them: "4 days, so 8/5".
-  if (fraction && picked.some((i) => numbers[i].mention.kind !== 'integer')) picked = picked.filter((i) => numbers[i].mention.kind !== 'integer');
-  const all = picked;
   const either = said.some((w) => EITHER.test(w));
+  // Fractions are often said with whole numbers around them: "4 days, so 8/5". In "2 or 1/8" the 2 is an answer too.
+  if (fraction && !either && picked.some((i) => numbers[i].mention.kind !== 'integer')) picked = picked.filter((i) => numbers[i].mention.kind !== 'integer');
+  const all = picked;
   if (!either) {
     // The last "is" or "so" with a number of its own behind it names the answer.
     const lead = picked.filter(leads).at(-1);

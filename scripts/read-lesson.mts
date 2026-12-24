@@ -7,7 +7,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { wordsOn, type Board } from '../src/board/types.ts';
 import { exampleFor } from '../src/lesson/example.ts';
-import { HELD } from '../src/lesson/held.ts';
+import { isHeld } from '../src/lesson/held.ts';
 import { allLessonFiles } from './check-lesson.mts';
 
 const CATALOG = JSON.parse(readFileSync(new URL('../src/catalog/topics.json', import.meta.url), 'utf8'));
@@ -95,8 +95,8 @@ if (import.meta.main) {
   const args = process.argv.slice(2);
   const at = args.indexOf('--out');
   const out = at >= 0 ? args.splice(at, 2)[1] : null;
-  // A lesson on hold goes to nobody until the reviewer who vetoed it has lifted the hold.
-  const held = (file: string) => Object.hasOwn(HELD, JSON.parse(readFileSync(file, 'utf8')).id);
+  // Lessons on hold are left out. The reviewer who vetoed one names its file to read the new version.
+  const held = (file: string) => isHeld(JSON.parse(readFileSync(file, 'utf8')));
   const files = (args.length ? args : allLessonFiles().filter((f) => !held(f))).slice().sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   const packs = new Map<string, string[]>();
   for (const file of files) {

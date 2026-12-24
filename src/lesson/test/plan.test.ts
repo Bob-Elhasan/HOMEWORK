@@ -75,6 +75,12 @@ test('a review asks a new question each time and saves only its counts', () => {
   assert.equal(recordReview(p, A.id, { ...row('review-2'), solved: false }, '2027-01-07'), p);
 });
 
+test("a spare question keeps its own example, and gets its lesson's shared one only without", () => {
+  const own = [{ say: 'Another case.' }, { say: 'And its end.' }];
+  const { lesson } = buildReview([{ lesson: A, step: { ...A.guided.reviews[0], worked_example: own } }, spare(B)]);
+  assert.deepEqual(lesson.guided.steps.map((s) => s.worked_example), [own, B.guided.worked_example]);
+});
+
 test('a question given up after every hint counts as a miss, and stopping sooner counts as nothing', () => {
   const p = finish(EMPTY, A, '2027-01-05', 1);
   assert.equal(recordReview(p, A.id, { ...row('review-1', 2), solved: false }, '2027-01-07'), p);

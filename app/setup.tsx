@@ -14,7 +14,7 @@ import { LANGUAGE_NAMES, setAppLanguage, SUPPORTED_LANGUAGES, useAppLanguage } f
 import { religionWaits, TEST_BUILD } from '../src/lib/build';
 import { Button } from '../src/ui/Button';
 import { Chips } from '../src/ui/Chips';
-import { TestNotice } from '../src/ui/Drafts';
+import { ON_WEB, TestNotice } from '../src/ui/Drafts';
 import { Field, Reading, Text } from '../src/ui/Text';
 import { VoiceChoice } from '../src/ui/VoiceChoice';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
@@ -102,7 +102,7 @@ export default function SetupScreen() {
           {(step === 'name' || step === 'hand') && <TestNotice />}
           <Text style={styles.note}>{t('setup.step', { step: at + 1, total: steps.length })}</Text>
           <Text style={styles.title} accessibilityRole="header">{t(`setup.${words}.title`, blanks)}</Text>
-          {step !== 'voice' && <Text style={styles.line}>{t(step === 'subjects' && religions.length > 0 ? 'setup.subjects.bodyReligion' : `setup.${words}.body`, blanks)}</Text>}
+          {step !== 'voice' && <Text style={styles.line}>{t(step === 'subjects' && religions.length > 0 ? 'setup.subjects.bodyReligion' : step === 'name' && ON_WEB ? 'setup.name.bodyPreview' : `setup.${words}.body`, blanks)}</Text>}
 
           {step === 'name' && (
             <>
@@ -160,7 +160,7 @@ export default function SetupScreen() {
                     chosen={religion as keyof typeof RELIGION_LABEL | undefined}
                     onPress={setReligion}
                   />
-                  <Text style={styles.note}>{t('setup.subjects.religionNote')}</Text>
+                  <Text style={styles.note}>{t(ON_WEB ? 'setup.subjects.religionNotePreview' : 'setup.subjects.religionNote')}</Text>
                   {waits && religion && religion !== 'neither' && <Text style={styles.line}>{t('app.religionWaiting')}</Text>}
                 </View>
               )}

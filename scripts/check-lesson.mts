@@ -1,9 +1,12 @@
 // Checks lesson files and says what is wrong with each, in plain words.
 // Usage: npm run check:lesson -- content/national/arabic/g3/a-lesson.json
 //        npm run check:lesson            (every lesson)
+//        node scripts/check-lesson.mts --fingerprint <files>
+//          (only prints the fingerprint of each file's words as they are now, for a signature or a lifted hold)
 import { readdirSync, readFileSync } from 'node:fs';
 import { parseCsv } from '../src/catalog/csv.ts';
 import { checkLesson, SUBJECT_CODES } from '../src/lesson/check-lesson.ts';
+import { fingerprint } from '../src/lesson/fingerprint.ts';
 
 const TRACKS: Record<string, string> = { international: 'intl', french: 'fr', national: 'nat' };
 
@@ -36,7 +39,17 @@ function checkPlace(file: string, lesson: { id?: unknown; subject?: unknown; gra
   return problems;
 }
 
-if (import.meta.main) {
+function printFingerprints(files: string[]) {
+  if (files.length === 0) {
+    console.error('Name the lesson files: node scripts/check-lesson.mts --fingerprint <files>');
+    process.exitCode = 1;
+  }
+  for (const file of files) console.log(`${fingerprint(JSON.parse(readFileSync(file, 'utf8')))}  ${file}`);
+}
+
+if (import.meta.main && process.argv.includes('--fingerprint')) {
+  printFingerprints(process.argv.slice(2).filter((a) => a !== '--fingerprint'));
+} else if (import.meta.main) {
   const files = process.argv.slice(2).length > 0 ? process.argv.slice(2) : allLessonFiles();
   const codes = catalogCodes();
   const seen = new Map<string, string>();

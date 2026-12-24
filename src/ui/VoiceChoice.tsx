@@ -12,6 +12,7 @@ export function VoiceChoice({ allowed, onChoose }: { allowed?: boolean; onChoose
   return (
     <View style={styles.box}>
       <Text style={styles.line}>{t(mic.where === 'phone' ? 'voice.phone' : 'voice.preview')}</Text>
+      {mic.where !== 'phone' && <Text style={styles.strong}>{t('voice.noChild')}</Text>}
       <View style={styles.buttons}>
         <Button style={styles.button} label={t('voice.allow')} selected={allowed === true} onPress={() => onChoose(true)} />
         <Button style={styles.button} label={t('voice.tapOnly')} selected={allowed === false} onPress={() => onChoose(false)} />
@@ -30,6 +31,7 @@ export function VoiceChoice({ allowed, onChoose }: { allowed?: boolean; onChoose
 const styles = StyleSheet.create({
   box: { gap: 12 },
   line: { fontFamily: font.body, fontSize: 16, lineHeight: 23, color: color.ink },
+  strong: { fontFamily: font.bold, fontSize: 16, lineHeight: 23, color: color.ink },
   note: { fontFamily: font.body, fontSize: 14, lineHeight: 20, color: color.mute },
   buttons: { flexDirection: 'row', gap: 8 },
   button: { flex: 1 },

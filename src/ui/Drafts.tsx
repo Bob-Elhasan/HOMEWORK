@@ -1,10 +1,15 @@
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { TEST_BUILD } from '../lib/build';
-import { needsReligionTeacher } from '../lesson/tracks';
-import type { GuidedLesson, System } from '../lesson/types';
-import { Text } from './Text';
+import { isSigned, needsReligionTeacher } from '../lesson/tracks';
+import { languageOf, type GuidedLesson, type System } from '../lesson/types';
+import { useAppLanguage } from '../lib/i18n';
+import { startAlign } from '../lib/rtl';
+import { Reading, Text } from './Text';
 import { color, font } from './theme';
+
+/** The web version is only ever the preview page for grown-ups. What it says about privacy differs from the phone app. */
+export const ON_WEB = Platform.OS === 'web';
 
 /** What this build is, before anything else. Gone from a build for children. */
 export function TestNotice() {
@@ -12,7 +17,7 @@ export function TestNotice() {
   if (!TEST_BUILD) return null;
   return (
     <View style={styles.box}>
-      <Text style={styles.strong}>{t('app.testNotice')}</Text>
+      <Text style={styles.strong}>{ON_WEB ? `${t('app.testNotice')} ${t('voice.noChild')}` : t('app.testNotice')}</Text>
     </View>
   );
 }
@@ -36,6 +41,32 @@ export function DraftTag({ lesson }: { lesson: Pick<GuidedLesson, 'review_needed
     <View style={styles.tag}>
       <Text style={styles.tagText}>{t('app.religionDraft')}</Text>
     </View>
+  );
+}
+
+/**
+ * "Draft lesson" on a lesson no teacher has signed, and under it what the
+ * lesson leaves out, if it covers only a part of its topic.
+ */
+export function DraftLabel({ lesson }: { lesson: GuidedLesson }) {
+  const { t } = useTranslation();
+  const side = startAlign(useAppLanguage());
+  if (isSigned(lesson)) return null;
+  return (
+    <>
+      {needsReligionTeacher(lesson) ? (
+        <DraftTag lesson={lesson} />
+      ) : (
+        <View style={styles.tag}>
+          <Text style={styles.tagText}>{t('topics.draft')}</Text>
+        </View>
+      )}
+      {lesson.scope_note && (
+        <Reading lang={languageOf(lesson)} fill={false}>
+          <Text style={[styles.small, { textAlign: side }]}>{lesson.scope_note}</Text>
+        </Reading>
+      )}
+    </>
   );
 }
 

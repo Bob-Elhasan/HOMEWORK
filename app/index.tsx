@@ -16,7 +16,7 @@ import { QUICK_CHECK, religionWaits, TEST_BUILD } from '../src/lib/build';
 import { checkDue } from '../src/path/check';
 import { Button } from '../src/ui/Button';
 import { Chevron } from '../src/ui/Chevron';
-import { ArabicOnly, DraftsNote, DraftTag } from '../src/ui/Drafts';
+import { ArabicOnly, DraftLabel, DraftsNote } from '../src/ui/Drafts';
 import { TestBench } from '../src/ui/TestBench';
 import { Reading, Text } from '../src/ui/Text';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
@@ -138,7 +138,7 @@ function SubjectRow({ child, plan: { subject, status, plan }, progress, onSubjec
           <Chevron />
         </View>
         {next && <Text style={styles.topic}>{next.guided.topic}</Text>}
-        {next && <DraftTag lesson={next} />}
+        {next && <DraftLabel lesson={next} />}
         {lower && <Text style={styles.small}>{lower}</Text>}
         <ArabicOnly system={child.system} subject={subject} />
         {why && <Text style={styles.small}>{why}</Text>}

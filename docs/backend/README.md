@@ -106,7 +106,7 @@ For the technical person doing it, once every box above is ticked. Try all of it
 5. Make the lesson file with `node scripts/seed-lessons.mjs lessons.sql`, then load it. Every lesson arrives as a draft.
 6. Add the lesson reviewers to `lesson_reviewers`, and the safety reviewers to `safety.reviewers`, each with their real name on file. Have each turn on second-step sign-in.
 7. Reviewers read and approve lessons. Publish the approved ones.
-8. In the app, set `SHOW_UNREVIEWED` to `false` (`src/lesson/tracks.ts`).
+8. In the app, set `TEST_BUILD` to `false` (`src/lib/build.ts`) and run `npm run check:release`.
 9. Add the lawyer-approved wording to `consent_notices`, with the lawyer's name and the date. **From this moment the database can accept families.**
 10. Build the app with `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` set. **From this moment the app can reach the server.**
 11. Start with a few families who know it is a trial. Test a download, an erase, and restoring a backup before inviting more.

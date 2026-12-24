@@ -96,6 +96,17 @@ export interface Covers {
   code: string;
 }
 
+/** A human's signature under one exact version of a lesson. */
+export interface TeacherReview {
+  reviewer: string;
+  /** The day, as 2027-01-31. */
+  date: string;
+  /** A religion lesson only counts as signed by a `religion_specialist`. */
+  role?: 'teacher' | 'religion_specialist';
+  /** The lesson's fingerprint when it was read (fingerprint.ts). */
+  fingerprint?: string;
+}
+
 export type GuidedLesson = Omit<Lesson, 'questions'> & {
   questions: GuidedQuestion[];
   skills: string[];
@@ -110,7 +121,13 @@ export type GuidedLesson = Omit<Lesson, 'questions'> & {
   covers?: Covers[];
   /** Where it comes among lessons of the same subject and grade. Lower first. */
   order?: number;
-  /** Not to be shown to a child until this kind of person has read it. */
+  /** In every lesson file. Only `published` with a signature that still fits counts as signed (tracks.ts). */
+  status?: 'draft' | 'in-review' | 'published';
+  /** Who read and signed it, and which version. */
+  teacher_review?: TeacherReview;
+  /** Shown beside the draft label when the lesson teaches only a part of its topic. In the lesson's language. */
+  scope_note?: string;
+  /** Who has to read it before a child sees it. It stays on a religion lesson after that. */
   review_needed?: 'teacher' | 'religion_specialist';
 };
 

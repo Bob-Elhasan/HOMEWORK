@@ -114,8 +114,9 @@ export function planToday(lessons: GuidedLesson[], p: Progress, today: string, {
 /** Packs the spare questions into a short lesson of their own. */
 export function buildReview(spares: Spare[]): { lesson: GuidedLesson; from: string[] } {
   const steps = spares.map(({ lesson, step: { answer, ...step } }): GuidedStep => ({
-    ...step,
+    // Its own example if it has one, or else the lesson's shared one.
     worked_example: lesson.guided.worked_example,
+    ...step,
     answer: answer.type === 'choice' ? answer : { ...answer, question_id: `${lesson.id}/${answer.question_id}` },
   }));
   const lessons = [...new Set(spares.map((s) => s.lesson))];

@@ -1,7 +1,7 @@
 // Run before a build that children will use: npm run check:release
 // It fails while the app is still a test build, and says what is in the way.
 import { CHILDREN, RELIGION_DRAFTS, TEST_BUILD } from '../src/lib/build.ts';
-import { HELD } from '../src/lesson/held.ts';
+import { HOLDS, HOLDS_LEFT_OUT, isHeld } from '../src/lesson/held.ts';
 import { isListed, isSigned } from '../src/lesson/tracks.ts';
 import { LESSONS } from '../src/lesson/test/all-lessons.ts';
 
@@ -25,10 +25,12 @@ if (TEST_BUILD) {
   );
 }
 if (RELIGION_DRAFTS) problems.push('EXPO_PUBLIC_RELIGION_DRAFTS is 1. Unset it: it is only for a test build for grown-ups.');
+if (HOLDS_LEFT_OUT) problems.push('EXPO_PUBLIC_HOLDS_LEFT_OUT is 1, so holds are ignored. Unset it: only scripts/build-preview.mjs may use it.');
 
 const children = LESSONS.filter((l) => isListed(l, CHILDREN));
-const held = Object.keys(HELD).length;
-const lessons = `Lessons children would see: ${children.length} of ${LESSONS.length}. Not signed by a teacher: ${unsigned.length}. Held by a reviewer: ${held}.`;
+const held = LESSONS.filter((l) => isHeld(l)).length;
+const lifted = Object.keys(HOLDS).length - held;
+const lessons = `Lessons children would see: ${children.length} of ${LESSONS.length}. Not signed by a teacher: ${unsigned.length}. On hold after a reviewer's veto: ${held}. Holds lifted for the version there is now: ${lifted}.`;
 
 if (problems.length > 0) {
   console.error(`NOT READY FOR CHILDREN\n\n${problems.join('\n')}\n\n${lessons}`);

@@ -7,7 +7,24 @@ The founder asked for the whole roadmap laid out: stack, build, tech, phases, an
 
 ---
 
-## 1. Where we are today (built and committed)
+## 1. Where we are today (2026-12-24)
+
+**A test build for grown-ups. No child may use it yet.**
+
+| Asset | State |
+|---|---|
+| App | Plays on the web and builds for Android. Setup, meeting Eko, Today, lessons, warm-ups, a quick math check, a parents' page. English, Arabic and French |
+| Lessons | **104 drafts**: every school system, every grade from 2 to 8, every subject the app has for them. Written by an AI. None signed by a teacher. Mostly one lesson per subject and grade |
+| No AI runs in a lesson | Lessons are played from files by plain rules. The live tutor brain is written and tested, but not connected |
+| Test build switch | One line in `src/lib/build.ts`. `npm run check:release` fails while anything meant for testing is still in |
+| Signing and holds | A signature or a lifted veto counts for one exact version. Any change cancels it |
+| Religion | 14 drafts, kept out of the preview page. They wait for one qualified teacher of each faith |
+| Safety pause | Honest: Eko says it is a computer and that nobody has been told. No person stands behind it yet, and nobody has called the helpline numbers |
+| Backend | Accounts, consent, lesson sign-off and progress backup (migration `0007`, `src/sync/`): built and tested, **not deployed** ([in plain words](backend/README.md)) |
+
+**What comes next.** The council's advice of 24 December 2026: stop adding single lessons, build one complete unit, get it signed, and watch children learn from it. What must be true before the demo, before the first child and before home use is in [the gates](school/council/2026-12-24-full-mvp-test-build.md#9-the-gates). Where the phases below differ from the gates, the gates win.
+
+### Where we were in November 2026
 
 | Asset | State |
 |---|---|
@@ -19,7 +36,7 @@ The founder asked for the whole roadmap laid out: stack, build, tech, phases, an
 | Team | 92 Claude Code agents: 31 tech and product, 61 school staff, plus the academic council |
 | Decisions | Voice-first; never-answer rule; onboarding approved with changes; four design blockers open |
 
-**Not built yet:** the tutor brain, voice, visuals, lessons at scale, parent app, payments, safety operations.
+**Still not built:** a live AI tutor in the app, natural voices, payments, a web dashboard for parents, safety operations.
 
 ---
 

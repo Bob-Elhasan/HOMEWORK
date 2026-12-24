@@ -17,7 +17,7 @@ import { useAppLanguage } from '../../src/lib/i18n';
 import { Button } from '../../src/ui/Button';
 import { Chevron } from '../../src/ui/Chevron';
 import { Chips } from '../../src/ui/Chips';
-import { ArabicOnly, DraftsNote, DraftTag } from '../../src/ui/Drafts';
+import { ArabicOnly, DraftLabel, DraftsNote } from '../../src/ui/Drafts';
 import { Reading, Text } from '../../src/ui/Text';
 import { color, font, MAX_WIDTH } from '../../src/ui/theme';
 import { useNames } from '../../src/ui/words';
@@ -41,7 +41,9 @@ export default function SubjectScreen() {
   const taught = (g: number) => subjectsFor(system, g).includes(id);
   const lessons = lessonsInGrade(LESSONS, system, id, grade);
   const rows = topicMap(SHOWN, system, id, grade);
-  const waits = isReligion(id) && religionWaits() && lessons.length === 0;
+  // Until a religion teacher has read them, our own topic headings stay out of sight as well as the drafts.
+  const waits = isReligion(id) && religionWaits();
+  const nothingYet = waits && !SHOWN.some((l) => l.subject === id);
   const open = (lesson: GuidedLesson) => router.push(`/lesson/${lesson.id}`);
 
   return (
@@ -57,9 +59,11 @@ export default function SubjectScreen() {
           <Text style={styles.line}>{`${t(`system.${system}`)} · ${gradeName(system, grade)}`}</Text>
           <ArabicOnly system={system} subject={id} />
         </View>
-        <Chips label={t('topics.grades')} chips={GRADES.map((value) => ({ value, label: gradeChip(system, value), faint: !taught(value) }))} chosen={grade} onPress={setLooking} />
+        {!nothingYet && <Chips label={t('topics.grades')} chips={GRADES.map((value) => ({ value, label: gradeChip(system, value), faint: !taught(value) }))} chosen={grade} onPress={setLooking} />}
 
-        {!taught(grade) ? (
+        {nothingYet ? (
+          <Text style={styles.line}>{t('app.religionWaiting')}</Text>
+        ) : !taught(grade) ? (
           <Text style={styles.line}>{t('topics.notHere')}</Text>
         ) : (
           <>
@@ -71,7 +75,7 @@ export default function SubjectScreen() {
                 <LessonCard key={l.id} lesson={l} onOpen={() => open(l)} />
               ))}
             </View>
-            {hasTopicList(system) ? <Year rows={rows} waits={waits} onOpen={open} /> : <Strands rows={rows} themes={themesFor(system, grade)} />}
+            {waits ? null : hasTopicList(system) ? <Year rows={rows} onOpen={open} /> : <Strands rows={rows} themes={themesFor(system, grade)} />}
           </>
         )}
       </ScrollView>
@@ -92,7 +96,7 @@ function LessonCard({ lesson, onOpen }: { lesson: GuidedLesson; onOpen: () => vo
     <View style={styles.card}>
       <View style={styles.cardText}>
         <Text style={styles.topic}>{lesson.guided.topic}</Text>
-        <DraftTag lesson={lesson} />
+        <DraftLabel lesson={lesson} />
         {run && <Text style={styles.small}>{t('lesson.progress', { step: run.index + 1, total: run.log.length })}</Text>}
         {state === 'done' && <Text style={[styles.small, styles.done]}>{t('home.rowDone')}</Text>}
       </View>
@@ -105,7 +109,7 @@ function LessonCard({ lesson, onOpen }: { lesson: GuidedLesson; onOpen: () => vo
 }
 
 /** The catalog's own headings, in book order. A topic with no lesson is plain, muted and can't be tapped. */
-function Year({ rows, waits, onOpen }: { rows: TopicRow[]; /** Religion drafts exist and are not shown, so "no lesson yet" would be wrong. */ waits: boolean; onOpen: (lesson: GuidedLesson) => void }) {
+function Year({ rows, onOpen }: { rows: TopicRow[]; onOpen: (lesson: GuidedLesson) => void }) {
   const { t } = useTranslation();
   const ready = rows.filter((r) => r.lessons.length > 0);
   const count = ready.length === 0 ? 'topics.countNone' : ready.every((r) => allDrafts(r.lessons)) ? 'topics.countDraft' : 'topics.count';
@@ -113,7 +117,7 @@ function Year({ rows, waits, onOpen }: { rows: TopicRow[]; /** Religion drafts e
   return (
     <View style={styles.section}>
       <Text style={styles.heading} accessibilityRole="header">{t('topics.year')}</Text>
-      {!waits && <Text style={styles.line}>{t(count, { count: ready.length, total: rows.length })}</Text>}
+      <Text style={styles.line}>{t(count, { count: ready.length, total: rows.length })}</Text>
       <Text style={styles.small}>{t('topics.headings')}</Text>
       {groups.map(({ term, strand, rows: list }, i) => (
         <View key={`${term}/${strand}`} style={styles.group}>
@@ -129,7 +133,7 @@ function Year({ rows, waits, onOpen }: { rows: TopicRow[]; /** Religion drafts e
             ) : (
               <View key={n} accessible style={styles.row}>
                 <TopicTitle topic={topic} faint />
-                {!waits && <Text style={styles.state}>{t('topics.none')}</Text>}
+                <Text style={styles.state}>{t('topics.none')}</Text>
               </View>
             ),
           )}

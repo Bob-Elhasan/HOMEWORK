@@ -6,29 +6,37 @@
 
 import { isReligion } from '../catalog/catalog.ts';
 import { THIS_BUILD, type Build } from '../lib/build.ts';
-import { HELD } from './held.ts';
+import { knownFingerprint } from './fingerprint.ts';
+import { HOLDS, isHeld, type Holds } from './held.ts';
 import { planToday, type Spare, type TodayPlan } from './plan.ts';
 import { openRun, type Progress } from './progress.ts';
 import { languageOf, systemsOf, type GuidedLesson, type System } from './types.ts';
 
-type Reviewable = Pick<GuidedLesson, 'id' | 'subject' | 'review_needed'> & {
-  /** In every lesson file (content/schema.json). A missing one counts as not signed. */
-  status?: string;
-};
-
-/** A teacher has read this lesson and signed it. Anything short of that is a draft. */
-export const isSigned = ({ status, review_needed }: Reviewable) => status === 'reviewed' && !review_needed;
+const isReligionLesson = (l: GuidedLesson) => isReligion(l.subject) || needsReligionTeacher(l);
 
 /**
- * May this lesson be shown at all? A held one never is. A signed one is, in
+ * A teacher has read this exact lesson and signed it: it is published, the
+ * signature has a name and a date, and not a word has changed since. A religion
+ * lesson needs a specialist's signature. Anything short of that is a draft.
+ */
+export function isSigned(lesson: GuidedLesson): boolean {
+  const { status, teacher_review: by } = lesson;
+  if (status !== 'published' || !by?.reviewer?.trim() || !by.date?.trim() || !by.fingerprint) return false;
+  if (isReligionLesson(lesson) && by.role !== 'religion_specialist') return false;
+  return by.fingerprint === knownFingerprint(lesson);
+}
+
+/**
+ * May this lesson be shown at all? One on hold never is. A signed one is, in
  * every build. A draft is shown only in the test build, and a religion draft
  * only if that is switched on as well.
  */
-export function isListed(lesson: Reviewable, build: Build = THIS_BUILD, held = HELD): boolean {
-  if (Object.hasOwn(held, lesson.id)) return false;
+export function isListed(lesson: GuidedLesson, build: Build = THIS_BUILD, holds: Holds = HOLDS): boolean {
+  if (isHeld(lesson, holds)) return false;
   if (isSigned(lesson)) return true;
-  return build.test && (build.religionDrafts || !(isReligion(lesson.subject) || needsReligionTeacher(lesson)));
+  return build.test && (build.religionDrafts || !isReligionLesson(lesson));
 }
+/** For good: it says who has to read the lesson, before it is signed and after. */
 export const needsReligionTeacher = (lesson: Pick<GuidedLesson, 'review_needed'>) => lesson.review_needed === 'religion_specialist';
 
 /** What the plan needs to know about a child. */

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classTopics, isListed, lessonsFor, lessonsInGrade, planDay, planSubject, warmUpFor, type Learner } from '../tracks.ts';
+import { classTopics, isListed, isSigned, lessonsFor, lessonsInGrade, planDay, planSubject, warmUpFor, type Learner } from '../tracks.ts';
 import { planToday } from '../plan.ts';
 import { startLesson } from '../engine.ts';
 import { EMPTY, record, setClassLesson, type Progress } from '../progress.ts';
@@ -8,21 +8,27 @@ import { systemsOf, type GuidedLesson, type Lang, type System } from '../types.t
 import { subjectsFor } from '../../catalog/catalog.ts';
 import { CHILDREN } from '../../lib/build.ts';
 import { GRADES } from '../../child/child.ts';
-import { HELD } from '../held.ts';
+import { fingerprint } from '../fingerprint.ts';
+import { HOLDS, isHeld, type Hold } from '../held.ts';
 import { SYSTEMS } from '../types.ts';
 import { FILES, LESSONS } from './all-lessons.ts';
 
 const DAY = '2027-01-05';
 // The first ten lessons, which never change. New files must not move these tests.
 // Signed here, so what is being tested does not depend on the kind of build.
-const TEN = LESSONS.filter((_, i) => FILES[i].startsWith('content/alsson-us-ccss-ngss/')).map((l) => ({ ...l, status: 'reviewed' }));
+const sign = (l: GuidedLesson, role: 'teacher' | 'religion_specialist' = 'religion_specialist'): GuidedLesson => ({
+  ...l,
+  status: 'published',
+  teacher_review: { reviewer: 'A teacher', date: DAY, role, fingerprint: fingerprint(l) },
+});
+const TEN = LESSONS.filter((_, i) => FILES[i].startsWith('content/alsson-us-ccss-ngss/')).map((l) => sign(l));
 const [base] = TEN;
 
 /** A made-up lesson with its own skill, on top of a real one that plays. */
 function lesson(id: string, subject: string, grade: number, systems: System[], language: Lang = 'en', more: Partial<GuidedLesson> = {}): GuidedLesson {
   const skill = `skill.${id}`;
   const mark = <T extends { skill?: string }>(s: T): T => ({ ...s, ...(s.skill && { skill }) });
-  return {
+  return sign({
     ...base,
     review_needed: undefined,
     id,
@@ -34,7 +40,7 @@ function lesson(id: string, subject: string, grade: number, systems: System[], l
     needs: [],
     guided: { ...base.guided, topic: id, steps: base.guided.steps.map(mark), reviews: base.guided.reviews.map(mark) },
     ...more,
-  };
+  });
 }
 const finish = (p: Progress, l: GuidedLesson, on = DAY): Progress => {
   const s = startLesson(l);
@@ -63,15 +69,27 @@ test('lessons are chosen by school system as well as subject', () => {
 
 const TEST = { test: true, religionDrafts: false };
 const WITH_RELIGION = { test: true, religionDrafts: true };
-const draft = (l: GuidedLesson, more: object = {}) => ({ ...l, status: 'draft', ...more });
+const draft = (l: GuidedLesson, more: Partial<GuidedLesson> = {}): GuidedLesson => ({ ...l, status: 'draft', teacher_review: undefined, ...more });
+/** The same lesson with one word more in Eko's first line. */
+const reworded = (l: GuidedLesson): GuidedLesson => ({ ...l, guided: { ...l.guided, opening: { ...l.guided.opening, say: `${l.guided.opening.say} Now.` } } });
 
-test("in a children's build a lesson is listed only once a human has signed it", () => {
+test("in a children's build a lesson is listed only once a human has signed this exact version", () => {
   assert.equal(isListed(natArabic, CHILDREN), true);
-  for (const status of ['draft', 'in-review', 'published', '', undefined]) assert.equal(isListed({ ...natArabic, status }, CHILDREN), false, status);
-  // Still waiting for someone, whatever its status says.
-  assert.equal(isListed({ ...natArabic, review_needed: 'teacher' }, CHILDREN), false);
+  assert.equal(isListed(reworded(natArabic), CHILDREN), false, 'one word changed');
+  for (const status of ['draft', 'in-review', undefined] as const) assert.equal(isListed({ ...natArabic, status }, CHILDREN), false, status);
+  const by = natArabic.teacher_review!;
+  for (const teacher_review of [undefined, { ...by, reviewer: ' ' }, { ...by, date: '' }, { ...by, fingerprint: undefined }]) assert.equal(isListed({ ...natArabic, teacher_review }, CHILDREN), false);
   // The religion switch does nothing in a children's build.
   assert.equal(isListed(draft(natReligion), { test: false, religionDrafts: true }), false);
+});
+
+test('a religion lesson counts as signed only by a religion specialist, and keeps saying who must read it', () => {
+  const marked = draft(natReligion, { review_needed: 'religion_specialist' });
+  for (const l of [draft(natReligion), marked]) assert.deepEqual([isSigned(sign(l, 'teacher')), isSigned(sign(l))], [false, true]);
+  assert.equal(isListed(sign(marked), CHILDREN), true);
+  // Named by the label too, whatever the subject.
+  assert.equal(isSigned(sign(draft(natArabic, { review_needed: 'religion_specialist' }), 'teacher')), false);
+  assert.equal(isSigned(sign(draft(natArabic, { review_needed: 'teacher' }), 'teacher')), true);
 });
 
 test('no lesson is signed today, so in a children\'s build every subject says it has none', () => {
@@ -89,27 +107,39 @@ test('no lesson is signed today, so in a children\'s build every subject says it
 
 test('the test build lists drafts, but religion drafts only when they are switched on too', () => {
   assert.equal(isListed(draft(natArabic), TEST), true);
-  for (const more of [{}, { review_needed: 'religion_specialist' }]) {
+  for (const more of [{}, { review_needed: 'religion_specialist' }] as const) {
     assert.equal(isListed(draft(natReligion, more), TEST), false);
     assert.equal(isListed(draft(natReligion, more), WITH_RELIGION), true);
   }
   // Every religion file there is, and nothing else, waits behind the second switch.
-  const waiting = LESSONS.filter((l) => !(l.id in HELD) && !isListed(l, TEST));
+  const waiting = LESSONS.filter((l) => !isHeld(l) && !isListed(l, TEST));
   assert.deepEqual([...new Set(waiting.map((l) => l.subject))].sort(), ['religion-christian', 'religion-islamic']);
-  assert.equal(waiting.length, LESSONS.filter((l) => l.subject.startsWith('religion') && !(l.id in HELD)).length);
+  assert.equal(waiting.length, LESSONS.filter((l) => l.subject.startsWith('religion') && !isHeld(l)).length);
 });
 
-test('a held lesson is listed in no build at all', () => {
-  const held = { [natArabic.id]: 'a reviewer vetoed it' };
-  for (const build of [CHILDREN, TEST, WITH_RELIGION]) for (const l of [natArabic, draft(natArabic)]) assert.equal(isListed(l, build, held), false);
-  assert.equal(isListed(natMath, CHILDREN, held), true);
+const veto: Hold = { by: 'A reviewer', reason: 'gives the answer away' };
+const lift = (l: GuidedLesson): Hold => ({ ...veto, lifted: { by: 'A reviewer', on: DAY, fingerprint: fingerprint(l) } });
+
+test('a lesson on hold is listed in no build at all', () => {
+  const holds = { [natArabic.id]: veto };
+  for (const build of [CHILDREN, TEST, WITH_RELIGION]) for (const l of [natArabic, draft(natArabic)]) assert.equal(isListed(l, build, holds), false);
+  assert.equal(isListed(natMath, CHILDREN, holds), true);
 });
 
-test('the held list names real lessons and gives a reason', () => {
-  for (const [id, why] of Object.entries(HELD)) {
+test('a lifted hold counts for the version that was read, and comes back when a word changes', () => {
+  const read = draft(natArabic);
+  const holds = { [natArabic.id]: lift(read) };
+  assert.equal(isListed(read, TEST, holds), true);
+  assert.equal(isListed(reworded(read), TEST, holds), false);
+  // Lifting a hold is not a signature.
+  assert.equal(isListed(read, CHILDREN, holds), false);
+});
+
+test('the list of holds names real lessons, who vetoed them and why', () => {
+  for (const [id, { by, reason, lifted }] of Object.entries(HOLDS)) {
     assert.ok(LESSONS.some((l) => l.id === id), id);
-    assert.ok(why.trim().length > 5, id);
-    for (const build of [CHILDREN, TEST, WITH_RELIGION]) assert.equal(isListed(LESSONS.find((l) => l.id === id)!, build), false);
+    assert.ok(by.trim() && reason.trim().length > 5, id);
+    if (lifted) assert.ok(lifted.by.trim() && /^\d{4}-\d{2}-\d{2}$/.test(lifted.on) && /^[0-9a-f]{16}$/.test(lifted.fingerprint), id);
   }
 });
 

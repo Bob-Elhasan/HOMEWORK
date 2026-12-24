@@ -10,6 +10,7 @@ export function Helplines() {
   return (
     <View style={styles.box}>
       <Text style={styles.title}>{t('lesson.helplines')}</Text>
+      <Text style={styles.note}>{t('lesson.helplinesUnchecked')}</Text>
       {HELPLINES.numbers.map(({ number, label }) => (
         <Text key={number} style={styles.row} selectable>{`${t(`lesson.helpline.${number}`, { defaultValue: label })}: ${number}`}</Text>
       ))}
@@ -20,5 +21,6 @@ export function Helplines() {
 const styles = StyleSheet.create({
   box: { borderRadius: 16, backgroundColor: color.sand, padding: 14, gap: 4 },
   title: { fontFamily: font.bold, fontSize: 16, lineHeight: 22, color: color.ink },
+  note: { fontFamily: font.body, fontSize: 14, lineHeight: 20, color: color.ink },
   row: { fontFamily: font.bold, fontSize: 20, lineHeight: 28, color: color.ink },
 });

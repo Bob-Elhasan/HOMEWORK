@@ -12,6 +12,7 @@ import { detectSafety } from '../../supabase/functions/_shared/tutor/safety.ts';
 import { boardFrom, wordsOn, type Board, type Cue } from '../board/types.ts';
 import { answerChoice, answerSpoken, answerText, askHint, currentStep, goOn, nextBeat, startLesson, startReview, type LessonState } from './engine.ts';
 import { namesAnswer, wordsIn } from './example.ts';
+import { fingerprint } from './fingerprint.ts';
 import { LINES } from './lines.ts';
 import { buildReview } from './plan.ts';
 import { answersOf, hasPhrase, markText, mentionsKey } from './text-answer.ts';
@@ -31,6 +32,8 @@ export const SUBJECT_CODES: Record<string, string> = {
   discover: 'di',
 };
 export const CURRICULA = ['alsson-us-ccss-ngss', 'alsson-uk-national', 'moe-eg', 'international', 'french'];
+/** The longest `scope_note`: it stands beside the draft label on a small phone. */
+const SCOPE_NOTE = 90;
 const STATUSES = ['draft', 'in-review', 'published'];
 const ID = /^[a-z]{2}\.g[2-8]\.[a-z0-9.-]+$/;
 
@@ -328,6 +331,21 @@ function otherAmount(prompt: string, line: string, number: string): boolean {
   return same.length > 0 && same.length === places && same.every((a) => a.of.length > 2 && counted.some((c) => c.of === a.of && c.n !== n));
 }
 
+/** A published lesson needs a signature that fits the words it has now. */
+function checkSignature(input: Record<string, unknown>, say: (m: string) => void) {
+  const by = input.teacher_review;
+  if (by !== undefined) {
+    if (!isRecord(by) || !isText(by.reviewer) || !isText(by.date) || !/^\d{4}-\d{2}-\d{2}$/.test(by.date)) return say('teacher_review: needs "reviewer", a name, and "date", such as "2027-01-31"');
+    if (by.role !== undefined && by.role !== 'teacher' && by.role !== 'religion_specialist') return say('teacher_review: "role" is teacher or religion_specialist');
+    if (by.fingerprint !== undefined && !isText(by.fingerprint)) return say('teacher_review: "fingerprint" is the code printed by node scripts/check-lesson.mts --fingerprint <file>');
+  }
+  if (input.status !== 'published') return;
+  if (!isRecord(by) || !by.fingerprint) return say('status: published, but nobody has signed it. It needs "teacher_review" with a reviewer, a date and the fingerprint of the version they read');
+  if (by.fingerprint !== fingerprint(input)) say('changed after it was signed: it needs reading again');
+  const religion = input.subject === 'religion-islamic' || input.subject === 'religion-christian' || input.review_needed === 'religion_specialist';
+  if (religion && by.role !== 'religion_specialist') say('a religion lesson must be signed by a religion teacher: "teacher_review" needs "role": "religion_specialist"');
+}
+
 /** Lists what is wrong with a lesson. An empty list means it can be played. */
 export function checkLesson(input: unknown, { codes }: CheckOptions = {}): string[] {
   const out: string[] = [];
@@ -345,6 +363,8 @@ export function checkLesson(input: unknown, { codes }: CheckOptions = {}): strin
   if (!isInt(l.grade, 2, 8)) say('grade: a whole number from 2 to 8');
   else if (isText(l.id) && !l.id.includes(`.g${l.grade}.`)) say(`id: says another grade than ${l.grade}`);
   if (!STATUSES.includes(input.status as string)) say('status: draft, in-review or published');
+  checkSignature(input, say);
+  if (input.scope_note !== undefined && (!isText(input.scope_note) || input.scope_note.length > SCOPE_NOTE)) say(`scope_note: one short sentence, ${SCOPE_NOTE} letters at most`);
   if (!Array.isArray(l.learning_objectives) || l.learning_objectives.length === 0 || !l.learning_objectives.every((o) => isRecord(o) && isText(o.text) && texts(o.source_outcomes, 1, 12))) {
     say('learning_objectives: at least one, each with "text" and the "source_outcomes" it comes from');
   }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Lesson",
-  "description": "A tutor lesson. Answer keys are private and must never be sent to the child as text. The full rules, including the guided path, are in docs/content/lesson-format.md and are checked by npm run check:lesson.",
+  "description": "A tutor lesson. The app checks answers on the phone, without internet, so the answer keys travel to the phone inside the lesson. The app never shows or says them, but a technical person could dig them out. This is a known exception (docs/backend/README.md), and it ends when answers are checked on the server. The full rules, including the guided path, are in docs/content/lesson-format.md and are checked by npm run check:lesson.",
   "type": "object",
   "required": [
     "id",
@@ -56,7 +56,8 @@
         "draft",
         "in-review",
         "published"
-      ]
+      ],
+      "description": "A published lesson needs a teacher_review that fits its words, or the lesson check fails."
     },
     "teacher_review": {
       "type": "object",
@@ -67,12 +68,26 @@
         "date": {
           "type": "string",
           "format": "date"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "teacher",
+            "religion_specialist"
+          ],
+          "description": "A religion lesson only counts as signed by a religion_specialist."
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$",
+          "description": "The code for the exact version that was read. Print it with node scripts/check-lesson.mts --fingerprint <file>."
         }
       },
       "required": [
         "reviewer",
         "date"
-      ]
+      ],
+      "description": "Who read the lesson and signed it. It counts only while the fingerprint still fits, so any change to the lesson cancels it. How to sign: docs/content/lesson-format.md."
     },
     "learning_objectives": {
       "type": "array",
@@ -399,7 +414,13 @@
         "teacher",
         "religion_specialist"
       ],
-      "description": "Who must read the lesson before a child sees it."
+      "description": "Who must read the lesson before a child sees it. It stays on a religion lesson after it is signed."
+    },
+    "scope_note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90,
+      "description": "Shown beside the draft label when the lesson teaches only a part of its topic. In the lesson's language."
     }
   },
   "$defs": {
@@ -613,6 +634,10 @@
               }
             ]
           }
+        },
+        "no_example": {
+          "type": "boolean",
+          "description": "True: Eko does not play the lesson's shared worked example at this step."
         }
       }
     },

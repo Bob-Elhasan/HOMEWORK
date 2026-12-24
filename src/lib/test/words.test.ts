@@ -34,6 +34,14 @@ test('nothing anyone reads has a long dash', () => {
   for (const words of [EN, AR, FR]) for (const [k, text] of words) assert.doesNotMatch(text, /[\u2013\u2014]/, k);
 });
 
+test('where the phone app says something stays on the phone, the web preview has words of its own', () => {
+  // `voice.phone` is shown only where the phone itself turns the voice into words.
+  const promises = [...EN].filter(([k, text]) => /(stays|kept|words) on this phone|not sent anywhere/.test(text) && k !== 'voice.phone').map(([k]) => k);
+  assert.deepEqual(promises.sort(), ['parents.privacy', 'setup.name.body', 'setup.subjects.religionNote']);
+  for (const words of [EN, AR, FR]) for (const k of promises) assert.ok(words.get(`${k}Preview`), k);
+  for (const words of [EN, AR, FR]) for (const [k, text] of words) if (k.endsWith('Preview')) assert.doesNotMatch(text, /this phone|هذا الهاتف|ce téléphone/, k);
+});
+
 test('Arabic never writes to the child as a boy or a girl', () => {
   // The usual slips: "you" verbs and pronouns with a gender, and common commands.
   const child = [...AR].filter(([k]) => /^(home|meet|check|lesson|talk|recap|topics)\./.test(k));

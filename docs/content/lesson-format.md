@@ -70,12 +70,13 @@ For the international track, list in `systems` only the systems that really stud
   "curriculum": "international",
   "subject": "science",
   "grade": 2,
-  "status": "draft",                       // always "draft": no teacher has signed it off
+  "status": "draft",                       // always "draft" when you write it. Section 11 says how it is signed
   "language": "en",
   "systems": ["american", "british", "ib"],
   "covers": [                               // the catalog topics this lesson teaches, at least one
     { "system": "british", "code": "SC-Y3-PL-2" }
   ],
+  "scope_note": "Covers dates and order only.",  // optional, 90 letters at most, see below
   "order": 10,                              // place among lessons of the same subject and grade: 10, 20, 30
   "learning_objectives": [{ "text": "...", "source_outcomes": ["the catalog heading or standard"] }],
   "skills": ["sc.g2.plants.needs"],        // one skill id, shaped like a lesson id
@@ -89,6 +90,8 @@ For the international track, list in `systems` only the systems that really stud
 ```
 
 Religion lessons also need `"review_needed": "religion_specialist"` (section 9).
+
+**`scope_note`** is shown to families beside the label "Draft lesson". Add it when the topic's heading promises more than the lesson teaches: say what is covered and what is not. Write it in the lesson's language, 90 letters at most.
 
 ### The question
 
@@ -106,7 +109,7 @@ Religion lessons also need `"review_needed": "religion_specialist"` (section 9).
 ```
 
 - A **number** key is written in digits: `"24"`, `"0.55"`, `"7/8"`. In math, `key_check` is required and must work out to the key, so write the sum, not the result. It takes `+ - * / ( )` and `sqrt( )`, as in `"sqrt(9*9+12*12)"`.
-- A number key may be **negative**: `"-4"`. The sign counts. "-4", "minus 4", "moins 4", "سالب 4" and "4 below zero" are right and "4" is not, and for a key of 4 it is the other way round. No line may say the key with its sign, in any spelling. The check does not stop a line that says plain "4", so do not hand over the size of the answer without meaning to. **For now the number box in the app has no minus key**, so a child can say a negative answer but cannot type it. Ask an engineer whether this is fixed before you write such a question.
+- A number key may be **negative**: `"-4"`. The sign counts. "-4", "minus 4", "moins 4", "سالب 4" and "4 below zero" are right and "4" is not, and for a key of 4 it is the other way round. No line may say the key with its sign, in any spelling. The check does not stop a line that says plain "4", so do not hand over the size of the answer without meaning to. The number box takes a minus sign, but this has not been tried on a real phone yet.
 - A **word** key is one word or a very short phrase, 40 letters at most, that a child would say the same way every time: "light", "الفاعل", "un nom". Add every other right wording to `accept`, which holds at most 10. Small differences are forgiven already: capital letters, accents, Arabic vowel marks, "ال", and the small words of the lesson's own language (English: the, a, an. French: le, la, les, l', un, une, des, du, de, d'). So "un tied" keeps its "un" in an English lesson.
 - **A small word may be the answer.** "Which word is missing, a or an?" works, with the key `"an"` and a reply to `"a"`. The check stops a line that says the answer in quotes, at the end of a sentence or before the word that follows the blank (`___`) in the question. It cannot stop every hint that uses the word in passing, so read those yourself.
 - **A "no" word may be the answer**, or part of it: "never", "not fair", "لا", "ne jamais", even "لا أعرف". A "no" word that is not part of the answer makes the reply unclear, typed or spoken: "not light" is asked about again and does not count as a try.
@@ -271,7 +274,7 @@ These are read by a qualified religion teacher before any child sees them. Until
 - No rulings, no matters on which scholars or churches differ, no comparing religions or groups, nothing that judges other people.
 - Keep the respectful forms the catalog headings use after names.
 - Eko helps with the school lesson. Eko does not preach, and never tells the child what to believe or do at home.
-- Add `"review_needed": "religion_specialist"`.
+- Add `"review_needed": "religion_specialist"`. It stays there for good, also after the lesson is signed.
 
 ## 10. Before you say it is done
 
@@ -281,3 +284,43 @@ These are read by a qualified religion teacher before any child sees them. Until
 4. Could a child answer any step just by reading the board or the question on screen?
 5. Is every fact true and every example sentence correct in its language?
 6. If something in this guide stops you from writing a good lesson, say so in your report instead of working around it.
+
+## 11. Signing a lesson
+
+A signature says: this person read this exact version. Only a human teacher signs, never an AI. Whoever edits the files writes it down for them.
+
+1. The teacher reads the reading copy: `npm run read:lesson -- <file>`.
+2. Print the fingerprint of that version, a short code for everything the lesson says: `node scripts/check-lesson.mts --fingerprint <file>`. If the file changed after the reading copy was made, make a new copy and start again.
+3. In the lesson file, set the status and add the signature:
+
+```jsonc
+"status": "published",
+"teacher_review": {
+  "reviewer": "The teacher's full name",
+  "date": "2027-01-31",
+  "role": "teacher",                        // a religion lesson needs "religion_specialist"
+  "fingerprint": "the code from step 2"
+}
+```
+
+4. Run `npm run check:lesson -- <file>`.
+
+**Any later change cancels the signature**, even one letter in a hint. The check then says "changed after it was signed: it needs reading again", and a children's build no longer shows the lesson. Either have it read and signed again, or set it back to `draft`. Changing only the layout of the file, the status or the signature does not count as a change.
+
+The code notices changes. It does not prove who signed. So keep the teacher's own message as well.
+
+## 12. Putting a lesson on hold, and lifting the hold
+
+When a reviewer vetoes a lesson, add a line to `HOLDS` in `src/lesson/held.ts`. From then on the lesson is in no build and in no pack of reading copies.
+
+```ts
+'sc.g4.intl.some-lesson': { by: 'Who vetoed it', reason: 'What is wrong, in a few words' },
+```
+
+Only the person who vetoed it can lift the hold, in writing, after reading the corrected version. If two people vetoed it, both must. Then print the fingerprint of the version they read and add `lifted` to the same line. Never delete the line.
+
+```ts
+'sc.g4.intl.some-lesson': { by: 'Who vetoed it', reason: 'What is wrong, in a few words', lifted: { by: 'Who read the new version', on: '2026-12-24', fingerprint: 'the code' } },
+```
+
+If the lesson changes after that, the hold comes back by itself. A lifted hold is not a signature: the lesson is a draft again, and only the test build shows it.

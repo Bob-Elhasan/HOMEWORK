@@ -157,9 +157,9 @@ test('what can go wrong is told apart', async () => {
   assert.deepEqual(await reply(async () => answer(200, { revision: 4, progress: 'junk' })), { status: 'ok', value: { revision: 4, progress: EMPTY } });
 });
 
-test('a published lesson arrives without its waiting-for-review label', async () => {
+test('a published lesson arrives exactly as it was signed', async () => {
   let asked = '';
   const c = createClient({ url: URL_, anonKey: 'k', token, fetch: async (u) => ((asked = decodeURIComponent(String(u))), answer(200, [{ body: { id: 'x', review_needed: 'religion_specialist' } }])) });
-  assert.deepEqual(await c.lessons('national', 4), { status: 'ok', value: [{ id: 'x' }] });
+  assert.deepEqual(await c.lessons('national', 4), { status: 'ok', value: [{ id: 'x', review_needed: 'religion_specialist' }] });
   assert.ok(asked.includes('systems=cs.["national"]') && asked.includes('status=eq.published') && asked.includes('grade=eq.4'));
 });
