@@ -1,0 +1,274 @@
+{
+  "id": "ma.g7.fr.ecart-de-temperatures-relatifs",
+  "curriculum": "french",
+  "subject": "math",
+  "grade": 7,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [
+    { "system": "french", "code": "FR-MA-5E-2" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Calculer l'écart entre deux nombres relatifs sur une droite graduée et le relier à la soustraction.",
+      "source_outcomes": ["Programme de mathématiques, 5e : Nombres et calculs, Nombres relatifs"]
+    }
+  ],
+  "skills": ["ma.g7.relatifs.ecart"],
+  "needs": [],
+  "explain": "L'écart entre un nombre négatif et un nombre positif s'obtient en passant par zéro : on ajoute les deux distances à zéro. C'est aussi ce que donne la soustraction, car soustraire un nombre revient à ajouter son opposé.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "À la montagne, il fait moins 4 degrés le matin et 7 degrés l'après-midi. De combien de degrés la température a-t-elle monté ?",
+      "rubric": [
+        "Repère les deux températures de part et d'autre de zéro sur la droite graduée.",
+        "Ajoute les deux distances à zéro, ou calcule 7 moins le nombre moins 4."
+      ],
+      "answer_key": "11",
+      "key_check": "7-(-4)",
+      "hints": [
+        "Fais le trajet en deux fois : d'abord du matin jusqu'à zéro, puis de zéro jusqu'à l'après-midi.",
+        "De moins 4 à zéro, on monte de 4 degrés. De zéro à 7, on monte de 7 degrés. Réunis les deux montées.",
+        "De moins 2 à 3 degrés : on monte de 2 jusqu'à zéro, puis encore de 3, soit 5 degrés en tout. Fais pareil avec nos températures."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "On soustrait les nombres sans tenir compte du signe : 7 moins 4 font 3.",
+      "exposing_question": "Entre moins 4 et zéro, est-ce que la température ne monte pas déjà de plus de 3 degrés ?"
+    },
+    {
+      "wrong_idea": "Soustraire un nombre négatif fait toujours diminuer le résultat.",
+      "exposing_question": "Sur la droite, entre moins 4 et 7, l'écart est-il plus petit ou plus grand que 7 ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique pourquoi on ajoute les deux montées pour passer d'une température négative à une température positive.",
+  "guided": {
+    "topic": "L'écart entre deux nombres relatifs",
+    "opening": {
+      "say": "Devine d'abord. De moins 4 degrés à 7 degrés, la montée est-elle plus grande ou plus petite que 7 degrés ?",
+      "board": { "kind": "numberline", "from": -6, "to": 10, "step": 1, "marks": [{ "at": -4 }, { "at": 7 }] },
+      "options": [
+        { "text": "Plus grande", "reply": "D'accord, garde ton idée. On va la vérifier sur la droite.", "match": ["grande", "plus grand", "plus que 7", "plus de sept"] },
+        { "text": "Plus petite", "reply": "D'accord, garde ton idée. On va regarder la droite ensemble.", "match": ["petite", "plus petit", "moins de 7", "moins de sept"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. La droite graduée va nous aider.", "match": ["je sais pas", "sais pas", "aucune idée"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "placer",
+        "skill": "ma.g7.relatifs.ecart",
+        "figured_out": "Moins 4 est à gauche de zéro, 7 est à droite",
+        "practise": "placer un nombre négatif sur une droite graduée",
+        "say": "Regarde la droite graduée. Où se trouve la température du matin, moins 4, par rapport à zéro ?",
+        "board": { "kind": "numberline", "from": -6, "to": 10, "step": 1, "marks": [{ "at": -4 }, { "at": 0 }, { "at": 7 }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "À gauche de zéro", "correct": true, "match": ["gauche", "à gauche", "avant zéro", "en dessous de zéro"] },
+            { "text": "À droite de zéro", "match": ["droite", "à droite", "après zéro", "au-dessus de zéro"] }
+          ]
+        },
+        "hints": [
+          "Un nombre négatif est-il plus petit ou plus grand que zéro ?",
+          "Sur cette droite, les nombres grandissent quand on avance vers la droite.",
+          "Le nombre moins 2 est plus petit que zéro : on le trouve deux graduations avant zéro, du côté des petits nombres."
+        ],
+        "win": "Oui, à gauche de zéro, du côté des nombres négatifs."
+      },
+      {
+        "id": "jusqua-zero",
+        "skill": "ma.g7.relatifs.ecart",
+        "figured_out": "De moins 4 à zéro, on monte de 4 degrés",
+        "practise": "lire la distance d'un nombre négatif à zéro",
+        "say": "D'abord, montons de moins 4 jusqu'à zéro. De combien de degrés monte-t-on ?",
+        "board": { "kind": "numberline", "from": -6, "to": 10, "step": 1, "marks": [{ "at": -4 }, { "at": 0 }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "4 degrés", "correct": true, "match": ["quatre", "quatre degrés", "4"] },
+            { "text": "0 degré", "match": ["zéro", "aucun", "0"] },
+            { "text": "6 degrés", "match": ["six", "six degrés", "6"] }
+          ]
+        },
+        "hints": [
+          "Compte les pas sur la droite, et non les graduations.",
+          "Pose ton doigt sur moins 4 et avance d'un pas à la fois jusqu'à zéro.",
+          "De moins 2 à zéro, il y a deux pas, donc 2 degrés. Fais pareil depuis moins 4."
+        ],
+        "hint_shows": [null, { "focus": [0] }, null],
+        "win": "Oui, 4 degrés. C'est la distance à zéro de moins 4.",
+        "win_board": { "kind": "numberline", "from": -6, "to": 10, "step": 1, "marks": [{ "at": -4 }, { "at": 0 }], "jumps": [{ "from": -4, "to": 0, "label": "+4" }] }
+      },
+      {
+        "id": "apres-zero",
+        "skill": "ma.g7.relatifs.ecart",
+        "figured_out": "De zéro à 7, on monte de 7 degrés",
+        "practise": "lire la distance d'un nombre positif à zéro",
+        "say": "Nous voilà à zéro. De combien de degrés faut-il encore monter pour atteindre 7 ?",
+        "board": { "kind": "numberline", "from": -6, "to": 10, "step": 1, "marks": [{ "at": 0 }, { "at": 7 }], "jumps": [{ "from": -4, "to": 0, "label": "+4" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "7 degrés", "correct": true, "match": ["sept", "sept degrés", "7"] },
+            { "text": "3 degrés", "match": ["trois", "trois degrés", "3"] },
+            { "text": "8 degrés", "match": ["huit", "huit degrés", "8"] }
+          ]
+        },
+        "hints": [
+          "On part de zéro cette fois, et non de moins 4.",
+          "Compte les pas entre les deux points marqués.",
+          "De zéro à 3, il y a trois pas, donc 3 degrés. Fais pareil jusqu'à 7."
+        ],
+        "win": "Oui, 7 degrés. Nos deux montées sont prêtes."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g7.relatifs.ecart",
+        "figured_out": "La montée de la température",
+        "practise": "additionner les deux distances à zéro pour trouver un écart",
+        "say": "On a monté de 4 degrés, puis de 7 degrés. De combien la température a-t-elle monté en tout ?",
+        "board": { "kind": "numberline", "from": -6, "to": 10, "step": 1, "marks": [{ "at": -4 }, { "at": 0 }, { "at": 7 }], "jumps": [{ "from": -4, "to": 0, "label": "+4" }, { "from": 0, "to": 7, "label": "+7" }] },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "degrés",
+          "replies": {
+            "3": "3, c'est 7 moins 4. Mais de moins 4 à 7, on traverse zéro.",
+            "7": "7 degrés, c'est seulement la montée après zéro. Et avant zéro ?"
+          }
+        },
+        "hints": [
+          "Fais le trajet en deux fois : d'abord du matin jusqu'à zéro, puis de zéro jusqu'à l'après-midi.",
+          "De moins 4 à zéro, on monte de 4 degrés. De zéro à 7, on monte de 7 degrés. Réunis les deux montées.",
+          "De moins 2 à 3 degrés : on monte de 2 jusqu'à zéro, puis encore de 3, soit 5 degrés en tout. Fais pareil avec nos températures."
+        ],
+        "hint_shows": [null, { "write": ["4 puis 7"] }, { "write": ["de −2 à 3 : 2 + 3 = 5"] }],
+        "win": "Oui, 11 degrés. La montée de 4, puis la montée de 7."
+      },
+      {
+        "id": "soustraction",
+        "skill": "ma.g7.relatifs.ecart",
+        "figured_out": "Soustraire moins 4, c'est ajouter 4",
+        "practise": "soustraire un nombre négatif en ajoutant son opposé",
+        "say": "Cet écart s'écrit 7 moins le nombre moins 4, et il donne 11. Alors, soustraire moins 4, à quoi est-ce que cela revient ?",
+        "board": { "kind": "text", "lines": ["7 − (−4) = 11"], "mark": ["− (−4)"] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "À ajouter 4", "correct": true, "match": ["ajouter 4", "ajouter quatre", "plus 4", "plus quatre", "ajouter l'opposé"] },
+            { "text": "À enlever 4", "match": ["enlever 4", "moins 4", "retirer 4", "soustraire 4"] },
+            { "text": "À ne rien changer", "match": ["rien", "rien changer"] }
+          ]
+        },
+        "hints": [
+          "Compare 11 et 7. Le résultat est-il plus grand ou plus petit que 7 ?",
+          "Pour passer de 7 à 11, quelle opération fais-tu ?",
+          "De même, 3 moins le nombre moins 2 donne 5, comme 3 plus 2. Et avec moins 4 ?"
+        ],
+        "win": "Oui : soustraire moins 4, c'est ajouter son opposé, 4."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec d'autres températures : moins 2 degrés le matin, 3 degrés l'après-midi.",
+        "board": { "kind": "numberline", "from": -5, "to": 5, "step": 1, "marks": [{ "at": -2 }, { "at": 3 }] }
+      },
+      {
+        "say": "Je monte d'abord jusqu'à zéro : cela fait 2 degrés.",
+        "board": { "kind": "numberline", "from": -5, "to": 5, "step": 1, "marks": [{ "at": -2 }, { "at": 3 }], "jumps": [{ "from": -2, "to": 0, "label": "+2" }] }
+      },
+      {
+        "say": "Puis de zéro à 3 : encore 3 degrés. En tout, la température a monté de 5 degrés.",
+        "board": { "kind": "numberline", "from": -5, "to": 5, "step": 1, "marks": [{ "at": -2 }, { "at": 3 }], "jumps": [{ "from": -2, "to": 0, "label": "+2" }, { "from": 0, "to": 3, "label": "+3" }] },
+        "show": { "write": ["3 − (−2) = 2 + 3 = 5"] }
+      },
+      {
+        "say": "À toi avec notre montagne, en passant aussi par zéro.",
+        "board": { "kind": "numberline", "from": -5, "to": 5, "step": 1, "marks": [{ "at": -2 }, { "at": 3 }] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g7.relatifs.ecart",
+        "figured_out": "L'écart entre deux nombres relatifs",
+        "practise": "trouver un écart entre un nombre négatif et un nombre positif",
+        "say": "Cette question parle de « L'écart entre deux nombres relatifs ». Que trouves-tu ?",
+        "board": { "kind": "numberline", "from": -8, "to": 5, "step": 1, "marks": [{ "at": -6 }, { "at": 3 }] },
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "unit": "degrés",
+          "replies": {
+            "3": "3, c'est 6 moins 3. Mais on traverse zéro."
+          }
+        },
+        "hints": [
+          "Passe par zéro.",
+          "Trouve la montée jusqu'à zéro, puis la montée après zéro, et ajoute-les.",
+          "De moins 2 à 3 : 2 jusqu'à zéro, puis 3, soit 5. Fais pareil ici."
+        ],
+        "win": "Oui, 9 degrés. Six jusqu'à zéro, puis trois."
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g7.relatifs.ecart",
+        "figured_out": "L'écart entre deux nombres négatifs",
+        "practise": "trouver un écart entre deux nombres négatifs",
+        "say": "Cette question parle de « L'écart entre deux nombres relatifs ». Que trouves-tu ?",
+        "board": { "kind": "numberline", "from": -12, "to": 2, "step": 1, "marks": [{ "at": -10 }, { "at": -2 }] },
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "unit": "degrés",
+          "replies": {
+            "12": "12, c'est 10 plus 2. Ici, les deux températures sont du même côté de zéro."
+          }
+        },
+        "hints": [
+          "Cette fois, les deux températures sont sous zéro. Faut-il traverser zéro ?",
+          "Compte les pas sur la droite, d'un point marqué à l'autre.",
+          "De moins 5 à moins 2, on fait 3 pas, donc 3 degrés. Fais pareil ici."
+        ],
+        "win": "Oui, 8 degrés, sans passer par zéro."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Il fait moins 6 degrés le matin et 3 degrés à midi. De combien de degrés la température a-t-elle monté ?",
+        "rubric": [
+          "Passe par zéro sur la droite graduée.",
+          "Ajoute les deux distances à zéro."
+        ],
+        "answer_key": "9",
+        "key_check": "3-(-6)",
+        "hints": [
+          "Passe par zéro.",
+          "Trouve la montée jusqu'à zéro, puis la montée après zéro, et ajoute-les.",
+          "De moins 2 à 3 : 2 jusqu'à zéro, puis 3, soit 5. Fais pareil ici."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Dans un congélateur, la température passe de moins 10 degrés à moins 2 degrés. De combien de degrés a-t-elle monté ?",
+        "rubric": [
+          "Voit que les deux températures sont du même côté de zéro.",
+          "Calcule la différence des distances à zéro, ou compte les pas sur la droite."
+        ],
+        "answer_key": "8",
+        "key_check": "-2-(-10)",
+        "hints": [
+          "Cette fois, les deux températures sont sous zéro. Faut-il traverser zéro ?",
+          "Compte les pas sur la droite, d'un point marqué à l'autre.",
+          "De moins 5 à moins 2, on fait 3 pas, donc 3 degrés. Fais pareil ici."
+        ]
+      }
+    ]
+  }
+}

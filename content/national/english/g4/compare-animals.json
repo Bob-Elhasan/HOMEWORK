@@ -1,0 +1,232 @@
+{
+  "id": "en.g4.nat.compare-animals",
+  "curriculum": "moe-eg",
+  "subject": "english",
+  "grade": 4,
+  "status": "draft",
+  "language": "en",
+  "systems": ["national"],
+  "covers": [{ "system": "national", "code": "EN4-T1-U3-G" }],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Compare two animals with a short adjective, the ending er and the word than.",
+      "source_outcomes": ["English, Primary 4, term 1, unit 3 Animals In Our World: comparative adjectives"]
+    }
+  ],
+  "skills": ["en.g4.grammar.comparatives"],
+  "needs": [],
+  "explain": "To compare two things with a short word, we add er and then say than. In a word like big, we write the last letter twice.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Finish the sentence with the word big in the right form: An elephant is ___ than a cat.",
+      "rubric": ["Sees that two animals are being compared.", "Changes big to the form used before than."],
+      "answer_key": "bigger",
+      "hints": [
+        "Two animals are compared, so the word big needs a change.",
+        "Short words get an ending when we compare two things. The word than comes after.",
+        "A crocodile is long and a fish is short. We say: A crocodile is longer than a fish. Now do the same with big."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "We can compare two things with the same word we use for one thing.",
+      "exposing_question": "An elephant is big. But what do you say when a cat stands next to it?"
+    }
+  ],
+  "explain_back": "How do you change a short word when you compare two animals?",
+  "guided": {
+    "topic": "Comparing animals",
+    "opening": {
+      "say": "Quick guess. Can we say: An elephant is big than a cat?",
+      "board": { "kind": "text", "lines": ["An elephant is big than a cat."] },
+      "options": [
+        { "text": "Yes, we can", "reply": "Okay, keep that guess. We will check it.", "match": ["yes", "we can"] },
+        { "text": "No, we can't", "reply": "Okay, let's find out what it needs.", "match": ["no", "we can't"] },
+        { "text": "Not sure", "reply": "That's fine. We will work it out step by step.", "match": ["i don't know", "don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "read",
+        "figured_out": "We compare two snakes",
+        "practise": "reading two short sentences and comparing",
+        "say": "Read this. Snake A is two metres long. Snake B is one metre long. Which snake is the long one?",
+        "board": { "kind": "table", "head": ["Snake", "Length"], "rows": [["A", "2 metres"], ["B", "1 metre"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Snake A", "correct": true, "match": ["the first one", "a snake"] },
+            { "text": "Snake B", "match": ["the second one", "b snake"] }
+          ]
+        },
+        "hints": [
+          "Look at the numbers in the table.",
+          "Which is more, two metres or one metre?",
+          "A pencil is ten centimetres and a ruler is thirty. The ruler is the long one. Now look at the snakes."
+        ],
+        "win": "Yes, Snake A. Now we compare the two snakes."
+      },
+      {
+        "id": "ending",
+        "skill": "en.g4.grammar.comparatives",
+        "figured_out": "We add er to compare two things",
+        "practise": "choosing the word form used to compare two things",
+        "say": "Which sentence is right for our snakes?",
+        "board": { "kind": "text", "lines": ["Snake A is ___ than Snake B."] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "longer", "correct": true, "match": ["long er", "snake a is longer"] },
+            { "text": "long", "match": ["snake a is long"] },
+            { "text": "longest", "match": ["snake a is longest"] }
+          ]
+        },
+        "hints": [
+          "We have two snakes, not one and not three.",
+          "Look at the word than. The word before it usually has an ending.",
+          "Two boys: Ali is old, but next to Omar we say Ali is older than Omar. Now try the snakes."
+        ],
+        "win": "Right: longer than. The ending is er.",
+        "win_board": { "kind": "text", "lines": ["Snake A is longer than Snake B."], "mark": ["er", "than"] }
+      },
+      {
+        "id": "spell",
+        "skill": "en.g4.grammar.comparatives",
+        "figured_out": "In big, the g is written twice before er",
+        "practise": "spelling short words like big and hot when comparing",
+        "say": "Now spelling. The word hot becomes hotter. What happens to the last letter?",
+        "board": { "kind": "cards", "cards": [{ "text": "hot", "note": "one thing" }, { "text": "hotter", "note": "two things" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "We write it twice", "correct": true, "match": ["twice", "two times", "double", "two t"] },
+            { "text": "We take it away", "match": ["take it away", "we remove it"] },
+            { "text": "Nothing changes", "match": ["nothing", "no change"] }
+          ]
+        },
+        "hints": [
+          "Count the letter t in each word.",
+          "Look at the two cards. What is new before the ending er?",
+          "The word thin becomes thinner. Count the letter n in both words. Now look at hot."
+        ],
+        "hint_shows": [null, { "focus": [1] }, null],
+        "win": "Yes. In words like hot, thin and big, we write the last letter twice."
+      },
+      {
+        "id": "final",
+        "skill": "en.g4.grammar.comparatives",
+        "figured_out": "An elephant is bigger than a cat",
+        "practise": "comparing two animals with er and than",
+        "say": "Now you. An elephant and a cat. Change the word big. An elephant is ... than a cat.",
+        "board": { "kind": "text", "lines": ["big", "An elephant is ___ than a cat."] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "more big": "Big is a short word. Short words take an ending, not the word more.",
+            "biggest": "That ending is for three or more. We have only two animals.",
+            "big": "Big is for one animal. Here we compare two. What do we add?"
+          }
+        },
+        "hints": [
+          "Two animals are compared, so the word big needs a change.",
+          "Short words get an ending when we compare two things. The word than comes after.",
+          "A crocodile is long and a fish is short. We say: A crocodile is longer than a fish. Now do the same with big."
+        ],
+        "hint_shows": [{ "focus": [1] }, null, null],
+        "win": "Great! An elephant is bigger than a cat. Big gets two g's, then er.",
+        "win_board": { "kind": "text", "lines": ["An elephant is bigger than a cat."], "mark": ["bigger", "than"] }
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let's compare two animals. A mouse is small. A horse is not small.",
+        "board": { "kind": "table", "head": ["Animal", "Size"], "rows": [["mouse", "small"], ["horse", "big"]] }
+      },
+      {
+        "say": "We start with the mouse, and we use the word small.",
+        "board": { "kind": "text", "lines": ["A mouse is ___ than a horse."] }
+      },
+      {
+        "say": "Small gets er. We say: A mouse is smaller than a horse.",
+        "board": { "kind": "text", "lines": ["A mouse is smaller than a horse."], "mark": ["er", "than"] },
+        "show": { "write": ["word + er + than"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "en.g4.grammar.comparatives",
+        "figured_out": "Comparing two animals",
+        "practise": "comparing two animals with er and than",
+        "say": "This one is about \"Comparing animals\". Change the word tall. What do you say?",
+        "board": { "kind": "text", "lines": ["tall", "A giraffe is ___ than a horse."] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "more tall": "Tall is a short word. It takes an ending, not the word more.",
+            "tallest": "That ending is for three or more. Here we have two.",
+            "tall": "We compare two animals. What ending does tall need?"
+          }
+        },
+        "hints": [
+          "There are two animals here.",
+          "Add the ending we use to compare two things.",
+          "A mouse is small. We say: A mouse is smaller than a cat. Now do the same with tall."
+        ],
+        "win": "Yes. A giraffe is taller than a horse."
+      },
+      {
+        "id": "review-2",
+        "skill": "en.g4.grammar.comparatives",
+        "figured_out": "Comparing two animals",
+        "practise": "comparing two animals with er and than",
+        "say": "This one is about \"Comparing animals\". Change the word fast. What do you say?",
+        "board": { "kind": "text", "lines": ["fast", "A horse is ___ than a tortoise."] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "more fast": "Fast is a short word. It takes an ending, not the word more.",
+            "fastest": "That ending is for three or more. Here we have two.",
+            "fast": "We compare two animals. What ending does fast need?"
+          }
+        },
+        "hints": [
+          "There are two animals here.",
+          "Add the ending we use to compare two things.",
+          "A crocodile is long. We say: A crocodile is longer than a fish. Now do the same with fast."
+        ],
+        "win": "Yes. A horse is faster than a tortoise."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Finish the sentence with the word tall in the right form: A giraffe is ___ than a horse.",
+        "rubric": ["Uses the form of tall that compares two things."],
+        "answer_key": "taller",
+        "hints": [
+          "There are two animals here.",
+          "Add the ending we use to compare two things.",
+          "A mouse is small. We say: A mouse is smaller than a cat. Now do the same with tall."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Finish the sentence with the word fast in the right form: A horse is ___ than a tortoise.",
+        "rubric": ["Uses the form of fast that compares two things."],
+        "answer_key": "faster",
+        "hints": [
+          "There are two animals here.",
+          "Add the ending we use to compare two things.",
+          "A crocodile is long. We say: A crocodile is longer than a fish. Now do the same with fast."
+        ]
+      }
+    ]
+  }
+}

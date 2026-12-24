@@ -4,7 +4,10 @@ import { startReview, type StepLog } from '../engine.ts';
 import { buildReview, planToday as planFor, skillsOf } from '../plan.ts';
 import { EMPTY, parentSummary, parseProgress, record, recordReview, setClassLesson, type Progress } from '../progress.ts';
 import { startLesson } from '../engine.ts';
-import { LESSONS } from './all-lessons.ts';
+import { FILES, LESSONS as EVERY } from './all-lessons.ts';
+
+// The first ten lessons: one path in math. How lessons split by school and subject is in tracks.test.ts.
+const LESSONS = EVERY.filter((_, i) => FILES[i].startsWith('content/alsson-us-ccss-ngss/'));
 
 const [A, B, C, D] = LESSONS;
 const planToday = (lessons: typeof LESSONS, p: Progress, day: string, startLevel?: number) => planFor(lessons, p, day, { grade: 5, startLevel });

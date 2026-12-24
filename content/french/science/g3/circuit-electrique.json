@@ -1,0 +1,239 @@
+{
+  "id": "sc.g3.fr.circuit-electrique",
+  "curriculum": "french",
+  "subject": "science",
+  "grade": 3,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [{ "system": "french", "code": "FR-SC-C2-3" }],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Dire le rôle de la pile et de l'interrupteur, et expliquer quand une lampe peut briller dans un circuit simple.",
+      "source_outcomes": ["Programme Questionner le monde, CE2 : Les objets techniques. Qu'est-ce que c'est ? À quels besoins répondent-ils ? Comment fonctionnent-ils ?"]
+    }
+  ],
+  "skills": ["sc.g3.objets.circuit-simple"],
+  "needs": [],
+  "explain": "Dans un circuit simple, la pile fournit l'électricité. La lampe brille seulement si le courant peut faire tout le tour, de la pile jusqu'à la pile. L'interrupteur ouvre ou ferme ce chemin.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Hana relie une pile, une lampe et un interrupteur avec des fils. La lampe reste éteinte, car l'interrupteur est ouvert. Comment doit être le circuit pour que la lampe brille ?",
+      "rubric": [
+        "Sait que le courant doit pouvoir faire tout le tour.",
+        "Dit que le circuit ne doit avoir aucune coupure."
+      ],
+      "answer_key": "fermé",
+      "accept": ["fermée", "circuit fermé", "un circuit fermé", "il doit être fermé"],
+      "hints": [
+        "Pense au chemin du courant quand l'interrupteur laisse un trou.",
+        "Cherche le contraire du mot qui décrit l'interrupteur dans la question.",
+        "Une porte qui n'est pas ouverte, on dit comment ? Utilise le même mot pour le circuit de Hana."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Un seul fil entre la pile et la lampe suffit.",
+      "exposing_question": "Par quel chemin le courant revient-il à la pile ?"
+    },
+    {
+      "wrong_idea": "L'interrupteur fabrique la lumière.",
+      "exposing_question": "Sans pile, la lampe brille-t-elle quand on appuie sur l'interrupteur ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique comment l'interrupteur allume et éteint la lampe.",
+  "guided": {
+    "topic": "Le circuit électrique",
+    "opening": {
+      "say": "Devine d'abord. Si on retire un seul fil, la lampe peut-elle encore briller ?",
+      "board": { "kind": "steps", "shape": "cycle", "items": [{ "text": "pile" }, { "text": "lampe" }, { "text": "interrupteur" }] },
+      "options": [
+        { "text": "Oui, elle brille", "reply": "D'accord, garde ton idée. On va suivre le courant.", "match": ["oui"] },
+        { "text": "Non, elle s'éteint", "reply": "D'accord, garde ton idée. On va suivre le courant.", "match": ["non", "s'éteint"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. On va suivre le courant ensemble.", "match": ["je sais pas", "sais pas", "aucune idée"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "pile",
+        "skill": "sc.g3.objets.circuit-simple",
+        "figured_out": "La pile fournit l'électricité",
+        "practise": "dire à quoi sert la pile",
+        "say": "Voici les objets de Hana. Lequel donne l'électricité ?",
+        "board": { "kind": "cards", "cards": [{ "text": "pile" }, { "text": "lampe" }, { "text": "interrupteur" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "La pile", "correct": true, "match": ["pile", "la batterie", "batterie"] },
+            { "text": "La lampe", "match": ["lampe", "l'ampoule", "ampoule"] },
+            { "text": "L'interrupteur", "match": ["interrupteur", "le bouton", "bouton"] }
+          ]
+        },
+        "hints": [
+          "Pense à une télécommande qui ne marche plus. Que change-t-on ?",
+          "La lampe reçoit l'électricité. Qui la lui envoie ?",
+          "Un jouet s'arrête. On ouvre son petit couvercle et on change quelque chose : le jouet repart. Qu'a-t-on changé ?"
+        ],
+        "win": "Oui, la pile. On fait ce montage avec une pile, jamais avec une prise du mur."
+      },
+      {
+        "id": "interrupteur",
+        "skill": "sc.g3.objets.circuit-simple",
+        "figured_out": "L'interrupteur allume et éteint",
+        "practise": "dire à quoi sert l'interrupteur",
+        "say": "Et l'interrupteur, à quoi sert-il ?",
+        "board": { "kind": "cards", "cards": [{ "text": "pile" }, { "text": "lampe" }, { "text": "interrupteur" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Couper ou laisser passer le courant", "correct": true, "match": ["couper le courant", "laisser passer", "allumer et éteindre", "allumer", "éteindre"] },
+            { "text": "Fabriquer l'électricité", "match": ["fabriquer", "donner de l'électricité", "faire l'électricité"] },
+            { "text": "Décorer le montage", "match": ["décorer", "faire joli"] }
+          ]
+        },
+        "hints": [
+          "Pense au bouton de la lumière dans ta chambre.",
+          "Quand on appuie sur le bouton, qu'arrive-t-il à la lumière ?",
+          "Un robinet laisse passer l'eau ou l'arrête. Dans le circuit, quel est le travail de l'interrupteur ?"
+        ],
+        "win": "Oui. Il coupe le courant ou il le laisse passer."
+      },
+      {
+        "id": "tour",
+        "skill": "sc.g3.objets.circuit-simple",
+        "figured_out": "Le courant fait tout le tour",
+        "practise": "suivre le chemin du courant jusqu'à la pile",
+        "say": "Le courant part d'un côté de la pile et passe dans la lampe. Où doit-il aller ensuite ?",
+        "board": { "kind": "steps", "shape": "cycle", "items": [{ "text": "pile" }, { "text": "fil" }, { "text": "lampe" }, { "text": "fil" }, { "text": "interrupteur" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Revenir à la pile", "correct": true, "match": ["à la pile", "il revient", "retourner à la pile", "vers la pile"] },
+            { "text": "Rester dans la lampe", "match": ["rester", "dans la lampe", "il reste là"] },
+            { "text": "Sortir dans la table", "match": ["la table", "il sort"] }
+          ]
+        },
+        "hints": [
+          "Suis les flèches du dessin avec ton doigt.",
+          "Après la lampe, le dessin continue. Où arrive-t-on à la fin ?",
+          "Au manège, on part d'une place, on fait un tour, puis on retrouve cette place. Et le courant ?"
+        ],
+        "win": "Oui. Il revient à la pile, par l'autre côté. Il fait tout le tour."
+      },
+      {
+        "id": "final",
+        "skill": "sc.g3.objets.circuit-simple",
+        "figured_out": "Quand la lampe peut briller",
+        "practise": "dire comment doit être un circuit pour que la lampe brille",
+        "say": "Ici, l'interrupteur est ouvert : le courant est arrêté. Comment doit être le circuit pour que la lampe brille ?",
+        "board": { "kind": "table", "head": ["interrupteur", "lampe"], "rows": [["ouvert", "éteinte"], ["?", "allumée"]] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "ouvert": "Ouvert, le circuit a un trou : le courant ne passe pas. Cherche le contraire."
+          }
+        },
+        "hints": [
+          "Pense au chemin du courant quand l'interrupteur laisse un trou.",
+          "Cherche le contraire du mot qui décrit l'interrupteur dans la question.",
+          "Une porte qui n'est pas ouverte, on dit comment ? Utilise le même mot pour le circuit de Hana."
+        ],
+        "win": "Oui, fermé ! Le courant fait tout le tour et la lampe brille.",
+        "win_board": { "kind": "table", "head": ["circuit", "lampe"], "rows": [["ouvert", "éteinte"], ["fermé", "allumée"]] }
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec un petit train jouet. Ses rails font un grand rond.",
+        "board": { "kind": "steps", "shape": "cycle", "items": [{ "text": "gare" }, { "text": "rail" }, { "text": "pont" }, { "text": "rail" }] }
+      },
+      {
+        "say": "Il manque un morceau de rail. Le train s'arrête au trou, il ne peut pas faire le tour.",
+        "board": { "kind": "steps", "shape": "cycle", "items": [{ "text": "gare" }, { "text": "trou" }, { "text": "pont" }, { "text": "rail" }] },
+        "show": { "focus": [1] }
+      },
+      {
+        "say": "Quand on remet le morceau, le train peut tourner. Le courant aussi a besoin d'un chemin sans trou.",
+        "board": { "kind": "steps", "shape": "cycle", "items": [{ "text": "gare" }, { "text": "rail" }, { "text": "pont" }, { "text": "rail" }] },
+        "show": { "write": ["chemin sans trou : ça tourne"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "sc.g3.objets.circuit-simple",
+        "figured_out": "Un fil retiré coupe le circuit",
+        "practise": "reconnaître un circuit coupé",
+        "say": "Cette question parle du circuit électrique. Que réponds-tu ?",
+        "board": { "kind": "cards", "cards": [{ "text": "pile" }, { "text": "lampe" }, { "text": "un fil retiré" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "fermé": "Avec un fil retiré, le chemin a un trou. Quel mot dit cela ?"
+          }
+        },
+        "hints": [
+          "Le courant peut-il faire tout le tour avec un fil en moins ?",
+          "Le chemin a un trou. Quel mot emploie-t-on, comme pour une porte par où l'air passe ?",
+          "Une boîte avec son couvercle enlevé, on dit comment ? Emploie ce mot pour le circuit."
+        ],
+        "win": "Oui, ouvert. Un circuit ouvert laisse la lampe éteinte."
+      },
+      {
+        "id": "review-2",
+        "skill": "sc.g3.objets.circuit-simple",
+        "figured_out": "Le métal laisse passer le courant",
+        "practise": "choisir un objet qui laisse passer le courant",
+        "say": "Regarde les trois objets. Avec lequel la lampe peut-elle briller ?",
+        "board": { "kind": "cards", "cards": [{ "text": "cuillère en métal" }, { "text": "règle en plastique" }, { "text": "paille en papier" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "la règle": "Le plastique arrête le courant. Essaie un autre objet.",
+            "la paille": "Le papier sec arrête le courant. Essaie un autre objet."
+          }
+        },
+        "hints": [
+          "Le bout d'un fil électrique est brillant. En quoi est-il fait ?",
+          "Cherche l'objet fait de la même sorte de matière que l'intérieur d'un fil.",
+          "Entre un clou en fer et un bouchon en liège, le courant passe par le clou. Et parmi tes trois objets ?"
+        ],
+        "win": "Oui, la cuillère en métal. Le métal laisse passer le courant."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Karim allume une lampe avec une pile et deux fils. Il retire un fil, et la lampe s'éteint. Le circuit est-il maintenant ouvert ou fermé ?",
+        "rubric": ["Sait qu'un fil retiré coupe le chemin du courant."],
+        "answer_key": "ouvert",
+        "accept": ["ouverte", "circuit ouvert", "un circuit ouvert"],
+        "key_in_prompt": true,
+        "hints": [
+          "Le courant peut-il faire tout le tour avec un fil en moins ?",
+          "Le chemin a un trou. Quel mot emploie-t-on, comme pour une porte par où l'air passe ?",
+          "Une boîte avec son couvercle enlevé, on dit comment ? Emploie ce mot pour le circuit."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Nour remplace un morceau de fil par un objet : une cuillère en métal, une règle en plastique ou une paille en papier. Avec quel objet la lampe brille-t-elle ?",
+        "rubric": ["Choisit l'objet en métal.", "Sait que le métal laisse passer le courant."],
+        "answer_key": "la cuillère",
+        "accept": ["cuillère", "une cuillère", "la cuillère en métal", "cuillère en métal", "le métal", "métal"],
+        "key_in_prompt": true,
+        "hints": [
+          "Le bout d'un fil électrique est brillant. En quoi est-il fait ?",
+          "Cherche l'objet fait de la même sorte de matière que l'intérieur d'un fil.",
+          "Entre un clou en fer et un bouchon en liège, le courant passe par le clou. Et parmi tes trois objets ?"
+        ]
+      }
+    ]
+  }
+}

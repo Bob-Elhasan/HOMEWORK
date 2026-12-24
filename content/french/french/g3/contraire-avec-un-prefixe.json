@@ -1,0 +1,232 @@
+{
+  "id": "fr.g3.fr.contraire-avec-un-prefixe",
+  "curriculum": "french",
+  "subject": "french",
+  "grade": 3,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [{ "system": "french", "code": "FR-FR-CE2-13" }],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Former le contraire d'un mot avec le préfixe « in » ou « im », et l'écrire correctement.",
+      "source_outcomes": ["Programme de français, CE2 : Vocabulaire, Établir des relations entre les mots"]
+    }
+  ],
+  "skills": ["fr.g3.vocabulaire.prefixe-contraire"],
+  "needs": [],
+  "explain": "Un préfixe est une petite partie ajoutée au début d'un mot. « in » peut dire le contraire : connu, inconnu. Devant m, b ou p, on écrit « im ».",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Ajoute un préfixe au début du mot « poli » pour dire le contraire. Quel mot trouves-tu ?",
+      "rubric": [
+        "Ajoute un préfixe au début du mot, sans changer le reste.",
+        "Choisit « im » parce que le mot commence par p."
+      ],
+      "answer_key": "impoli",
+      "accept": ["impolie", "impolis", "impolies", "malpoli"],
+      "hints": [
+        "Place une petite partie devant le mot « poli », celle qui veut dire le contraire.",
+        "On a vu « in » et « im ». Regarde la première lettre de « poli » pour choisir.",
+        "« buvable » commence par b : on écrit « imbuvable ». Fais le même travail avec « poli »."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "On écrit toujours « in », même devant m, b ou p.",
+      "exposing_question": "Regarde « imbuvable » : quelle lettre vient juste avant le b ?"
+    },
+    {
+      "wrong_idea": "Tous les mots qui commencent par « in » ou « im » disent un contraire.",
+      "exposing_question": "Dans « image », reste-t-il un mot si on enlève « im » ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique comment on choisit entre « in » et « im ».",
+  "guided": {
+    "topic": "Le contraire avec un préfixe",
+    "opening": {
+      "say": "Devine d'abord. Pour dire le contraire de « connu », ajoute-t-on quelque chose au début ou à la fin ?",
+      "board": { "kind": "text", "lines": ["connu"] },
+      "options": [
+        { "text": "Au début", "reply": "D'accord, garde ton idée. On va essayer ensemble.", "match": ["le début", "devant", "avant le mot"] },
+        { "text": "À la fin", "reply": "D'accord, garde ton idée. On va essayer ensemble.", "match": ["la fin", "derrière", "après le mot"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. On va découvrir ça ensemble.", "match": ["je sais pas", "sais pas", "aucune idée"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "contraire",
+        "skill": "fr.g3.vocabulaire.prefixe-contraire",
+        "figured_out": "« inconnu » est le contraire de « connu »",
+        "practise": "reconnaître le contraire d'un mot formé avec un préfixe",
+        "say": "Voici deux mots de la même famille que « connu ». Lequel veut dire le contraire de « connu » ?",
+        "board": { "kind": "cards", "cards": [{ "text": "connu" }, { "text": "inconnu" }, { "text": "reconnu" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "inconnu", "correct": true, "match": ["un inconnu", "inconnue"] },
+            { "text": "reconnu", "match": ["re connu", "reconnue"] }
+          ]
+        },
+        "hints": [
+          "Le contraire de « connu », c'est « pas connu ».",
+          "Cherche le mot qui veut dire « pas connu ». Essaie chaque carte dans ta tête.",
+          "Pour « utile », le contraire est « inutile » : pas utile. Cherche la même chose avec « connu »."
+        ],
+        "win": "Oui, « inconnu » veut dire « pas connu »."
+      },
+      {
+        "id": "prefixe",
+        "figured_out": "Le préfixe se place au début du mot",
+        "practise": "le mot « préfixe » et sa place",
+        "say": "Dans « inconnu », la petite partie « in » s'appelle un préfixe. Où est-elle placée ?",
+        "board": { "kind": "text", "lines": ["inconnu"], "mark": ["in"] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Au début du mot", "correct": true, "match": ["au début", "le début", "devant", "avant connu"] },
+            { "text": "À la fin du mot", "match": ["à la fin", "la fin", "derrière", "après connu"] }
+          ]
+        },
+        "hints": [
+          "Regarde la partie soulignée.",
+          "On lit de gauche à droite. La partie soulignée, la lit-on en premier ou en dernier ?",
+          "Dans « refaire », le préfixe est « re » : on le lit avant « faire ». Et « in », où le lis-tu ?"
+        ],
+        "win": "Oui, au début. Un préfixe se colle devant le mot."
+      },
+      {
+        "id": "im",
+        "skill": "fr.g3.vocabulaire.prefixe-contraire",
+        "figured_out": "Devant m, b ou p, « in » devient « im »",
+        "practise": "la règle : « im » devant m, b ou p",
+        "say": "Parfois « in » devient « im ». Regarde ces mots. Devant quelles lettres écrit-on « im » ?",
+        "board": { "kind": "cards", "cards": [{ "text": "imbuvable", "note": "pas buvable" }, { "text": "immangeable", "note": "pas mangeable" }, { "text": "imprudent", "note": "pas prudent" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Devant m, b ou p", "correct": true, "match": ["m b p", "m, b, p", "b m p", "m b et p", "b et p", "devant le b, le m et le p"] },
+            { "text": "Devant t, d ou v", "match": ["t d v", "t, d, v", "t d et v"] }
+          ]
+        },
+        "hints": [
+          "Sur chaque carte, regarde la lettre qui vient juste après « im ».",
+          "Dis les trois lettres qui suivent « im » sur les cartes, une par une.",
+          "Pour le son « on » dans « pompe », on écrit « om » devant un p. La même règle marche ici : cherche les lettres après « im »."
+        ],
+        "win": "Oui : devant m, b ou p, on écrit « im »."
+      },
+      {
+        "id": "final",
+        "skill": "fr.g3.vocabulaire.prefixe-contraire",
+        "figured_out": "Le contraire du mot « poli »",
+        "practise": "former un contraire avec le bon préfixe",
+        "say": "À toi. Ajoute un préfixe au mot « poli » pour dire le contraire. Quel mot trouves-tu ?",
+        "board": { "kind": "text", "lines": ["___ + poli"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "inpoli": "Ton idée est bonne. Regarde la première lettre de « poli » : devant elle, « in » change.",
+            "dépoli": "« dépoli » se dit d'un verre qui n'est pas lisse. Pour une personne, essaie un autre préfixe."
+          }
+        },
+        "hints": [
+          "Place une petite partie devant le mot « poli », celle qui veut dire le contraire.",
+          "On a vu « in » et « im ». Regarde la première lettre de « poli » pour choisir.",
+          "« buvable » commence par b : on écrit « imbuvable ». Fais le même travail avec « poli »."
+        ],
+        "hint_shows": [null, { "write": ["devant m, b, p : im"] }, { "write": ["im + buvable = imbuvable"] }],
+        "win": "Oui, « impoli » ! Devant le p de « poli », on écrit « im ».",
+        "win_board": { "kind": "text", "lines": ["im + poli = impoli"], "mark": ["im"] }
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec le mot « mangeable ». Je cherche son contraire.",
+        "board": { "kind": "text", "lines": ["mangeable"] }
+      },
+      {
+        "say": "La première lettre est un m. Devant m, j'écris « im ».",
+        "board": { "kind": "text", "lines": ["im + mangeable"], "mark": ["im", "m"] }
+      },
+      {
+        "say": "Cela donne « immangeable », avec deux m. Ça veut dire « pas mangeable ».",
+        "board": { "kind": "text", "lines": ["immangeable = pas mangeable"], "mark": ["imm"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "fr.g3.vocabulaire.prefixe-contraire",
+        "figured_out": "Le contraire avec un préfixe",
+        "practise": "former un contraire avec le préfixe « im »",
+        "say": "Cette question parle de « Le contraire avec un préfixe ». Que trouves-tu ?",
+        "board": { "kind": "text", "lines": ["___ + patient"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "inpatient": "Ton idée est bonne. Devant un p, « in » change."
+          }
+        },
+        "hints": [
+          "Ajoute un préfixe devant le mot, celui qui dit le contraire.",
+          "Regarde la première lettre du mot : est-ce m, b ou p ?",
+          "« buvable » commence par b : on écrit « imbuvable ». Fais pareil ici."
+        ],
+        "win": "Oui, « impatient » : « im », parce que le mot commence par p."
+      },
+      {
+        "id": "review-2",
+        "skill": "fr.g3.vocabulaire.prefixe-contraire",
+        "figured_out": "Le contraire avec un préfixe",
+        "practise": "choisir entre « in » et « im »",
+        "say": "Cette question parle de « Le contraire avec un préfixe ». Que trouves-tu ?",
+        "board": { "kind": "text", "lines": ["___ + visible"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "imvisible": "« im » s'écrit devant m, b ou p. Ce mot commence par un v."
+          }
+        },
+        "hints": [
+          "Ajoute un préfixe devant le mot, celui qui dit le contraire.",
+          "La première lettre est un v. Ce n'est ni m, ni b, ni p.",
+          "« connu » donne « inconnu ». Fais le même travail avec ce mot."
+        ],
+        "win": "Oui, « invisible » : devant un v, on garde « in »."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Avec un préfixe, dis le contraire du mot « patient ». Quel mot trouves-tu ?",
+        "rubric": ["Ajoute « im » devant le p."],
+        "answer_key": "impatient",
+        "accept": ["impatiente", "impatients"],
+        "hints": [
+          "Ajoute un préfixe devant le mot, celui qui dit le contraire.",
+          "Regarde la première lettre du mot : est-ce m, b ou p ?",
+          "« buvable » commence par b : on écrit « imbuvable ». Fais pareil ici."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Avec un préfixe, dis le contraire du mot « visible ». Quel mot trouves-tu ?",
+        "rubric": ["Ajoute « in » devant le v."],
+        "answer_key": "invisible",
+        "accept": ["invisibles"],
+        "hints": [
+          "Ajoute un préfixe devant le mot, celui qui dit le contraire.",
+          "La première lettre est un v. Ce n'est ni m, ni b, ni p.",
+          "« connu » donne « inconnu ». Fais le même travail avec ce mot."
+        ]
+      }
+    ]
+  }
+}

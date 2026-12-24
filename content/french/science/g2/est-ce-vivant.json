@@ -1,0 +1,241 @@
+{
+  "id": "sc.g2.fr.est-ce-vivant",
+  "curriculum": "french",
+  "subject": "science",
+  "grade": 2,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [{ "system": "french", "code": "FR-SC-C2-2" }],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Reconnaître un être vivant : il naît, se nourrit, grandit, peut avoir des petits et meurt.",
+      "source_outcomes": ["Programme Questionner le monde, CE1 : Comment reconnaître le monde vivant ?"]
+    }
+  ],
+  "skills": ["sc.g2.vivant.reconnaitre"],
+  "needs": [],
+  "explain": "Un être vivant naît, se nourrit, grandit, peut avoir des petits, puis meurt. Les animaux et les plantes sont vivants. Bouger ne suffit pas pour être vivant.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Voici un caillou, une voiture, un palmier et un robot. Lequel des quatre est vivant ?",
+      "rubric": [
+        "Choisit ce qui se nourrit et grandit.",
+        "Ne prend pas le mouvement pour une preuve de vie."
+      ],
+      "answer_key": "le palmier",
+      "accept": ["palmier", "un palmier", "l'arbre", "arbre", "un arbre"],
+      "key_in_prompt": true,
+      "hints": [
+        "Cherche celui qui grandit tout seul, année après année.",
+        "Passe les quatre en revue. Pour chacun, demande : est-ce qu'il boit et est-ce qu'il grandit ?",
+        "Entre une cuillère et un poussin, c'est le poussin qui est vivant : il mange et il grandit. Fais le même test avec tes quatre."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Tout ce qui bouge est vivant.",
+      "exposing_question": "Une voiture roule. Est-ce qu'elle grandit ?"
+    },
+    {
+      "wrong_idea": "Une plante ne marche pas, donc elle n'est pas vivante.",
+      "exposing_question": "La petite plante d'hier et la grande plante d'aujourd'hui, qu'est-ce qui a changé ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, comment sais-tu qu'une chose est vivante ?",
+  "guided": {
+    "topic": "Est-ce vivant ?",
+    "opening": {
+      "say": "Devine d'abord. Est-ce que tout ce qui bouge est vivant ?",
+      "board": { "kind": "cards", "cards": [{ "text": "un caillou" }, { "text": "une voiture" }, { "text": "un palmier" }, { "text": "un robot" }] },
+      "options": [
+        { "text": "Oui, tout ce qui bouge", "reply": "D'accord, garde ton idée. On va la vérifier.", "match": ["oui"] },
+        { "text": "Non, pas toujours", "reply": "D'accord, garde ton idée. On va la vérifier.", "match": ["non", "pas tout"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. On cherche ensemble.", "match": ["je sais pas", "sais pas", "aucune idée"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "grandir",
+        "skill": "sc.g2.vivant.reconnaitre",
+        "figured_out": "Un être vivant grandit",
+        "practise": "dire ce qu'un animal fait et qu'un objet ne fait pas",
+        "say": "Un chaton et une petite voiture jouet. Après un an, qu'est-ce que le chaton a fait, mais pas le jouet ?",
+        "board": { "kind": "cards", "cards": [{ "text": "un chaton" }, { "text": "une voiture jouet" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Il a grandi", "correct": true, "match": ["grandi", "grandit", "il grandit", "il est devenu grand", "il a poussé"] },
+            { "text": "Il a roulé", "match": ["roulé", "il roule", "rouler"] },
+            { "text": "Il a changé de couleur", "match": ["couleur", "il change de couleur"] }
+          ]
+        },
+        "hints": [
+          "Pense à la taille du chaton.",
+          "Au début, le chaton tient dans tes mains. Et un an après ?",
+          "Un bébé porte de tout petits habits. Un an après, ils ne lui vont plus. Qu'a-t-il fait ? Et le chaton ?"
+        ],
+        "win": "Oui, il a grandi. Le jouet, lui, garde toujours la même taille."
+      },
+      {
+        "id": "petits",
+        "skill": "sc.g2.vivant.reconnaitre",
+        "figured_out": "Un être vivant peut avoir des petits",
+        "practise": "savoir qu'un être vivant peut avoir des petits",
+        "say": "Une chatte est adulte. Que peut-elle faire, qu'un robot ne peut pas faire ?",
+        "board": { "kind": "cards", "cards": [{ "text": "une chatte" }, { "text": "un robot" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Avoir des petits", "correct": true, "match": ["des petits", "des chatons", "des bébés", "faire des bébés", "avoir des chatons"] },
+            { "text": "Faire du bruit", "match": ["du bruit", "faire un bruit", "miauler"] },
+            { "text": "Avancer", "match": ["marcher", "bouger", "elle avance"] }
+          ]
+        },
+        "hints": [
+          "Un robot aussi peut avancer et faire du bruit. Cherche autre chose.",
+          "Pense à une maman chatte dans un panier. Qui est près d'elle ?",
+          "Une poule pond des œufs, et des poussins en sortent. La poule a fait des poussins. Et la chatte ?"
+        ],
+        "win": "Oui. Les êtres vivants peuvent avoir des petits."
+      },
+      {
+        "id": "plante",
+        "skill": "sc.g2.vivant.reconnaitre",
+        "figured_out": "Une plante est vivante",
+        "practise": "comprendre qu'une plante est vivante même sans marcher",
+        "say": "Une plante de menthe reste dans son pot. Elle boit et elle pousse. Est-elle vivante ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "graine" }, { "text": "petite pousse" }, { "text": "grande plante" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Oui, car elle pousse", "correct": true, "match": ["oui", "elle pousse", "elle grandit", "elle est vivante"] },
+            { "text": "Non, car elle ne marche pas", "match": ["non", "elle marche pas", "elle ne marche pas"] }
+          ]
+        },
+        "hints": [
+          "Regarde le tableau : la plante reste-t-elle toujours petite ?",
+          "Elle boit, elle grandit. Est-ce qu'il faut marcher pour faire cela ?",
+          "Le citronnier d'un jardin ne marche jamais. Pourtant il boit, grandit et donne des citrons. Alors, la menthe ?"
+        ],
+        "win": "Oui. Une plante est vivante, même si elle reste à sa place."
+      },
+      {
+        "id": "final",
+        "skill": "sc.g2.vivant.reconnaitre",
+        "figured_out": "Reconnaître ce qui est vivant",
+        "practise": "trouver l'être vivant parmi des objets",
+        "say": "Regarde les quatre cartes. Lequel des quatre est vivant ?",
+        "board": { "kind": "cards", "cards": [{ "text": "un caillou" }, { "text": "une voiture" }, { "text": "un palmier" }, { "text": "un robot" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "la voiture": "La voiture roule, mais est-ce qu'elle grandit ? Cherche encore.",
+            "le robot": "Le robot bouge, mais il ne grandit pas. Cherche encore.",
+            "le caillou": "Le caillou ne mange pas et ne boit pas. Cherche encore."
+          }
+        },
+        "hints": [
+          "Cherche celui qui grandit tout seul, année après année.",
+          "Passe les quatre en revue. Pour chacun, demande : est-ce qu'il boit et est-ce qu'il grandit ?",
+          "Entre une cuillère et un poussin, c'est le poussin qui est vivant : il mange et il grandit. Fais le même test avec tes quatre."
+        ],
+        "win": "Oui, le palmier ! C'est une plante : il boit, il grandit et il peut donner des dattes."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec un poussin et un ballon.",
+        "board": { "kind": "table", "head": ["", "poussin", "ballon"], "rows": [["mange", "oui", "non"], ["grandit", "oui", "non"], ["peut bouger", "oui", "oui"]] }
+      },
+      {
+        "say": "Les deux peuvent bouger. Mais seul le poussin mange et grandit.",
+        "board": { "kind": "table", "head": ["", "poussin", "ballon"], "rows": [["mange", "oui", "non"], ["grandit", "oui", "non"], ["peut bouger", "oui", "oui"]] },
+        "show": { "focus": [0, 1] }
+      },
+      {
+        "say": "Le poussin est vivant. Pas le ballon. À toi de faire le même test.",
+        "board": { "kind": "table", "head": ["", "poussin", "ballon"], "rows": [["mange", "oui", "non"], ["grandit", "oui", "non"], ["peut bouger", "oui", "oui"]] },
+        "show": { "write": ["vivant : il se nourrit et grandit"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "sc.g2.vivant.reconnaitre",
+        "figured_out": "Reconnaître ce qui est vivant",
+        "practise": "trouver l'animal vivant parmi des objets",
+        "say": "Regarde les quatre cartes. Laquelle montre un être vivant ?",
+        "board": { "kind": "cards", "cards": [{ "text": "un ballon" }, { "text": "un escargot" }, { "text": "une montre" }, { "text": "un nuage" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "le nuage": "Le nuage bouge, mais il ne mange pas. Cherche encore.",
+            "la montre": "Les aiguilles bougent, mais la montre ne grandit pas."
+          }
+        },
+        "hints": [
+          "Lequel a besoin de manger ?",
+          "Passe les quatre en revue : lequel peut avoir des petits ?",
+          "Entre une chaise et une fourmi, la fourmi est vivante : elle mange. Fais le même test ici."
+        ],
+        "win": "Oui, l'escargot. Il mange, il grandit et il peut avoir des petits."
+      },
+      {
+        "id": "review-2",
+        "skill": "sc.g2.vivant.reconnaitre",
+        "figured_out": "Reconnaître une plante vivante",
+        "practise": "trouver la plante vivante parmi des objets",
+        "say": "Regarde bien ces cartes. Qu'est-ce qui est vivant ?",
+        "board": { "kind": "cards", "cards": [{ "text": "une lampe" }, { "text": "un vélo" }, { "text": "du basilic" }, { "text": "une poupée" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "le vélo": "Le vélo roule, mais il ne grandit pas. Cherche encore.",
+            "la poupée": "La poupée ressemble à un bébé, mais elle ne grandit pas."
+          }
+        },
+        "hints": [
+          "Lequel a besoin qu'on l'arrose ?",
+          "Une chose vivante grandit. Laquelle des quatre sera plus haute dans un mois ?",
+          "Entre un cartable et un rosier, le rosier est vivant : il boit et il grandit. Fais le même test ici."
+        ],
+        "win": "Oui, le basilic. C'est une plante : il boit et il grandit."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Voici un ballon, un escargot, une montre et un nuage. Lequel des quatre est vivant ?",
+        "rubric": ["Choisit ce qui se nourrit et grandit.", "Ne prend pas le mouvement pour une preuve de vie."],
+        "answer_key": "l'escargot",
+        "accept": ["escargot", "un escargot"],
+        "key_in_prompt": true,
+        "hints": [
+          "Lequel a besoin de manger ?",
+          "Passe les quatre en revue : lequel peut avoir des petits ?",
+          "Entre une chaise et une fourmi, la fourmi est vivante : elle mange. Fais le même test ici."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Voici une lampe, un vélo, du basilic et une poupée. Qu'est-ce qui est vivant ?",
+        "rubric": ["Sait qu'une plante est vivante.", "Écarte les objets."],
+        "answer_key": "le basilic",
+        "accept": ["basilic", "du basilic", "la plante", "plante", "la plante de basilic"],
+        "key_in_prompt": true,
+        "hints": [
+          "Lequel a besoin qu'on l'arrose ?",
+          "Une chose vivante grandit. Laquelle des quatre sera plus haute dans un mois ?",
+          "Entre un cartable et un rosier, le rosier est vivant : il boit et il grandit. Fais le même test ici."
+        ]
+      }
+    ]
+  }
+}

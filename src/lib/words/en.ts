@@ -76,6 +76,7 @@ export const en = {
     benchSystem: 'School system',
     benchGrade: 'Grade',
     benchReligion: 'Religion',
+    benchShow: 'Show this class',
   },
   topics: {
     back: 'Back',
@@ -104,6 +105,9 @@ export const en = {
     back: 'Back',
     cancel: 'Cancel',
     language: 'App language',
+    lookAround: 'Test build: just look around',
+    lookAroundWhy: 'Skips setup and opens the app with a made-up Grade 5 child.',
+    sampleName: 'Nour',
     name: { title: "What's your child's name?", body: 'A first name or nickname is enough. It stays on this phone.', label: 'First name or nickname' },
     system: { title: 'Which school system is {{name}} in?', body: "Eko follows that system's own topics, year by year." },
     grade: { title: 'Which grade is {{name}} in?', body: 'This sets the topics and lessons {{name}} sees first.' },
@@ -200,6 +204,7 @@ export const en = {
     stopToday: 'Stop for today',
     helplines: 'People who can help right now',
     notFound: "That lesson isn't here.",
+    helpline: { 16000: 'Child Helpline', 122: 'Police', 123: 'Ambulance' },
   },
   talk: {
     leave: 'Leave',
@@ -250,7 +255,7 @@ export const en = {
     why: {
       carry_on: 'It was left part way, so Eko picks it up from there.',
       class_topic: 'You said the class is on this.',
-      next_on_path: "It's the next lesson for this grade.",
+      next_on_path: "It's the next lesson in order.",
       helps_with: '"{{topic}}" relies on it, so it comes first.',
     },
     reviewFirst_one: 'Before that, one question on an earlier skill.',

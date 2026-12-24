@@ -1,0 +1,224 @@
+{
+  "id": "sc.g6.intl.where-a-tree-gets-its-wood",
+  "curriculum": "international",
+  "subject": "science",
+  "grade": 6,
+  "status": "draft",
+  "language": "en",
+  "systems": ["american", "british", "ib"],
+  "covers": [
+    { "system": "american", "code": "MS-LS1, MS-LS2" },
+    { "system": "british", "code": "SC-KS3-BI-7" },
+    { "system": "ib", "code": "MYP-SC-A" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Use evidence to explain that a plant builds most of its new material from a gas in the air and from water, using light energy.",
+      "source_outcomes": ["NGSS MS-LS1-6", "England KS3 science, Biology: photosynthesis", "IB MYP science, Knowing and understanding"]
+    }
+  ],
+  "skills": ["sc.g6.plants.photosynthesis"],
+  "needs": [],
+  "explain": "In photosynthesis a leaf uses light energy to join carbon dioxide from the air with water, making sugar and giving out oxygen. The plant builds its wood and leaves from that sugar.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Over several years a lemon tree in a big pot gains many kilograms of wood and leaves, yet the soil weighs almost the same. Wood is full of carbon, and water has no carbon in it. Which gas from the air supplies that carbon?",
+      "rubric": ["Rules out the soil as the main source, because its mass hardly changed.", "Rules out water as the source of carbon, and names carbon dioxide."],
+      "answer_key": "carbon dioxide",
+      "accept": ["co2", "carbon di oxide", "carbon dioxide gas"],
+      "hints": [
+        "Water is made of hydrogen and oxygen only. So look for a gas that has carbon in it.",
+        "Think about which gas you breathe out more of than you breathe in.",
+        "A candle flame is a change that runs the other way: the carbon in the wax leaves as a gas. A leaf takes that same gas back in."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Plants get most of the material they are made of from the soil.",
+      "exposing_question": "If the tree were made of soil, what should happen to the soil in the pot as the tree grows?"
+    }
+  ],
+  "explain_back": "In your own words, where does most of a tree's new wood come from, and what is your evidence?",
+  "guided": {
+    "topic": "Where wood comes from",
+    "opening": {
+      "say": "Quick guess first. A small tree grows big in a pot. Where do you think most of its new wood comes from?",
+      "board": { "kind": "table", "head": ["", "At the start", "Years later"], "rows": [["Tree", "small", "much heavier"], ["Soil", "full pot", "almost same"]] },
+      "options": [
+        { "text": "Mostly from the soil", "reply": "Okay, keep that guess. We'll test it against the evidence.", "match": ["soil", "from the soil", "the ground"] },
+        { "text": "Mostly from elsewhere", "reply": "Okay, let's see if the evidence backs that up.", "match": ["elsewhere", "somewhere else", "not the soil", "the air", "water"] },
+        { "text": "Not sure", "reply": "That's fine. The pot will give us clues.", "match": ["i don't know", "don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "soil",
+        "figured_out": "The soil cannot be the main source",
+        "practise": "using a measurement to rule out an idea",
+        "say": "Look at the table. What does the soil's mass tell us about where the wood came from?",
+        "board": { "kind": "table", "head": ["", "At the start", "Years later"], "rows": [["Tree", "small", "much heavier"], ["Soil", "full pot", "almost same"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Little came from the soil", "correct": true, "match": ["not from the soil", "little from soil", "the soil hardly changed", "it can't be the soil"] },
+            { "text": "All of it came from soil", "match": ["all from soil", "it all came from soil"] },
+            { "text": "The soil turned into wood", "match": ["turned into wood", "became wood"] }
+          ]
+        },
+        "hints": [
+          "Suppose you build a tower from a box of blocks. What happens to the box?",
+          "The tree gained many kilograms. Did the soil lose anything like that much?",
+          "If a jar of coins stays just as heavy while your pocket fills with coins, those coins did not come from the jar. Apply that to the pot."
+        ],
+        "hint_shows": [null, { "focus": [1] }, null],
+        "win": "Yes. Plants take minerals from soil, but only a small mass of them."
+      },
+      {
+        "id": "water",
+        "skill": "sc.g6.plants.photosynthesis",
+        "figured_out": "Water cannot supply the carbon",
+        "practise": "checking which ingredient could supply carbon",
+        "say": "Someone says it is all from the water we pour in. Why can water not be the whole story?",
+        "board": { "kind": "cards", "cards": [{ "text": "water", "note": "hydrogen, oxygen" }, { "text": "wood", "note": "has carbon" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Water has no carbon", "correct": true, "match": ["no carbon", "it has no carbon", "no carbon in water"] },
+            { "text": "Plants never use water", "match": ["never use water", "don't use water"] },
+            { "text": "Water has no mass", "match": ["no mass", "weighs nothing"] }
+          ]
+        },
+        "hints": [
+          "Read the two cards. Which thing does wood have that the other card does not list?",
+          "An atom cannot be made from a different kind of atom. So what must come from somewhere else?",
+          "You cannot bake a chocolate cake with only flour and eggs, since no chocolate is in them. What is missing from water?"
+        ],
+        "hint_shows": [{ "focus": [0, 1] }, null, null],
+        "win": "Right. Water gives hydrogen and more, but the carbon must come from elsewhere."
+      },
+      {
+        "id": "final",
+        "skill": "sc.g6.plants.photosynthesis",
+        "figured_out": "Carbon dioxide supplies the carbon",
+        "practise": "naming the gas a plant takes in to build itself",
+        "say": "The soil is ruled out and water has no carbon. Which gas in the air brings the carbon into the leaf?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "gas from air" }, { "text": "+ water" }, { "text": "light on leaf" }, { "text": "sugar" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "oxygen": "Leaves give oxygen out as they make food. Which gas has carbon in its name?",
+            "nitrogen": "Most of the air is nitrogen, but it has no carbon. Which gas does?"
+          }
+        },
+        "hints": [
+          "Water is made of hydrogen and oxygen only. So look for a gas that has carbon in it.",
+          "Think about which gas you breathe out more of than you breathe in.",
+          "A candle flame is a change that runs the other way: the carbon in the wax leaves as a gas. A leaf takes that same gas back in."
+        ],
+        "hint_shows": [{ "focus": [0] }, null, null],
+        "win": "Yes, carbon dioxide. With water and light energy, the leaf makes sugar and oxygen. That is photosynthesis.",
+        "win_board": { "kind": "steps", "shape": "line", "items": [{ "text": "carbon dioxide" }, { "text": "+ water" }, { "text": "light on leaf" }, { "text": "sugar + oxygen" }] }
+      },
+      {
+        "id": "test",
+        "figured_out": "Change only the light to test it",
+        "practise": "planning a fair test about light and plants",
+        "say": "To test whether light matters, you compare two matching water plants. What should be different between them?",
+        "board": { "kind": "table", "head": ["", "Jar A", "Jar B"], "rows": [["Plant", "same kind", "same kind"], ["Water", "same", "same"], ["Change", "?", "?"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Only the light", "correct": true, "match": ["light", "one gets light and one doesn't", "how much light"] },
+            { "text": "Light and water together", "match": ["light and water", "both of them"] },
+            { "text": "The kind of plant", "match": ["kind of plant", "different plants"] }
+          ]
+        },
+        "hints": [
+          "We are asking one question. How many things should change?",
+          "If two things differ, we cannot tell which one caused the result.",
+          "To test which paper plane nose flies best, you keep the paper and the throw the same. What do you change here?"
+        ],
+        "hint_shows": [null, { "focus": [2] }, null],
+        "win": "Exactly. Change only the light, and any difference in bubbles is due to light."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is the same kind of detective work. A baby gains weight over a year, and we ask where the new material came from.",
+        "board": { "kind": "table", "head": ["Question", "Answer"], "rows": [["What went in?", "food, drink"], ["What grew?", "body"]] }
+      },
+      {
+        "say": "Bones contain calcium. Plain sugar has no calcium, so sugar alone could never build bones. Milk and cheese can supply it.",
+        "board": { "kind": "cards", "cards": [{ "text": "sugar", "note": "no calcium" }, { "text": "milk", "note": "has calcium" }, { "text": "bones", "note": "has calcium" }] },
+        "show": { "focus": [1] }
+      },
+      {
+        "say": "The trick is to follow one kind of atom. Ask what contains it, and you find where it came from.",
+        "board": { "kind": "cards", "cards": [{ "text": "sugar", "note": "no calcium" }, { "text": "milk", "note": "has calcium" }, { "text": "bones", "note": "has calcium" }] },
+        "show": { "write": ["follow the atoms"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "sc.g6.plants.photosynthesis",
+        "figured_out": "What leaves give out",
+        "practise": "naming the gas a leaf gives out in light",
+        "say": "This one is about \"Where wood comes from\". What do you think?",
+        "board": { "kind": "cards", "cards": [{ "text": "water plant" }, { "text": "bright light" }, { "text": "bubbles" }] },
+        "answer": { "type": "text", "question_id": "q2" },
+        "hints": [
+          "A leaf makes sugar in the light and lets one gas go.",
+          "It is the gas our bodies need from each breath.",
+          "A burning candle under a jar goes out when one gas runs low. A plant in the light puts that gas back."
+        ],
+        "win": "Yes, oxygen. The leaf gives it out as it makes sugar."
+      },
+      {
+        "id": "review-2",
+        "skill": "sc.g6.plants.photosynthesis",
+        "figured_out": "The name of the process",
+        "practise": "naming the process by which plants make food",
+        "say": "This one is about \"Where wood comes from\". What do you think?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "light" }, { "text": "green leaf" }, { "text": "food made" }] },
+        "answer": { "type": "text", "question_id": "q3" },
+        "hints": [
+          "The word has a part that means light.",
+          "You heard it when the leaf made sugar. Its name joins light with putting together.",
+          "Breaking food down in your gut is called digestion. Plants have their own long word for building food with light."
+        ],
+        "win": "Yes, photosynthesis. It means putting together with light."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "A water plant in a jar of pond water sits in bright light. Tiny bubbles rise from its leaves. Which gas, made as the leaf makes sugar, is it giving out?",
+        "rubric": ["Links the bubbles to food making in the light.", "Names oxygen."],
+        "answer_key": "oxygen",
+        "accept": ["o2", "oxygen gas"],
+        "hints": [
+          "A leaf makes sugar in the light and lets one gas go.",
+          "It is the gas our bodies need from each breath.",
+          "A burning candle under a jar goes out when one gas runs low. A plant in the light puts that gas back."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Green leaves use light energy to make sugar from a gas and water. What is this process called?",
+        "rubric": ["Recognises the food making process.", "Names photosynthesis."],
+        "answer_key": "photosynthesis",
+        "accept": ["photo synthesis", "photosynthesising", "photosynthesizing"],
+        "hints": [
+          "The word has a part that means light.",
+          "You heard it when the leaf made sugar. Its name joins light with putting together.",
+          "Breaking food down in your gut is called digestion. Plants have their own long word for building food with light."
+        ]
+      }
+    ]
+  }
+}

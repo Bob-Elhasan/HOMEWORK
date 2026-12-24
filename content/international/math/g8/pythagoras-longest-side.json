@@ -1,0 +1,266 @@
+{
+  "id": "ma.g8.intl.pythagoras-longest-side",
+  "curriculum": "international",
+  "subject": "math",
+  "grade": 8,
+  "status": "draft",
+  "language": "en",
+  "systems": ["american", "british", "ib"],
+  "covers": [
+    { "system": "american", "code": "8.G.B" },
+    { "system": "british", "code": "MA-KS3-G-15" },
+    { "system": "ib", "code": "MYP-MA-GT" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Recognise the hypotenuse of a right triangle and find its length with Pythagoras' theorem.",
+      "source_outcomes": ["CCSS.MATH.CONTENT.8.G.B.7", "England Key Stage 3, Pythagoras' theorem"]
+    }
+  ],
+  "skills": ["ma.g8.geometry.pythagoras"],
+  "needs": [],
+  "explain": "In a right triangle, the square on the longest side equals the squares on the other two sides added together.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Youssef walks 9 metres east across a field, then 12 metres north. He now walks straight back to where he started. How many metres long is that straight walk?",
+      "rubric": ["Sees a right triangle with the straight walk as the longest side.", "Squares the two shorter sides and adds them.", "Takes the square root of the total."],
+      "answer_key": "15",
+      "key_check": "(9*9+12*12)/15",
+      "hints": [
+        "Sketch the walk. Where is the square corner, and which side is across from it?",
+        "Square each of the two walks, add them, then ask which number times itself gives that total.",
+        "Another one: sides 3 and 4 give 9 plus 16, which is 25, and 5 times 5 is 25, so the longest side is 5. Now use 9 and 12."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "The longest side is the two shorter sides added together.",
+      "exposing_question": "If the straight way were as long as going round the corner, why would anyone cut across?"
+    },
+    {
+      "wrong_idea": "After adding the squares, that total is the length of the side.",
+      "exposing_question": "Can a straight shortcut be many times longer than the two walks together?"
+    }
+  ],
+  "explain_back": "In your own words, how do you find the longest side of a right triangle, and why is there a last step after adding?",
+  "guided": {
+    "topic": "The longest side of a right triangle",
+    "opening": {
+      "say": "Quick guess first. Is the straight walk back shorter than 21 metres, or exactly 21 metres?",
+      "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "9 m east", "left": "12 m north", "right": "back: c" } },
+      "options": [
+        { "text": "Shorter than 21", "reply": "Okay, keep that guess. We'll work it out exactly.", "match": ["shorter", "less than 21"] },
+        { "text": "Exactly 21", "reply": "Okay, hold on to that. Let's put it to the test.", "match": ["exactly", "the same as 21", "equal to 21"] },
+        { "text": "Not sure", "reply": "That's fine. A sketch will make it clearer.", "match": ["i don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "shape",
+        "figured_out": "The walk makes a right triangle",
+        "practise": "spotting a right triangle in a real situation",
+        "say": "East and then north, then straight back. What shape does Youssef walk?",
+        "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "9 m east", "left": "12 m north", "right": "back: c" } },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "A right triangle", "correct": true, "match": ["right triangle", "right angled triangle", "triangle with a right angle", "triangle"] },
+            { "text": "A square", "match": ["square"] },
+            { "text": "A rectangle", "match": ["rectangle"] }
+          ]
+        },
+        "hints": [
+          "Count the straight parts of the whole trip.",
+          "Think about the angle between going east and going north.",
+          "Walk 2 metres south, then 2 west, then straight home: three sides and one square corner. Now name Youssef's shape."
+        ],
+        "win": "Yes, a right triangle. East and north meet at a square corner."
+      },
+      {
+        "id": "longest",
+        "skill": "ma.g8.geometry.pythagoras",
+        "figured_out": "The hypotenuse is across from the right angle",
+        "practise": "picking out the hypotenuse of a right triangle",
+        "say": "Which side of this triangle is the hypotenuse, the longest one?",
+        "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "9 m east", "left": "12 m north", "right": "back: c" } },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "The straight walk back", "correct": true, "match": ["straight walk", "way back", "walk back", "c", "the diagonal", "the slanted one"] },
+            { "text": "The walk north", "match": ["north", "12"] },
+            { "text": "The walk east", "match": ["east", "9"] }
+          ]
+        },
+        "hints": [
+          "Find the square corner first. Which side does not touch it?",
+          "The hypotenuse always faces the right angle, however the triangle is turned.",
+          "In a corner of a room, a ribbon tied from one wall across to the other faces the corner. It is the longest side. Which walk faces Youssef's corner?"
+        ],
+        "win": "Right. The way back faces the right angle, so it is the hypotenuse."
+      },
+      {
+        "id": "rule",
+        "skill": "ma.g8.geometry.pythagoras",
+        "figured_out": "Square the two shorter sides, then add",
+        "practise": "writing Pythagoras' theorem for a given triangle",
+        "say": "Call the way back c. Which equation does Pythagoras' theorem give us?",
+        "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "9 m", "left": "12 m", "right": "c" } },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "9 squared plus 12 squared is c squared", "correct": true, "match": ["nine squared plus twelve squared", "a squared plus b squared", "square them and add", "81 plus 144", "the first one"] },
+            { "text": "9 plus 12 is c", "match": ["nine plus twelve", "just add them", "the second one"] },
+            { "text": "12 squared minus 9 squared is c squared", "match": ["twelve squared minus nine squared", "subtract the squares", "the third one"] }
+          ]
+        },
+        "hints": [
+          "The theorem talks about squares built on the sides, not the sides alone.",
+          "The longest side's square stands alone. What do the other two squares do together?",
+          "For sides 6 and 8 with longest side d, we write 6 squared plus 8 squared equals d squared. Write yours the same way."
+        ],
+        "hint_shows": [{ "write": ["a² + b² = c²"] }, null, null],
+        "win": "Yes. The two smaller squares together fill the big one."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g8.geometry.pythagoras",
+        "figured_out": "The length of the straight walk",
+        "practise": "finding the hypotenuse, including the square root at the end",
+        "say": "Now work it out. How many metres is the straight walk back?",
+        "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "9 m", "left": "12 m", "right": "c" } },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "metres",
+          "replies": {
+            "21": "That is the way he came, round the corner. The straight way is shorter.",
+            "225": "That is c squared. Which number times itself makes it?",
+            "63": "That takes one square from the other. For the longest side we add them.",
+            "42": "That doubles each side and adds. Squaring means a number times itself."
+          }
+        },
+        "hints": [
+          "Sketch the walk. Where is the square corner, and which side is across from it?",
+          "Square each of the two walks, add them, then ask which number times itself gives that total.",
+          "Another one: sides 3 and 4 give 9 plus 16, which is 25, and 5 times 5 is 25, so the longest side is 5. Now use 9 and 12."
+        ],
+        "hint_shows": [null, { "write": ["9² + 12² = c²"] }, null],
+        "win": "Yes, 15 metres. 81 plus 144 is 225, and 15 times 15 is 225."
+      },
+      {
+        "id": "sense",
+        "figured_out": "How to check that a length makes sense",
+        "practise": "checking that a hypotenuse is a sensible length",
+        "say": "Last one. What must always be true about a hypotenuse?",
+        "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "9 m", "left": "12 m", "right": "15 m" } },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Longer than each side, shorter than both added", "correct": true, "match": ["longer than each", "longer than each side but shorter than both", "longest but less than the sum", "the first one"] },
+            { "text": "Equal to the two sides added", "match": ["equal", "the second one"] },
+            { "text": "Shorter than one of the sides", "match": ["shorter than one", "the third one"] }
+          ]
+        },
+        "hints": [
+          "Compare 15 with 9, with 12, and with the two added together.",
+          "It faces the biggest angle, and it is also a shortcut.",
+          "In a triangle with sides 3, 4 and 5, compare 5 with 3, with 4 and with 7. The same pattern holds for yours."
+        ],
+        "win": "Exactly. It is the longest side, and still a shortcut. A quick check for any answer."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is a small one. A right triangle has shorter sides 3 and 4. Call the longest side c.",
+        "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "3", "left": "4", "right": "c" } }
+      },
+      {
+        "say": "Square the short sides: 3 times 3 is 9, and 4 times 4 is 16. Together they make 25.",
+        "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "3", "left": "4", "right": "c" } },
+        "show": { "write": ["c² = 9 + 16 = 25"] }
+      },
+      {
+        "say": "25 is c squared, not c. Since 5 times 5 is 25, the longest side is 5.",
+        "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "3", "left": "4", "right": "5" } },
+        "show": { "write": ["c = 5"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g8.geometry.pythagoras",
+        "figured_out": "The longest side of a right triangle",
+        "practise": "finding the hypotenuse",
+        "say": "This one is about \"The longest side of a right triangle\". What do you get?",
+        "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "6 cm", "left": "8 cm", "right": "c" } },
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "unit": "cm",
+          "replies": {
+            "14": "That adds the sides themselves. Square each one first.",
+            "100": "That is c squared. There is one more step."
+          }
+        },
+        "hints": [
+          "Which side faces the square corner?",
+          "Square both short sides, add, then find the number that times itself gives the total.",
+          "For sides 5 and 12: 25 plus 144 is 169, and 13 times 13 is 169, so the side is 13. Do yours the same way."
+        ],
+        "win": "Yes, 10 cm."
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g8.geometry.pythagoras",
+        "figured_out": "The longest side of a right triangle",
+        "practise": "finding the hypotenuse in a real situation",
+        "say": "This one is about \"The longest side of a right triangle\". What do you get?",
+        "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "8 m", "left": "15 m", "right": "wire" } },
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "unit": "metres",
+          "replies": {
+            "23": "That is the pole and the ground added together. The wire cuts straight across.",
+            "289": "That is the wire squared. There is one more step."
+          }
+        },
+        "hints": [
+          "The pole stands straight up from flat ground. Where is the square corner?",
+          "The wire faces that corner. Square the other two lengths, add, then find the number that fits.",
+          "For sides 10 and 24: 100 plus 576 is 676, and 26 times 26 is 676, so the side is 26. Do yours the same way."
+        ],
+        "win": "Yes, 17 metres of wire."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "A right triangle has shorter sides of 6 cm and 8 cm. How many centimetres long is its longest side?",
+        "rubric": ["Adds the two squares.", "Takes the square root."],
+        "answer_key": "10",
+        "key_check": "(6*6+8*8)/10",
+        "hints": [
+          "Which side faces the square corner?",
+          "Square both short sides, add, then find the number that times itself gives the total.",
+          "For sides 5 and 12: 25 plus 144 is 169, and 13 times 13 is 169, so the side is 13. Do yours the same way."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "A straight wire runs from the top of a 15 m pole to a peg on flat ground, 8 m from the foot of the pole. How many metres long is the wire?",
+        "rubric": ["Sees the right angle between the pole and the ground.", "Adds the two squares and takes the square root."],
+        "answer_key": "17",
+        "key_check": "(8*8+15*15)/17",
+        "hints": [
+          "The pole stands straight up from flat ground. Where is the square corner?",
+          "The wire faces that corner. Square the other two lengths, add, then find the number that fits.",
+          "For sides 10 and 24: 100 plus 576 is 676, and 26 times 26 is 676, so the side is 26. Do yours the same way."
+        ]
+      }
+    ]
+  }
+}

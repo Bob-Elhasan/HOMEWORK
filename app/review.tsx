@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { Redirect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,20 +8,21 @@ import { startReview, type LessonState } from '../src/lesson/engine';
 import { planFor } from '../src/child/child';
 import { getChild } from '../src/child/child-store';
 import { LESSONS } from '../src/lesson/lessons';
-import { buildReview, planToday } from '../src/lesson/plan';
+import { buildWarmUp, planDay, warmUpFor } from '../src/lesson/tracks';
 import { recordReview } from '../src/lesson/progress';
 import { getProgress, today, updateProgress } from '../src/lesson/progress-store';
 import { kindOf } from '../src/path/skills';
 import { Button } from '../src/ui/Button';
 import { LessonScreen } from '../src/ui/LessonScreen';
+import { Text } from '../src/ui/Text';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
 
 export default function ReviewRoute() {
   // Built once, so answering a question doesn't change the list underneath it.
   const [review] = useState(() => {
     const child = getChild();
-    const due = child ? planToday(LESSONS, getProgress(), today(), planFor(child)).review : [];
-    return due.length > 0 ? buildReview(due) : null;
+    const due = child ? warmUpFor(planDay(LESSONS, getProgress(), today(), planFor(child)), child.grade) : [];
+    return due.length > 0 ? buildWarmUp(due) : null;
   });
   const [saved] = useState(() => new Set<number>());
   if (!review) return <Redirect href="/" />;

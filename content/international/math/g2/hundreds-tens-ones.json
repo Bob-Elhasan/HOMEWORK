@@ -1,0 +1,262 @@
+{
+  "id": "ma.g2.intl.hundreds-tens-ones",
+  "curriculum": "international",
+  "subject": "math",
+  "grade": 2,
+  "status": "draft",
+  "language": "en",
+  "systems": ["american", "british", "ib"],
+  "covers": [
+    { "system": "american", "code": "2.NBT.A" },
+    { "system": "british", "code": "MA-Y3-NPV-2" },
+    { "system": "ib", "code": "PYP-MA-NU" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Read and write a 3-digit number from its hundreds, tens and ones, using zero to hold an empty place.",
+      "source_outcomes": ["CCSS.MATH.CONTENT.2.NBT.A.1", "England Year 3, place value in 3-digit numbers"]
+    }
+  ],
+  "skills": ["ma.g2.place-value.three-digit"],
+  "needs": [],
+  "explain": "In a 3-digit number each digit has a place: hundreds, tens and ones. When a place is empty, we write a zero to hold it.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Karim has 3 packs of 100 stickers and 6 single stickers. He has no strips of 10. How many stickers does he have?",
+      "rubric": ["Reads 3 packs of 100 as 3 hundreds.", "Keeps the tens place empty with a zero.", "Puts the 6 single stickers in the ones place."],
+      "answer_key": "306",
+      "key_check": "3*100+0*10+6",
+      "hints": [
+        "Start with the big packs. How many hundreds does Karim have?",
+        "Fill three places in order: hundreds, then tens, then ones. An empty place still needs a digit.",
+        "Another one: 5 hundreds, no tens and 2 ones is written 5, 0, 2. Now fill the three places for Karim."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "An empty tens place can be left out, so hundreds and ones are written side by side.",
+      "exposing_question": "If we leave the tens place out, does the first digit still mean hundreds?"
+    }
+  ],
+  "explain_back": "In your own words, why does a number sometimes need a zero in the middle?",
+  "guided": {
+    "topic": "Hundreds, tens and ones",
+    "opening": {
+      "say": "Quick guess first. Karim has no strips of ten. Do we still need to show the tens?",
+      "board": { "kind": "blocks", "hundreds": 3, "ones": 6 },
+      "options": [
+        { "text": "Yes, we do", "reply": "Okay, keep that guess. We'll check it.", "match": ["yes", "we do", "we need to"] },
+        { "text": "No, skip them", "reply": "Okay, let's try it and see what happens.", "match": ["no", "skip them", "we don't"] },
+        { "text": "Not sure", "reply": "That's fine. We'll find out together.", "match": ["i don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "one-pack",
+        "figured_out": "A hundred square is worth 100",
+        "practise": "knowing that 10 tens make one hundred",
+        "say": "This big square is made of 10 strips of ten. How many little ones are in it?",
+        "board": { "kind": "blocks", "hundreds": 1 },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "10", "match": ["ten"] },
+            { "text": "100", "correct": true, "match": ["a hundred", "one hundred", "hundred"] },
+            { "text": "1000", "match": ["a thousand", "one thousand", "thousand"] }
+          ]
+        },
+        "hints": [
+          "Each strip has 10 little ones. There are 10 strips.",
+          "Count in tens, one count for each strip: 10, 20, 30, and keep going.",
+          "A small square made of 2 strips of ten holds 20. Now count the tens for this big square with 10 strips."
+        ],
+        "win": "Yes. 10 tens make 100. That is one hundred."
+      },
+      {
+        "id": "three-packs",
+        "skill": "ma.g2.place-value.three-digit",
+        "figured_out": "3 hundreds are worth 300",
+        "practise": "saying what a number of hundreds is worth",
+        "say": "Karim has 3 packs of one hundred. How many stickers are in those packs?",
+        "board": { "kind": "blocks", "hundreds": 3 },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "3", "match": ["three"] },
+            { "text": "30", "match": ["thirty"] },
+            { "text": "300", "correct": true, "match": ["three hundred"] }
+          ]
+        },
+        "hints": [
+          "Each pack holds a hundred stickers, not one.",
+          "Count in hundreds, once for each pack.",
+          "2 packs are one hundred, two hundred, so 200. Now count Karim's packs the same way."
+        ],
+        "win": "Yes, 300. The 3 sits in the hundreds place."
+      },
+      {
+        "id": "empty",
+        "skill": "ma.g2.place-value.three-digit",
+        "figured_out": "Zero holds an empty place",
+        "practise": "using zero when there are no tens",
+        "say": "Look at the tens place. Karim has no tens. What should we write there?",
+        "board": { "kind": "table", "head": ["Hundreds", "Tens", "Ones"], "rows": [["3 packs", "none", "6 singles"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "A zero", "correct": true, "match": ["zero", "0", "nought", "oh"] },
+            { "text": "Leave it out", "match": ["leave it out", "skip it", "nothing"] },
+            { "text": "A ten", "match": ["ten", "10"] }
+          ]
+        },
+        "hints": [
+          "Which digit means none at all?",
+          "The place must not disappear. We need a digit that says there are no tens.",
+          "An egg box with no eggs is still on the shelf. We can write how many eggs it has. Now, how many tens does Karim have?"
+        ],
+        "hint_shows": [null, { "focus": [0] }, null],
+        "win": "Yes, a zero. It holds the tens place open."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g2.place-value.three-digit",
+        "figured_out": "How to write the number of stickers",
+        "practise": "writing a 3-digit number that has no tens",
+        "say": "Now put it together. 3 hundreds, no tens and 6 ones. What number is that?",
+        "board": { "kind": "table", "head": ["Hundreds", "Tens", "Ones"], "rows": [["3 packs", "none", "6 singles"]] },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "stickers",
+          "replies": {
+            "36": "36 means 3 tens and 6 ones. Karim's 3 packs are hundreds. Keep a place for the tens.",
+            "360": "In 360 the 6 means 6 tens. Karim's 6 stickers are single ones.",
+            "9": "That adds 3 and 6. Each one needs its own place.",
+            "3006": "That writes a whole 300 and then the 6. Each place holds only one digit."
+          }
+        },
+        "hints": [
+          "Start with the big packs. How many hundreds does Karim have?",
+          "Fill three places in order: hundreds, then tens, then ones. An empty place still needs a digit.",
+          "Another one: 5 hundreds, no tens and 2 ones is written 5, 0, 2. Now fill the three places for Karim."
+        ],
+        "win": "Yes! Three hundred and six stickers. You kept a place for the tens.",
+        "win_board": { "kind": "table", "head": ["Hundreds", "Tens", "Ones"], "rows": [["3", "0", "6"]] }
+      },
+      {
+        "id": "why",
+        "figured_out": "Without the zero, the 3 changes its place",
+        "practise": "explaining why the zero matters",
+        "say": "Last one. What would happen to the 3 if we took the zero out?",
+        "board": { "kind": "table", "head": ["Hundreds", "Tens", "Ones"], "rows": [["3", "0", "6"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "It would mean 3 tens", "correct": true, "match": ["tens", "three tens", "it moves to the tens", "it becomes tens", "36", "thirty six"] },
+            { "text": "It would stay 3 hundreds", "match": ["hundreds", "three hundreds", "stay the same", "nothing happens"] },
+            { "text": "It would mean 3 ones", "match": ["ones", "three ones"] }
+          ]
+        },
+        "hints": [
+          "Cover the zero. Which two digits are left side by side?",
+          "With only two digits, what is the name of the first place?",
+          "In 205, take out the zero and you get 25. The 2 drops from hundreds to tens. Now try it with the 3."
+        ],
+        "win": "Right. The 3 would slide into the tens place. The zero keeps it in the hundreds."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let me show you a different one. I have 4 big squares and 8 little ones. No strips of ten.",
+        "board": { "kind": "blocks", "hundreds": 4, "ones": 8 }
+      },
+      {
+        "say": "I make three places. The big squares go in the hundreds place, and the little ones go in the ones place.",
+        "board": { "kind": "table", "head": ["Hundreds", "Tens", "Ones"], "rows": [["4", "", "8"]] }
+      },
+      {
+        "say": "The tens place is empty, so I write a zero there. The number is four hundred and eight.",
+        "board": { "kind": "table", "head": ["Hundreds", "Tens", "Ones"], "rows": [["4", "0", "8"]] },
+        "show": { "write": ["408"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g2.place-value.three-digit",
+        "figured_out": "Hundreds, tens and ones",
+        "practise": "writing a 3-digit number that has no ones",
+        "say": "This one is about \"Hundreds, tens and ones\". What do you get?",
+        "board": { "kind": "blocks", "hundreds": 5, "tens": 4 },
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "unit": "beads",
+          "replies": {
+            "54": "54 means 5 tens and 4 ones. Sara's 5 boxes are hundreds. What holds the ones place?",
+            "504": "In 504 the 4 means 4 ones. Sara's 4 are strings of ten.",
+            "9": "That adds 5 and 4. Each one needs its own place."
+          }
+        },
+        "hints": [
+          "How many hundreds, and how many tens, does Sara have?",
+          "Are there any single beads? The ones place still needs a digit.",
+          "Another one: 6 hundreds, 2 tens and no ones is written 6, 2, 0. Now fill the places for Sara."
+        ],
+        "win": "Yes, five hundred and forty beads."
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g2.place-value.three-digit",
+        "figured_out": "Hundreds, tens and ones",
+        "practise": "writing a 3-digit number when the parts are given out of order",
+        "say": "This one is about \"Hundreds, tens and ones\". Listen for the places. What do you get?",
+        "board": { "kind": "blocks", "hundreds": 2, "ones": 7 },
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "replies": {
+            "72": "Look at the names, not the order. Which part is the hundreds?",
+            "27": "27 means 2 tens and 7 ones. Adam's 2 are hundreds.",
+            "702": "That gives 7 hundreds. The 7 counts single ones."
+          }
+        },
+        "hints": [
+          "Find the hundreds first, even though Adam says them second.",
+          "Put them in order: hundreds, tens, ones. What goes in an empty place?",
+          "Another one: 3 ones and 8 hundreds is written 8, 0, 3. Now put Adam's parts in order."
+        ],
+        "win": "Yes, two hundred and seven."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Sara has 5 boxes of 100 beads and 4 strings of 10 beads. She has no single beads. How many beads does she have?",
+        "rubric": ["Puts 5 in the hundreds place and 4 in the tens place.", "Writes a zero for the ones."],
+        "answer_key": "540",
+        "key_check": "5*100+4*10",
+        "hints": [
+          "How many hundreds, and how many tens, does Sara have?",
+          "Are there any single beads? The ones place still needs a digit.",
+          "Another one: 6 hundreds, 2 tens and no ones is written 6, 2, 0. Now fill the places for Sara."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Adam says: my number has 7 ones, 2 hundreds and no tens. What is Adam's number?",
+        "rubric": ["Orders the places as hundreds, tens, ones.", "Writes a zero for the tens."],
+        "answer_key": "207",
+        "key_check": "2*100+7",
+        "hints": [
+          "Find the hundreds first, even though Adam says them second.",
+          "Put them in order: hundreds, tens, ones. What goes in an empty place?",
+          "Another one: 3 ones and 8 hundreds is written 8, 0, 3. Now put Adam's parts in order."
+        ]
+      }
+    ]
+  }
+}

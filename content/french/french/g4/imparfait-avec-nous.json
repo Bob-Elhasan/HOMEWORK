@@ -1,0 +1,259 @@
+{
+  "id": "fr.g4.fr.imparfait-avec-nous",
+  "curriculum": "french",
+  "subject": "french",
+  "grade": 4,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [{ "system": "french", "code": "FR-FR-CM1-30" }],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Conjuguer un verbe à l'imparfait avec « nous » à partir du radical du présent et de la terminaison « ions ».",
+      "source_outcomes": ["Programme de français, CM1 : Grammaire et orthographe grammaticale, Approfondir sa maîtrise de la conjugaison : présent, imparfait, futur, passé composé"]
+    }
+  ],
+  "skills": ["fr.g4.conjugaison.imparfait"],
+  "needs": [],
+  "explain": "L'imparfait raconte souvent ce qui se passait ou se répétait autrefois. Avec « nous », on prend le présent avec « nous », on enlève « ons » et on ajoute « ions ».",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Complète à l'imparfait avec le verbe « finir » : « L'année dernière, nous ___ nos devoirs avant le goûter. »",
+      "rubric": [
+        "Part du présent « nous finissons » et garde le radical « finiss ».",
+        "Ajoute la terminaison « ions » de l'imparfait."
+      ],
+      "answer_key": "finissions",
+      "hints": [
+        "Commence par dire ce verbe au présent avec « nous ».",
+        "Enlève « ons » au présent : il reste le radical. Ajoute ensuite la terminaison de l'imparfait avec « nous ».",
+        "Avec « grandir » : nous grandissons, le radical est « grandiss », puis « ions » : nous grandissions. Fais pareil avec « finir »."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "À l'imparfait, on ajoute la terminaison à « fin ».",
+      "exposing_question": "Au présent, dit-on « nous finons » ou autre chose ?"
+    },
+    {
+      "wrong_idea": "La terminaison avec « nous » est la même au présent et à l'imparfait.",
+      "exposing_question": "Entends-tu une différence entre « nous chantons » et « nous chantions » ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique comment on construit l'imparfait avec « nous ».",
+  "guided": {
+    "topic": "L'imparfait avec « nous »",
+    "opening": {
+      "say": "Devine d'abord. « Autrefois, nous jouions dans la cour. » Est-ce que cela parle du passé, d'aujourd'hui ou de demain ?",
+      "board": { "kind": "text", "lines": ["Autrefois, nous jouions dans la cour."], "mark": ["Autrefois"] },
+      "options": [
+        { "text": "Du passé", "reply": "D'accord, garde ton idée. On va regarder de plus près.", "match": ["le passé", "avant", "autrefois"] },
+        { "text": "D'aujourd'hui", "reply": "D'accord, garde ton idée. On va vérifier ensemble.", "match": ["aujourd'hui", "maintenant", "le présent"] },
+        { "text": "De demain", "reply": "D'accord, garde ton idée. On va vérifier ensemble.", "match": ["demain", "le futur", "plus tard"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. On va chercher ensemble.", "match": ["je sais pas", "sais pas", "aucune idée"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "quand",
+        "figured_out": "L'imparfait sert à parler du passé",
+        "practise": "reconnaître le moment dont parle un verbe à l'imparfait",
+        "say": "Dans la question, on lit « L'année dernière ». Ces mots montrent quel moment ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "le passé" }, { "text": "le présent" }, { "text": "le futur" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Le passé", "correct": true, "match": ["passé", "avant", "c'est fini"] },
+            { "text": "Le présent", "match": ["présent", "maintenant"] },
+            { "text": "Le futur", "match": ["futur", "après", "plus tard"] }
+          ]
+        },
+        "hints": [
+          "L'année dernière, est-elle déjà terminée ?",
+          "Compare avec « en ce moment » et « la semaine prochaine ».",
+          "« Hier » parle d'un jour déjà fini. Et « l'année dernière », c'est quel moment ?"
+        ],
+        "win": "Oui, le passé. C'est pour cela qu'on emploie l'imparfait ici."
+      },
+      {
+        "id": "present",
+        "skill": "fr.g4.conjugaison.imparfait",
+        "figured_out": "Au présent : nous finissons",
+        "practise": "conjuguer « finir » au présent avec « nous »",
+        "say": "Pour construire l'imparfait, on part du présent. Aujourd'hui, avec « nous », que dit-on pour « finir » ?",
+        "board": { "kind": "text", "lines": ["Aujourd'hui, nous ___ (finir)"] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "nous finissons", "correct": true, "match": ["finissons"] },
+            { "text": "nous finons", "match": ["finons"] },
+            { "text": "nous finirons", "match": ["finirons"] }
+          ]
+        },
+        "hints": [
+          "Dis la phrase à voix haute : « Aujourd'hui, en classe, nous... »",
+          "Attention : « finir » est comme « grandir ». Et « finirons » parle de demain.",
+          "Avec « grandir », on dit « nous grandissons ». Fais pareil avec « finir »."
+        ],
+        "win": "Oui, nous finissons."
+      },
+      {
+        "id": "radical",
+        "skill": "fr.g4.conjugaison.imparfait",
+        "figured_out": "On enlève « ons » pour garder « finiss »",
+        "practise": "trouver le radical en enlevant « ons » au présent",
+        "say": "Dans « finissons », enlève les trois dernières lettres, « ons ». Que reste-t-il ?",
+        "board": { "kind": "text", "lines": ["finissons"], "mark": ["ons"] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "finiss", "correct": true, "match": ["finis", "finisse", "finiss avec deux s", "f i n i s s"] },
+            { "text": "fin", "match": ["f i n"] },
+            { "text": "finir", "match": ["f i n i r"] }
+          ]
+        },
+        "hints": [
+          "Écris « finissons » dans ta tête et barre les trois dernières lettres.",
+          "Il reste les six premières lettres du mot. Épelle-les une par une.",
+          "Dans « chantons », si on enlève « ons », il reste « chant ». Fais pareil avec « finissons »."
+        ],
+        "win": "Oui, « finiss ». C'est le radical qu'on garde."
+      },
+      {
+        "id": "terminaison",
+        "skill": "fr.g4.conjugaison.imparfait",
+        "figured_out": "À l'imparfait, « nous » prend « ions »",
+        "practise": "la terminaison de l'imparfait avec « nous »",
+        "say": "Regarde « nous chantions » et « nous jouions ». Quelle est la terminaison de l'imparfait avec « nous » ?",
+        "board": { "kind": "table", "head": ["présent", "imparfait"], "rows": [["nous chantons", "nous chantions"], ["nous jouons", "nous jouions"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "ions", "correct": true, "match": ["ion", "i o n s", "i, o, n, s", "la terminaison ions"] },
+            { "text": "ons", "match": ["o n s", "la terminaison ons"] },
+            { "text": "ais", "match": ["a i s", "la terminaison ais"] }
+          ]
+        },
+        "hints": [
+          "Compare les deux colonnes du tableau, lettre par lettre.",
+          "Dans la colonne de droite, une lettre de plus apparaît juste avant la fin.",
+          "Au présent « nous dansons », à l'imparfait « nous dansions ». Dis les quatre dernières lettres."
+        ],
+        "hint_shows": [{ "focus": [0] }, null, null],
+        "win": "Oui, « ions ». On entend la différence : chantons, chantions."
+      },
+      {
+        "id": "final",
+        "skill": "fr.g4.conjugaison.imparfait",
+        "figured_out": "Le verbe « finir » à l'imparfait avec « nous »",
+        "practise": "conjuguer un verbe à l'imparfait avec « nous »",
+        "say": "Rassemble le radical et la terminaison. L'année dernière, nous... nos devoirs. Quel mot complète la phrase ?",
+        "board": { "kind": "text", "lines": ["L'année dernière, nous ___", "nos devoirs avant le goûter."] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "finissons": "« finissons » est au présent. La phrase parle de l'année dernière.",
+            "finions": "La terminaison est juste, mais regarde le radical : au présent, on dit « finissons ».",
+            "finirons": "« finirons » parle de demain. Ici, on parle de l'année dernière."
+          }
+        },
+        "hints": [
+          "Commence par dire ce verbe au présent avec « nous ».",
+          "Enlève « ons » au présent : il reste le radical. Ajoute ensuite la terminaison de l'imparfait avec « nous ».",
+          "Avec « grandir » : nous grandissons, le radical est « grandiss », puis « ions » : nous grandissions. Fais pareil avec « finir »."
+        ],
+        "hint_shows": [null, { "write": ["radical + ions"] }, { "write": ["grandiss + ions = grandissions"] }],
+        "win": "Oui, « nous finissions » : le radical « finiss » et la terminaison « ions ».",
+        "win_board": { "kind": "table", "head": ["radical", "terminaison"], "rows": [["finiss", "ions"]] }
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec « choisir ». Au présent, on dit « nous choisissons ».",
+        "board": { "kind": "text", "lines": ["nous choisissons"] }
+      },
+      {
+        "say": "J'enlève « ons ». Il reste le radical, « choisiss ».",
+        "board": { "kind": "cards", "cards": [{ "text": "choisiss", "note": "radical" }, { "text": "ons", "note": "enlevé" }] }
+      },
+      {
+        "say": "J'ajoute « ions » : nous choisissions. Voilà l'imparfait.",
+        "board": { "kind": "table", "head": ["radical", "terminaison"], "rows": [["choisiss", "ions"]] },
+        "show": { "focus": [0] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "fr.g4.conjugaison.imparfait",
+        "figured_out": "L'imparfait avec « nous »",
+        "practise": "conjuguer un verbe en « er » à l'imparfait avec « nous »",
+        "say": "Cette question parle de « L'imparfait avec nous ». Quel mot complète la phrase ?",
+        "board": { "kind": "text", "lines": ["Avant, nous ___ les étoiles. (regarder)"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "regardons": "« regardons » est au présent. La phrase commence par « Avant »."
+          }
+        },
+        "hints": [
+          "Dis d'abord ce verbe au présent avec « nous ».",
+          "Enlève « ons », puis ajoute la terminaison de l'imparfait.",
+          "Avec « chanter » : nous chantons, puis « chant » et « ions » : nous chantions. Fais pareil ici."
+        ],
+        "win": "Oui, « nous regardions » : « regard » et « ions »."
+      },
+      {
+        "id": "review-2",
+        "skill": "fr.g4.conjugaison.imparfait",
+        "figured_out": "L'imparfait avec « nous »",
+        "practise": "conjuguer un verbe irrégulier à l'imparfait avec « nous »",
+        "say": "Cette question parle de « L'imparfait avec nous ». Quel mot complète la phrase ?",
+        "board": { "kind": "text", "lines": ["Avant, nous ___ le bus. (prendre)"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "prenons": "« prenons » est au présent. La phrase commence par « Avant ».",
+            "prendions": "Regarde le radical : au présent, on dit « nous prenons »."
+          }
+        },
+        "hints": [
+          "Dis d'abord ce verbe au présent avec « nous ».",
+          "Au présent, le « d » de « prendre » disparaît avec « nous ».",
+          "Avec « grandir » : nous grandissons, puis « grandiss » et « ions ». Fais pareil ici."
+        ],
+        "win": "Oui, « nous prenions » : « pren » et « ions »."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Complète à l'imparfait avec « regarder » : « Avant, nous ___ les étoiles. »",
+        "rubric": ["Ajoute « ions » au radical « regard »."],
+        "answer_key": "regardions",
+        "hints": [
+          "Dis d'abord ce verbe au présent avec « nous ».",
+          "Enlève « ons », puis ajoute la terminaison de l'imparfait.",
+          "Avec « chanter » : nous chantons, puis « chant » et « ions » : nous chantions. Fais pareil ici."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Complète à l'imparfait avec « prendre » : « Avant, nous ___ le bus. »",
+        "rubric": ["Part de « nous prenons » et ajoute « ions » au radical « pren »."],
+        "answer_key": "prenions",
+        "hints": [
+          "Dis d'abord ce verbe au présent avec « nous ».",
+          "Au présent, le « d » de « prendre » disparaît avec « nous ».",
+          "Avec « grandir » : nous grandissons, puis « grandiss » et « ions ». Fais pareil ici."
+        ]
+      }
+    ]
+  }
+}

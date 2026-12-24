@@ -75,6 +75,7 @@ const words = {
     benchSystem: 'Système scolaire',
     benchGrade: 'Niveau',
     benchReligion: 'Religion',
+    benchShow: 'Voir cette classe',
   },
   topics: {
     back: 'Retour',
@@ -103,6 +104,9 @@ const words = {
     back: 'Retour',
     cancel: 'Annuler',
     language: "Langue de l'appli",
+    lookAround: "Version d'essai : juste jeter un œil",
+    lookAroundWhy: "Sans réglages : ouvre l'appli avec un enfant fictif, en Grade 5.",
+    sampleName: 'Nour',
     name: { title: 'Quel est le prénom de votre enfant ?', body: 'Un prénom ou un surnom suffit. Il reste sur ce téléphone.', label: 'Prénom ou surnom' },
     system: { title: 'Dans quel système scolaire est {{name}} ?', body: 'Eko suit les thèmes de ce système, année par année.' },
     grade: { title: 'En quelle classe est {{name}} ?', body: 'Cela fixe les thèmes et les leçons que {{name}} voit en premier.' },
@@ -197,6 +201,7 @@ const words = {
     stopToday: "Arrêter pour aujourd'hui",
     helplines: 'Des personnes qui peuvent aider tout de suite',
     notFound: "Cette leçon n'est pas ici.",
+    helpline: { 16000: "Ligne d'aide aux enfants", 122: 'Police', 123: 'Ambulance' },
   },
   talk: {
     leave: 'Quitter',
@@ -247,7 +252,7 @@ const words = {
     why: {
       carry_on: 'Elle a été laissée en cours, alors Eko reprend à cet endroit.',
       class_topic: 'Vous avez dit que la classe en est là.',
-      next_on_path: "C'est la prochaine leçon pour ce niveau.",
+      next_on_path: "C'est la prochaine leçon dans l'ordre.",
       helps_with: '« {{topic}} » en a besoin, alors elle passe en premier.',
     },
     reviewFirst_one: 'Avant cela, une question sur une compétence vue plus tôt.',

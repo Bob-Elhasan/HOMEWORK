@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Redirect, useRouter } from 'expo-router';
-import { useTranslation } from 'react-i18next';
+import i18n from '../src/lib/i18n';
+import { takesCheck } from '../src/child/child';
 import { getChild, updateChild } from '../src/child/child-store';
 import { LESSONS } from '../src/lesson/lessons';
+import { languageOf } from '../src/lesson/types';
 import type { Progress } from '../src/lesson/progress';
 import { getProgress, today } from '../src/lesson/progress-store';
 import { markAnswer, markSpoken } from '../src/path/answer';
@@ -11,6 +13,7 @@ import { CHECK_ITEMS } from '../src/path/bank';
 import { addAnswer, checkDue, endSession, lessonSignal, newCheck, nextUp, pickItem, sessionOf, type CheckItem, type CheckLog, type Outcome } from '../src/path/check';
 import { Button } from '../src/ui/Button';
 import { TalkScreen, type Option } from '../src/ui/TalkScreen';
+import { Text } from '../src/ui/Text';
 import { color, font } from '../src/ui/theme';
 
 interface State {
@@ -25,9 +28,11 @@ interface State {
   undo?: { heard: string; before: State };
 }
 
+const MATH = LESSONS.filter((l) => l.subject === 'math' && languageOf(l) === 'en');
+
 /** What the lesson before the check showed, if there was one. */
 function lessonBefore(p: Progress): CheckLog['lesson'] {
-  const runs = LESSONS.flatMap((l) => {
+  const runs = MATH.flatMap((l) => {
     const first = p.lessons[l.id]?.finished[0];
     return first ? [{ grade: l.grade, ...first }] : [];
   });
@@ -35,12 +40,15 @@ function lessonBefore(p: Progress): CheckLog['lesson'] {
   return latest && lessonSignal(latest.grade, latest.log);
 }
 
+// The questions are written in English, so Eko speaks English all through the check,
+// whatever language the rest of the app is in. One voice can't switch halfway.
+const t = (key: string, fill?: Record<string, string>) => i18n.t(key, { ...fill, lng: 'en' });
+
 export default function CheckScreen() {
-  const { t } = useTranslation();
   const router = useRouter();
   const [child] = useState(getChild);
   const [played] = useState(() =>
-    LESSONS.filter((l) => getProgress().lessons[l.id]?.finished.length).flatMap((l) => l.learning_objectives.flatMap((o) => o.source_outcomes)),
+    MATH.filter((l) => getProgress().lessons[l.id]?.finished.length).flatMap((l) => l.learning_objectives.flatMap((o) => o.source_outcomes)),
   );
 
   /** Saves, then finds the next question or finishes. */
@@ -54,7 +62,7 @@ export default function CheckScreen() {
   };
 
   const [s, setS] = useState<State | null>(() => {
-    if (!child || !checkDue(child.check, today())) return null;
+    if (!child || !takesCheck(child) || !checkDue(child.check, today())) return null;
     const log = child.check ?? newCheck(child.grade, lessonBefore(getProgress()));
     return next(log, t(sessionOf(log) > 1 ? 'check.again' : child.grade >= 6 ? 'check.introOlder' : 'check.intro'), 1);
   });
@@ -77,6 +85,7 @@ export default function CheckScreen() {
   if (!item) {
     return (
       <TalkScreen
+        lang="en"
         grade={child.grade}
         turn={turn}
         say={t(log.days.length > 1 ? 'check.doneAgain' : 'check.done', { name: child.name })}
@@ -108,6 +117,7 @@ export default function CheckScreen() {
   ];
   return (
     <TalkScreen
+      lang="en"
       grade={child.grade}
       turn={turn}
       say={s.say}

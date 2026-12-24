@@ -1,7 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { mic, useMic } from '../voice/mic';
 import { Button } from './Button';
+import { Text } from './Text';
 import { color, font } from './theme';
 
 /** The parent's yes or no to the microphone, with what it means. Both answers get the same weight. */

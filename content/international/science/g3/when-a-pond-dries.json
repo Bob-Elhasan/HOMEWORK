@@ -1,0 +1,223 @@
+{
+  "id": "sc.g3.intl.when-a-pond-dries",
+  "curriculum": "international",
+  "subject": "science",
+  "grade": 3,
+  "status": "draft",
+  "language": "en",
+  "systems": ["american", "british", "ib"],
+  "covers": [
+    { "system": "american", "code": "3-LS2, 3-LS4" },
+    { "system": "british", "code": "SC-Y4-LT-3" },
+    { "system": "ib", "code": "PYP-SC-LT" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Explain how a change in a place can make it hard for some living things to stay there.",
+      "source_outcomes": ["NGSS 3-LS4-4", "England Year 4 science, Living things and their habitats: changing environments and dangers to living things", "IB PYP science, Living things"]
+    }
+  ],
+  "skills": ["sc.g3.habitats.change"],
+  "needs": [],
+  "explain": "Living things stay where they can get what they need. When a place changes, the ones that needed the thing that is gone have the most trouble.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "A garden pond is home to a frog. A sparrow nests in a tree nearby, and ants live in the dry soil. The pond dries up. Which of the three can no longer lay eggs in its usual place?",
+      "rubric": ["Sees that the water is the thing that changed.", "Picks the animal that lays its eggs in water."],
+      "answer_key": "frog",
+      "accept": ["the frog", "frogs"],
+      "key_in_prompt": true,
+      "hints": [
+        "Think about where each animal puts its eggs.",
+        "One of the three starts life as a tiny swimmer. Which one?",
+        "A fish lays eggs in a river, so a dry river is big trouble for it. Now find the pond animal whose babies must swim."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "When a place changes, every living thing there is hurt in the same way.",
+      "exposing_question": "The pond is dry. Does that change where a sparrow builds its nest?"
+    }
+  ],
+  "explain_back": "In your own words, why does a dry pond matter more to some animals than to others?",
+  "guided": {
+    "topic": "When a place changes",
+    "opening": {
+      "say": "Quick guess first. If a pond dries up, is that bad in the same way for every animal nearby?",
+      "board": { "kind": "steps", "shape": "line", "items": [{ "text": "pond with water" }, { "text": "dry pond" }] },
+      "options": [
+        { "text": "Yes, the same for all", "reply": "Okay, keep that guess. We'll check it.", "match": ["yes", "the same", "same for all"] },
+        { "text": "No, worse for some", "reply": "Okay, let's test that idea.", "match": ["no", "worse for some", "not the same", "different"] },
+        { "text": "Not sure", "reply": "That's fine. We'll find out together.", "match": ["i don't know", "don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "changed",
+        "figured_out": "The water is what changed",
+        "practise": "naming what changed in a place",
+        "say": "Look at the board. What is gone from the pond now?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "pond with water" }, { "text": "dry pond" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "The water", "correct": true, "match": ["water", "it lost its water"] },
+            { "text": "The tree", "match": ["tree"] },
+            { "text": "The sunshine", "match": ["sunshine", "sun", "light"] }
+          ]
+        },
+        "hints": [
+          "Think about what the word dry means.",
+          "A dry towel has nothing wet in it. So what is a dry pond missing?",
+          "When a cup is dry, the juice is gone. Now think: what used to fill the pond?"
+        ],
+        "win": "Yes. The water is gone. That is the change."
+      },
+      {
+        "id": "needs",
+        "skill": "sc.g3.habitats.change",
+        "figured_out": "Animals lay eggs in different places",
+        "practise": "saying what an animal needs from its home",
+        "say": "Where does a sparrow usually lay its eggs?",
+        "board": { "kind": "table", "head": ["Animal", "Its home"], "rows": [["sparrow", "tree and air"], ["ant", "dry soil"], ["frog", "pond and bank"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "In a nest", "correct": true, "match": ["nest", "in a tree", "a nest in a tree"] },
+            { "text": "In the pond", "match": ["pond", "water", "in the water"] },
+            { "text": "On the road", "match": ["road", "street"] }
+          ]
+        },
+        "hints": [
+          "Think about a small bird you have seen in the trees.",
+          "Birds build something cosy to hold their eggs. What is it called?",
+          "A hen lays eggs in a soft, safe spot made of straw. A small bird makes its own safe spot up high. What is it?"
+        ],
+        "hint_shows": [null, { "focus": [0] }, null],
+        "win": "Right. A sparrow uses a nest, so it does not need the pond for its eggs."
+      },
+      {
+        "id": "final",
+        "skill": "sc.g3.habitats.change",
+        "figured_out": "Frogs need water to lay eggs",
+        "practise": "working out which animal a change hurts most",
+        "say": "Now the pond is dry. Which of the three can no longer lay eggs in its usual place?",
+        "board": { "kind": "cards", "cards": [{ "text": "sparrow" }, { "text": "ant" }, { "text": "frog" }] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "sparrow": "The sparrow's nest is up in the tree, and the tree is still there. Who used the water?",
+            "ant": "Ants live in dry soil, so their eggs stay safe there. Who used the water?"
+          }
+        },
+        "hints": [
+          "Think about where each animal puts its eggs.",
+          "One of the three starts life as a tiny swimmer. Which one?",
+          "A fish lays eggs in a river, so a dry river is big trouble for it. Now find the pond animal whose babies must swim."
+        ],
+        "win": "Yes, the frog. Its eggs and tadpoles need water."
+      },
+      {
+        "id": "help",
+        "figured_out": "Bringing back what is missing can help",
+        "practise": "choosing a fix that matches the problem",
+        "say": "Omar's family wants to help the frogs come back. Which plan fits the problem best?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "water gone" }, { "text": "no place for eggs" }, { "text": "our plan: ?" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Fill the pond with water", "correct": true, "match": ["fill the pond", "add water", "water", "put water back"] },
+            { "text": "Plant a new tree", "match": ["plant a tree", "tree"] },
+            { "text": "Put out bird seed", "match": ["bird seed", "seeds", "feed the birds"] }
+          ]
+        },
+        "hints": [
+          "Look at the first box. What is the problem?",
+          "A good fix gives back the thing that was lost.",
+          "If a plant droops because its soil is dry, we give it a drink. We give back what is missing. What is missing here?"
+        ],
+        "hint_shows": [{ "focus": [0] }, null, null],
+        "win": "Yes. A good plan gives back what the change took away."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is another change. An old tree in a garden is cut down.",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "tall tree" }, { "text": "tree is gone" }] }
+      },
+      {
+        "say": "A dove had its nest in that tree. A worm lives down in the soil.",
+        "board": { "kind": "table", "head": ["Animal", "Used the tree?"], "rows": [["dove", "yes"], ["worm", "no"]] }
+      },
+      {
+        "say": "The dove must find a new place for its nest. The worm can carry on. Ask who needed the thing that is gone.",
+        "board": { "kind": "table", "head": ["Animal", "Used the tree?"], "rows": [["dove", "yes"], ["worm", "no"]] },
+        "show": { "focus": [0], "write": ["Who needed it?"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "sc.g3.habitats.change",
+        "figured_out": "How a change affects living things",
+        "practise": "working out which living thing a change hurts",
+        "say": "This one is about \"When a place changes\". What do you think?",
+        "board": { "kind": "cards", "cards": [{ "text": "woodpecker" }, { "text": "fish" }, { "text": "camel" }] },
+        "answer": { "type": "text", "question_id": "q2" },
+        "hints": [
+          "Which of the three uses tree trunks?",
+          "Think about which one pecks holes to make a nest.",
+          "If a pond dries up, the animal that swims loses its home. When trees go, look for the animal that lives in trunks."
+        ],
+        "win": "Yes, the woodpecker. It needs tree trunks for its nest."
+      },
+      {
+        "id": "review-2",
+        "skill": "sc.g3.habitats.change",
+        "figured_out": "How a change affects living things",
+        "practise": "working out which living thing a change hurts",
+        "say": "This one is about \"When a place changes\". What do you think?",
+        "board": { "kind": "cards", "cards": [{ "text": "cactus" }, { "text": "water lily" }, { "text": "palm tree" }] },
+        "answer": { "type": "text", "question_id": "q3" },
+        "hints": [
+          "Which of the three lives right on top of water?",
+          "Think about the plant with flat leaves that float.",
+          "If a tree is cut down, the bird nesting in it loses its place. Here the water goes. Which plant sat on it?"
+        ],
+        "win": "Yes, the water lily. Its leaves float, so it needs water."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "All the trees in one place are cut down. A woodpecker, a fish in a nearby lake and a camel lived around there. Which one loses the place where it nests?",
+        "rubric": ["Sees that the trees are what changed.", "Picks the animal that nests in tree trunks."],
+        "answer_key": "woodpecker",
+        "accept": ["the woodpecker", "wood pecker"],
+        "key_in_prompt": true,
+        "hints": [
+          "Which of the three uses tree trunks?",
+          "Think about which one pecks holes to make a nest.",
+          "If a pond dries up, the animal that swims loses its home. When trees go, look for the animal that lives in trunks."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "A pool in a park dries up. A cactus, a water lily and a palm tree grow in the park. Which plant is in the most trouble?",
+        "rubric": ["Sees that the water is what changed.", "Picks the plant that floats on water."],
+        "answer_key": "water lily",
+        "accept": ["lily", "the water lily", "lilies", "water lilies"],
+        "key_in_prompt": true,
+        "hints": [
+          "Which of the three lives right on top of water?",
+          "Think about the plant with flat leaves that float.",
+          "If a tree is cut down, the bird nesting in it loses its place. Here the water goes. Which plant sat on it?"
+        ]
+      }
+    ]
+  }
+}

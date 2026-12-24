@@ -1,0 +1,508 @@
+{
+  "id": "en.g5.intl.inference",
+  "curriculum": "international",
+  "subject": "english",
+  "grade": 5,
+  "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "RL.5.1"
+    },
+    {
+      "system": "british",
+      "code": "EN-Y56-RC-5"
+    },
+    {
+      "system": "ib",
+      "code": "PYP-LA-RE"
+    }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Work out something a text does not say, and quote the words that support it.",
+      "source_outcomes": [
+        "CCSS RL.5.1 Quote accurately to explain a text and make inferences",
+        "England Year 6 English, Ask questions, infer and predict",
+        "IB PYP language, Reading"
+      ]
+    }
+  ],
+  "skills": [
+    "en.g5.reading.inference"
+  ],
+  "needs": [],
+  "explain": "To infer is to work out something the writer does not say, by joining clues in the text with what we already know.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Read the four lines about Karim on the board. The text never says what the weather was like. What was the weather doing outside?",
+      "rubric": [
+        "Uses the wet hair and shoes and the torn umbrella.",
+        "Joins the clues with what we know about weather."
+      ],
+      "answer_key": "raining",
+      "accept": [
+        "rain",
+        "rainy",
+        "it rained",
+        "a rainy day",
+        "pouring",
+        "it was pouring"
+      ],
+      "hints": [
+        "Put two clues side by side: the water on Karim, and the thing he carried.",
+        "Ask what could soak a person on the way home and also make them wish for a good umbrella.",
+        "Sara comes in squinting and pink, holding a sun hat. The story never says it, yet we infer a bright, hot day. Now do the same with Karim."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "If the writer does not say something, we cannot know it.",
+      "exposing_question": "Nobody tells you a friend has been swimming, but their hair and towel are wet. Can you still work it out?"
+    }
+  ],
+  "explain_back": "In your own words, how can you know something that a text never says?",
+  "guided": {
+    "topic": "Making inferences",
+    "opening": {
+      "say": "Quick guess first. Can a reader know something that the writer never says?",
+      "board": {
+        "kind": "text",
+        "lines": [
+          "Karim came in with his hair dripping.",
+          "His shoes left wet marks on the floor.",
+          "He shook his umbrella, but it was torn.",
+          "\"I should have checked it,\" he sighed."
+        ]
+      },
+      "options": [
+        {
+          "text": "Yes, from clues",
+          "reply": "Okay, hold that thought. Let's test it.",
+          "match": [
+            "yes",
+            "from clues",
+            "clues"
+          ]
+        },
+        {
+          "text": "No, never",
+          "reply": "Okay, let's look for ourselves.",
+          "match": [
+            "no",
+            "never"
+          ]
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. Karim will help us find out.",
+          "match": [
+            "i don't know",
+            "maybe"
+          ]
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "state",
+        "figured_out": "Karim is wet",
+        "practise": "noticing what a text shows about a person",
+        "say": "Read the lines. What do we learn about Karim as he comes in?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Karim came in with his hair dripping.",
+            "His shoes left wet marks on the floor.",
+            "He shook his umbrella, but it was torn.",
+            "\"I should have checked it,\" he sighed."
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "He is wet",
+              "match": [
+                "wet",
+                "he's wet",
+                "soaked",
+                "dripping"
+              ],
+              "correct": true
+            },
+            {
+              "text": "He is dry",
+              "match": [
+                "dry",
+                "he's dry"
+              ]
+            },
+            {
+              "text": "He is asleep",
+              "match": [
+                "asleep",
+                "sleeping"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Look at what is said about his hair.",
+          "The first two lines both show the same thing about him. What is it?",
+          "If a text says a dog came in caked in mud, we know the dog is dirty. Now read about Karim's hair and shoes."
+        ],
+        "win": "Yes, he is wet. The first two lines show it."
+      },
+      {
+        "id": "evidence",
+        "skill": "en.g5.reading.inference",
+        "figured_out": "We can quote words as evidence",
+        "practise": "quoting the words that prove an idea",
+        "say": "A good reader quotes evidence. Which words from the text show that he is wet?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Karim came in with his hair dripping.",
+            "His shoes left wet marks on the floor.",
+            "He shook his umbrella, but it was torn.",
+            "\"I should have checked it,\" he sighed."
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "\"his hair dripping\"",
+              "match": [
+                "hair dripping",
+                "his hair dripping",
+                "dripping",
+                "wet marks"
+              ],
+              "correct": true
+            },
+            {
+              "text": "\"I should have checked\"",
+              "match": [
+                "i should have checked",
+                "should have checked",
+                "checked it"
+              ]
+            },
+            {
+              "text": "\"he sighed\"",
+              "match": [
+                "he sighed",
+                "sighed"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Which words make you picture drops of water?",
+          "Read each choice alone. Which one could only be said about something with water on it?",
+          "To show a room was noisy, we could quote \"the windows shook\". Now pick the words that show water on Karim."
+        ],
+        "win": "Good. You used the writer's own words as evidence."
+      },
+      {
+        "id": "umbrella",
+        "skill": "en.g5.reading.inference",
+        "figured_out": "An umbrella is meant to keep us dry",
+        "practise": "using what we know to read a clue",
+        "say": "Now use what you know. Karim's umbrella was torn. What did he want it to do?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Karim came in with his hair dripping.",
+            "His shoes left wet marks on the floor.",
+            "He shook his umbrella, but it was torn.",
+            "\"I should have checked it,\" he sighed."
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Keep him dry",
+              "match": [
+                "keep him dry",
+                "keep dry",
+                "stay dry",
+                "stop him getting wet",
+                "cover him"
+              ],
+              "correct": true
+            },
+            {
+              "text": "Carry his books",
+              "match": [
+                "carry books",
+                "carry his books"
+              ]
+            },
+            {
+              "text": "Clean the floor",
+              "match": [
+                "clean the floor",
+                "clean"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Think about why people hold an umbrella over their heads.",
+          "It opens wide above a person. What would a hole in it let happen?",
+          "A helmet with a crack cannot do its job of keeping a head safe. What job did the umbrella fail to do?"
+        ],
+        "win": "Right. It should have kept him dry, but the tear let water through."
+      },
+      {
+        "id": "final",
+        "skill": "en.g5.reading.inference",
+        "figured_out": "Clues plus what we know tell us the weather",
+        "practise": "inferring something a text does not say",
+        "say": "Put the clues together. The text never says it, so you infer it. What was the weather doing outside?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Karim came in with his hair dripping.",
+            "His shoes left wet marks on the floor.",
+            "He shook his umbrella, but it was torn.",
+            "\"I should have checked it,\" he sighed."
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "sunny": "A sunny sky would not leave his hair dripping. Which clues talk about water?",
+            "cold": "It may have been cold, but cold alone does not make hair drip. What soaked him?",
+            "windy": "Wind could tear an umbrella. But what made his hair and shoes so wet?",
+            "wet": "Wet is a good start. What was coming down to make everything wet?"
+          }
+        },
+        "hints": [
+          "Put two clues side by side: the water on Karim, and the thing he carried.",
+          "Ask what could soak a person on the way home and also make them wish for a good umbrella.",
+          "Sara comes in squinting and pink, holding a sun hat. The story never says it, yet we infer a bright, hot day. Now do the same with Karim."
+        ],
+        "win": "Yes, it was raining! You inferred it from the wet hair, the wet marks and the torn umbrella."
+      },
+      {
+        "id": "how",
+        "figured_out": "To infer is to join clues with what we know",
+        "practise": "explaining how an inference was made",
+        "say": "Last one. The text never told you. How did you work it out?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Karim came in with his hair dripping.",
+            "His shoes left wet marks on the floor.",
+            "He shook his umbrella, but it was torn.",
+            "\"I should have checked it,\" he sighed."
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "I joined clues with what I know",
+              "match": [
+                "joined clues",
+                "used clues",
+                "clues and what i know",
+                "from the clues",
+                "the clues"
+              ],
+              "correct": true
+            },
+            {
+              "text": "I made a wild guess",
+              "match": [
+                "wild guess",
+                "i just guessed",
+                "guessed"
+              ]
+            },
+            {
+              "text": "The text told me",
+              "match": [
+                "the text told me",
+                "it was written"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Think back to the hair, the shoes and the umbrella.",
+          "Did you pick an answer from nowhere, or did something lead you there?",
+          "A detective sees footprints and knows someone walked by. Nobody told her. Think about how you did the same."
+        ],
+        "win": "Exactly. Clues plus what you know. That is an inference."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is another one. Read these lines about Hana.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Hana blew out ten candles.",
+            "Everyone clapped and sang to her.",
+            "Boxes in bright paper sat on the table."
+          ]
+        }
+      },
+      {
+        "say": "The text never says what day it is. So we collect clues: candles, singing and wrapped boxes.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Hana blew out ten candles.",
+            "Everyone clapped and sang to her.",
+            "Boxes in bright paper sat on the table."
+          ],
+          "mark": [
+            "candles",
+            "sang",
+            "Boxes"
+          ]
+        },
+        "show": {
+          "write": [
+            "candles + song + presents"
+          ]
+        }
+      },
+      {
+        "say": "We know when people do these things. So we infer that it is Hana's birthday, and we can quote the clues to prove it.",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Hana blew out ten candles.",
+            "Everyone clapped and sang to her.",
+            "Boxes in bright paper sat on the table."
+          ],
+          "mark": [
+            "candles",
+            "sang",
+            "Boxes"
+          ]
+        },
+        "show": {
+          "write": [
+            "clues + what we know = inference"
+          ]
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "en.g5.reading.inference",
+        "figured_out": "Inferring how someone feels",
+        "practise": "inferring a feeling or state from clues",
+        "say": "This one is about \"Making inferences\". How was Mariam feeling?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Mariam yawned and yawned at the table.",
+            "Her eyes kept closing over her book.",
+            "Her head dropped, then jerked up again."
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "bored": "A bored person may yawn. But would her head keep dropping? Look at all the clues."
+          }
+        },
+        "hints": [
+          "Look at her mouth, her eyes and her head. What are they all telling us?",
+          "Think how your own body acts late at night after a long day. What word describes you then?",
+          "A boy rubs his arms and his teeth chatter. We infer that he is cold. Now use Mariam's clues in the same way."
+        ],
+        "win": "Yes, she was tired. The yawns and closing eyes are your evidence."
+      },
+      {
+        "id": "review-2",
+        "skill": "en.g5.reading.inference",
+        "figured_out": "Inferring how someone feels",
+        "practise": "inferring a feeling or state from clues",
+        "say": "This one is about \"Making inferences\". How was Adam feeling?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "Adam checked the fridge and the bread box.",
+            "His tummy made a long, loud grumble.",
+            "\"How long until lunch?\" he asked."
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "bored": "Look at the places he checks and the noise from his tummy."
+          }
+        },
+        "hints": [
+          "Look at where Adam searches and what his tummy does.",
+          "Think how you feel when a meal is a long way off. What word describes you then?",
+          "A girl drinks a whole glass of water fast and asks for more. We infer she is thirsty. Now use Adam's clues the same way."
+        ],
+        "win": "Yes, he was hungry. The fridge, the grumble and his question all show it."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Read the lines about Mariam on the board. The text never says how she was feeling. How was she feeling?",
+        "rubric": [
+          "Uses the yawns, the eyes and the head."
+        ],
+        "answer_key": "tired",
+        "accept": [
+          "sleepy",
+          "very tired",
+          "very sleepy",
+          "exhausted"
+        ],
+        "hints": [
+          "Look at her mouth, her eyes and her head. What are they all telling us?",
+          "Think how your own body acts late at night after a long day. What word describes you then?",
+          "A boy rubs his arms and his teeth chatter. We infer that he is cold. Now use Mariam's clues in the same way."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Read the lines about Adam on the board. The text never says how he was feeling. How was he feeling?",
+        "rubric": [
+          "Uses the search for food and the noise from his tummy."
+        ],
+        "answer_key": "hungry",
+        "accept": [
+          "very hungry",
+          "starving",
+          "peckish"
+        ],
+        "hints": [
+          "Look at where Adam searches and what his tummy does.",
+          "Think how you feel when a meal is a long way off. What word describes you then?",
+          "A girl drinks a whole glass of water fast and asks for more. We infer she is thirsty. Now use Adam's clues the same way."
+        ]
+      }
+    ]
+  }
+}

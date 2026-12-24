@@ -1,31 +1,42 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Redirect, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { planFor, type Child } from '../src/child/child';
+import { planFor, takesCheck, type Child } from '../src/child/child';
 import { eraseChild, updateChild, useChild } from '../src/child/child-store';
 import { LESSONS } from '../src/lesson/lessons';
-import { planToday } from '../src/lesson/plan';
 import { parentSummary, setClassLesson, type LessonSummary } from '../src/lesson/progress';
 import { eraseProgress, updateProgress, useProgress, useToday } from '../src/lesson/progress-store';
+import { classTopics, lessonsFor, planDay, warmUpFor, type SubjectPlan } from '../src/lesson/tracks';
+import { useAppLanguage, type AppLanguage } from '../src/lib/i18n';
 import { startingPoint } from '../src/path/check';
 import { Button } from '../src/ui/Button';
+import { DraftsNote, DraftTag } from '../src/ui/Drafts';
+import { Reading, Text } from '../src/ui/Text';
 import { VoiceChoice } from '../src/ui/VoiceChoice';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
+import { useNames } from '../src/ui/words';
+
+const capital = (text: string) => text[0].toUpperCase() + text.slice(1);
+/** Dates in the app's language, with the same digits as everywhere else in the app. */
+const DATES: Record<AppLanguage, string> = { en: 'en-GB', ar: 'ar-EG-u-nu-latn', fr: 'fr-FR' };
 
 export default function ParentsScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const progress = useProgress();
-  const summary = parentSummary(LESSONS, progress);
   const day = useToday();
   const child = useChild();
   const [erasing, setErasing] = useState(false);
   if (!child) return <Redirect href="/setup" />;
-  const plan = planToday(LESSONS, progress, day, planFor(child));
+  const mine = child.subjects.flatMap((s) => lessonsFor(LESSONS, child.system, s));
+  const summary = parentSummary(mine, progress);
+  const plans = planDay(LESSONS, progress, day, planFor(child));
+  const review = warmUpFor(plans, child.grade);
+  const askForHelp = [...new Set(plans.flatMap((p) => p.plan.askForHelp))];
   const home = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const erase = () => {
     eraseProgress();
@@ -33,89 +44,116 @@ export default function ParentsScreen() {
   };
 
   return (
-    <ScrollView style={styles.page} contentContainerStyle={[styles.content, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 20 }]}>
-      <StatusBar style="dark" />
-      <Text style={styles.title} accessibilityRole="header">{t('parents.title')}</Text>
-      {summary.lessons.length === 0 ? (
-        <Text style={styles.line}>{t(summary.warmUps.total > 0 ? 'parents.noLesson' : 'parents.empty')}</Text>
-      ) : (
-        <>
-          <View style={styles.top}>
-            <Text style={styles.line}>{t('parents.finished', { count: summary.finished })}</Text>
-            <Text style={styles.line}>{t('parents.alone', { count: summary.alone, total: summary.solved })}</Text>
-            <Text style={styles.line}>{t('recap.parentHints', { count: summary.hints })}</Text>
-          </View>
-          {summary.solved > 0 && (
-            <View style={styles.section}>
-              <Text style={styles.heading} accessibilityRole="header">{t('parents.practise')}</Text>
-              {summary.practise.length === 0 && <Text style={styles.line}>{t('parents.allAlone')}</Text>}
-              {summary.practise.map((p) => (
-                <Text key={p} style={styles.line}>{p[0].toUpperCase() + p.slice(1)}</Text>
-              ))}
+    <Reading>
+      <ScrollView style={styles.page} contentContainerStyle={[styles.content, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 20 }]}>
+        <StatusBar style="dark" />
+        <Text style={styles.title} accessibilityRole="header">{t('parents.title')}</Text>
+        {summary.lessons.length === 0 ? (
+          summary.warmUps.total === 0 && <Text style={styles.line}>{t('parents.empty')}</Text>
+        ) : (
+          <>
+            <View style={styles.top}>
+              <Text style={styles.line}>{t('parents.finished', { count: summary.finished })}</Text>
+              <Text style={styles.line}>{t('parents.alone', { count: summary.alone, total: summary.solved })}</Text>
+              <Text style={styles.line}>{t('recap.parentHints', { count: summary.hints })}</Text>
             </View>
-          )}
-        </>
-      )}
-      {summary.warmUps.total > 0 && (
-        <Text style={styles.line}>{t('parents.warmUps', { count: summary.warmUps.total, alone: summary.warmUps.alone })}</Text>
-      )}
-      {plan.askForHelp.length > 0 && (
-        <View style={styles.section}>
-          <Text style={styles.heading} accessibilityRole="header">{t('parents.help')}</Text>
-          {plan.askForHelp.map((p) => (
-            <Text key={p} style={styles.line}>{p[0].toUpperCase() + p.slice(1)}</Text>
-          ))}
-          <Text style={styles.note}>{t('parents.helpWhy')}</Text>
-        </View>
-      )}
-      {plan.next && plan.reason && (
+            {summary.solved > 0 && (
+              <View style={styles.section}>
+                <Text style={styles.heading} accessibilityRole="header">{t('parents.practise')}</Text>
+                {summary.practise.length === 0 && <Text style={styles.line}>{t('parents.allAlone')}</Text>}
+                {summary.practise.map((p) => (
+                  <Text key={p} style={styles.line}>{capital(p)}</Text>
+                ))}
+              </View>
+            )}
+          </>
+        )}
+        {summary.warmUps.total > 0 && (
+          <Text style={styles.line}>{t('parents.warmUps', { count: summary.warmUps.total, alone: summary.warmUps.alone })}</Text>
+        )}
+        {askForHelp.length > 0 && (
+          <View style={styles.section}>
+            <Text style={styles.heading} accessibilityRole="header">{t('parents.help')}</Text>
+            {askForHelp.map((p) => (
+              <Text key={p} style={styles.line}>{capital(p)}</Text>
+            ))}
+            <Text style={styles.note}>{t('parents.helpWhy')}</Text>
+          </View>
+        )}
+
         <View style={styles.section}>
           <Text style={styles.heading} accessibilityRole="header">{t('parents.next')}</Text>
-          <Text style={styles.line}>
-            {plan.next.guided.topic}. {t(`parents.why.${plan.reason}`, { topic: plan.helpsWith?.guided.topic })}
-          </Text>
-          {plan.review.length > 0 && <Text style={styles.line}>{t('parents.reviewFirst', { count: plan.review.length })}</Text>}
+          {review.length > 0 && <Text style={styles.line}>{t('parents.reviewFirst', { count: review.length })}</Text>}
+          {plans.map((p) => (
+            <SubjectNews key={p.subject} plan={p} rows={summary.lessons.filter((l) => l.lesson.subject === p.subject)} />
+          ))}
+          <DraftsNote />
         </View>
+
+        {takesCheck(child) && <Start child={child} />}
+        <View style={styles.section}>
+          <Text style={styles.heading} accessibilityRole="header">{t('voice.title', { name: child.name })}</Text>
+          <VoiceChoice allowed={child.voice} onChoose={(voice) => updateChild((c) => ({ ...c, voice }))} />
+        </View>
+        <ClassTopic child={child} chosen={progress.classLesson} />
+        <Text style={styles.note}>{t('parents.privacy')}</Text>
+        <Button kind="primary" label={t('recap.home')} onPress={home} />
+        <Button kind="quiet" label={t('parents.settings')} onPress={() => router.push('/setup')} />
+        {!erasing && <Button kind="quiet" label={t('parents.erase')} onPress={() => setErasing(true)} />}
+        {erasing && (
+          <>
+            <Button label={t('parents.eraseSure')} onPress={erase} />
+            <Button kind="quiet" label={t('parents.keep')} onPress={() => setErasing(false)} />
+          </>
+        )}
+      </ScrollView>
+    </Reading>
+  );
+}
+
+/** One subject: what comes next and why, then every lesson played in it. */
+function SubjectNews({ plan: { subject, status, plan }, rows }: { plan: SubjectPlan; rows: LessonSummary[] }) {
+  const { t } = useTranslation();
+  const { subjectName } = useNames();
+  return (
+    <View style={styles.subject}>
+      <Text style={styles.subjectName} accessibilityRole="header">{subjectName(subject)}</Text>
+      {plan.next && plan.reason ? (
+        <>
+          <Text style={styles.topic}>{plan.next.guided.topic}</Text>
+          <DraftTag lesson={plan.next} />
+          <Text style={styles.note}>{t(`parents.why.${plan.reason}`, { topic: plan.helpsWith?.guided.topic })}</Text>
+        </>
+      ) : (
+        <Text style={styles.note}>{t(status === 'done' ? 'parents.nextNone' : 'parents.noLessonYet')}</Text>
       )}
-      <Start child={child} />
-      <View style={styles.section}>
-        <Text style={styles.heading} accessibilityRole="header">{t('voice.title', { name: child.name })}</Text>
-        <VoiceChoice allowed={child.voice} onChoose={(voice) => updateChild((c) => ({ ...c, voice }))} />
-      </View>
-      <ClassTopic chosen={progress.classLesson} />
-      {summary.lessons.map((l) => (
+      {rows.map((l) => (
         <LessonRow key={l.lesson.id} row={l} />
       ))}
-      <Text style={styles.note}>{t('parents.privacy')}</Text>
-      <Button kind="primary" label={t('recap.home')} onPress={home} />
-      <Button kind="quiet" label={t('parents.settings')} onPress={() => router.push('/setup')} />
-      {!erasing && <Button kind="quiet" label={t('parents.erase')} onPress={() => setErasing(true)} />}
-      {erasing && (
-        <>
-          <Button label={t('parents.eraseSure')} onPress={erase} />
-          <Button kind="quiet" label={t('parents.keep')} onPress={() => setErasing(false)} />
-        </>
-      )}
-    </ScrollView>
+    </View>
   );
 }
 
 function Start({ child }: { child: Child }) {
   const { t } = useTranslation();
+  const { gradeName } = useNames();
   const start = startingPoint(child.check);
-  const { name } = child;
+  const { name, system } = child;
   return (
     <View style={styles.section}>
       <Text style={styles.heading} accessibilityRole="header">{t('parents.start')}</Text>
-      {start && <Text style={styles.line}>{t('parents.startLevel', { name, grade: start.level })}</Text>}
+      {start && <Text style={styles.line}>{t('parents.startLevel', { name, grade: gradeName(system, start.level) })}</Text>}
       <Text style={styles.note}>{t(start?.settled ? 'parents.startSettled' : start ? 'parents.startWhy' : 'parents.startNone', { name })}</Text>
     </View>
   );
 }
 
-function ClassTopic({ chosen }: { chosen: string | undefined }) {
+function ClassTopic({ child, chosen }: { child: Child; chosen: string | undefined }) {
   const { t } = useTranslation();
-  const choices = [{ id: undefined, topic: t('parents.classNone') }, ...LESSONS.map((l) => ({ id: l.id, topic: l.guided.topic }))];
+  const topics = classTopics(LESSONS, planFor(child));
+  if (topics.length === 0) return null;
+  const known = topics.some((l) => l.id === chosen) ? chosen : undefined;
+  const choices = [{ id: undefined, topic: t('parents.classNone') }, ...topics.map((l) => ({ id: l.id, topic: l.guided.topic }))];
   return (
     <View style={styles.section}>
       <Text style={styles.heading} accessibilityRole="header">{t('parents.class')}</Text>
@@ -123,11 +161,11 @@ function ClassTopic({ chosen }: { chosen: string | undefined }) {
       <View accessibilityRole="radiogroup" style={styles.choices}>
         {choices.map(({ id, topic }) => (
           <Pressable
-            key={topic}
+            key={id ?? 'none'}
             accessibilityRole="radio"
-            aria-checked={chosen === id}
+            aria-checked={known === id}
             onPress={() => updateProgress((p) => setClassLesson(p, id))}
-            style={[styles.choice, chosen === id && styles.chosen]}
+            style={[styles.choice, known === id && styles.chosen]}
           >
             <Text style={styles.line}>{topic}</Text>
           </Pressable>
@@ -138,13 +176,16 @@ function ClassTopic({ chosen }: { chosen: string | undefined }) {
 }
 
 function LessonRow({ row }: { row: LessonSummary }) {
-  const { t, i18n } = useTranslation();
-  const { recap, solved, total } = row;
-  const date = new Date(`${row.on}T12:00:00`).toLocaleDateString(i18n.language === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long' });
+  const { t } = useTranslation();
+  const { gradeName, subjectName } = useNames();
+  const system = useChild()?.system ?? 'american';
+  const { recap, solved, total, lesson } = row;
+  const date = new Date(`${row.on}T12:00:00`).toLocaleDateString(DATES[useAppLanguage()], { day: 'numeric', month: 'long' });
   return (
     <View style={styles.lesson}>
-      <Text style={styles.heading} accessibilityRole="header">{row.lesson.guided.topic}</Text>
-      <Text style={styles.note}>{t('parents.grade', { grade: row.lesson.grade, subject: t(`parents.${row.lesson.subject}`) })}</Text>
+      <Text style={styles.topic} accessibilityRole="header">{lesson.guided.topic}</Text>
+      <DraftTag lesson={lesson} />
+      <Text style={styles.note}>{t('parents.subjectGrade', { grade: gradeName(system, lesson.grade), subject: subjectName(lesson.subject) })}</Text>
       <Text style={styles.line}>
         {row.finished ? t('parents.lessonFinished', { date }) : t('parents.lessonOpen', { count: solved, total })}
         {row.again && ` ${t('parents.lessonAgain')}`}
@@ -170,8 +211,11 @@ const styles = StyleSheet.create({
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   choice: { minHeight: 48, justifyContent: 'center', borderWidth: 2, borderColor: color.line, borderRadius: 16, paddingHorizontal: 14 },
   chosen: { borderColor: color.ink, backgroundColor: color.sand },
+  subject: { gap: 4, paddingTop: 10, borderTopWidth: 2, borderTopColor: color.line },
+  subjectName: { fontFamily: font.bold, fontSize: 15, lineHeight: 21, color: color.tealDeep },
+  topic: { fontFamily: font.bold, fontSize: 18, lineHeight: 24, color: color.ink },
   heading: { fontFamily: font.title, fontSize: 21, lineHeight: 27, color: color.ink },
   line: { fontFamily: font.body, fontSize: 16, lineHeight: 23, color: color.ink },
-  lesson: { gap: 4, borderWidth: 2, borderColor: color.line, borderRadius: 20, padding: 16 },
+  lesson: { gap: 4, marginTop: 6, borderWidth: 2, borderColor: color.line, borderRadius: 20, padding: 16 },
   note: { fontFamily: font.body, fontSize: 14, lineHeight: 20, color: color.mute },
 });

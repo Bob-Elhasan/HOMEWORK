@@ -1,0 +1,238 @@
+{
+  "id": "en.g6.nat.since-then",
+  "curriculum": "moe-eg",
+  "subject": "english",
+  "grade": 6,
+  "status": "draft",
+  "language": "en",
+  "systems": ["national"],
+  "covers": [{ "system": "national", "code": "EN6-T2-U3-G" }],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Use the present perfect with since to say what has happened from a time in the past until now.",
+      "source_outcomes": ["English, Primary 6, term 2, unit 3 Hidden Gems of Egypt: present perfect, affirmative, negative and questions"]
+    }
+  ],
+  "skills": ["en.g6.grammar.present-perfect"],
+  "needs": [],
+  "explain": "The present perfect joins the past to now. We use have or has and then the third form of the verb, often with since.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Since last January, Nour ___ Luxor two times. Finish the sentence with the verb visit in the present perfect.",
+      "rubric": ["Sees that the time starts in the past and reaches now.", "Uses the helper that goes with Nour.", "Adds the third form of visit."],
+      "answer_key": "has visited",
+      "accept": ["nour's visited", "she's visited", "has been to"],
+      "hints": [
+        "The present perfect has two parts: a helper and a verb form.",
+        "First choose the helper for one person, then change visit to its third form.",
+        "Since Monday, Ali has played two matches. Has, then played. Now build the same two parts for Nour and visit."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "With since, the past simple on its own is enough.",
+      "exposing_question": "The time started last January. Has it finished, or does it reach today?"
+    }
+  ],
+  "explain_back": "Why does since tell us to use the present perfect and not only the past simple?",
+  "guided": {
+    "topic": "Since then until now",
+    "opening": {
+      "say": "Quick guess. In the words since last January, is that time over, or does it reach today?",
+      "board": { "kind": "text", "lines": ["since last January"] },
+      "options": [
+        { "text": "It is over", "reply": "Okay, keep that guess. We will test it.", "match": ["over", "it's over", "finished"] },
+        { "text": "It reaches today", "reply": "Okay, hold that idea while we look.", "match": ["today", "until today", "it reaches now", "until now"] },
+        { "text": "Not sure", "reply": "That's fine. A time line will help us.", "match": ["i don't know", "don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "time",
+        "skill": "en.g6.grammar.present-perfect",
+        "figured_out": "Since starts in the past and reaches now",
+        "practise": "seeing what since tells us about time",
+        "say": "We say since January. Nour went to Luxor in March and in the summer. Which time are we counting?",
+        "board": { "kind": "steps", "shape": "timeline", "items": [{ "label": "January", "text": "start" }, { "label": "March", "text": "Luxor" }, { "label": "summer", "text": "Luxor" }, { "label": "now", "text": "today" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "From January until now", "correct": true, "match": ["until now", "january to now", "from january to today"] },
+            { "text": "Only January", "match": ["january only", "just january"] },
+            { "text": "Only next year", "match": ["next year", "the future"] }
+          ]
+        },
+        "hints": [
+          "Look at both ends of the time line.",
+          "The word since gives the start. Where is the other end?",
+          "If I say I am here since eight o'clock, the time begins at eight and goes on while I speak. Now read Nour's line."
+        ],
+        "hint_shows": [{ "focus": [0, 3] }, null, null],
+        "win": "Yes. It begins in January and comes all the way to now."
+      },
+      {
+        "id": "helper",
+        "skill": "en.g6.grammar.present-perfect",
+        "figured_out": "One person takes has",
+        "practise": "choosing have or has",
+        "say": "This tense needs a helper. We say I have and you have. What goes with Nour?",
+        "board": { "kind": "table", "head": ["Who", "Helper"], "rows": [["I, you, we, they", "have"], ["he, she, Nour", "?"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "has", "correct": true, "match": ["she has", "nour has"] },
+            { "text": "have", "match": ["she have", "nour have"] },
+            { "text": "is", "match": ["she is", "nour is"] }
+          ]
+        },
+        "hints": [
+          "Nour is one girl. We can call her she.",
+          "Is it she have, she has or she is, when we talk about things she owns?",
+          "My brother has a bike, and my friends have bikes. One person, or many? Now think about Nour."
+        ],
+        "hint_shows": [null, { "focus": [1] }, null],
+        "win": "Right. Nour is one person, so she takes has."
+      },
+      {
+        "id": "form",
+        "skill": "en.g6.grammar.present-perfect",
+        "figured_out": "The third form of visit ends in ed",
+        "practise": "choosing the verb form that follows have or has",
+        "say": "After the helper we need the third form of the verb. Which is the third form of visit?",
+        "board": { "kind": "table", "head": ["First", "Second", "Third"], "rows": [["play", "played", "played"], ["see", "saw", "seen"], ["visit", "visited", "?"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "visited", "correct": true, "match": ["its visited"] },
+            { "text": "visiting", "match": ["its visiting"] },
+            { "text": "visits", "match": ["its visits"] }
+          ]
+        },
+        "hints": [
+          "Visit is a regular verb, like play.",
+          "Look at the row for play. How are the second and third forms made?",
+          "The verb clean is regular: clean, cleaned, cleaned. Now do the same with visit."
+        ],
+        "hint_shows": [null, { "focus": [0] }, null],
+        "win": "Yes. A regular verb takes ed in the second and third forms."
+      },
+      {
+        "id": "final",
+        "skill": "en.g6.grammar.present-perfect",
+        "figured_out": "Has plus visited makes the present perfect",
+        "practise": "building the present perfect with since",
+        "say": "Now put the two parts together. Since last January, Nour ... Luxor two times.",
+        "board": { "kind": "text", "lines": ["Since last January,", "Nour ___ Luxor two times.", "(visit)"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "have visited": "Good verb form. But Nour is one person. Which helper goes with she?",
+            "is visiting": "That is for something happening right now. We are counting from January.",
+              "visits": "That is for a habit. We are counting from January until now.",
+            "has visit": "Good helper. Now put visit in its third form."
+          }
+        },
+        "hints": [
+          "The present perfect has two parts: a helper and a verb form.",
+          "First choose the helper for one person, then change visit to its third form.",
+          "Since Monday, Ali has played two matches. Has, then played. Now build the same two parts for Nour and visit."
+        ],
+        "hint_shows": [{ "focus": [1] }, null, null],
+        "win": "Excellent. Nour has visited Luxor two times since last January.",
+        "win_board": { "kind": "table", "head": ["Helper", "Third form"], "rows": [["has", "visited"]] }
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is another one. Youssef cleaned one room on Friday and one on Sunday. Today he may clean more.",
+        "board": { "kind": "steps", "shape": "timeline", "items": [{ "label": "Friday", "text": "room 1" }, { "label": "Sunday", "text": "room 2" }, { "label": "now", "text": "today" }] }
+      },
+      {
+        "say": "The time starts on Friday and reaches now. So we need the present perfect.",
+        "board": { "kind": "text", "lines": ["Since Friday,", "Youssef ___ two rooms."] },
+        "show": { "write": ["helper + third form"] }
+      },
+      {
+        "say": "Youssef is one boy, so has. Clean becomes cleaned. Since Friday, Youssef has cleaned two rooms.",
+        "board": { "kind": "text", "lines": ["Since Friday,", "Youssef has cleaned two rooms."], "mark": ["has cleaned"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "en.g6.grammar.present-perfect",
+        "figured_out": "The present perfect with since",
+        "practise": "building the present perfect with since",
+        "say": "This one is about \"Since then until now\". What goes in the gap?",
+        "board": { "kind": "text", "lines": ["Since Monday,", "Adam ___ three stories.", "(read)"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "have read": "Adam is one person. Which helper goes with he?",
+            "is reading": "That is about this moment. We are counting since Monday.",
+            "reads": "That is for a habit. We are counting since Monday."
+          }
+        },
+        "hints": [
+          "You need two parts: a helper and a verb form.",
+          "Which helper goes with one boy? The third form of read is written like the first.",
+          "Since May, Hana has written two letters. Has, then written. Now do it for Adam and read."
+        ],
+        "win": "Yes. Since Monday, Adam has read three stories."
+      },
+      {
+        "id": "review-2",
+        "skill": "en.g6.grammar.present-perfect",
+        "figured_out": "The present perfect with since",
+        "practise": "building the present perfect with since",
+        "say": "This one is about \"Since then until now\". What goes in the gap?",
+        "board": { "kind": "text", "lines": ["Since September,", "my friends ___ five matches.", "(play)"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "has played": "My friends are more than one person. Which helper goes with they?",
+            "are playing": "That is about this moment. We are counting since September."
+          }
+        },
+        "hints": [
+          "You need two parts: a helper and a verb form.",
+          "My friends means they. Which helper goes with they? Play is regular.",
+          "Since June, we have cooked ten meals. Have, then cooked. Now do it for your friends and play."
+        ],
+        "win": "Yes. Since September, my friends have played five matches."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Since Monday, Adam ___ three stories. Finish the sentence with the verb read in the present perfect.",
+        "rubric": ["Uses the helper for one person.", "Uses the third form of read."],
+        "answer_key": "has read",
+        "accept": ["has red", "he's read", "adam's read"],
+        "hints": [
+          "You need two parts: a helper and a verb form.",
+          "Which helper goes with one boy? The third form of read is written like the first.",
+          "Since May, Hana has written two letters. Has, then written. Now do it for Adam and read."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Since September, my friends ___ five matches. Finish the sentence with the verb play in the present perfect.",
+        "rubric": ["Uses the helper for more than one person.", "Uses the third form of play."],
+        "answer_key": "have played",
+        "accept": ["they've played"],
+        "hints": [
+          "You need two parts: a helper and a verb form.",
+          "My friends means they. Which helper goes with they? Play is regular.",
+          "Since June, we have cooked ten meals. Have, then cooked. Now do it for your friends and play."
+        ]
+      }
+    ]
+  }
+}

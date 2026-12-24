@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Animated, Easing, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Platform, Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 import { useStill } from '../lib/useStill';
 import type { Talk } from '../voice/useTalk';
+import { Text } from './Text';
 import { color, font } from './theme';
 
 const SIZE = 84;

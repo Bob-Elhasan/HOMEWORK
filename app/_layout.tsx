@@ -11,6 +11,7 @@ import { initI18n } from '../src/lib/i18n';
 import { loadChild } from '../src/child/child-store';
 import { loadProgress } from '../src/lesson/progress-store';
 import { mic } from '../src/voice/mic';
+import { Reading } from '../src/ui/Text';
 import { color } from '../src/ui/theme';
 
 // Initialise before any screen renders so t() never returns raw keys.
@@ -27,7 +28,9 @@ export default function RootLayout() {
   if (!ready || (!loaded && !failed)) return null;
   return (
     <SafeAreaProvider>
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.bg } }} />
+      <Reading>
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.bg } }} />
+      </Reading>
     </SafeAreaProvider>
   );
 }

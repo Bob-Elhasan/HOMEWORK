@@ -1,0 +1,221 @@
+{
+  "id": "sc.g4.intl.grass-holds-soil",
+  "curriculum": "international",
+  "subject": "science",
+  "grade": 4,
+  "status": "draft",
+  "language": "en",
+  "systems": ["american", "ib"],
+  "covers": [
+    { "system": "american", "code": "4-ESS1, 4-ESS2, 4-ESS3" },
+    { "system": "ib", "code": "PYP-SC-ES" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Use a fair test to explain how running water carries soil away and how plants slow this down.",
+      "source_outcomes": ["NGSS 4-ESS2-1", "IB PYP science, Earth and space"]
+    }
+  ],
+  "skills": ["sc.g4.earth.erosion"],
+  "needs": [],
+  "explain": "Moving water can carry soil away. This is called erosion. Plant roots hold the soil together, so less of it washes off.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Sara has two sloping trays of soil. Tray A has grass and tray B is bare. She pours the same water on each, and A loses less soil. She cuts all the grass leaves off tray A and pours again. A still loses little. Which part of the grass holds the soil?",
+      "rubric": ["Sees that cutting the leaves off did not stop the soil being held.", "Names the roots, the part still in the soil."],
+      "answer_key": "roots",
+      "accept": ["root", "the roots", "grass roots", "its roots"],
+      "hints": [
+        "After the cutting, what part of the grass is still there?",
+        "Picture pulling up a clump of grass. What comes up hanging under it, covered in soil?",
+        "A net bag keeps oranges together even though they could roll apart. Something under the ground works like a net for soil."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Only the leaves protect soil, because they are the part we can see.",
+      "exposing_question": "The leaves were cut off and the soil still stayed. So what else was doing the work?"
+    }
+  ],
+  "explain_back": "In your own words, why does a hill with plants lose less soil than a bare hill?",
+  "guided": {
+    "topic": "Water and soil",
+    "opening": {
+      "say": "Quick guess first. You pour water on a sloping tray of bare soil. What happens to the soil?",
+      "board": { "kind": "table", "head": ["", "Tray A", "Tray B"], "rows": [["Slope", "same", "same"], ["Cover", "grass", "bare"]] },
+      "options": [
+        { "text": "Some washes away", "reply": "Okay, keep that guess. We'll test it.", "match": ["washes away", "it moves", "goes down", "goes with the water"] },
+        { "text": "All of it stays put", "reply": "Okay, let's check that idea with a test.", "match": ["stays", "nothing happens", "it stays put"] },
+        { "text": "Not sure", "reply": "That's fine. Sara's trays will show us.", "match": ["i don't know", "don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "fair",
+        "figured_out": "Only the grass is different",
+        "practise": "finding the one thing that changes in a test",
+        "say": "Look at Sara's table. What is the only thing that is different for the two trays?",
+        "board": { "kind": "table", "head": ["", "Tray A", "Tray B"], "rows": [["Slope", "same", "same"], ["Water", "1 cup", "1 cup"], ["Cover", "grass", "bare"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "The grass cover", "correct": true, "match": ["grass", "cover", "one has grass", "what covers it"] },
+            { "text": "The slope", "match": ["slope", "how steep"] },
+            { "text": "The amount of water", "match": ["water", "cup"] }
+          ]
+        },
+        "hints": [
+          "Read each row. Which row has two different words?",
+          "The slope matches and the cups match. What is left?",
+          "In a race on the same track at the same time, only the runners differ. Here, find the one row that does not match."
+        ],
+        "hint_shows": [null, { "focus": [2] }, null],
+        "win": "Yes. Only the cover is different, so this is a fair test."
+      },
+      {
+        "id": "carry",
+        "skill": "sc.g4.earth.erosion",
+        "figured_out": "Moving water carries soil away",
+        "practise": "explaining that moving water carries soil",
+        "say": "The water from tray B comes out muddy brown. What does that tell us?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "water poured" }, { "text": "runs downhill" }, { "text": "comes out brown" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "It is carrying soil", "correct": true, "match": ["carrying soil", "soil is in it", "it took the soil", "soil washed away", "mud is in it"] },
+            { "text": "The tray is brown", "match": ["brown tray", "the tray's colour"] },
+            { "text": "Water turns brown by itself", "match": ["by itself", "turns brown on its own"] }
+          ]
+        },
+        "hints": [
+          "The water was clear when she poured it. What did it touch on the way down?",
+          "Brown is the colour of something in the tray. What could be riding along in the water?",
+          "If you rinse muddy shoes, the water turns dark because mud comes off with it. Now think about tray B."
+        ],
+        "win": "Right. The water carries bits of soil with it. That is called erosion."
+      },
+      {
+        "id": "final",
+        "skill": "sc.g4.earth.erosion",
+        "figured_out": "Roots hold soil in place",
+        "practise": "naming the part of a plant that holds soil",
+        "say": "Sara cuts off all the leaves, and tray A still keeps its soil. Which part of the grass is holding it?",
+        "board": { "kind": "table", "head": ["Tray", "Soil lost"], "rows": [["A with grass", "a little"], ["B bare", "a lot"], ["A, leaves cut", "a little"]] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "leaves": "Leaves do slow raindrops. But she cut them off, and the soil still stayed. What is left?",
+            "stem": "Short stems can help a little. What part spreads out deep inside the soil?"
+          }
+        },
+        "hints": [
+          "After the cutting, what part of the grass is still there?",
+          "Picture pulling up a clump of grass. What comes up hanging under it, covered in soil?",
+          "A net bag keeps oranges together even though they could roll apart. Something under the ground works like a net for soil."
+        ],
+        "hint_shows": [{ "focus": [2] }, null, null],
+        "win": "Yes, the roots. They spread through the soil and hold it like a net.",
+        "win_board": { "kind": "steps", "shape": "line", "items": [{ "text": "roots spread" }, { "text": "soil held" }, { "text": "less erosion" }] }
+      },
+      {
+        "id": "use",
+        "figured_out": "Plants can protect a slope",
+        "practise": "using a test result to choose a plan",
+        "say": "A family's garden has a bare slope that loses soil when it is watered. What would help most?",
+        "board": { "kind": "cards", "cards": [{ "text": "plant grass on it" }, { "text": "pour water faster" }, { "text": "make it steeper" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Plant grass on it", "correct": true, "match": ["grass", "plant grass", "grow plants", "add plants"] },
+            { "text": "Pour water faster", "match": ["faster", "more water"] },
+            { "text": "Make it steeper", "match": ["steeper"] }
+          ]
+        },
+        "hints": [
+          "Which tray lost less soil in Sara's test?",
+          "We want the soil held in place. Which plan gives it something to hold it?",
+          "A rug with a grip mat under it does not slide. A slope needs something that grips too."
+        ],
+        "win": "Exactly. Plants on a slope help to keep the soil where it is."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is another test. Wind is like water: it can move things too. Adam has two plates of dry sand.",
+        "board": { "kind": "table", "head": ["", "Plate C", "Plate D"], "rows": [["Sand", "dry", "dry"], ["Cover", "none", "pebbles"]] }
+      },
+      {
+        "say": "He fans both plates the same way, away from everyone's eyes. More sand flies off plate C.",
+        "board": { "kind": "table", "head": ["", "Plate C", "Plate D"], "rows": [["Cover", "none", "pebbles"], ["Sand lost", "a lot", "a little"]] },
+        "show": { "focus": [1] }
+      },
+      {
+        "say": "Only the cover changed, so the pebbles protected the sand. A cover can stop wind or water from carrying things off.",
+        "board": { "kind": "table", "head": ["", "Plate C", "Plate D"], "rows": [["Cover", "none", "pebbles"], ["Sand lost", "a lot", "a little"]] },
+        "show": { "write": ["a cover protects"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "sc.g4.earth.erosion",
+        "figured_out": "How water moves soil",
+        "practise": "naming what washes soil away",
+        "say": "This one is about \"Water and soil\". What do you think?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "bare hill" }, { "text": "heavy rain" }, { "text": "less soil on top" }] },
+        "answer": { "type": "text", "question_id": "q2" },
+        "hints": [
+          "Think about what the muddy water did in the tray.",
+          "Moving water takes soil with it. What is the name for that?",
+          "Desert wind slowly wears a rock and carries the grains off. Water does this to a hill too. We named it with the muddy tray."
+        ],
+        "win": "Yes, erosion. The rain carries soil down the hill."
+      },
+      {
+        "id": "review-2",
+        "skill": "sc.g4.earth.erosion",
+        "figured_out": "What holds soil on a slope",
+        "practise": "naming the part of a plant that holds soil",
+        "say": "This one is about \"Water and soil\". What do you think?",
+        "board": { "kind": "cards", "cards": [{ "text": "flowers" }, { "text": "tree bark" }, { "text": "under the ground" }] },
+        "answer": { "type": "text", "question_id": "q3" },
+        "hints": [
+          "Which part of a tree is hidden in the soil?",
+          "It drinks water and it also grips the ground.",
+          "A tent stays up because pegs go down into the ground. A tree has parts that go down and grip too."
+        ],
+        "win": "Yes, the roots. They grip the soil on the river bank."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Heavy rain falls on a bare hill. The water runs down brown, and the hill slowly loses soil. What is this wearing away and carrying off called?",
+        "rubric": ["Sees that water moves the soil.", "Uses the word erosion."],
+        "answer_key": "erosion",
+        "accept": ["soil erosion", "water erosion", "eroding"],
+        "hints": [
+          "Think about what the muddy water did in the tray.",
+          "Moving water takes soil with it. What is the name for that?",
+          "Desert wind slowly wears a rock and carries the grains off. Water does this to a hill too. We named it with the muddy tray."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Trees grow along a river bank. The bank with trees crumbles less than a bank with none. Which part of the trees grips the soil?",
+        "rubric": ["Thinks about the part inside the soil.", "Names the roots."],
+        "answer_key": "roots",
+        "accept": ["root", "the roots", "tree roots", "their roots"],
+        "hints": [
+          "Which part of a tree is hidden in the soil?",
+          "It drinks water and it also grips the ground.",
+          "A tent stays up because pegs go down into the ground. A tree has parts that go down and grip too."
+        ]
+      }
+    ]
+  }
+}

@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { HELPLINES } from '../../supabase/functions/_shared/tutor/safety';
 import { BoardView } from '../board/BoardView';
 import { ageForGrade, Eko } from '../eko/Eko';
 import {
@@ -27,7 +26,10 @@ import {
 import { languageOf, type GuidedLesson } from '../lesson/types';
 import { useTalk } from '../voice/useTalk';
 import { Button } from './Button';
+import { Helplines } from './Helplines';
 import { MicButton } from './MicButton';
+import { Field, Reading, Text } from './Text';
+import { DraftTag } from './Drafts';
 import { color, font, MAX_WIDTH } from './theme';
 
 const EKO_MIN = 90;
@@ -125,109 +127,108 @@ export function LessonScreen({ lesson, start, onChange, end }: Props) {
   const { board, show } = boardOf(lesson, s);
 
   return (
-    <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <StatusBar style="dark" />
-      <ScrollView
-        ref={scroll}
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 12 }]}
-        keyboardShouldPersistTaps="handled"
-      >
-        <View style={styles.header}>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('lesson.back')} onPress={leave} style={styles.close}>
-            <Text style={styles.closeText}>✕</Text>
-          </Pressable>
-          <View
-            style={styles.progress}
-            accessible
-            accessibilityRole="progressbar"
-            accessibilityLabel={t('lesson.progress', { step: Math.max(1, s.index + 1), total })}
-          >
-            {s.log.map((row) => (
-              <View key={row.id} style={[styles.dot, row.solved && styles.dotDone]} />
-            ))}
+    <Reading lang={lang}>
+      <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <StatusBar style="dark" />
+        <ScrollView
+          ref={scroll}
+          contentContainerStyle={[styles.content, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 12 }]}
+          keyboardShouldPersistTaps="handled"
+        >
+          <View style={styles.header}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('lesson.back')} onPress={leave} style={styles.close}>
+              <Text style={styles.closeText}>✕</Text>
+            </Pressable>
+            <View
+              style={styles.progress}
+              accessible
+              accessibilityRole="progressbar"
+              accessibilityLabel={t('lesson.progress', { step: Math.max(1, s.index + 1), total })}
+            >
+              {s.log.map((row) => (
+                <View key={row.id} style={[styles.dot, row.solved && styles.dotDone]} />
+              ))}
+            </View>
+            <Button kind="quiet" label={t(talk.sound ? 'lesson.soundOn' : 'lesson.soundOff')} onPress={talk.toggleSound} />
           </View>
-          <Button kind="quiet" label={t(talk.sound ? 'lesson.soundOn' : 'lesson.soundOff')} onPress={talk.toggleSound} />
-        </View>
 
-        {s.showHelplines && (
-          <View style={styles.helplines}>
-            <Text style={styles.helpTitle}>{t('lesson.helplines')}</Text>
-            {HELPLINES.numbers.map((h) => (
-              <Text key={h.number} style={styles.helpRow} selectable>{`${h.label}: ${h.number}`}</Text>
-            ))}
-          </View>
-        )}
-        {!paused && (
-          <View style={[styles.homework, s.explain && styles.example]}>
-            <Text style={styles.question}>{s.explain ? t('lesson.example') : currentQuestion(lesson, s).think_prompt}</Text>
-            <BoardView board={board} show={show} touch={asking && !s.explain} lang={lang} />
-          </View>
-        )}
+          {s.showHelplines && <Helplines />}
+          {!paused && <DraftTag lesson={lesson} />}
+          {!paused && (
+            <View style={[styles.homework, s.explain && styles.example]}>
+              <Text style={styles.question}>{s.explain ? t('lesson.example') : currentQuestion(lesson, s).think_prompt}</Text>
+              {/* The board turns itself round for Arabic, so the screen must not do it a second time. */}
+              <Reading lang="en" fill={false}>
+                <BoardView board={board} show={show} touch={asking && !s.explain} lang={lang} />
+              </Reading>
+            </View>
+          )}
 
-        <View style={[styles.stage, paused && styles.stagePaused]}>
-          <View style={styles.sand} />
-          <View style={styles.bubble} accessibilityLiveRegion="polite">
-            {s.heard && <Text style={styles.heard}>{t('lesson.heard', { answer: s.heard })}</Text>}
-            <Text style={styles.say}>{s.say}</Text>
-            {s.undo && s.phase === 'question' && (
-              <Pressable accessibilityRole="button" onPress={() => act((x) => notWhatISaid(lesson, x))} style={styles.undo} hitSlop={8}>
-                <Text style={styles.undoText}>{t('lesson.notSaid')}</Text>
-              </Pressable>
-            )}
+          <View style={[styles.stage, paused && styles.stagePaused]}>
+            <View style={styles.sand} />
+            <View style={styles.bubble} accessibilityLiveRegion="polite">
+              {s.heard && <Text style={styles.heard}>{t('lesson.heard', { answer: s.heard })}</Text>}
+              <Text style={styles.say}>{s.say}</Text>
+              {s.undo && s.phase === 'question' && (
+                <Pressable accessibilityRole="button" onPress={() => act((x) => notWhatISaid(lesson, x))} style={styles.undo} hitSlop={8}>
+                  <Text style={styles.undoText}>{t('lesson.notSaid')}</Text>
+                </Pressable>
+              )}
+            </View>
+            <View
+              style={[styles.eko, paused && styles.ekoPaused]}
+              onLayout={({ nativeEvent: { layout } }) => setEkoSize(Math.min(layout.width, layout.height, EKO_MAX))}
+            >
+              <Eko mood={s.mood} age={age} talking={talk.talking} listening={talk.listening} size={ekoSize} />
+            </View>
           </View>
-          <View
-            style={[styles.eko, paused && styles.ekoPaused]}
-            onLayout={({ nativeEvent: { layout } }) => setEkoSize(Math.min(layout.width, layout.height, EKO_MAX))}
-          >
-            <Eko mood={s.mood} age={age} talking={talk.talking} listening={talk.listening} size={ekoSize} />
-          </View>
-        </View>
 
-        {paused ? (
-          <View style={styles.pad}>
-            <Button label={t('lesson.stopToday')} onPress={leave} />
-            <Button label={t('lesson.backToLesson')} onPress={() => act((x) => goOn(lesson, x))} />
-            <TypeRow key="paused" onSend={(text) => act((x) => answerText(lesson, x, text))} />
-          </View>
-        ) : (
-          <View style={styles.pad}>
-            {answersOpen && options.length > 0 && (
-              <View style={[styles.options, long && styles.optionsLong]}>
-                {options.map((o, i) => (
-                  <Button key={o.text} label={o.text} long={long} style={!long && styles.option} onPress={() => act((x) => answerChoice(lesson, x, i))} />
-                ))}
-              </View>
-            )}
-            {answersOpen && step?.answer.type === 'number' && (
-              <NumberInput key={`${step.id}/${s.draft}`} start={s.draft} unit={step.answer.unit} onCheck={(text) => act((x) => answerText(lesson, x, text))} />
-            )}
-            {answersOpen && step?.answer.type === 'fraction' && (
-              <FractionInput key={`${step.id}/${s.draft}`} start={s.draft} onCheck={(text) => act((x) => answerText(lesson, x, text))} />
-            )}
-            {answersOpen && (tapping || step?.answer.type === 'text') && <TypeRow onSend={(text) => act((x) => answerText(lesson, x, text))} />}
-            {s.phase === 'won' && (
-              <Button kind="primary" label={t(last ? 'lesson.finish' : 'lesson.continue')} onPress={() => act((x) => goOn(lesson, x))} />
-            )}
-            {s.explain && (
-              <View style={styles.helpers}>
-                <Button style={styles.helper} label={t('lesson.skipExample')} onPress={() => act((x) => skipExample(lesson, x))} />
-                <Button kind="primary" style={styles.helper} label={t('lesson.nextBeat')} onPress={() => act((x) => nextBeat(lesson, x))} />
-              </View>
-            )}
-            {asking && !s.explain && <MicButton talk={talk} />}
-            {asking && !s.explain && (
-              <View style={styles.helpers}>
-                {step && <Button kind="quiet" style={styles.helper} label={t('lesson.hint')} onPress={() => act((x) => askHint(lesson, x))} />}
-                {step && <Button kind="quiet" style={styles.helper} label={t('lesson.showMe')} onPress={() => act((x) => showMe(lesson, x))} />}
-                {step && !talk.canTalk && <Button kind="quiet" style={styles.helper} label={t('lesson.tellMe')} onPress={() => act((x) => askForAnswer(lesson, x))} />}
-                <Button kind="quiet" style={styles.helper} label={t('lesson.repeat')} disabled={!talk.sound} onPress={() => speak(s)} />
-                <Button kind="quiet" style={styles.helper} label={t(talk.canTalk ? 'lesson.tap' : 'lesson.type')} selected={tapping} onPress={() => setTapping((v) => !v)} />
-              </View>
-            )}
-          </View>
-        )}
-      </ScrollView>
-    </KeyboardAvoidingView>
+          {paused ? (
+            <View style={styles.pad}>
+              <Button label={t('lesson.stopToday')} onPress={leave} />
+              <Button label={t('lesson.backToLesson')} onPress={() => act((x) => goOn(lesson, x))} />
+              <TypeRow key="paused" onSend={(text) => act((x) => answerText(lesson, x, text))} />
+            </View>
+          ) : (
+            <View style={styles.pad}>
+              {answersOpen && options.length > 0 && (
+                <View style={[styles.options, long && styles.optionsLong]}>
+                  {options.map((o, i) => (
+                    <Button key={o.text} label={o.text} long={long} style={!long && styles.option} onPress={() => act((x) => answerChoice(lesson, x, i))} />
+                  ))}
+                </View>
+              )}
+              {answersOpen && step?.answer.type === 'number' && (
+                <NumberInput key={`${step.id}/${s.draft}`} start={s.draft} unit={step.answer.unit} onCheck={(text) => act((x) => answerText(lesson, x, text))} />
+              )}
+              {answersOpen && step?.answer.type === 'fraction' && (
+                <FractionInput key={`${step.id}/${s.draft}`} start={s.draft} onCheck={(text) => act((x) => answerText(lesson, x, text))} />
+              )}
+              {answersOpen && (tapping || step?.answer.type === 'text') && <TypeRow onSend={(text) => act((x) => answerText(lesson, x, text))} />}
+              {s.phase === 'won' && (
+                <Button kind="primary" label={t(last ? 'lesson.finish' : 'lesson.continue')} onPress={() => act((x) => goOn(lesson, x))} />
+              )}
+              {s.explain && (
+                <View style={styles.helpers}>
+                  <Button style={styles.helper} label={t('lesson.skipExample')} onPress={() => act((x) => skipExample(lesson, x))} />
+                  <Button kind="primary" style={styles.helper} label={t('lesson.nextBeat')} onPress={() => act((x) => nextBeat(lesson, x))} />
+                </View>
+              )}
+              {asking && !s.explain && <MicButton talk={talk} />}
+              {asking && !s.explain && (
+                <View style={styles.helpers}>
+                  {step && <Button kind="quiet" style={styles.helper} label={t('lesson.hint')} onPress={() => act((x) => askHint(lesson, x))} />}
+                  {step && <Button kind="quiet" style={styles.helper} label={t('lesson.showMe')} onPress={() => act((x) => showMe(lesson, x))} />}
+                  {step && !talk.canTalk && <Button kind="quiet" style={styles.helper} label={t('lesson.tellMe')} onPress={() => act((x) => askForAnswer(lesson, x))} />}
+                  <Button kind="quiet" style={styles.helper} label={t('lesson.repeat')} disabled={!talk.sound} onPress={() => speak(s)} />
+                  <Button kind="quiet" style={styles.helper} label={t(talk.canTalk ? 'lesson.tap' : 'lesson.type')} selected={tapping} onPress={() => setTapping((v) => !v)} />
+                </View>
+              )}
+            </View>
+          )}
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </Reading>
   );
 }
 
@@ -241,7 +242,7 @@ function TypeRow({ onSend }: { onSend: (text: string) => void }) {
   };
   return (
     <View style={styles.typeRow}>
-      <TextInput
+      <Field
         accessibilityLabel={t('lesson.typeHere')}
         placeholder={t('lesson.typeHere')}
         placeholderTextColor={color.mute}
@@ -273,9 +274,9 @@ function FractionInput({ start = '', onCheck }: { start?: string; onCheck: (text
   return (
     <View style={styles.fractionRow}>
       <View style={styles.fraction}>
-        <TextInput {...box} accessibilityLabel={t('lesson.top')} value={top} onChangeText={digits(setTop)} />
+        <Field {...box} accessibilityLabel={t('lesson.top')} value={top} onChangeText={digits(setTop)} />
         <View style={styles.fractionLine} />
-        <TextInput {...box} accessibilityLabel={t('lesson.bottom')} value={bottom} onChangeText={digits(setBottom)} />
+        <Field {...box} accessibilityLabel={t('lesson.bottom')} value={bottom} onChangeText={digits(setBottom)} />
       </View>
       <Button kind="primary" label={t('lesson.check')} disabled={!ready} onPress={check} style={styles.check} />
     </View>
@@ -291,7 +292,7 @@ function NumberInput({ start = '', unit, onCheck }: { start?: string; unit?: str
   };
   return (
     <View style={styles.fractionRow}>
-      <TextInput
+      <Field
         accessibilityLabel={unit ? t('lesson.answerIn', { unit }) : t('lesson.answer')}
         keyboardType="decimal-pad"
         maxLength={7}
@@ -346,7 +347,4 @@ const styles = StyleSheet.create({
   number: { width: 110, height: 56, fontSize: 24, textAlign: 'center', padding: 0 },
   unit: { fontFamily: font.bold, fontSize: 17, color: color.ink, marginStart: -10 },
   check: { minWidth: 110 },
-  helplines: { borderRadius: 16, backgroundColor: color.sand, padding: 14, gap: 4 },
-  helpTitle: { fontFamily: font.bold, fontSize: 16, lineHeight: 22, color: color.ink },
-  helpRow: { fontFamily: font.bold, fontSize: 20, lineHeight: 28, color: color.ink },
 });

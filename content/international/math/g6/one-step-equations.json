@@ -1,0 +1,289 @@
+{
+  "id": "ma.g6.intl.one-step-equations",
+  "curriculum": "international",
+  "subject": "math",
+  "grade": 6,
+  "status": "draft",
+  "language": "en",
+  "systems": ["american", "british", "ib"],
+  "covers": [
+    { "system": "american", "code": "6.EE.B" },
+    { "system": "british", "code": "MA-KS3-A-7" },
+    { "system": "ib", "code": "MYP-MA-AL" }
+  ],
+  "order": 20,
+  "learning_objectives": [
+    {
+      "text": "Write a one-step equation for a situation, solve it with the inverse operation, and check the value.",
+      "source_outcomes": ["CCSS.MATH.CONTENT.6.EE.B.7", "England Key Stage 3, solve linear equations"]
+    }
+  ],
+  "skills": ["ma.g6.equations.one-step"],
+  "needs": [],
+  "explain": "An equation says two amounts are equal. To find the unknown, undo what was done to it, and do the same to both sides.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Karim buys 4 notebooks that all cost the same. He pays 52 pounds. Write an equation using n for the price of one notebook. What is n?",
+      "rubric": ["Writes 4n = 52, or says 4 times n is 52.", "Divides both sides by 4.", "Checks that 4 lots of the value make 52."],
+      "answer_key": "13",
+      "key_check": "52/4",
+      "hints": [
+        "The 4 equal parts together make 52. You want just one part.",
+        "n has been multiplied by 4. Use the operation that undoes that, on 52 as well.",
+        "Another one: 3 n equals 21. Divide both sides by 3, so n is 7, because 3 times 7 is 21. Now undo the 4 in yours."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "4n means 4 plus n, so we take 4 away from 52.",
+      "exposing_question": "If one notebook cost 48 pounds, what would 4 notebooks cost?"
+    },
+    {
+      "wrong_idea": "To solve the equation we multiply again, because it has a times in it.",
+      "exposing_question": "Should one notebook cost more or less than all 4 together?"
+    }
+  ],
+  "explain_back": "In your own words, why did we divide to find n, and how can you check it?",
+  "guided": {
+    "topic": "One-step equations",
+    "opening": {
+      "say": "Quick guess first. Is one notebook more than 10 pounds, or less than 10 pounds?",
+      "bars": [
+        { "label": "4n", "parts": 4, "fills": [4] },
+        { "label": "52", "parts": 1, "fills": [1] }
+      ],
+      "options": [
+        { "text": "More than 10", "reply": "Okay, hold on to that. We'll check it.", "match": ["more", "over 10"] },
+        { "text": "Less than 10", "reply": "Okay, keep that guess. We'll test it.", "match": ["less", "under 10"] },
+        { "text": "Not sure", "reply": "That's fine. The bars will help us.", "match": ["i don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "unknown",
+        "figured_out": "n stands for the price of one notebook",
+        "practise": "saying what a letter stands for",
+        "say": "Before we solve anything, what does n stand for here?",
+        "bars": [{ "label": "4n", "parts": 4, "fills": [4] }],
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "The price of one notebook", "correct": true, "match": ["price of one", "price of a notebook", "one notebook", "cost of one", "how much one costs"] },
+            { "text": "How many notebooks there are", "match": ["how many", "number of notebooks"] },
+            { "text": "All the money he pays", "match": ["all the money", "the total", "what he pays"] }
+          ]
+        },
+        "hints": [
+          "Read the question again. What is n used for?",
+          "We already know how many notebooks and how much money. What is still unknown?",
+          "If 6 pens cost the same each and p is the unknown, p is what a single pen costs. Now do the same for n."
+        ],
+        "win": "Yes. n is the price of one notebook, in pounds."
+      },
+      {
+        "id": "write",
+        "skill": "ma.g6.equations.one-step",
+        "figured_out": "The story is 4n = 52",
+        "practise": "writing an equation for a situation",
+        "say": "Look at the two bars. They are the same length. Which equation says that?",
+        "bars": [
+          { "label": "4n", "parts": 4, "fills": [4] },
+          { "label": "52", "parts": 1, "fills": [1] }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "4 times n equals 52", "correct": true, "match": ["4n equals 52", "four n equals fifty two", "four times n is fifty two", "4n is 52", "the first one"] },
+            { "text": "4 plus n equals 52", "match": ["4 plus n", "four plus n"] },
+            { "text": "52 times 4 equals n", "match": ["52 times 4", "fifty two times four"] }
+          ]
+        },
+        "hints": [
+          "How many notebooks cost n pounds each?",
+          "Four equal prices sit side by side. Is that adding 4, or 4 lots of something?",
+          "For 3 tickets at t pounds each, costing 30 pounds, we write 3 t equals 30. Write the notebooks the same way."
+        ],
+        "hint_shows": [{ "point": [{ "bar": "4n", "piece": 0 }] }, null, null],
+        "win": "Right. 4 n equals 52. The 4 n means 4 lots of n."
+      },
+      {
+        "id": "undo",
+        "skill": "ma.g6.equations.one-step",
+        "figured_out": "Dividing undoes multiplying",
+        "practise": "choosing the inverse operation",
+        "say": "We want n on its own. n has been multiplied by 4. What undoes that?",
+        "bars": [
+          { "label": "4n", "parts": 4, "fills": [1] },
+          { "label": "52", "parts": 1, "fills": [1] }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Divide both sides by 4", "correct": true, "match": ["divide", "divide by 4", "divide by four", "division", "share by 4", "split into 4"] },
+            { "text": "Take 4 from both sides", "match": ["subtract", "take away", "minus 4", "minus four"] },
+            { "text": "Multiply both sides by 4", "match": ["multiply", "times 4", "times four"] }
+          ]
+        },
+        "hints": [
+          "You have 4 equal parts and you want just one of them.",
+          "Think about sharing something fairly between 4. Which operation is that?",
+          "If 2 equal bags weigh 10 kilograms, halving both sides gives one bag. What is the matching move for 4 equal parts?"
+        ],
+        "hint_shows": [{ "point": [{ "bar": "4n", "piece": 0 }] }, null, null],
+        "win": "Yes. Divide by 4, and do it to both sides so they stay equal."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g6.equations.one-step",
+        "figured_out": "The value of n",
+        "practise": "solving an equation of the form px = q",
+        "say": "Now solve it. 4 times n equals 52. What is n?",
+        "bars": [
+          { "label": "4n", "parts": 4, "fills": [1] },
+          { "label": "52", "parts": 1, "fills": [1] }
+        ],
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "pounds",
+          "replies": {
+            "48": "That takes 4 away. 4n means 4 lots of n, so what undoes lots of?",
+            "56": "That adds 4. One notebook should cost less than all of them together.",
+            "208": "That multiplies again. One notebook should cost less than all of them together.",
+            "12": "Close. Check it: what do 4 lots of 12 make?"
+          }
+        },
+        "hints": [
+          "The 4 equal parts together make 52. You want just one part.",
+          "n has been multiplied by 4. Use the operation that undoes that, on 52 as well.",
+          "Another one: 3 n equals 21. Divide both sides by 3, so n is 7, because 3 times 7 is 21. Now undo the 4 in yours."
+        ],
+        "hint_shows": [{ "point": [{ "bar": "4n", "piece": 0 }] }, { "write": ["Divide both sides by 4"] }, null],
+        "win": "Yes, n is 13. Each notebook costs 13 pounds."
+      },
+      {
+        "id": "check",
+        "skill": "ma.g6.equations.one-step",
+        "figured_out": "How to check a solution",
+        "practise": "checking a solution by putting it back into the equation",
+        "say": "Last one. How can you be sure your value of n is right?",
+        "bars": [
+          { "label": "4n", "parts": 4, "fills": [4] },
+          { "label": "52", "parts": 1, "fills": [1] }
+        ],
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Put it back and see if 4n makes 52", "correct": true, "match": ["put it back", "substitute", "multiply it by 4", "times it by 4", "4 times 13", "four times thirteen", "see if it makes 52"] },
+            { "text": "See if it is smaller than 52", "match": ["smaller", "less than 52"] },
+            { "text": "Divide it by 4 again", "match": ["divide", "divide again"] }
+          ]
+        },
+        "hints": [
+          "What did the equation say about 4 lots of n?",
+          "Lots of numbers are smaller than 52. Which test only works for the right one?",
+          "To check that y is 6 when 2 y equals 12, we work out 2 times 6 and see if we get 12. Do the same with yours."
+        ],
+        "win": "Exactly. 4 times 13 is 52, so both sides match."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is a different one. 3 equal tickets cost 21 pounds, so 3 times t equals 21.",
+        "bars": [
+          { "label": "3t", "parts": 3, "fills": [3] },
+          { "label": "21", "parts": 1, "fills": [1] }
+        ]
+      },
+      {
+        "say": "I want one t, not three. So I divide both sides by 3.",
+        "bars": [
+          { "label": "3t", "parts": 3, "fills": [1] },
+          { "label": "21", "parts": 3, "fills": [1] }
+        ],
+        "show": { "write": ["3t ÷ 3 = 21 ÷ 3"] }
+      },
+      {
+        "say": "One ticket is 7 pounds. Check: 3 times 7 is 21.",
+        "bars": [
+          { "label": "3t", "parts": 3, "fills": [1] },
+          { "label": "21", "parts": 3, "fills": [1] }
+        ],
+        "show": { "write": ["t = 7", "3 × 7 = 21"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g6.equations.one-step",
+        "figured_out": "One-step equations",
+        "practise": "solving an equation of the form x + p = q",
+        "say": "This one is about \"One-step equations\". What is m?",
+        "board": { "kind": "text", "lines": ["m + 18 = 45"] },
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "replies": {
+            "63": "That adds 18 again. What undoes adding 18?"
+          }
+        },
+        "hints": [
+          "Something was added to m. What undoes adding?",
+          "Take the same amount from both sides, so m is left on its own.",
+          "For k plus 5 equals 14, we take 5 from both sides and get k is 9. Now do this to yours."
+        ],
+        "win": "Yes, m is 27. Check: 27 plus 18 is 45."
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g6.equations.one-step",
+        "figured_out": "One-step equations",
+        "practise": "solving an equation of the form px = q",
+        "say": "This one is about \"One-step equations\". What is y?",
+        "board": { "kind": "text", "lines": ["6y = 72"] },
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "replies": {
+            "66": "That takes 6 away. 6y means 6 lots of y.",
+            "432": "That multiplies again. y should be smaller than 72."
+          }
+        },
+        "hints": [
+          "What has been done to y?",
+          "y was multiplied by 6. Undo that on both sides.",
+          "For 5 k equals 40, we divide both sides by 5 and get k is 8. Now do the same kind of move."
+        ],
+        "win": "Yes, y is 12. Check: 6 times 12 is 72."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Sara had some stickers. She got 18 more, and now she has 45. This is m plus 18 equals 45. What is m?",
+        "rubric": ["Subtracts 18 from both sides.", "Checks by adding 18 back."],
+        "answer_key": "27",
+        "key_check": "45-18",
+        "hints": [
+          "Something was added to m. What undoes adding?",
+          "Take the same amount from both sides, so m is left on its own.",
+          "For k plus 5 equals 14, we take 5 from both sides and get k is 9. Now do this to yours."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Six friends each pay the same amount, y pounds, and together they pay 72 pounds. So 6 y equals 72. What is y?",
+        "rubric": ["Divides both sides by 6.", "Checks that 6 lots of y make 72."],
+        "answer_key": "12",
+        "key_check": "72/6",
+        "hints": [
+          "What has been done to y?",
+          "y was multiplied by 6. Undo that on both sides.",
+          "For 5 k equals 40, we divide both sides by 5 and get k is 8. Now do the same kind of move."
+        ]
+      }
+    ]
+  }
+}

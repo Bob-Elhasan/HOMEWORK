@@ -12,31 +12,39 @@ export const dirOf = (text: string): 'rtl' | 'ltr' => (ARABIC.test(text) ? 'rtl'
 /** Arabic needs taller lines than Latin letters: its marks sit above and below. */
 export const tallOf = (size: number, text: string) => Math.round(size * (ARABIC.test(text) ? 1.62 : 1.28));
 
-const NARROW = new Set("iljtfrI.,:;!'|()[]-".split(''));
-const WIDE = new Set('mwMW@%'.split(''));
+/** Letters by width in Nunito ExtraBold, in letter heights. Every other sign counts as 0.62. */
+const WIDTHS: [number, string][] = [
+  [0.28, "ijI.,!:;'|"], [0.34, 'l/'], [0.4, 'ftrJ()[]'], [0.5, 'csz-?\u00E7'], [0.57, 'aekvxyFLE\u00E9\u00E8\u00EA\u00E0\u00E2'],
+  [0.7, 'BCKPRSVXTYZ'], [0.79, 'ADGHNOQU'], [0.92, 'mwM%@'], [1.14, 'W'],
+];
+/** Arabic letters by width in Baloo Bhaijaan 2: at the end of a joined piece, and joined to a letter after them. */
+const ARABIC_WIDTHS: [string, number, number][] = [
+  ['\u0628\u062A\u062B', 0.92, 0.33], ['\u0626\u064A\u0649', 0.77, 0.33], ['\u0646\u0644', 0.72, 0.32], ['\u062C\u062D\u062E', 0.67, 0.66], ['\u0633\u0634', 1.22, 0.79], ['\u0635\u0636', 1.31, 0.89],
+  ['\u0637\u0638', 0.77, 0.69], ['\u0639\u063A', 0.64, 0.55], ['\u0641', 0.91, 0.5], ['\u0642', 0.76, 0.5], ['\u0643', 0.81, 0.46], ['\u0645', 0.67, 0.59], ['\u0647', 0.54, 0.66],
+  ['\u0627\u0623\u0625\u0622', 0.3, 0.3], ['\u062F\u0630', 0.58, 0.58], ['\u0631\u0632', 0.44, 0.44], ['\u0648\u0624', 0.52, 0.52],
+];
+const LATIN_WIDTH = new Map(WIDTHS.flatMap(([w, chars]) => [...chars].map((ch): [string, number] => [ch, w])));
+const ARABIC_WIDTH = new Map(ARABIC_WIDTHS.flatMap(([chars, end, joined]) => [...chars].map((ch): [string, [number, number]] => [ch, [end, joined]])));
 
-/**
- * Roughly how wide a piece of writing is, in letter heights, for the bold
- * fonts the board uses. It leans wide, so that what it says fits does fit.
- */
+/** Arabic letters that join the letter after them. */
+const JOINS = /[\u0626\u0628\u062A-\u062E\u0633-\u063F\u0641-\u0647\u0649\u064A\u0640]/;
+const LETTER = /[\u0620-\u064A]/;
+
+/** How wide a piece of writing is, in letter heights, for the bold fonts the board uses. It leans a little wide. */
 export function widthOf(text: string): number {
-  let w = 0;
-  for (const ch of text) {
-    if (STACKED.test(ch)) continue;
-    if (ch === ' ' || ch === '\u00A0') w += 0.28;
-    else if (ARABIC.test(ch)) w += 0.56;
-    else if (NARROW.has(ch)) w += 0.38;
-    else if (WIDE.has(ch)) w += 0.94;
-    else if (ch >= 'A' && ch <= 'Z') w += 0.72;
-    else w += 0.62;
-  }
-  return w;
+  const chars = [...text].filter((ch) => !STACKED.test(ch));
+  return chars.reduce((w, ch, i) => {
+    if (ch === ' ' || ch === '\u00A0') return w + 0.28;
+    const arabic = ARABIC_WIDTH.get(ch);
+    if (arabic) return w + (JOINS.test(ch) && LETTER.test(chars[i + 1] ?? '') ? arabic[1] : arabic[0]);
+    return w + (LATIN_WIDTH.get(ch) ?? 0.62);
+  }, 0);
 }
 
 const longestWord = (text: string) => Math.max(0, ...text.split(/\s+/).map(widthOf));
 
 /** How much of `lines` lines a wrapped piece really fills: a line is rarely full to the last letter. */
-const WRAPPED = 0.84;
+const WRAPPED = 0.87;
 
 /** True if every piece fits `width` at this letter size, on up to `lines` lines, with no word cut in two. */
 export function fitsIn(texts: string[], width: number, size: number, lines = 1): boolean {
@@ -69,12 +77,17 @@ export function piecesOf(line: string, marks: string[] = []): Piece[] {
   const as: Piece['as'][] = Array.from({ length: line.length }, () => 'plain');
   for (const mark of marks) {
     if (!mark) continue;
+    const spots: [number, number][] = [];
     for (let at = line.indexOf(mark); at >= 0; at = line.indexOf(mark, at + mark.length)) {
       let end = at + mark.length;
       // A vowel mark belongs to the letter under it, so it is underlined with it.
       while (end < line.length && STACKED.test(line[end])) end += 1;
-      as.fill('mark', at, end);
+      spots.push([at, end]);
     }
+    // "ne" means the word "ne", not the end of "une". Without such a word it is a piece of one.
+    const letter = (ch: string | undefined) => ch !== undefined && /[\p{L}\p{N}\p{M}]/u.test(ch);
+    const words = spots.filter(([at, end]) => !(letter(line[at]) && letter(line[at - 1])) && !(letter(line[end - 1]) && letter(line[end])));
+    for (const [at, end] of words.length > 0 ? words : spots) as.fill('mark', at, end);
   }
   for (const m of line.matchAll(/_{3,}/g)) as.fill('blank', m.index, m.index + m[0].length);
   const pieces: Piece[] = [];
@@ -130,75 +143,119 @@ export function scaleOf(values: number[]): { top: number; step: number; lines: n
   return { top: Math.round(lines * step * 1e6) / 1e6, step, lines };
 }
 
+/** How tall a piece is once it has wrapped. */
+export const heightOf = (text: string, width: number, size: number) => linesOf(text, width, size) * tallOf(size, text);
+
+export interface Chunk {
+  dir: 'rtl' | 'ltr';
+  pieces: Piece[];
+}
+
+/**
+ * A line cut where it may wrap, for writing with marks or blanks. Undefined
+ * for plain writing. Pieces cut inside an Arabic word keep their joined shapes.
+ */
+export function chunksOf(line: string, marks?: string[]): Chunk[] | undefined {
+  const pieces = piecesOf(line, marks);
+  if (pieces.every((p) => p.as === 'plain')) return undefined;
+  const base = dirOf(line);
+  const chunks: Chunk[] = [];
+  let word: Piece[] = [];
+  const close = () => {
+    if (word.length === 0) return;
+    const text = word.map((p) => p.text).join('');
+    const dir = ARABIC.test(text) ? 'rtl' : /\p{L}/u.test(text) ? 'ltr' : base;
+    const last = chunks[chunks.length - 1];
+    // Words that read the other way keep their own order, so they stay together.
+    if (dir !== base && last?.dir === dir) last.pieces.push(...word);
+    else chunks.push({ dir, pieces: word });
+    word = [];
+  };
+  let before = '';
+  pieces.forEach((p, n) => {
+    for (const bit of p.as === 'blank' ? [p.text] : (p.text.match(/\s+|[^\s]+\s*/g) ?? [])) {
+      let text = bit;
+      // The bare letters on each side of a cut, without their vowel marks.
+      const prev = [...before].reverse().find((ch) => !STACKED.test(ch)) ?? '';
+      const next = pieces[n + 1]?.text[0] ?? '';
+      const first = [...bit].find((ch) => !STACKED.test(ch)) ?? '';
+      if (JOINS.test(prev) && LETTER.test(first)) text = `\u200D${text}`;
+      const tail = [...bit].reverse().find((ch) => !STACKED.test(ch)) ?? '';
+      if (p.text.endsWith(bit) && JOINS.test(tail) && LETTER.test(next)) text = `${text}\u200D`;
+      word.push({ text, as: p.as });
+      before = bit;
+      if (/\s$/.test(bit)) close();
+    }
+  });
+  close();
+  return chunks;
+}
+
 export interface CardGrid {
   cols: number;
   /** Width of one card. */
   card: number;
-  /** Letter size. */
+  /** Letter sizes of the word and of the note under it. */
   size: number;
+  note: number;
 }
 
-const CARD_GAP = 8;
-const CARD_PAD = 8;
-const COLUMNS: Record<number, number[]> = { 2: [2, 1], 3: [3, 1], 4: [4, 2, 1], 5: [3, 2, 1], 6: [3, 2, 1], 7: [4, 2, 1], 8: [4, 2, 1] };
+export const CARD_GAP = 8;
+export const CARD_PAD = 9;
+const COLUMNS: Record<number, number[]> = { 2: [2], 3: [3, 2], 4: [4, 2], 5: [3, 2], 6: [3, 2], 7: [4, 3, 2], 8: [4, 2] };
 
-/** How many cards go side by side, so the writing on them stays readable. */
-export function cardGrid(cards: { text: string; note?: string }[], width: number): CardGrid {
-  const texts = cards.flatMap((c) => [c.text, ...(c.note ? [c.note] : [])]);
-  const tries = COLUMNS[cards.length] ?? [2, 1];
-  const inner = (cols: number) => (width - CARD_GAP * (cols - 1)) / cols - CARD_PAD * 2;
-  const cols = tries.find((c) => fitsIn(texts, inner(c), 14, 2)) ?? tries[tries.length - 1];
-  return { cols, card: Math.floor((width - CARD_GAP * (cols - 1)) / cols), size: sizeToFit(texts, inner(cols), cards.length <= 4 ? 19 : 17, 13, 2) };
-}
-
-export interface DotSize {
-  /** Width of one counter, the space between two, and the space around a group. */
-  d: number;
-  gap: number;
-  pad: number;
-  /** Counters in a row, group by group. */
-  per: number[];
-  /** Width and height of each group's frame. */
-  frames: { w: number; h: number }[];
-}
-
-const DOT_SIZES = [26, 24, 22, 20, 18, 16, 14, 12, 10, 9, 8, 7, 6];
-export const GROUP_GAP = 8;
-
-/**
- * The biggest counters that let every group sit inside `width` and `height`.
- * Without `per_row`, counters go in rows of five, the way ten frames do.
- */
-export function dotSize(groups: { count: number }[], perRow: number | undefined, width: number, height: number, under: number): DotSize {
-  const plan = (d: number): DotSize => {
-    const gap = Math.max(2, Math.round(d * 0.22));
-    const pad = d >= 12 ? 6 : 4;
-    const per = groups.map((g) => Math.max(1, Math.min(perRow ?? 5, g.count)));
-    const frames = groups.map((g, i) => {
-      const rows = Math.max(1, Math.ceil(g.count / per[i]));
-      return { w: per[i] * d + (per[i] - 1) * gap + pad * 2, h: rows * d + (rows - 1) * gap + pad * 2 };
-    });
-    return { d, gap, pad, per, frames };
+/** How many cards go side by side and how big the writing is, so that all of it can be read and the board stays low. */
+export function cardGrid(cards: { text: string; note?: string }[], width: number, height: number): CardGrid {
+  const at = (cols: number, size: number): CardGrid & { tall: number; fits: boolean } => {
+    const card = Math.min(210, Math.floor((width - CARD_GAP * (cols - 1)) / cols));
+    const inner = card - CARD_PAD * 2;
+    const note = Math.max(11, size - 3);
+    const tall = (c: { text: string; note?: string }) => heightOf(c.text, inner, size) + (c.note ? heightOf(c.note, inner, note) : 0) + CARD_PAD * 2;
+    let total = -CARD_GAP;
+    for (let i = 0; i < cards.length; i += cols) total += CARD_GAP + Math.max(...cards.slice(i, i + cols).map(tall));
+    const fits = total <= height && cards.every((c) => fitsIn([c.text], inner, size, 2) && fitsIn(c.note ? [c.note] : [], inner, note, 2));
+    return { cols, card, size, note, tall: total, fits };
   };
-  const tall = (p: DotSize) => {
-    // Groups go side by side until the width is used up, then start a new row.
-    let total = 0;
-    let rowW = 0;
-    let rowH = 0;
-    for (const f of p.frames) {
-      if (f.w > width) return Infinity;
-      if (rowW > 0 && rowW + GROUP_GAP + f.w > width) {
-        total += rowH + under + GROUP_GAP;
-        rowW = 0;
-        rowH = 0;
-      }
-      rowW += (rowW > 0 ? GROUP_GAP : 0) + f.w;
-      rowH = Math.max(rowH, f.h);
+  const tries = COLUMNS[cards.length] ?? [2];
+  for (let size = cards.length <= 4 ? 20 : 18; size >= 12; size -= 1) for (const cols of tries) if (at(cols, size).fits) return at(cols, size);
+  return tries.map((cols) => at(cols, 11)).reduce((a, b) => (b.tall < a.tall ? b : a));
+}
+
+export interface TablePlan {
+  size: number;
+  cols: number[];
+  rows: number[];
+}
+
+export const CELL_PAD = 8;
+
+/** Letter size, column widths and row heights of a table (the head is the first row if there is one). */
+export function tablePlan(rows: string[][], width: number, height: number): TablePlan {
+  const count = rows[0].length;
+  const at = (size: number): TablePlan & { fits: boolean; whole: boolean } => {
+    const pad = CELL_PAD * 2;
+    const column = (f: (text: string) => number) => Array.from({ length: count }, (_, c) => Math.max(26, ...rows.map((r) => f(r[c]) * size + pad)));
+    const sum = (list: number[]) => list.reduce((a, n) => a + n, 0);
+    const whole = column(widthOf);
+    const least = column(longestWord);
+    let cols: number[];
+    if (sum(whole) <= width) {
+      // Room to spare is shared out, but a tiny table does not stretch across a big screen.
+      const spare = Math.min(width, Math.max(sum(whole) + count * 24, 300)) - sum(whole);
+      cols = whole.map((w) => w + spare / count);
+    } else {
+      const share = Math.max(0, width - sum(least)) / Math.max(1, sum(whole) - sum(least));
+      cols = least.map((w, c) => w + (whole[c] - w) * share);
+      const over = sum(cols) / width;
+      if (over > 1) cols = cols.map((w) => w / over);
     }
-    return total + rowH + under;
+    const tall = rows.map((r) => Math.max(tallOf(size, 'a'), ...r.map((text, c) => heightOf(text, cols[c] - pad, size))) + 10);
+    return { size, cols, rows: tall, whole: sum(least) <= width, fits: sum(least) <= width && sum(tall) <= height };
   };
-  for (const d of DOT_SIZES) if (tall(plan(d)) <= height) return plan(d);
-  return plan(DOT_SIZES[DOT_SIZES.length - 1]);
+  for (let size = 18; size > 11; size -= 1) if (at(size).fits) return at(size);
+  // Too full to stay low: then at least no word is cut in two.
+  for (let size = 11; size > 9; size -= 1) if (at(size).whole) return at(size);
+  return at(9);
 }
 
 export interface Rect {
@@ -206,6 +263,76 @@ export interface Rect {
   y: number;
   w: number;
   h: number;
+}
+
+export interface DotPlan {
+  /** Width of one counter. */
+  d: number;
+  label: number;
+  height: number;
+  groups: { frame: Rect; label?: Rect; dots: { x: number; y: number }[] }[];
+}
+
+const DOT_SIZES = [28, 26, 24, 22, 20, 18, 16, 14, 13, 12, 11, 10, 9, 8, 7, 6];
+/** How many groups may stand side by side, so that none is left alone if it can be helped. */
+const SIDE_BY_SIDE: Record<number, number[]> = { 1: [1], 2: [2, 1], 3: [3, 1], 4: [4, 2, 1], 5: [5, 3, 2, 1], 6: [6, 3, 2, 1] };
+
+/**
+ * Where every counter goes: the biggest counters that let all groups and their
+ * labels sit inside `width` and `height`. Without `per_row`, counters go in
+ * rows of five, the way ten frames do.
+ */
+export function dotPlan(groups: { count: number; label?: string }[], perRow: number | undefined, width: number, height: number): DotPlan {
+  const plan = (d: number, side: number, label: number, lines: number): DotPlan & { fits: boolean } => {
+    const gap = Math.max(2, Math.round(d * 0.22));
+    const pad = groups.length === 1 && !groups[0].label && groups[0].count > 0 ? 2 : d >= 12 ? 7 : 5;
+    const between = 10;
+    const cells = groups.map((g) => {
+      const per = Math.max(1, Math.min(perRow ?? 5, g.count));
+      const rows = Math.max(1, Math.ceil(g.count / per));
+      const w = per * d + (per - 1) * gap + pad * 2;
+      const h = rows * d + (rows - 1) * gap + pad * 2;
+      const text = g.label ?? '';
+      const need = text === '' ? 0 : lines === 1 ? widthOf(text) * label + 2 : Math.max(longestWord(text) * label, (widthOf(text) * label) / (2 * WRAPPED)) + 2;
+      return { per, w, h, text, wide: Math.max(w, need) };
+    });
+    const out: DotPlan['groups'] = [];
+    let y = 0;
+    let fits = true;
+    for (let at = 0; at < groups.length; at += side) {
+      const row = cells.slice(at, at + side);
+      const total = row.reduce((a, c) => a + c.wide, 0) + between * (row.length - 1);
+      if (total > width) fits = false;
+      const tall = Math.max(...row.map((c) => c.h));
+      const under = Math.max(0, ...row.map((c) => (c.text ? heightOf(c.text, c.wide, label) + 3 : 0)));
+      let x = (width - total) / 2;
+      row.forEach((c, i) => {
+        const frame = { x: x + (c.wide - c.w) / 2, y: y + tall - c.h, w: c.w, h: c.h };
+        out.push({
+          frame,
+          label: c.text ? { x, y: y + tall + 3, w: c.wide, h: under - 3 } : undefined,
+          dots: Array.from({ length: groups[at + i].count }, (_, n) => ({ x: frame.x + pad + (n % c.per) * (d + gap), y: frame.y + pad + Math.floor(n / c.per) * (d + gap) })),
+        });
+        x += c.wide + between;
+      });
+      y += tall + under + between;
+    }
+    return { d, label, height: y - between, groups: out, fits: fits && y - between <= height };
+  };
+  const sides = SIDE_BY_SIDE[groups.length] ?? [3, 2, 1];
+  const best = (side: number) => {
+    for (const d of DOT_SIZES) for (const lines of [1, 2]) for (const label of [15, 13, 11]) {
+      const p = plan(d, side, label, lines);
+      if (p.fits) return p;
+    }
+    return undefined;
+  };
+  // Side by side is easier to compare, as long as the counters stay big enough to count.
+  const plans = sides.flatMap((side) => best(side) ?? []);
+  const biggest = Math.max(...plans.map((p) => p.d));
+  const good = plans.find((p) => p.d >= Math.min(17, biggest * 0.8));
+  if (good) return good;
+  return plan(6, 2, 11, 2);
 }
 
 export interface BlockPlan {
@@ -218,7 +345,7 @@ export interface BlockPlan {
   height: number;
 }
 
-const UNITS = [12, 11, 10, 9, 8, 7, 6, 5, 4.5, 4, 3.5, 3];
+const UNITS = [14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4.5, 4, 3.5, 3];
 
 /**
  * Where every base ten block sits: hundreds on the left, then tens, then ones,
@@ -273,9 +400,3 @@ export function blockPlan(hundreds: number, tens: number, ones: number, width: n
   return last;
 }
 
-/** Where the things of a cycle sit, as angles in degrees: 0 points right, 90 points down. */
-export function anglesOf(n: number, rtl: boolean): number[] {
-  // Two things sit side by side. More start at the top and go round, the way the language reads.
-  const start = n === 2 ? (rtl ? 0 : 180) : -90;
-  return Array.from({ length: n }, (_, i) => start + (rtl ? -1 : 1) * i * (360 / n));
-}

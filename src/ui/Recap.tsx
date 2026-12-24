@@ -1,10 +1,11 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ageForGrade, Eko } from '../eko/Eko';
 import { recap, type LessonState } from '../lesson/engine';
 import type { GuidedLesson, GuidedStep } from '../lesson/types';
 import { Button } from './Button';
+import { Text } from './Text';
 import { color, font, MAX_WIDTH } from './theme';
 
 interface Props {

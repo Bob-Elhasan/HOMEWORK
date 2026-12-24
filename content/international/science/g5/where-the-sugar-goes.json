@@ -1,0 +1,216 @@
+{
+  "id": "sc.g5.intl.where-the-sugar-goes",
+  "curriculum": "international",
+  "subject": "science",
+  "grade": 5,
+  "status": "draft",
+  "language": "en",
+  "systems": ["american", "ib"],
+  "covers": [
+    { "system": "american", "code": "5-PS1" },
+    { "system": "ib", "code": "PYP-SC-MM" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Use measurements of mass to show that matter is still there after it dissolves.",
+      "source_outcomes": ["NGSS 5-PS1-2", "IB PYP science, Materials and matter"]
+    }
+  ],
+  "skills": ["sc.g5.matter.conservation"],
+  "needs": [],
+  "explain": "When sugar dissolves it breaks into bits too small to see, but every bit is still there. So the total mass stays the same.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Youssef puts a cup of water on a kitchen scale. It reads 250 grams. He stirs in 30 grams of sugar until he cannot see any, without spilling a drop. How many grams does the scale read now?",
+      "rubric": ["Knows the sugar is still in the cup after dissolving.", "Adds the mass of the sugar to the mass of the cup of water."],
+      "answer_key": "280",
+      "hints": [
+        "Did any sugar leave the cup?",
+        "Everything that went onto the scale is still there. Put the two masses together.",
+        "A bowl reads 100 grams and you drop in 5 grams of salt. All of it stays, so you join 100 and 5. Now do the same with your cup."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "When sugar dissolves it disappears, so the cup gets no heavier.",
+      "exposing_question": "If the sugar had gone, why would the water now be sweet?"
+    }
+  ],
+  "explain_back": "In your own words, how does the scale show that dissolved sugar has not gone away?",
+  "guided": {
+    "topic": "Where the sugar goes",
+    "opening": {
+      "say": "Quick guess first. Sugar dissolves in water until you cannot see it. Does the cup get heavier than it was before?",
+      "board": { "kind": "cards", "cards": [{ "text": "cup of water", "note": "250 g" }, { "text": "sugar", "note": "30 g" }] },
+      "options": [
+        { "text": "Yes, it gets heavier", "reply": "Okay, keep that guess. We'll test it with the scale.", "match": ["yes", "heavier"] },
+        { "text": "No, it stays as before", "reply": "Okay, let's test that idea with the scale.", "match": ["no", "stays as before", "the same", "no change"] },
+        { "text": "Not sure", "reply": "That's fine. The scale will help us.", "match": ["i don't know", "don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "where",
+        "skill": "sc.g5.matter.conservation",
+        "figured_out": "The sugar is still in the water",
+        "practise": "saying where a dissolved solid is",
+        "say": "The sugar has vanished from view. Where do you think it is now?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "sugar added" }, { "text": "stir" }, { "text": "nothing to see" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Spread through the water", "correct": true, "match": ["in the water", "mixed in the water", "still in the cup", "dissolved in it"] },
+            { "text": "Gone into nothing", "match": ["nothing", "it's gone", "disappeared"] },
+            { "text": "Turned into air", "match": ["air", "into the air"] }
+          ]
+        },
+        "hints": [
+          "Think about what the water would be like to drink after stirring.",
+          "Something you cannot see can still be there. What tells you the sugar is in the drink?",
+          "A drop of red syrup spreads until the whole glass turns pink. It did not leave. Where did your sugar go?"
+        ],
+        "win": "Yes. It broke into bits far too small to see, spread through the water."
+      },
+      {
+        "id": "scale",
+        "figured_out": "A scale counts everything on it",
+        "practise": "saying what a scale measures",
+        "say": "If nothing leaves the cup and nothing new comes in from outside, what must stay the same?",
+        "board": { "kind": "table", "head": ["", "In the cup?"], "rows": [["water", "yes"], ["cup", "yes"], ["sugar", "yes"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "The total mass", "correct": true, "match": ["mass", "total mass", "weight", "the amount of stuff"] },
+            { "text": "The colour", "match": ["colour", "color"] },
+            { "text": "The taste", "match": ["taste"] }
+          ]
+        },
+        "hints": [
+          "Think about what a kitchen scale measures.",
+          "The taste changes, as the water becomes sweet. Which thing on a scale does not change?",
+          "Move apples from one side of a basket to the other. The basket is just as heavy. Name what stayed the same."
+        ],
+        "win": "Right. All the matter is still there, so the total mass stays the same."
+      },
+      {
+        "id": "final",
+        "skill": "sc.g5.matter.conservation",
+        "figured_out": "Masses add up when things dissolve",
+        "practise": "finding the total mass after dissolving",
+        "say": "So the cup of water read 250 grams, and he added 30 grams of sugar. What does the scale read now?",
+        "board": { "kind": "cards", "cards": [{ "text": "cup of water", "note": "250 g" }, { "text": "sugar", "note": "30 g" }] },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "g",
+          "replies": {
+            "250": "That was the reading before the sugar went in. Is the sugar still in the cup?",
+            "220": "Taking away would mean something left the cup. Did anything leave?"
+          }
+        },
+        "hints": [
+          "Did any sugar leave the cup?",
+          "Everything that went onto the scale is still there. Put the two masses together.",
+          "A bowl reads 100 grams and you drop in 5 grams of salt. All of it stays, so you join 100 and 5. Now do the same with your cup."
+        ],
+        "win": "Yes, 280 grams. The sugar is hidden from your eyes, but not from the scale."
+      },
+      {
+        "id": "why",
+        "figured_out": "Dissolving does not destroy matter",
+        "practise": "explaining why mass does not change on dissolving",
+        "say": "Why does the scale still count sugar that nobody can see?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "big grains" }, { "text": "tiny bits" }, { "text": "same matter" }] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Its tiny bits are still there", "correct": true, "match": ["tiny bits are still there", "it is still there", "it's still in the cup", "it only broke up"] },
+            { "text": "The water got thicker", "match": ["thicker"] },
+            { "text": "The scale remembers it", "match": ["remembers"] }
+          ]
+        },
+        "hints": [
+          "Think about what happens to each grain when you stir.",
+          "A grain breaks into smaller pieces. Do the pieces stop having mass?",
+          "Crush a biscuit into crumbs and weigh all the crumbs. They match the whole biscuit. Sugar in water is the same idea."
+        ],
+        "win": "Exactly. Breaking into tiny bits does not destroy any matter."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is another test. Mariam weighs a sealed bag holding an ice cube. The scale reads 60 grams.",
+        "board": { "kind": "table", "head": ["", "Scale"], "rows": [["ice in bag", "60 g"]] }
+      },
+      {
+        "say": "The ice melts into water inside the bag. Nothing can get in or out.",
+        "board": { "kind": "table", "head": ["", "Scale"], "rows": [["ice in bag", "60 g"], ["water in bag", "?"]] },
+        "show": { "focus": [1] }
+      },
+      {
+        "say": "It still reads 60 grams. The ice changed how it looks, but all of its matter stayed in the bag.",
+        "board": { "kind": "table", "head": ["", "Scale"], "rows": [["ice in bag", "60 g"], ["water in bag", "60 g"]] },
+        "show": { "write": ["nothing left, same mass"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "sc.g5.matter.conservation",
+        "figured_out": "Mass is kept when things dissolve",
+        "practise": "using mass to track a dissolved solid",
+        "say": "This one is about \"Where the sugar goes\". What do you get?",
+        "board": { "kind": "cards", "cards": [{ "text": "water and jug", "note": "400 g" }, { "text": "salt", "note": "20 g" }] },
+        "answer": { "type": "number", "question_id": "q2", "unit": "g" },
+        "hints": [
+          "Does any of the salt leave the jug?",
+          "All the salt is still there after stirring, so join the two masses.",
+          "A tub of 50 grams of water gets 2 grams of sugar. You join 50 and 2. Do the same for your jug."
+        ],
+        "win": "Yes, 420 grams. The dissolved salt still counts."
+      },
+      {
+        "id": "review-2",
+        "skill": "sc.g5.matter.conservation",
+        "figured_out": "Mass is kept when things dissolve",
+        "practise": "using mass to track a dissolved solid",
+        "say": "This one is about \"Where the sugar goes\". What do you get?",
+        "board": { "kind": "table", "head": ["", "Scale"], "rows": [["before sugar", "180 g"], ["after stirring", "195 g"]] },
+        "answer": { "type": "number", "question_id": "q3", "unit": "g" },
+        "hints": [
+          "The reading went up. What was added to the glass?",
+          "Compare the two readings. How far is it from the first to the second?",
+          "A pot reads 70 grams, then 74 grams after adding honey. The honey is the step from 70 to 74. Find your step."
+        ],
+        "win": "Yes, 15 grams. The rise in the reading is the sugar."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "A jug of water reads 400 grams on a scale. Adam stirs in 20 grams of salt until it all dissolves, with no spills. What does the scale read, in grams?",
+        "rubric": ["Knows the salt is still in the jug.", "Adds the two masses."],
+        "answer_key": "420",
+        "hints": [
+          "Does any of the salt leave the jug?",
+          "All the salt is still there after stirring, so join the two masses.",
+          "A tub of 50 grams of water gets 2 grams of sugar. You join 50 and 2. Do the same for your jug."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "A glass of water reads 180 grams. After Hana stirs in some sugar until it dissolves, with no spills, it reads 195 grams. How many grams of sugar did she add?",
+        "rubric": ["Sees that the rise in the reading is the sugar.", "Finds the difference."],
+        "answer_key": "15",
+        "hints": [
+          "The reading went up. What was added to the glass?",
+          "Compare the two readings. How far is it from the first to the second?",
+          "A pot reads 70 grams, then 74 grams after adding honey. The honey is the step from 70 to 74. Find your step."
+        ]
+      }
+    ]
+  }
+}

@@ -29,7 +29,7 @@ export interface Topic {
 export const FIRST_GRADE = 2;
 export const LAST_GRADE = 8;
 
-/** Every subject a child can take, in the order screens list them. */
+/** Every subject a child can take. Screens list a system's subjects in the order `subjectsFor` gives. */
 export const SUBJECTS = ['arabic', 'english', 'french', 'math', 'science', 'discover', 'social-studies', 'ict', 'religion-islamic', 'religion-christian'] as const;
 export type Subject = (typeof SUBJECTS)[number];
 
@@ -56,10 +56,17 @@ export function gradesFor(system: System, subject: string): number[] {
   return Object.keys(CATALOG.topics[system]?.[subject] ?? {}).map(Number).sort((a, b) => a - b);
 }
 
-/** The subjects a system teaches in a grade, in listing order. */
+/** The language each kind of school teaches in. It comes first in every list, then math. */
+const MAIN_LANGUAGE: Record<System, Subject> = { american: 'english', british: 'english', ib: 'english', french: 'french', national: 'arabic' };
+
+/** The subjects a system teaches in a grade: the school's main language, math, then the rest. */
 export function subjectsFor(system: System, grade: number): Subject[] {
-  return SUBJECTS.filter((s) => (CATALOG.topics[system]?.[s]?.[grade]?.length ?? 0) > 0);
+  const first = [MAIN_LANGUAGE[system], 'math'];
+  const rank = (s: Subject) => (first.indexOf(s) + 1 || first.length + 1);
+  return SUBJECTS.filter((s) => (CATALOG.topics[system]?.[s]?.[grade]?.length ?? 0) > 0).sort((a, b) => rank(a) - rank(b));
 }
+
+export const isSubject = (v: unknown): v is Subject => SUBJECTS.some((s) => s === v);
 
 /** What a new profile starts with: everything on offer except religion, which a parent picks. */
 export const defaultSubjects = (system: System, grade: number): Subject[] => subjectsFor(system, grade).filter((s) => !isReligion(s));
@@ -102,4 +109,24 @@ export function topicMap(lessons: GuidedLesson[], system: System, subject: strin
       return named.some((n) => n.includes(plain(topic.title)));
     }),
   }));
+}
+
+/** Topics under one heading of the year. */
+export interface TopicGroup {
+  strand: string;
+  term?: string;
+  rows: TopicRow[];
+}
+
+/** The year's rows under their term and strand headings, in book order. */
+export function groupTopics(rows: TopicRow[]): TopicGroup[] {
+  const groups = new Map<string, TopicGroup>();
+  for (const row of rows) {
+    const { strand, term } = row.topic;
+    const key = `${term ?? ''}/${strand}`;
+    const group = groups.get(key) ?? { strand, ...(term && { term }), rows: [] };
+    group.rows.push(row);
+    groups.set(key, group);
+  }
+  return [...groups.values()];
 }

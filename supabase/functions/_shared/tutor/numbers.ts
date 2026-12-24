@@ -4,7 +4,10 @@
 // Handles: 11/12, 11 / 12, 11 over 12, 11 out of 12, 11 divided by 12,
 // eleven twelfths, eleven-twelfths, a twelfth, one and a half, 2 3/4,
 // 0.9167, 91.7%, unicode fractions (½), and Arabic-Indic digits (١١/١٢).
-// Arabic number words are not handled yet (planned next, see docs/tutor/).
+// Numbers said in Arabic or French words are turned into digits first by
+// number-words.ts, and 3,5 (the decimal comma) is read as 3.5.
+
+import { readNumberWords } from "./number-words.ts";
 
 export interface NumberMention {
   value: number;
@@ -62,6 +65,14 @@ export function normalizeMath(text: string): string {
   t = t.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
   t = t.replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
   t = t.replace(/[⁄∕÷]/g, "/").replace(/٫/g, ".").replace(/٪/g, "%");
+  // "12 000" and "1 250" are how French and many Arabic books space thousands.
+  t = t.replace(/(?<![\d.,/]|[\d.,/] )(?:[1-9] \d{3} \d{3}|[1-9]\d? \d{3}|[1-9]\d{0,2}(?: 000)+)(?![\d/]| \d)/g, (n) => n.replace(/ /g, ""));
+  // "0,5" is a decimal in French and in Arabic. "1,000" and "2,4,6" are left
+  // alone, and so is a point on a grid, "(2,3)".
+  t = t.replace(/(?<![\d.,،/])(\d+)[,،](\d+)(?![\d]|[.,،]\d)/g, (all, whole: string, places: string, at: number, full: string) => {
+    const pair = full[at - 1] === "(" && full[at + all.length] === ")";
+    return !pair && (places.length !== 3 || whole === "0") ? `${whole}.${places}` : all;
+  });
   return t;
 }
 
@@ -72,7 +83,7 @@ interface Token {
 
 function tokenize(text: string): Token[] {
   const tokens: Token[] = [];
-  const re = /(\d+(?:\.\d+)?|\.\d+)|([a-z]+)|([/%=+\-])/g;
+  const re = /(\d+(?:\.\d+)?|\.\d+)|(\p{L}[\p{L}\p{M}]*)|([/%=+\-])/gu;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text)) !== null) {
     if (m[1] !== undefined) tokens.push({ text: m[1], kind: "num" });
@@ -167,10 +178,21 @@ function readDenominator(tokens: Token[], i: number): { value: number; len: numb
  * returned, so a guard that checks "any reading equals the answer" stays safe.
  */
 export function extractNumbers(raw: string): NumberMention[] {
-  const text = normalizeMath(raw).replace(/(\w)-(\w)/g, "$1 $2");
+  const clean = normalizeMath(raw);
+  const { text: digits, foreign } = readNumberWords(clean);
+  const text = digits.replace(/(\w)-(\w)/g, "$1 $2");
   const tokens = tokenize(text);
   const out: NumberMention[] = [];
   const consumed = new Set<number>();
+  /** Where the last number ended, to tell "2 et 3/4" from two separate numbers. */
+  let lastEnd = 0;
+  const joins = (i: number, part: number): boolean => {
+    if (!foreign) return true;
+    const between = tokens.slice(lastEnd, i).map((t) => t.text);
+    // "deux heures et demie" is 2.5, but "3 unités et 5 centièmes" is still to be worked out.
+    const words = [1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4].includes(part) ? 2 : 1;
+    return between.length === 0 || (between.length <= words && /^(و|et|and)$/.test(between[between.length - 1]));
+  };
 
   for (let i = 0; i < tokens.length; i++) {
     if (consumed.has(i)) continue;
@@ -206,13 +228,32 @@ export function extractNumbers(raw: string): NumberMention[] {
       out.push({ value, decimals: 0, kind: "fraction", text: `${c.value}/${denom.value}` });
       const end = j + connectorLen + denom.len;
       for (let k = i; k < end; k++) consumed.add(k);
+      const start = i;
       // Mixed number written with digits: "2 3/4" (integer before fraction).
       const prev = out.length >= 2 ? out[out.length - 2] : null;
-      if (prev && prev.kind === "integer" && value < 1) {
+      if (prev && prev.kind === "integer" && value < 1 && joins(start, value)) {
         out.push({ value: prev.value + value, decimals: 0, kind: "mixed", text: `${prev.text} ${c.value}/${denom.value}` });
       }
       i = end - 1;
+      lastEnd = end;
       continue;
+    }
+
+    // "3 من 5", "3 parts sur 4": a fraction, or taking 3 away from 5. Every
+    // reading is returned, the fraction last.
+    if (foreign && Number.isInteger(c.value)) {
+      const at = /^(من|sur)$/.test(next?.text ?? "") ? j : next?.kind === "word" && /^(من|sur)$/.test(next2?.text ?? "") ? j + 1 : -1;
+      const whole = at < 0 ? undefined : tokens[at + 1];
+      const d = whole?.kind === "num" ? Number(whole.text) : 0;
+      const sum = tokens[at + 2]?.text === "/" || tokens[at + 2]?.text === "%";
+      if (d > 0 && Number.isInteger(d) && c.value <= d && !sum) {
+        for (const n of [c.value, d]) out.push({ value: n, decimals: 0, kind: "integer", text: String(n) });
+        out.push({ value: c.value / d, decimals: 0, kind: "fraction", text: `${c.value}/${d}` });
+        for (let k = i; k <= at + 1; k++) consumed.add(k);
+        i = at + 1;
+        lastEnd = i + 1;
+        continue;
+      }
     }
 
     // Word fraction: "eleven twelfths", "twenty fourths" is read as 20/4
@@ -249,6 +290,7 @@ export function extractNumbers(raw: string): NumberMention[] {
       text: String(c.value),
     });
     for (let k = i; k < j; k++) consumed.add(k);
+    lastEnd = j;
     i = j - 1;
   }
   return out;

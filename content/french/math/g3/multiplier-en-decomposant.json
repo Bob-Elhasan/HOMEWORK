@@ -1,0 +1,278 @@
+{
+  "id": "ma.g3.fr.multiplier-en-decomposant",
+  "curriculum": "french",
+  "subject": "math",
+  "grade": 3,
+  "status": "draft",
+  "language": "fr",
+  "systems": ["french"],
+  "covers": [
+    { "system": "french", "code": "FR-MA-CE2-3" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Multiplier un nombre à deux chiffres par un nombre à un chiffre en le décomposant en dizaines et en unités.",
+      "source_outcomes": ["Programme de mathématiques, CE2 : Nombres, calcul et résolution de problèmes, Les quatre opérations"]
+    }
+  ],
+  "skills": ["ma.g3.operations.multiplier-decomposer"],
+  "needs": [],
+  "explain": "Pour calculer 4 fois 13, on coupe 13 en 10 et 3. On calcule 4 fois 10, puis 4 fois 3, et on ajoute les deux résultats.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Dans la salle, il y a 4 rangées de 13 chaises. Combien de chaises y a-t-il en tout ?",
+      "rubric": [
+        "Comprend qu'il faut calculer 4 fois 13.",
+        "Décompose 13 en 10 et 3, multiplie chaque partie par 4, puis ajoute les deux résultats."
+      ],
+      "answer_key": "52",
+      "key_check": "4*13",
+      "hints": [
+        "Tu as déjà les deux morceaux : 4 fois 10, et 4 fois 3. Que fais-tu avec ces deux résultats ?",
+        "Il y a 40 chaises d'un côté et 12 de l'autre. Mets les deux groupes ensemble.",
+        "Pour 2 fois 16 : 2 fois 10 font 20, 2 fois 6 font 12, puis 20 et 12 font 32. Fais pareil avec les chaises."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "On multiplie seulement les dizaines et on recopie les unités : 4 fois 13 donnerait 43.",
+      "exposing_question": "Les 3 chaises au bout de la rangée, combien de fois les trouve-t-on dans la salle ?"
+    },
+    {
+      "wrong_idea": "On ajoute les deux nombres au lieu de les multiplier : 4 et 13 font 17.",
+      "exposing_question": "Avec deux rangées seulement, as-tu déjà plus de 17 chaises ?"
+    }
+  ],
+  "explain_back": "Avec tes mots, explique pourquoi on peut couper 13 en 10 et 3 pour calculer 4 fois 13.",
+  "guided": {
+    "topic": "Multiplier en coupant le nombre",
+    "opening": {
+      "say": "Devine d'abord. Avec 4 rangées de 13 chaises, a-t-on plus de 40 chaises, ou moins de 40 ?",
+      "board": { "kind": "dots", "groups": [{ "count": 13 }, { "count": 13 }, { "count": 13 }, { "count": 13 }], "per_row": 10 },
+      "options": [
+        { "text": "Plus de 40", "reply": "D'accord, garde ton idée. On va vérifier.", "match": ["plus", "plus de quarante", "plus que 40", "plus que quarante", "beaucoup plus"] },
+        { "text": "Moins de 40", "reply": "D'accord, garde ton idée. On va voir ça ensemble.", "match": ["moins", "moins de quarante", "moins que 40", "moins que quarante"] },
+        { "text": "Je ne sais pas", "reply": "Pas de souci. On va chercher ensemble.", "match": ["je sais pas", "sais pas", "aucune idée", "peut-être"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "calcul",
+        "skill": "ma.g3.operations.multiplier-decomposer",
+        "figured_out": "4 rangées de 13, c'est 4 fois 13",
+        "practise": "choisir la multiplication pour des rangées qui se répètent",
+        "say": "Chaque rangée a 13 chaises, et il y a 4 rangées. Quel calcul faut-il faire ?",
+        "board": { "kind": "dots", "groups": [{ "count": 13, "label": "rangée 1" }, { "count": 13, "label": "rangée 2" }, { "count": 13, "label": "rangée 3" }, { "count": 13, "label": "rangée 4" }], "per_row": 10 },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "4 fois 13", "correct": true, "match": ["quatre fois treize", "fois", "multiplication", "une multiplication", "13 fois 4", "treize fois quatre"] },
+            { "text": "4 plus 13", "match": ["quatre plus treize", "plus", "addition", "une addition"] },
+            { "text": "13 moins 4", "match": ["treize moins quatre", "moins", "soustraction", "une soustraction"] }
+          ]
+        },
+        "hints": [
+          "Compte les rangées. Est-ce qu'elles ont toutes le même nombre de chaises ?",
+          "On a le même nombre de chaises plusieurs fois. Quelle opération dit « plusieurs fois le même nombre » ?",
+          "Pour 3 boîtes de 6 œufs, on écrit 3 fois 6. Et pour les rangées de chaises ?"
+        ],
+        "win": "Oui, 4 fois 13 : le nombre 13 est répété 4 fois."
+      },
+      {
+        "id": "couper",
+        "skill": "ma.g3.operations.multiplier-decomposer",
+        "figured_out": "13, c'est 10 et 3",
+        "practise": "décomposer un nombre en dizaines et en unités",
+        "say": "Regarde une rangée. On veut couper 13 en une dizaine et des unités. Que choisis-tu ?",
+        "board": { "kind": "dots", "groups": [{ "count": 13, "label": "une rangée" }], "per_row": 10 },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "10 et 3", "correct": true, "match": ["dix et trois", "3 et 10", "trois et dix", "10 plus 3", "dix plus trois", "une dizaine et 3 unités"] },
+            { "text": "1 et 3", "match": ["un et trois", "1 plus 3", "un plus trois"] },
+            { "text": "10 et 30", "match": ["dix et trente", "10 plus 30", "dix plus trente"] }
+          ]
+        },
+        "hints": [
+          "Le dessin montre une ligne pleine, puis une petite ligne. Combien de points dans chacune ?",
+          "Dans 13, le chiffre 1 ne vaut pas 1. Il est à la place des dizaines.",
+          "Pour 27, on coupe en 20 et 7. Fais pareil pour 13."
+        ],
+        "win": "Oui, 10 et 3. C'est la dizaine et les unités."
+      },
+      {
+        "id": "dizaines",
+        "skill": "ma.g3.operations.multiplier-decomposer",
+        "figured_out": "4 fois 10 font 40",
+        "practise": "multiplier 10 par un petit nombre",
+        "say": "D'abord les dizaines. Dans chaque rangée, on prend 10 chaises. Combien font 4 fois 10 ?",
+        "board": { "kind": "dots", "groups": [{ "count": 10 }, { "count": 10 }, { "count": 10 }, { "count": 10 }], "per_row": 10 },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "40", "correct": true, "match": ["quarante", "40 chaises", "quarante chaises"] },
+            { "text": "14", "match": ["quatorze", "14 chaises", "quatorze chaises"] },
+            { "text": "400", "match": ["quatre cents", "quatre cent", "400 chaises"] }
+          ]
+        },
+        "hints": [
+          "Compte de 10 en 10, une fois par ligne.",
+          "4 fois 10, c'est 4 dizaines. Combien vaut une dizaine ?",
+          "3 fois 10, ce sont 3 dizaines : 30. Et 4 fois 10 ?"
+        ],
+        "win": "Oui, 40. Il reste les chaises au bout des rangées."
+      },
+      {
+        "id": "unites",
+        "skill": "ma.g3.operations.multiplier-decomposer",
+        "figured_out": "4 fois 3 font 12",
+        "practise": "les tables de multiplication de 3 et de 4",
+        "say": "Maintenant les unités. Il reste 3 chaises au bout de chaque rangée. Combien font 4 fois 3 ?",
+        "board": { "kind": "dots", "groups": [{ "count": 3 }, { "count": 3 }, { "count": 3 }, { "count": 3 }], "per_row": 3 },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "12", "correct": true, "match": ["douze", "12 chaises", "douze chaises"] },
+            { "text": "7", "match": ["sept", "7 chaises", "sept chaises"] },
+            { "text": "43", "match": ["quarante-trois", "43 chaises"] }
+          ]
+        },
+        "hints": [
+          "Compte de 3 en 3, une fois par groupe.",
+          "4 fois 3, c'est 3 et 3 et 3 et 3.",
+          "5 fois 3, c'est 3, 6, 9, 12, 15. Arrête-toi au quatrième nombre pour 4 fois 3."
+        ],
+        "win": "Oui, 12. On a les deux morceaux."
+      },
+      {
+        "id": "final",
+        "skill": "ma.g3.operations.multiplier-decomposer",
+        "figured_out": "Le nombre de chaises dans la salle",
+        "practise": "ajouter les deux résultats pour finir la multiplication",
+        "say": "Les dizaines donnent 40 chaises et les unités donnent 12 chaises. Combien de chaises en tout ?",
+        "board": { "kind": "table", "head": ["4 fois 10", "4 fois 3"], "rows": [["40", "12"]] },
+        "answer": {
+          "type": "number",
+          "question_id": "q1",
+          "unit": "chaises",
+          "replies": {
+            "43": "Avec 43, les 3 chaises du bout ne sont comptées qu'une fois. Il y en a 4 fois 3.",
+            "17": "17, c'est 4 plus 13. Ici, il y a 4 rangées de 13 chaises.",
+            "4012": "Tu as écrit les deux résultats à la suite. Il faut les ajouter : 40 et 12."
+          }
+        },
+        "hints": [
+          "Tu as déjà les deux morceaux : 4 fois 10, et 4 fois 3. Que fais-tu avec ces deux résultats ?",
+          "Il y a 40 chaises d'un côté et 12 de l'autre. Mets les deux groupes ensemble.",
+          "Pour 2 fois 16 : 2 fois 10 font 20, 2 fois 6 font 12, puis 20 et 12 font 32. Fais pareil avec les chaises."
+        ],
+        "hint_shows": [null, { "focus": [0] }, { "write": ["2 fois 16 = 20 + 12 = 32"] }],
+        "win": "Oui, 52 chaises ! 40 et 12 font 52.",
+        "win_board": { "kind": "table", "head": ["4 fois 10", "4 fois 3", "en tout"], "rows": [["40", "12", "52"]] }
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Je te montre avec d'autres nombres : 3 rangées de 14 gâteaux.",
+        "board": { "kind": "dots", "groups": [{ "count": 14 }, { "count": 14 }, { "count": 14 }], "per_row": 10 }
+      },
+      {
+        "say": "Je coupe 14 en 10 et 4. D'abord, 3 fois 10 font 30.",
+        "board": { "kind": "dots", "groups": [{ "count": 14 }, { "count": 14 }, { "count": 14 }], "per_row": 10 },
+        "show": { "write": ["14 = 10 + 4", "3 fois 10 = 30"] }
+      },
+      {
+        "say": "Ensuite, 3 fois 4 font 12.",
+        "board": { "kind": "dots", "groups": [{ "count": 4 }, { "count": 4 }, { "count": 4 }], "per_row": 4 },
+        "show": { "write": ["3 fois 4 = 12"] }
+      },
+      {
+        "say": "J'ajoute les deux résultats : 30 et 12, cela fait 42. À toi avec les chaises.",
+        "board": { "kind": "table", "head": ["3 fois 10", "3 fois 4", "en tout"], "rows": [["30", "12", "42"]] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "ma.g3.operations.multiplier-decomposer",
+        "figured_out": "Multiplier en coupant le nombre",
+        "practise": "multiplier un nombre à deux chiffres",
+        "say": "Cette question parle de « Multiplier en coupant le nombre ». Que trouves-tu ?",
+        "board": { "kind": "dots", "groups": [{ "count": 12 }, { "count": 12 }, { "count": 12 }, { "count": 12 }, { "count": 12 }], "per_row": 10 },
+        "answer": {
+          "type": "number",
+          "question_id": "q2",
+          "unit": "crayons",
+          "replies": {
+            "17": "17, c'est 5 plus 12. Ici, il y a 5 boîtes de 12 crayons.",
+            "52": "Les 2 crayons en plus sont dans chacune des 5 boîtes. Combien font 5 fois 2 ?"
+          }
+        },
+        "hints": [
+          "Coupe 12 en une dizaine et des unités.",
+          "Calcule 5 fois 10, puis 5 fois 2, et ajoute les deux résultats.",
+          "Pour 2 fois 16 : 2 fois 10 font 20, 2 fois 6 font 12, puis 20 et 12 font 32. Fais pareil ici."
+        ],
+        "win": "Oui, 60 crayons. 50 et 10 font 60."
+      },
+      {
+        "id": "review-2",
+        "skill": "ma.g3.operations.multiplier-decomposer",
+        "figured_out": "Multiplier en coupant le nombre",
+        "practise": "multiplier un nombre à deux chiffres avec une retenue",
+        "say": "Cette question parle de « Multiplier en coupant le nombre ». Que trouves-tu ?",
+        "board": { "kind": "dots", "groups": [{ "count": 18 }, { "count": 18 }, { "count": 18 }], "per_row": 10 },
+        "answer": {
+          "type": "number",
+          "question_id": "q3",
+          "unit": "billes",
+          "replies": {
+            "38": "Avec 38, les 8 billes en plus ne sont comptées qu'une fois. Il y en a 3 fois 8.",
+            "21": "21, c'est 3 plus 18. Ici, il y a 3 sacs de 18 billes."
+          }
+        },
+        "hints": [
+          "Coupe 18 en une dizaine et des unités.",
+          "Calcule 3 fois 10, puis 3 fois 8, et ajoute les deux résultats.",
+          "Pour 2 fois 16 : 2 fois 10 font 20, 2 fois 6 font 12, puis 20 et 12 font 32. Fais pareil ici."
+        ],
+        "win": "Oui, 54 billes. 30 et 24 font 54."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Adam a 5 boîtes de 12 crayons. Combien de crayons a-t-il en tout ?",
+        "rubric": [
+          "Décompose 12 en 10 et 2.",
+          "Ajoute 5 fois 10 et 5 fois 2."
+        ],
+        "answer_key": "60",
+        "key_check": "5*12",
+        "hints": [
+          "Coupe 12 en une dizaine et des unités.",
+          "Calcule 5 fois 10, puis 5 fois 2, et ajoute les deux résultats.",
+          "Pour 2 fois 16 : 2 fois 10 font 20, 2 fois 6 font 12, puis 20 et 12 font 32. Fais pareil ici."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Malak a 3 sacs de 18 billes. Combien de billes a-t-elle en tout ?",
+        "rubric": [
+          "Décompose 18 en 10 et 8.",
+          "Ajoute 3 fois 10 et 3 fois 8."
+        ],
+        "answer_key": "54",
+        "key_check": "3*18",
+        "hints": [
+          "Coupe 18 en une dizaine et des unités.",
+          "Calcule 3 fois 10, puis 3 fois 8, et ajoute les deux résultats.",
+          "Pour 2 fois 16 : 2 fois 10 font 20, 2 fois 6 font 12, puis 20 et 12 font 32. Fais pareil ici."
+        ]
+      }
+    ]
+  }
+}

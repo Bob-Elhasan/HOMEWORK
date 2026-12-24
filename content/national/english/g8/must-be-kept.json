@@ -1,0 +1,233 @@
+{
+  "id": "en.g8.nat.must-be-kept",
+  "curriculum": "moe-eg",
+  "subject": "english",
+  "grade": 8,
+  "status": "draft",
+  "language": "en",
+  "systems": ["national"],
+  "covers": [{ "system": "national", "code": "EN8-T1-U2-G" }],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Build a passive sentence with a modal verb: modal, then be, then the past participle.",
+      "source_outcomes": ["English, Preparatory 2, term 1, unit 2 My Digital Footprint: present simple passive with modal verbs"]
+    }
+  ],
+  "skills": ["en.g8.grammar.modal-passive"],
+  "needs": [],
+  "explain": "When the thing matters more than the person who acts, we use the passive. After a modal such as must or can, we say be and then the past participle.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Here is a rule for staying safe online. Finish it in the passive with the verb keep: A password must ___ secret.",
+      "rubric": ["Sees that the password does not do the action, someone does it to the password.", "Uses be after must.", "Uses the past participle of keep."],
+      "answer_key": "be kept",
+      "hints": [
+        "A passive with a modal has two words after the modal.",
+        "First comes the plain form of the helper verb, then the third form of keep.",
+        "Hands must be washed: after must we have be, then washed. Now build the same two parts with keep."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "After must, the third form of the verb can stand on its own in a passive sentence.",
+      "exposing_question": "In the sentence Hands must be washed, what comes between must and washed?"
+    }
+  ],
+  "explain_back": "Why do rules often use the passive, and how do you build it after must?",
+  "guided": {
+    "topic": "Rules in the passive",
+    "opening": {
+      "say": "Quick guess. In the rule A password must stay secret, does the password do something, or does someone do something to it?",
+      "board": { "kind": "text", "lines": ["A password must stay secret."] },
+      "options": [
+        { "text": "The password does it", "reply": "Okay, keep that guess. We will test it.", "match": ["the password", "password does it"] },
+        { "text": "Someone does it to it", "reply": "Okay, hold that idea while we look.", "match": ["someone", "somebody", "a person", "the user"] },
+        { "text": "Not sure", "reply": "That's fine. We will find out.", "match": ["i don't know", "don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "active",
+        "skill": "en.g8.grammar.modal-passive",
+        "figured_out": "In a passive sentence the action is done to the subject",
+        "practise": "telling who does an action and what receives it",
+        "say": "Read the first line: You must protect your photos. What receives the protecting?",
+        "board": { "kind": "text", "lines": ["You must protect your photos."] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "Your photos", "correct": true, "match": ["photos", "the photos", "my photos"] },
+            { "text": "You", "match": ["me", "myself"] },
+            { "text": "Nothing", "match": ["no thing"] }
+          ]
+        },
+        "hints": [
+          "Ask: protect what?",
+          "One word does the action and another gets it. Which one comes after the verb?",
+          "In Ali opens the door, the door receives the opening. Now look at your sentence."
+        ],
+        "win": "Yes. The photos receive the action.",
+        "win_board": { "kind": "text", "lines": ["You must protect your photos.", "Your photos must be protected."] }
+      },
+      {
+        "id": "helper",
+        "skill": "en.g8.grammar.modal-passive",
+        "figured_out": "After a modal the helper is be",
+        "practise": "putting be after a modal in a passive",
+        "say": "Now compare the two lines. In the second one, which word comes right after must?",
+        "board": { "kind": "text", "lines": ["You must protect your photos.", "Your photos must be protected."] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "be", "correct": true, "match": ["the word be", "bee"] },
+            { "text": "your", "match": ["the word your"] },
+            { "text": "protected", "match": ["the word protected"] }
+          ]
+        },
+        "hints": [
+          "Look only at the second line.",
+          "Put your finger on must and move one word to the right.",
+          "In Your room can be cleaned, the word after can is not cleaned or your. It is a tiny one."
+        ],
+        "hint_shows": [{ "focus": [1] }, null, null],
+        "win": "Right. Modal first, then be."
+      },
+      {
+        "id": "participle",
+        "figured_out": "The third form of keep is kept",
+        "practise": "remembering the past participle of irregular verbs",
+        "say": "Next comes the third form of the verb. Keep is irregular. What is its third form?",
+        "board": { "kind": "table", "head": ["First", "Third"], "rows": [["protect", "protected"], ["write", "written"], ["keep", "?"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "kept", "correct": true, "match": ["its kept"] },
+            { "text": "keeped", "match": ["keep ed"] },
+            { "text": "keeping", "match": ["its keeping"] }
+          ]
+        },
+        "hints": [
+          "This verb does not take ed.",
+          "Think of sleep and its third form.",
+          "Sleep becomes slept. Keep changes in the same way. What do you get?"
+        ],
+        "win": "Yes. Keep, kept, kept."
+      },
+      {
+        "id": "final",
+        "skill": "en.g8.grammar.modal-passive",
+        "figured_out": "Must, then be, then the third form",
+        "practise": "building a passive with a modal verb",
+        "say": "Now put the rule together. A password must ... secret. Use keep.",
+        "board": { "kind": "text", "lines": ["A password must ___ secret.", "(keep)"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "be keep": "Good, be is there. Now change keep to its third form.",
+            "be keeped": "Be is right. Keep is irregular, so it does not take ed.",
+            "keep": "A password cannot keep anything. Someone does it to the password. Build the passive."
+          }
+        },
+        "hints": [
+          "A passive with a modal has two words after the modal.",
+          "First comes the plain form of the helper verb, then the third form of keep.",
+          "Hands must be washed: after must we have be, then washed. Now build the same two parts with keep."
+        ],
+        "hint_shows": [{ "focus": [0] }, null, null],
+        "win": "Excellent. A password must be kept secret.",
+        "win_board": { "kind": "table", "head": ["Modal", "Helper", "Third form"], "rows": [["must", "be", "kept"]] }
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Here is a rule from a kitchen: You must wash your hands. The hands receive the washing.",
+        "board": { "kind": "text", "lines": ["You must wash your hands."] }
+      },
+      {
+        "say": "Start with the thing that receives the action, then keep the modal.",
+        "board": { "kind": "text", "lines": ["Your hands must ___"] },
+        "show": { "write": ["thing + modal"] }
+      },
+      {
+        "say": "Add be, then the third form of wash. Your hands must be washed.",
+        "board": { "kind": "table", "head": ["Modal", "Helper", "Third form"], "rows": [["must", "be", "washed"]] },
+        "show": { "focus": [0] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "en.g8.grammar.modal-passive",
+        "figured_out": "The passive with a modal",
+        "practise": "building a passive with a modal verb",
+        "say": "This one is about \"Rules in the passive\". What goes in the gap?",
+        "board": { "kind": "text", "lines": ["Phones must ___ off in class.", "(switch)"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "be switch": "Be is there. Now change switch to its third form.",
+            "switch": "Phones do not do this themselves here. Someone does it to them. Build the passive."
+          }
+        },
+        "hints": [
+          "Two words are needed after must.",
+          "The helper comes first, then the third form of switch.",
+          "The door must be closed: be, then closed. Do the same with switch."
+        ],
+        "win": "Yes. Phones must be switched off in class."
+      },
+      {
+        "id": "review-2",
+        "skill": "en.g8.grammar.modal-passive",
+        "figured_out": "The passive with a modal",
+        "practise": "building a passive with a modal verb",
+        "say": "This one is about \"Rules in the passive\". What goes in the gap?",
+        "board": { "kind": "text", "lines": ["The form can ___ online.", "(send)"] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "be send": "Be is there. Now change send to its third form.",
+            "be sended": "Send is irregular, so it does not take ed.",
+            "send": "A form cannot send anything itself. Build the passive."
+          }
+        },
+        "hints": [
+          "Two words are needed after can.",
+          "The helper comes first, then the third form of send.",
+          "Money can be spent: be, then spent. Spend changes like send. Now try it."
+        ],
+        "win": "Yes. The form can be sent online."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Finish the rule in the passive with the verb switch: Phones must ___ off in class.",
+        "rubric": ["Uses be after must.", "Uses the past participle of switch."],
+        "answer_key": "be switched",
+        "hints": [
+          "Two words are needed after must.",
+          "The helper comes first, then the third form of switch.",
+          "The door must be closed: be, then closed. Do the same with switch."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Finish in the passive with the verb send: The form can ___ online.",
+        "rubric": ["Uses be after can.", "Uses the past participle of send."],
+        "answer_key": "be sent",
+        "hints": [
+          "Two words are needed after can.",
+          "The helper comes first, then the third form of send.",
+          "Money can be spent: be, then spent. Spend changes like send. Now try it."
+        ]
+      }
+    ]
+  }
+}

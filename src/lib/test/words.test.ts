@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { ar } from '../words/ar.ts';
+import { en } from '../words/en.ts';
+import { fr } from '../words/fr.ts';
+
+type Flat = Map<string, string>;
+function flat(v: object, at = '', out: Flat = new Map()): Flat {
+  for (const [k, x] of Object.entries(v)) {
+    if (typeof x === 'string') out.set(at + k, x);
+    else flat(x, `${at}${k}.`, out);
+  }
+  return out;
+}
+const [EN, AR, FR] = [en, ar, fr].map((w) => flat(w));
+// Arabic words one line for every number, so it has no `_one` and `_other`.
+const plain = (key: string) => key.replace(/_(one|other)$/, '');
+const keys = (words: Flat) => [...new Set([...words.keys()].map(plain))].sort();
+const blanks = (text: string) => [...new Set([...text.matchAll(/{{(\w+)}}/g)].map((m) => m[1]))];
+
+test('the three languages have the same words', () => {
+  assert.deepEqual(keys(AR), keys(EN));
+  assert.deepEqual(keys(FR), keys(EN));
+  assert.deepEqual([...FR.keys()].sort(), [...EN.keys()].sort());
+});
+
+test('no language fills in a blank the app never gives it', () => {
+  const given = new Map<string, Set<string>>();
+  for (const [k, text] of EN) given.set(plain(k), new Set([...(given.get(plain(k)) ?? []), ...blanks(text), ...(/_(one|other)$/.test(k) ? ['count'] : [])]));
+  for (const words of [AR, FR]) for (const [k, text] of words) for (const b of blanks(text)) assert.ok(given.get(plain(k))!.has(b), `${k}: ${b}`);
+});
+
+test('nothing anyone reads has a long dash', () => {
+  for (const words of [EN, AR, FR]) for (const [k, text] of words) assert.doesNotMatch(text, /[\u2013\u2014]/, k);
+});
+
+test('Arabic never writes to the child as a boy or a girl', () => {
+  // The usual slips: "you" verbs and pronouns with a gender, and common commands.
+  const child = [...AR].filter(([k]) => /^(home|meet|check|lesson|talk|recap|topics)\./.test(k));
+  const gendered = /(^|\s)(أنتَ?|أنتِ|اضغط|اضغطي|اكتب|اكتبي|حاول|حاولي|تريد|تريدين|يمكنك)(\s|[؟.،!]|$)/;
+  for (const [k, text] of child) assert.doesNotMatch(text, gendered, k);
+});

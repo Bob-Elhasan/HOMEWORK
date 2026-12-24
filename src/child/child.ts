@@ -1,18 +1,26 @@
 // What a parent sets up, and where the child starts. Kept on this phone only.
-// It holds a first name or nickname, a grade, the microphone choice and the
-// answers to the quick check. Nothing the child says is ever in here.
+// It holds a first name or nickname, the school system, grade and subjects, the
+// app's language, the microphone choice and the answers to the quick check.
+// Nothing the child says is ever in here.
 
+import { defaultSubjects, isReligion, subjectsFor, type Subject } from '../catalog/catalog.ts';
+import { LANGS, SYSTEMS, type Lang, type System } from '../lesson/types.ts';
 import { startingPoint, type CheckAnswer, type CheckLog } from '../path/check.ts';
 
-/** The grades the ten lessons are written for. */
-export const GRADES = [4, 5, 6] as const;
+/** Our own grade numbers. Each school system has its own names for them (src/catalog/catalog.ts). */
+export const GRADES = [2, 3, 4, 5, 6, 7, 8] as const;
 export type Grade = (typeof GRADES)[number];
 
 export interface Child {
   name: string;
   /** How Eko should say the name, if the spelling misleads the voice. */
   sayAs?: string;
+  system: System;
   grade: Grade;
+  /** What the child takes, in listing order. Always something the system teaches in this grade. */
+  subjects: Subject[];
+  /** The app's own language. A lesson has its own. */
+  lang: Lang;
   /** A parent said yes to the microphone. Off until they do. */
   voice: boolean;
   /** Has met Eko and heard who sees what. */
@@ -22,22 +30,53 @@ export interface Child {
 
 export const MAX_NAME = 24;
 
+/** The quick check asks about math in the first ten lessons, so only these children take it. */
+export const CHECK_GRADES: readonly number[] = [4, 5, 6];
+const CHECK_SYSTEMS: readonly System[] = ['american', 'british', 'ib'];
+export const takesCheck = ({ system, grade, subjects }: Pick<Child, 'system' | 'grade' | 'subjects'>) =>
+  CHECK_SYSTEMS.includes(system) && CHECK_GRADES.includes(grade) && subjects.includes('math');
+
 /** What the lesson plan needs to know about a child. */
-export const planFor = ({ grade, check }: Child) => ({ grade, startLevel: startingPoint(check)?.level });
+export const planFor = (child: Child) => ({
+  system: child.system,
+  grade: child.grade,
+  subjects: child.subjects,
+  ...(takesCheck(child) && { check: { startLevel: startingPoint(child.check)?.level } }),
+});
+
+/**
+ * The subjects after a change of school or grade: everything on offer there,
+ * minus what the parent had switched off. Religion is kept only where the parent
+ * had picked it, and is never switched on by the app.
+ */
+export function carrySubjects(old: Pick<Child, 'system' | 'grade' | 'subjects'> | null, system: System, grade: Grade): Subject[] {
+  if (!old) return defaultSubjects(system, grade);
+  const off = subjectsFor(old.system, old.grade).filter((s) => !old.subjects.includes(s));
+  const kept = subjectsFor(system, grade).filter((s) => (isReligion(s) ? old.subjects.includes(s) : !off.includes(s)));
+  return kept.some((s) => !isReligion(s)) ? kept : defaultSubjects(system, grade);
+}
 
 /** Applies the parent's answers. A new grade needs a new check, and a new name a new hello. */
-export function setUp(old: Child | null, input: Pick<Child, 'name' | 'grade' | 'voice'>): Child {
+export function setUp(old: Child | null, input: Pick<Child, 'name' | 'system' | 'grade' | 'subjects' | 'lang' | 'voice'>): Child {
   const name = input.name.trim().replace(/\s+/g, ' ').slice(0, MAX_NAME);
   const sameName = old?.name === name;
+  const { system, grade, subjects, lang, voice } = input;
   return {
     name,
     ...(sameName && old.sayAs && { sayAs: old.sayAs }),
-    grade: input.grade,
-    voice: input.voice,
+    system,
+    grade,
+    subjects,
+    lang,
+    voice,
     met: sameName && old.met,
-    ...(old?.check && old.grade === input.grade && { check: old.check }),
+    ...(old?.check && old.grade === grade && takesCheck(input) && { check: old.check }),
   };
 }
+
+/** For looking around the test build: another class without a new setup. */
+export const moveTo = (child: Child, system: System, grade: Grade): Child =>
+  setUp(child, { ...child, system, grade, subjects: carrySubjects(child, system, grade) });
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isCount = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 0;
@@ -71,11 +110,18 @@ export function parseChild(text: string | null): Child | null {
   if (!isRecord(v) || typeof v.name !== 'string' || !v.name.trim()) return null;
   const grade = GRADES.find((g) => g === v.grade);
   if (!grade) return null;
+  // Saves from before there were five systems are all American and in English.
+  const system = SYSTEMS.find((s) => s === v.system) ?? 'american';
+  const saved = v.subjects;
+  const subjects = Array.isArray(saved) ? subjectsFor(system, grade).filter((s) => saved.includes(s)) : [];
   const check = readCheck(v.check, grade);
   return {
     name: v.name.slice(0, MAX_NAME),
     ...(typeof v.sayAs === 'string' && v.sayAs && { sayAs: v.sayAs.slice(0, MAX_NAME) }),
+    system,
     grade,
+    subjects: subjects.length > 0 ? subjects : defaultSubjects(system, grade),
+    lang: LANGS.find((l) => l === v.lang) ?? 'en',
     // Anything but a clear yes is a no.
     voice: v.voice === true,
     met: v.met === true,

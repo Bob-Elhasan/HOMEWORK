@@ -1,30 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Animated, Easing, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { FractionBar } from '../lesson/types';
 import { useStill } from '../lib/useStill';
 import { color, font, pieceColors } from '../ui/theme';
+import { useRun, Written } from './kinds/motion';
 import { scene, unitOf } from './layout';
 import type { Cue } from './types';
 
 const GAP = 12;
 const EDGE = 2;
-const native = Platform.OS !== 'web';
-
-/** Runs from 0 to 1 once, after `delay`. Jumps to the end if movement is off. */
-function useRun(delay: number, ms: number, still: boolean, easing = Easing.out(Easing.cubic)) {
-  const [v] = useState(() => new Animated.Value(still ? 1 : 0));
-  useEffect(() => {
-    if (still) {
-      v.setValue(1);
-      return;
-    }
-    const run = Animated.timing(v, { toValue: 1, duration: ms, delay, easing, useNativeDriver: native });
-    run.start();
-    return () => run.stop();
-  }, [v, still]); // eslint-disable-line react-hooks/exhaustive-deps
-  return v;
-}
 
 interface Box {
   x: number;
@@ -76,48 +61,20 @@ function DashedLine({ x, top, bottom, still, label }: { x: number; top: number; 
   );
 }
 
-/** A line written with the marker, from the first letter to the last. */
-function Written({ text, delay, still }: { text: string; delay: number; still: boolean }) {
-  const [shown, setShown] = useState(still ? text.length : 0);
-  useEffect(() => {
-    if (still) {
-      setShown(text.length);
-      return;
-    }
-    let n = 0;
-    let timer: ReturnType<typeof setInterval>;
-    const wait = setTimeout(() => {
-      timer = setInterval(() => {
-        n += 1;
-        setShown(n);
-        if (n >= text.length) clearInterval(timer);
-      }, 45);
-    }, delay);
-    return () => {
-      clearTimeout(wait);
-      clearInterval(timer);
-    };
-  }, [text, delay, still]);
-  return (
-    <Text style={styles.written} accessibilityLabel={text}>
-      {text.slice(0, shown)}
-      <Text style={styles.unwritten}>{text.slice(shown)}</Text>
-    </Text>
-  );
-}
-
 interface Props {
   bars: FractionBar[];
   show?: Cue;
   /** Lets the child tap pieces to count them. */
   touch?: boolean;
+  /** These bars took the place of another kind of drawing, so they grow in. */
+  arrive?: boolean;
 }
 
 /**
  * Eko's whiteboard. Give it the bars as they should be now and it moves them
  * there from how they were: cuts are drawn, pieces slide together or appear.
  */
-export function Board({ bars, show, touch }: Props) {
+export function Board({ bars, show, touch, arrive = false }: Props) {
   const { t } = useTranslation();
   const still = useStill();
   const [width, setWidth] = useState(0);
@@ -174,10 +131,10 @@ export function Board({ bars, show, touch }: Props) {
                 const { enter } = c;
                 const start = enter.type === 'still' ? undefined : enter.type === 'grow' ? 'grow' : box(enter.row, enter.from, enter.width);
                 // The first picture of a lesson is simply there.
-                return <Piece key={c.key} to={box(c.row, c.from, c.width)} start={id === 0 ? undefined : start} delay={i * 55} still={still} tint={pieceColors[c.fill]} />;
+                return <Piece key={c.key} to={box(c.row, c.from, c.width)} start={id > 0 ? start : arrive ? 'grow' : undefined} delay={i * 55} still={still} tint={pieceColors[c.fill]} />;
               })}
               {cuts.map((c, i) => (
-                <Cut key={`${c.row}/${c.at}`} x={box(c.row, c.at, 0).x} y={c.row * pitch} h={height} delay={120 + i * 30} fresh={c.fresh && id > 0} still={still} />
+                <Cut key={`${c.row}/${c.at}`} x={box(c.row, c.at, 0).x} y={c.row * pitch} h={height} delay={120 + i * 30} fresh={id > 0 ? c.fresh : arrive} still={still} />
               ))}
             </View>
             {bars.map((bar, row) => (
@@ -219,7 +176,7 @@ export function Board({ bars, show, touch }: Props) {
       {show?.write && (
         <View key={`write-${cueKey}`} style={styles.writing}>
           {show.write.map((line, i) => (
-            <Written key={line} text={line} still={still} delay={after + 200 + i * 700} />
+            <Written key={`${i}/${line}`} text={line} still={still} delay={after + 200 + i * 700} />
           ))}
         </View>
       )}
@@ -271,6 +228,4 @@ const styles = StyleSheet.create({
   numberSmall: { fontSize: 12, lineHeight: 15 },
   tapped: { backgroundColor: 'rgba(255,255,255,0.45)' },
   writing: { paddingTop: 10 },
-  written: { fontFamily: font.title, fontSize: 21, lineHeight: 28, color: color.tealDeep, textAlign: 'center' },
-  unwritten: { opacity: 0, color: 'transparent' },
 });

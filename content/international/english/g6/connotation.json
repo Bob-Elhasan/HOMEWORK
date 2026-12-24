@@ -1,0 +1,522 @@
+{
+  "id": "en.g6.intl.connotation",
+  "curriculum": "international",
+  "subject": "english",
+  "grade": 6,
+  "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "L.6.5"
+    },
+    {
+      "system": "british",
+      "code": "EN-KS3-RE-7"
+    },
+    {
+      "system": "ib",
+      "code": "MYP-LL-A"
+    }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Tell apart words with a similar meaning by the positive or negative feeling each one carries.",
+      "source_outcomes": [
+        "CCSS L.6.5 Word relationships and connotations",
+        "England Key Stage 3 English, Figurative language, word choice and text structure",
+        "IB MYP Language and literature, criterion A, Analysing"
+      ]
+    }
+  ],
+  "skills": [
+    "en.g6.vocabulary.connotation"
+  ],
+  "needs": [],
+  "explain": "A word has a meaning you can look up, and it can also carry a feeling. That feeling, positive or negative, is its connotation.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Karim saves most of his pocket money and thinks before he spends it. His aunt wants to praise him. Which word should she choose: stingy, thrifty or cheap?",
+      "rubric": [
+        "Sees that all three words are about not spending much.",
+        "Chooses the word with a positive connotation."
+      ],
+      "answer_key": "thrifty",
+      "key_in_prompt": true,
+      "hints": [
+        "Imagine each word in a sentence that a proud parent says to friends.",
+        "Rule out any word you might hear in a complaint about someone. What is left praises good sense with money.",
+        "A nice smell can be called an aroma and a bad one a stench. Both are smells, but one praises. Now sort the three money words that way."
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "Words with a similar meaning can always be swapped for each other.",
+      "exposing_question": "Would you thank someone for calling you nosy when they could have said curious?"
+    }
+  ],
+  "explain_back": "In your own words, what is the connotation of a word, and why does it matter when you choose one?",
+  "guided": {
+    "topic": "Connotation",
+    "opening": {
+      "say": "Quick guess first. If two words mean nearly the same thing, can you always swap one for the other?",
+      "board": {
+        "kind": "cards",
+        "cards": [
+          {
+            "text": "stingy"
+          },
+          {
+            "text": "thrifty"
+          },
+          {
+            "text": "cheap"
+          }
+        ]
+      },
+      "options": [
+        {
+          "text": "Yes, always",
+          "reply": "Okay, keep that guess. We'll put it to the test.",
+          "match": [
+            "yes",
+            "always"
+          ]
+        },
+        {
+          "text": "No, not always",
+          "reply": "Okay, let's find out where it goes wrong.",
+          "match": [
+            "no",
+            "not always"
+          ]
+        },
+        {
+          "text": "Not sure",
+          "reply": "That's fine. Three money words will help us.",
+          "match": [
+            "i don't know",
+            "maybe"
+          ]
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "shared",
+        "figured_out": "The three words share a basic meaning",
+        "practise": "finding what similar words have in common",
+        "say": "Look at stingy, thrifty and cheap. When we use them for a person, what do they all say about money?",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "stingy"
+            },
+            {
+              "text": "thrifty"
+            },
+            {
+              "text": "cheap"
+            }
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "They spend little",
+              "match": [
+                "spend little",
+                "don't spend much",
+                "do not spend a lot",
+                "saves money",
+                "save money"
+              ],
+              "correct": true
+            },
+            {
+              "text": "They spend a lot",
+              "match": [
+                "spend a lot",
+                "spends lots"
+              ]
+            },
+            {
+              "text": "They lose it",
+              "match": [
+                "lose it",
+                "lose money"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Think of a shopper described with any of these words. Is their bag full or light?",
+          "Does money leave this person's pocket quickly or slowly?",
+          "The words big, huge and enormous all point to size. Now find what the three money words point to."
+        ],
+        "win": "Yes. All three are about not spending much. That shared meaning is only half the story."
+      },
+      {
+        "id": "feel",
+        "skill": "en.g6.vocabulary.connotation",
+        "figured_out": "A word can praise or blame",
+        "practise": "hearing the feeling a word carries",
+        "say": "Here is another pair. Someone runs into danger. We can call them brave or reckless. Which word praises them?",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "brave"
+            },
+            {
+              "text": "reckless"
+            }
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "brave",
+              "match": [
+                "brave"
+              ],
+              "correct": true
+            },
+            {
+              "text": "reckless",
+              "match": [
+                "reckless",
+                "wreckless"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Which of the two would you be happy to hear about yourself?",
+          "One word admires courage. The other says the person did not stop to think.",
+          "We may call a friend confident as praise, or bossy as a complaint. Now listen for the praise in brave and reckless."
+        ],
+        "win": "Right. Brave praises. Reckless blames. The action may be the same, but the feeling is not."
+      },
+      {
+        "id": "stingy",
+        "skill": "en.g6.vocabulary.connotation",
+        "figured_out": "Stingy carries a negative feeling",
+        "practise": "judging whether a word is positive or negative",
+        "say": "Now one money word. If someone says, my neighbour is so stingy, how do they feel about it?",
+        "board": {
+          "kind": "text",
+          "lines": [
+            "My neighbour is so stingy."
+          ],
+          "mark": [
+            "stingy"
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "They are complaining",
+              "match": [
+                "complaining",
+                "complain",
+                "annoyed",
+                "negative",
+                "it's bad",
+                "they don't like it",
+                "a complaint"
+              ],
+              "correct": true
+            },
+            {
+              "text": "They admire it",
+              "match": [
+                "admire",
+                "praising",
+                "positive",
+                "they like it"
+              ]
+            },
+            {
+              "text": "No feeling at all",
+              "match": [
+                "no feeling",
+                "neutral",
+                "nothing"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "Would a stingy neighbour share sweets at Eid?",
+          "Think of the tone of voice you hear with this word.",
+          "If someone says a room is filthy, the word itself shows disgust, not just that there is dust. Now listen to stingy."
+        ],
+        "win": "Yes. Stingy says the person will not share, even when they should. That is negative."
+      },
+      {
+        "id": "final",
+        "skill": "en.g6.vocabulary.connotation",
+        "figured_out": "Choose the word whose feeling fits",
+        "practise": "choosing a word with the right connotation",
+        "say": "Karim's aunt wants to praise his careful saving. Which of the three words should she use?",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "stingy"
+            },
+            {
+              "text": "thrifty"
+            },
+            {
+              "text": "cheap"
+            }
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "stingy": "Stingy says he will not share. That is a complaint. Which word is kind?",
+            "cheap": "Cheap can sound rude when it is about a person. Which word praises his good sense?"
+          }
+        },
+        "hints": [
+          "Imagine each word in a sentence that a proud parent says to friends.",
+          "Rule out any word you might hear in a complaint about someone. What is left praises good sense with money.",
+          "A nice smell can be called an aroma and a bad one a stench. Both are smells, but one praises. Now sort the three money words that way."
+        ],
+        "win": "Yes, thrifty! It says he spends wisely, and it sounds like praise."
+      },
+      {
+        "id": "name",
+        "figured_out": "The feeling a word carries is its connotation",
+        "practise": "naming the feeling a word carries",
+        "say": "Last one. The plain meaning in a dictionary is the denotation. What do we call the feeling a word carries?",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "denotation: meaning"
+            },
+            {
+              "text": "_____: feeling"
+            }
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Connotation",
+              "match": [
+                "connotation",
+                "the connotation"
+              ],
+              "correct": true
+            },
+            {
+              "text": "Punctuation",
+              "match": [
+                "punctuation"
+              ]
+            },
+            {
+              "text": "Pronunciation",
+              "match": [
+                "pronunciation"
+              ]
+            }
+          ]
+        },
+        "hints": [
+          "It sounds a lot like the word for the plain meaning.",
+          "One choice is about commas and one about how we say words. Which is left?",
+          "The word home has the plain meaning of a place to live, plus a warm feeling. That extra has a special name. Which choice fits?"
+        ],
+        "win": "Exactly. That is connotation. Good writers choose words for it."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let's try a different pair: unique and weird. Both say that something is not like the others.",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "unique"
+            },
+            {
+              "text": "weird"
+            }
+          ]
+        }
+      },
+      {
+        "say": "Unique sounds like praise, as if it is special. Weird often sounds like a complaint.",
+        "board": {
+          "kind": "table",
+          "head": [
+            "Word",
+            "Feeling"
+          ],
+          "rows": [
+            [
+              "unique",
+              "positive"
+            ],
+            [
+              "weird",
+              "negative"
+            ]
+          ]
+        },
+        "show": {
+          "focus": [
+            0
+          ]
+        }
+      },
+      {
+        "say": "So first find the shared meaning. Then ask of each word, would I be pleased to be called this?",
+        "board": {
+          "kind": "table",
+          "head": [
+            "Word",
+            "Feeling"
+          ],
+          "rows": [
+            [
+              "unique",
+              "positive"
+            ],
+            [
+              "weird",
+              "negative"
+            ]
+          ]
+        },
+        "show": {
+          "write": [
+            "same meaning, different feeling"
+          ]
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "en.g6.vocabulary.connotation",
+        "figured_out": "Choosing a word that praises",
+        "practise": "choosing a word with a positive connotation",
+        "say": "This one is about \"Connotation\". Which word praises Nour?",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "stubborn"
+            },
+            {
+              "text": "determined"
+            },
+            {
+              "text": "pushy"
+            }
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "stubborn": "Stubborn suggests she will not listen. Which word admires her effort?",
+            "pushy": "Pushy is about pushing other people. Which word admires her effort?"
+          }
+        },
+        "hints": [
+          "Imagine each word in a sentence from a teacher who is pleased with Nour.",
+          "One word suggests she will not listen. Another suggests she pushes people. Look for the one that admires her effort.",
+          "We might praise a child as lively, and complain that a child is rowdy. Both are full of energy. Now sort Nour's three words that way."
+        ],
+        "win": "Yes, determined. It admires the way she keeps going."
+      },
+      {
+        "id": "review-2",
+        "skill": "en.g6.vocabulary.connotation",
+        "figured_out": "Choosing a word that praises",
+        "practise": "choosing a word with a positive connotation",
+        "say": "This one is about \"Connotation\". Which word praises Adam?",
+        "board": {
+          "kind": "cards",
+          "cards": [
+            {
+              "text": "nosy"
+            },
+            {
+              "text": "curious"
+            },
+            {
+              "text": "prying"
+            }
+          ]
+        },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "nosy": "Nosy is a complaint about poking into other people's business. Which word is kind?",
+            "prying": "Prying suggests digging into secrets. Which word is kind?"
+          }
+        },
+        "hints": [
+          "Imagine each word in a sentence from a teacher who is pleased with Adam.",
+          "Two of the words suggest poking into other people's business. Look for the one that admires a love of learning.",
+          "Clothes can be called casual or sloppy. Neither is smart, but only one word is kind. Now sort Adam's three words that way."
+        ],
+        "win": "Yes, curious. It admires his wish to learn."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Nour has tried the same puzzle many times and will not give up. Her teacher wants to praise her. Which word fits: stubborn, determined or pushy?",
+        "rubric": [
+          "Chooses the word with a positive connotation."
+        ],
+        "answer_key": "determined",
+        "key_in_prompt": true,
+        "hints": [
+          "Imagine each word in a sentence from a teacher who is pleased with Nour.",
+          "One word suggests she will not listen. Another suggests she pushes people. Look for the one that admires her effort.",
+          "We might praise a child as lively, and complain that a child is rowdy. Both are full of energy. Now sort Nour's three words that way."
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Adam loves to find out how things work. His teacher wants to praise him. Which word fits: nosy, curious or prying?",
+        "rubric": [
+          "Chooses the word with a positive connotation."
+        ],
+        "answer_key": "curious",
+        "key_in_prompt": true,
+        "hints": [
+          "Imagine each word in a sentence from a teacher who is pleased with Adam.",
+          "Two of the words suggest poking into other people's business. Look for the one that admires a love of learning.",
+          "Clothes can be called casual or sloppy. Neither is smart, but only one word is kind. Now sort Adam's three words that way."
+        ]
+      }
+    ]
+  }
+}

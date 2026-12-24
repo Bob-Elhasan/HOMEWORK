@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { detectSafety, HELPLINES, pausedReply, safetyReply } from '../../supabase/functions/_shared/tutor/safety';
+import { detectSafety, pausedReply, safetyReply } from '../../supabase/functions/_shared/tutor/safety';
 import { ageForGrade, Eko } from '../eko/Eko';
+import { useAppLanguage, type AppLanguage } from '../lib/i18n';
 import type { Mood } from '../eko/rig';
 import { hear } from '../voice/hear';
 import { useTalk } from '../voice/useTalk';
 import { Button } from './Button';
+import { Helplines } from './Helplines';
 import { MicButton } from './MicButton';
+import { Field, Reading, Text } from './Text';
 import { color, font, MAX_WIDTH } from './theme';
 
 const EKO_MIN = 90;
@@ -23,6 +26,8 @@ export interface Option {
 
 interface Props {
   grade: number;
+  /** What Eko speaks here. The app's own language unless the questions are in another. */
+  lang?: AppLanguage;
   /** Changes with every new thing Eko says, even if the words repeat. */
   turn: number;
   say: string;
@@ -42,8 +47,10 @@ interface Props {
 }
 
 /** Eko talking with a child outside a lesson: one thing said, a few ways to answer. */
-export function TalkScreen({ grade, turn, say, aloud = say, mood, board, options, children, onSaid, unclear, onLeave }: Props) {
+export function TalkScreen({ grade, lang: asked, turn, say, aloud = say, mood, board, options, children, onSaid, unclear, onLeave }: Props) {
   const { t } = useTranslation();
+  const appLang = useAppLanguage();
+  const lang = asked ?? appLang;
   const insets = useSafeAreaInsets();
   const age = ageForGrade(grade);
   // The child would rather tap or type than talk.
@@ -56,6 +63,7 @@ export function TalkScreen({ grade, turn, say, aloud = say, mood, board, options
 
   const talk = useTalk({
     age,
+    lang,
     onHeard: (text) => onReply(text, true),
     onNothing: () => setSilentTurn(turn),
   });
@@ -81,8 +89,8 @@ export function TalkScreen({ grade, turn, say, aloud = say, mood, board, options
     const flag = detectSafety(text, turn);
     // As in a lesson: the empty message skips the "a reviewer will read this"
     // line, which is not true while there is no reviewer.
-    if (flag) setPause({ say: safetyReply(flag, grade, 'en', ''), helplines: flag.urgency === 'urgent', n: turn });
-    else if (pause) setPause({ ...pause, say: pausedReply(grade, 'en', ''), n: pause.n + 1 });
+    if (flag) setPause({ say: safetyReply(flag, grade, lang, ''), helplines: flag.urgency === 'urgent', n: turn });
+    else if (pause) setPause({ ...pause, say: pausedReply(grade, lang, ''), n: pause.n + 1 });
     else if (spoken && hear(text, { type: 'go_on' }).type === 'repeat') speak();
     else onSaid?.(text, spoken);
   };
@@ -93,69 +101,64 @@ export function TalkScreen({ grade, turn, say, aloud = say, mood, board, options
   const list = options.some((o) => o.label.length > 18);
 
   return (
-    <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <StatusBar style="dark" />
-      <ScrollView
-        ref={scroll}
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 12 }]}
-        keyboardShouldPersistTaps="handled"
-      >
-        <View style={styles.header}>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('talk.leave')} onPress={onLeave} style={styles.close}>
-            <Text style={styles.closeText}>✕</Text>
-          </Pressable>
-          <Button kind="quiet" label={t(talk.sound ? 'lesson.soundOn' : 'lesson.soundOff')} onPress={talk.toggleSound} />
-        </View>
+    <Reading lang={lang}>
+      <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <StatusBar style="dark" />
+        <ScrollView
+          ref={scroll}
+          contentContainerStyle={[styles.content, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 12 }]}
+          keyboardShouldPersistTaps="handled"
+        >
+          <View style={styles.header}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('talk.leave')} onPress={onLeave} style={styles.close}>
+              <Text style={styles.closeText}>✕</Text>
+            </Pressable>
+            <Button kind="quiet" label={t(talk.sound ? 'lesson.soundOn' : 'lesson.soundOff')} onPress={talk.toggleSound} />
+          </View>
 
-        {pause?.helplines && (
-          <View style={styles.helplines}>
-            <Text style={styles.helpTitle}>{t('lesson.helplines')}</Text>
-            {HELPLINES.numbers.map((h) => (
-              <Text key={h.number} style={styles.helpRow} selectable>{`${h.label}: ${h.number}`}</Text>
-            ))}
-          </View>
-        )}
-        {!pause && board}
+          {pause?.helplines && <Helplines />}
+          {!pause && board}
 
-        <View style={styles.stage}>
-          <View style={styles.sand} />
-          <View style={styles.bubble} accessibilityLiveRegion="polite">
-            <Text style={styles.say}>{pause ? pause.say : say}</Text>
-          </View>
-          <View
-            style={styles.eko}
-            onLayout={({ nativeEvent: { layout } }) => setEkoSize(Math.min(layout.width, layout.height, EKO_MAX))}
-          >
-            <Eko mood={pause ? 'rest' : mood} age={age} talking={talk.talking} listening={talk.listening} size={ekoSize} />
-          </View>
-        </View>
-
-        {pause ? (
-          <View style={styles.pad}>
-            <Button label={t('lesson.stopToday')} onPress={onLeave} />
-            <Button label={t('talk.back')} onPress={() => setPause(null)} />
-            <SayRow key="paused" onSend={(text) => onReply(text, false)} />
-          </View>
-        ) : (
-          <View style={styles.pad}>
-            {showOptions && options.length > 0 && (
-              <View style={[styles.options, list && styles.optionsList]}>
-                {options.map((o) => (
-                  <Button key={o.label} kind={o.kind} label={o.label} style={!list && styles.option} onPress={() => tap(o)} />
-                ))}
-              </View>
-            )}
-            {children}
-            {tapping && onSaid && <SayRow onSend={(text) => onReply(text, false)} />}
-            {onSaid && <MicButton talk={talk} />}
-            <View style={styles.helpers}>
-              <Button kind="quiet" style={styles.helper} label={t('lesson.repeat')} disabled={!talk.sound || !aloud} onPress={speak} />
-              {onSaid && <Button kind="quiet" style={styles.helper} label={t(talk.canTalk ? 'lesson.tap' : 'lesson.type')} selected={tapping} onPress={() => setTapping((v) => !v)} />}
+          <View style={styles.stage}>
+            <View style={styles.sand} />
+            <View style={styles.bubble} accessibilityLiveRegion="polite">
+              <Text style={styles.say}>{pause ? pause.say : say}</Text>
+            </View>
+            <View
+              style={styles.eko}
+              onLayout={({ nativeEvent: { layout } }) => setEkoSize(Math.min(layout.width, layout.height, EKO_MAX))}
+            >
+              <Eko mood={pause ? 'rest' : mood} age={age} talking={talk.talking} listening={talk.listening} size={ekoSize} />
             </View>
           </View>
-        )}
-      </ScrollView>
-    </KeyboardAvoidingView>
+
+          {pause ? (
+            <View style={styles.pad}>
+              <Button label={t('lesson.stopToday')} onPress={onLeave} />
+              <Button label={t('talk.back')} onPress={() => setPause(null)} />
+              <SayRow key="paused" onSend={(text) => onReply(text, false)} />
+            </View>
+          ) : (
+            <View style={styles.pad}>
+              {showOptions && options.length > 0 && (
+                <View style={[styles.options, list && styles.optionsList]}>
+                  {options.map((o) => (
+                    <Button key={o.label} kind={o.kind} label={o.label} style={!list && styles.option} onPress={() => tap(o)} />
+                  ))}
+                </View>
+              )}
+              {children}
+              {tapping && onSaid && <SayRow onSend={(text) => onReply(text, false)} />}
+              {onSaid && <MicButton talk={talk} />}
+              <View style={styles.helpers}>
+                <Button kind="quiet" style={styles.helper} label={t('lesson.repeat')} disabled={!talk.sound || !aloud} onPress={speak} />
+                {onSaid && <Button kind="quiet" style={styles.helper} label={t(talk.canTalk ? 'lesson.tap' : 'lesson.type')} selected={tapping} onPress={() => setTapping((v) => !v)} />}
+              </View>
+            </View>
+          )}
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </Reading>
   );
 }
 
@@ -170,7 +173,7 @@ export function SayRow({ onSend, label, send, start = '' }: { onSend: (text: str
   };
   return (
     <View style={styles.sayRow}>
-      <TextInput
+      <Field
         accessibilityLabel={hint}
         placeholder={hint}
         placeholderTextColor={color.mute}
@@ -208,7 +211,4 @@ const styles = StyleSheet.create({
   helper: { flexGrow: 1, paddingHorizontal: 6 },
   sayRow: { flexDirection: 'row', gap: 8 },
   input: { flex: 1, minWidth: 0, minHeight: 52, paddingHorizontal: 14, borderWidth: 2, borderColor: color.mute, borderRadius: 14, backgroundColor: color.bg, color: color.ink, fontFamily: font.bold, fontSize: 17 },
-  helplines: { borderRadius: 16, backgroundColor: color.sand, padding: 14, gap: 4 },
-  helpTitle: { fontFamily: font.bold, fontSize: 16, lineHeight: 22, color: color.ink },
-  helpRow: { fontFamily: font.bold, fontSize: 20, lineHeight: 28, color: color.ink },
 });
