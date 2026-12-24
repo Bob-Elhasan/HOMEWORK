@@ -9,6 +9,7 @@ import { BalooBhaijaan2_800ExtraBold } from '@expo-google-fonts/baloo-bhaijaan-2
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { initI18n } from '../src/lib/i18n';
 import { loadChild } from '../src/child/child-store';
+import { loadWelcomed } from '../src/child/welcome-store';
 import { loadProgress } from '../src/lesson/progress-store';
 import { mic } from '../src/voice/mic';
 import { Reading } from '../src/ui/Text';
@@ -22,7 +23,7 @@ export default function RootLayout() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     void mic.checkSupport();
-    Promise.all([loadProgress(), loadChild()]).then(() => setReady(true));
+    Promise.all([loadProgress(), loadChild(), loadWelcomed()]).then(() => setReady(true));
   }, []);
   // If a font fails, the system font takes its place.
   if (!ready || (!loaded && !failed)) return null;

@@ -34,7 +34,7 @@ export default function ParentsScreen() {
   const day = useToday();
   const child = useChild();
   const [erasing, setErasing] = useState(false);
-  if (!child) return <Redirect href="/setup" />;
+  if (!child) return <Redirect href="/welcome" />;
   const mine = child.subjects.flatMap((s) => lessonsFor(LESSONS, child.system, s));
   const summary = parentSummary(mine, progress);
   const plans = planDay(LESSONS, progress, day, planFor(child));
@@ -102,6 +102,7 @@ export default function ParentsScreen() {
         <Text style={styles.note}>{t(said('parents.privacy'))}</Text>
         <Button kind="primary" label={t('recap.home')} onPress={home} />
         <Button kind="quiet" label={t('parents.settings')} onPress={() => router.push('/setup')} />
+        <Button kind="quiet" label={t('parents.intro')} onPress={() => router.push('/welcome')} />
         {!erasing && <Button kind="quiet" label={t('parents.erase')} onPress={() => setErasing(true)} />}
         {erasing && (
           <>

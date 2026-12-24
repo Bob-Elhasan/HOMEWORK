@@ -59,7 +59,7 @@ test("the web version at its own address has words of its own, about neither the
 
 test('Arabic never writes to the child as a boy or a girl', () => {
   // The usual slips: "you" verbs and pronouns with a gender, and common commands.
-  const child = [...AR].filter(([k]) => /^(home|meet|check|lesson|talk|recap|topics)\./.test(k));
+  const child = [...AR].filter(([k]) => /^(home|welcome|meet|check|lesson|talk|recap|topics)\./.test(k));
   const gendered = /(^|\s)(أنتَ?|أنتِ|اضغط|اضغطي|اكتب|اكتبي|حاول|حاولي|تريد|تريدين|يمكنك)(\s|[؟.،!]|$)/;
   for (const [k, text] of child) assert.doesNotMatch(text, gendered, k);
 });

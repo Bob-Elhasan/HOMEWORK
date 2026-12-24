@@ -23,7 +23,7 @@ export default function MeetScreen() {
   const router = useRouter();
   const child = useChild();
   const [{ step, unclear, turn }, setAt] = useState<{ step: Step; unclear: boolean; turn: number }>({ step: 'ready', unclear: false, turn: 0 });
-  if (!child) return <Redirect href="/setup" />;
+  if (!child) return <Redirect href="/welcome" />;
 
   const { name, sayAs = name, system, grade } = child;
   const older = grade >= 6;

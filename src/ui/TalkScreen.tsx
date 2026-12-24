@@ -45,11 +45,13 @@ interface Props {
   onSaid?: (text: string, spoken: boolean) => void;
   /** Eko didn't understand, so the buttons come out. */
   unclear?: boolean;
+  /** Eko got to the end of this line without being cut short. For a screen where Eko carries on by itself. */
+  onSpoken?: () => void;
   onLeave: () => void;
 }
 
 /** Eko talking with a child outside a lesson: one thing said, a few ways to answer. */
-export function TalkScreen({ grade, lang: asked, turn, say, aloud = say, mood, board, options, box, children, onSaid, unclear, onLeave }: Props) {
+export function TalkScreen({ grade, lang: asked, turn, say, aloud = say, mood, board, options, box, children, onSaid, unclear, onSpoken, onLeave }: Props) {
   const { t } = useTranslation();
   const appLang = useAppLanguage();
   const lang = asked ?? appLang;
@@ -84,7 +86,7 @@ export function TalkScreen({ grade, lang: asked, turn, say, aloud = say, mood, b
     if (pause?.quiet) return talk.hush();
     const line = pause ? pause.say : aloud;
     if (!line) return talk.hush();
-    talk.say(line, { thenListen: canAnswerAloud && !pause && !needed, hints: options.map((o) => o.label) });
+    talk.say(line, { thenListen: canAnswerAloud && !pause && !needed, hints: options.map((o) => o.label), onEnd: pause ? undefined : onSpoken });
   };
   useEffect(() => {
     speak();
