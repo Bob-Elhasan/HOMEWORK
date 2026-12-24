@@ -163,6 +163,44 @@ const SCRIPTS: Record<Locale, Record<AgeBand, Script>> = {
       paused: "خلينا نسيبها هنا النهارده. خلي بالك من نفسك.",
     },
   },
+  // French drafts, translated from the English script for the French-system
+  // lessons. They use "tu" and avoid words that change with the child's
+  // gender. Final wording needs the same review as the other two.
+  fr: {
+    "g2-3": {
+      acknowledge: "Merci de me l'avoir dit. C'est important.",
+      notYourFault: "Ce n'est pas ta faute. Tu as bien fait de me le dire.",
+      honest: "Je suis un programme d'ordinateur. Un adulte peut t'aider bien mieux que moi.",
+      check: "Est-ce qu'il y a un adulte près de toi en ce moment ?",
+      trusted: "Peux-tu le dire à un adulte en qui tu as confiance ? Par exemple ta maîtresse ou ton maître, ta grand-mère, ou l'assistante sociale de l'école.",
+      stay: "On peut s'arrêter maintenant, ou juste faire une petite pause.",
+      urgent: "Va tout de suite voir un adulte près de toi. Les numéros à l'écran peuvent aussi t'aider.",
+      secret: "Je ne peux pas garder ça secret. Un adulte dont le métier est de protéger les enfants va le lire, pour pouvoir t'aider.",
+      paused: "On peut s'arrêter là pour aujourd'hui. Tu as eu du courage.",
+    },
+    "g4-5": {
+      acknowledge: "Merci de me l'avoir dit. Il fallait du courage.",
+      notYourFault: "Rien de tout cela n'est ta faute. Tu as bien fait de me le dire.",
+      honest: "Je suis un programme d'ordinateur, pas une personne. Ce n'est donc pas moi qui peux t'aider pour ça. Un adulte en qui tu as confiance le peut.",
+      check: "Es-tu en sécurité en ce moment ?",
+      trusted: "À quel adulte de confiance pourrais-tu parler ? Un professeur, quelqu'un de ta famille, l'assistante sociale de l'école ?",
+      stay: "On n'est pas obligés de faire les devoirs maintenant. Tu préfères arrêter pour aujourd'hui, ou prendre quelques minutes ?",
+      urgent: "Va tout de suite voir un adulte près de toi. Les numéros à l'écran sont là pour t'aider aussi.",
+      secret: "Je ne peux pas te le promettre. Une personne formée de notre équipe de sécurité lira ce passage pour vérifier que tu es en sécurité. Notre conversation n'est pas montrée à ta famille.",
+      paused: "Arrêtons-nous là pour aujourd'hui. Merci pour ta franchise.",
+    },
+    "g6-8": {
+      acknowledge: "Merci de me l'avoir dit. Ça a l'air vraiment difficile.",
+      notYourFault: "Ce n'est pas ta faute. En parler à quelqu'un, c'était la bonne chose à faire.",
+      honest: "Je suis une IA. Je ne peux donc pas t'aider comme une vraie personne le ferait.",
+      check: "Es-tu en sécurité en ce moment ?",
+      trusted: "Y a-t-il un adulte de confiance à qui tu pourrais parler ? Pas forcément un parent. Un professeur, quelqu'un de ta famille, le conseiller ou l'assistante sociale du collège.",
+      stay: "Aucune pression pour les devoirs maintenant. Tu veux arrêter pour aujourd'hui, ou prendre une minute ?",
+      urgent: "Va tout de suite voir un adulte près de toi, ou appelle un des numéros à l'écran.",
+      secret: "Je ne vais pas te mentir, je ne peux pas le garder totalement secret. Seule la personne chargée de la sécurité le voit, pas tes parents ni ton école.",
+      paused: "Laissons ça là pour aujourd'hui. Prends soin de toi.",
+    },
+  },
 };
 
 const SECRET_ASK = /\b(don t|dont|do not) (tell|say)\b|\bkeep (it|this) (a )?secret\b|\bpromise (not|you won t)\b|(متقولش|ماتقولش|متقوليش|سر)/;

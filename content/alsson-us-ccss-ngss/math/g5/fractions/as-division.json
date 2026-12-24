@@ -4,6 +4,27 @@
   "subject": "math",
   "grade": 5,
   "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "5.NF.B"
+    },
+    {
+      "system": "british",
+      "code": "MA-Y6-F-5"
+    },
+    {
+      "system": "ib",
+      "code": "PYP-MA-NU"
+    }
+  ],
+  "order": 30,
   "learning_objectives": [
     {
       "text": "Read a fraction as a division: a things shared by b people is a/b each.",
@@ -32,7 +53,8 @@
         "How many pizzas do you take a piece from?",
         "Every piece you take is a fourth. So count your fourths.",
         "You have 1 fourth, and 1 fourth, and 1 fourth. Count them, and keep calling them fourths."
-      ]
+      ],
+      "key_check": "3/4"
     }
   ],
   "misconceptions": [
@@ -701,7 +723,8 @@
           "Will each runner get more than 1 bottle, or less?",
           "Split each bottle into one equal part for every runner. What is one part called?",
           "Everyone gets a sixth of each bottle, and there are 5 bottles. Count the sixths."
-        ]
+        ],
+        "key_check": "5/6"
       },
       {
         "id": "q3",
@@ -714,7 +737,8 @@
           "Will each child get more than 1 cake, or less?",
           "Cut each cake into one equal piece for every child. What is one piece called?",
           "Everyone gets an eighth of each cake, and there are 3 cakes. Count the eighths."
-        ]
+        ],
+        "key_check": "3/8"
       }
     ]
   }

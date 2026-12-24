@@ -4,7 +4,9 @@ const PIECES: Record<number, string> = {
 };
 
 /** Writes fractions the way a person says them: "2/3" becomes "two thirds". */
-export function spoken(text: string): string {
+export function spoken(text: string, lang: 'en' | 'ar' | 'fr' = 'en'): string {
+  // Arabic and French voices read "2/3" as written for now.
+  if (lang !== 'en') return text;
   return text.replace(/(\d+)\/(\d+)/g, (_, top: string, bottom: string) => {
     const piece = PIECES[Number(bottom)];
     const count = NUMBERS[Number(top)] ?? top;

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Lesson",
-  "description": "A tutor lesson. Answer keys are private and must never be sent to the child as text.",
+  "description": "A tutor lesson. Answer keys are private and must never be sent to the child as text. The full rules, including the guided path, are in docs/content/lesson-format.md and are checked by npm run check:lesson.",
   "type": "object",
   "required": [
     "id",
@@ -23,18 +23,26 @@
     "curriculum": {
       "type": "string",
       "enum": [
-        "moe-eg",
+        "alsson-us-ccss-ngss",
         "alsson-uk-national",
-        "alsson-us-ccss-ngss"
+        "moe-eg",
+        "international",
+        "french"
       ]
     },
     "subject": {
       "type": "string",
       "enum": [
+        "math",
+        "science",
+        "english",
+        "french",
         "arabic",
         "social-studies",
-        "math",
-        "science"
+        "religion-islamic",
+        "religion-christian",
+        "ict",
+        "discover"
       ]
     },
     "grade": {
@@ -336,6 +344,62 @@
     "explain_back": {
       "type": "string",
       "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "ar",
+        "fr"
+      ],
+      "description": "The language Eko speaks in this lesson."
+    },
+    "systems": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "american",
+          "british",
+          "ib",
+          "french",
+          "national"
+        ]
+      },
+      "description": "The school systems the lesson is offered to."
+    },
+    "covers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "system",
+          "code"
+        ],
+        "properties": {
+          "system": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "description": "A topic_code from the curriculum catalog."
+          }
+        }
+      },
+      "description": "The catalog topics the lesson teaches."
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Place among lessons of the same subject and grade. Lower first."
+    },
+    "review_needed": {
+      "type": "string",
+      "enum": [
+        "teacher",
+        "religion_specialist"
+      ],
+      "description": "Who must read the lesson before a child sees it."
     }
   },
   "$defs": {

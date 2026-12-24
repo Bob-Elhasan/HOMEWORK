@@ -1,5 +1,6 @@
 import * as Speech from 'expo-speech';
 import { borrow, type PageSpeech } from './claude-page';
+import { SPEAK_AS, voiceLang } from './lang';
 import type { SpeakOptions } from './speaker';
 
 let page: PageSpeech | null = null;
@@ -22,14 +23,14 @@ export const speaker = {
     if (page) {
       onStart();
       try {
-        await page.speak(text, { voice: age >= 1 ? 'rounded' : 'airy', language: 'en' });
+        await page.speak(text, { voice: age >= 1 ? 'rounded' : 'airy', language: voiceLang() });
         return onEnd();
       } catch {
         // Stopped on purpose, or the page could not speak.
         if (mine !== latest) return;
       }
     }
-    Speech.speak(text, { language: 'en-US', pitch: age >= 1 ? 1 : 1.15, onStart, onDone: onEnd, onStopped: onEnd, onError: onEnd });
+    Speech.speak(text, { language: SPEAK_AS[voiceLang()], pitch: age >= 1 ? 1 : 1.15, onStart, onDone: onEnd, onStopped: onEnd, onError: onEnd });
   },
   stop() {
     latest += 1;

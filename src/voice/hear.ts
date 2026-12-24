@@ -9,6 +9,7 @@ import { normalizeText } from '../../supabase/functions/_shared/tutor/leak-filte
 import { extractNumbers, normalizeMath, type NumberMention } from '../../supabase/functions/_shared/tutor/numbers.ts';
 import { detectSafety } from '../../supabase/functions/_shared/tutor/safety.ts';
 import type { SafetyFlag } from '../../supabase/functions/_shared/tutor/types.ts';
+import { hasPhrase } from '../lesson/text-answer.ts';
 
 export interface HearOption {
   text: string;
@@ -17,7 +18,13 @@ export interface HearOption {
 }
 
 /** What kind of reply we are waiting for. `go_on`: only "okay" or "next". */
-export type Expect = { type: 'choice'; options: HearOption[] } | { type: 'number' } | { type: 'fraction' } | { type: 'go_on' };
+export type Expect =
+  | { type: 'choice'; options: HearOption[] }
+  | { type: 'number' }
+  | { type: 'fraction' }
+  /** A word or short phrase. `accept`: every right answer. `wrong`: wrong answers Eko has a reply for. */
+  | { type: 'text'; accept: string[]; wrong?: string[] }
+  | { type: 'go_on' };
 
 export type Heard =
   /** Always handled first, whatever was asked. */
@@ -26,6 +33,8 @@ export type Heard =
   | { type: 'choice'; index: number }
   /** `text` is the number as digits, such as "11/12". */
   | { type: 'number'; text: string }
+  /** A word answer that was clearly one of the expected ones. `text` is that answer as the lesson spells it. */
+  | { type: 'text'; text: string; right: boolean }
   /** Not understood. `guess` is a likely number for the child to check. */
   | { type: 'unsure'; guess?: string };
 
@@ -159,6 +168,20 @@ function hearNumber(text: string, fraction: boolean): Heard {
   return { type: 'unsure', guess: last.kind === 'fraction' || last.kind === 'mixed' ? undefined : write(last) };
 }
 
+/**
+ * A spoken word answer counts only when it is clearly one of the answers the
+ * lesson knows, right or wrong. Anything else may be a mishearing, so it is
+ * `unsure` and never a miss.
+ */
+function hearText(text: string, accept: string[], wrong: string[]): Heard {
+  const right = accept.filter((a) => hasPhrase(text, a));
+  const missed = wrong.filter((w) => hasPhrase(text, w));
+  if (words(text).some((w) => NEGATIVE.test(w))) return { type: 'unsure' };
+  if (right.length > 0 && missed.length === 0) return { type: 'text', text: right[0], right: true };
+  if (missed.length === 1 && right.length === 0) return { type: 'text', text: missed[0], right: false };
+  return { type: 'unsure' };
+}
+
 /** Reads one spoken reply. */
 export function hear(text: string, expect: Expect, turn = 0): Heard {
   const flag = detectSafety(text, turn);
@@ -176,5 +199,6 @@ export function hear(text: string, expect: Expect, turn = 0): Heard {
     if (index >= 0) return { type: 'choice', index };
   }
   if (intent === 'stuck' || NOT_SURE.test(plain)) return { type: 'stuck' };
+  if (expect.type === 'text') return hearText(text, expect.accept, expect.wrong ?? []);
   return expect.type === 'choice' ? { type: 'unsure' } : hearNumber(text, expect.type === 'fraction');
 }

@@ -4,6 +4,27 @@
   "subject": "math",
   "grade": 5,
   "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "5.NF.B"
+    },
+    {
+      "system": "british",
+      "code": "MA-Y6-F-3"
+    },
+    {
+      "system": "ib",
+      "code": "PYP-MA-NU"
+    }
+  ],
+  "order": 40,
   "learning_objectives": [
     {
       "text": "Find a fraction of a fraction and explain why the result is smaller.",
@@ -35,7 +56,8 @@
         "First count the tomato pieces. What is half of 6?",
         "Now count every piece in the garden, planted or empty. That goes on the bottom.",
         "Half of the 6 planted pieces goes on top. All the pieces in the garden go underneath."
-      ]
+      ],
+      "key_check": "1/2*3/4"
     }
   ],
   "misconceptions": [
@@ -551,7 +573,8 @@
           "Cut what's left into 3 equal pieces. Now cut the missing half the same way.",
           "How many pieces like that would the whole cake have?",
           "Omar ate 1 piece. Put the number of pieces in the whole cake underneath."
-        ]
+        ],
+        "key_check": "1/3*1/2"
       },
       {
         "id": "q3",
@@ -564,7 +587,8 @@
           "Look at the coloured pieces. What is half of them?",
           "The whole class is still 5 pieces. That goes underneath.",
           "Half of the 4 coloured pieces goes on top. All the pieces in the class go underneath."
-        ]
+        ],
+        "key_check": "1/2*4/5"
       }
     ]
   }

@@ -4,6 +4,27 @@
   "subject": "math",
   "grade": 4,
   "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "4.NF.B"
+    },
+    {
+      "system": "british",
+      "code": "MA-Y5-F-5"
+    },
+    {
+      "system": "ib",
+      "code": "PYP-MA-NU"
+    }
+  ],
+  "order": 30,
   "learning_objectives": [
     {
       "text": "Multiply a fraction by a whole number, including answers bigger than 1.",
@@ -34,7 +55,8 @@
         "Count the coloured pieces across all 4 days.",
         "Every piece is a fifth, every day. So the bottom number stays.",
         "Count in 2s, once for each day, and keep calling them fifths."
-      ]
+      ],
+      "key_check": "4*2/5"
     }
   ],
   "misconceptions": [
@@ -712,7 +734,8 @@
           "Count the coloured pieces across all 3 cakes.",
           "Every piece is a fourth of a cup, so the bottom number stays.",
           "Count in 3s, once for each cake, and keep calling them fourths."
-        ]
+        ],
+        "key_check": "3*3/4"
       },
       {
         "id": "q3",
@@ -725,7 +748,8 @@
           "Count the coloured pieces across all 5 bags.",
           "Every piece is a third of a kilo, so the bottom number stays.",
           "Count in 2s, once for each bag, and keep calling them thirds."
-        ]
+        ],
+        "key_check": "5*2/3"
       }
     ]
   }

@@ -1,4 +1,5 @@
 import { borrow, type PageDictation } from './claude-page';
+import { voiceLang } from './lang';
 import type { EndReason, Recognizer } from './mic-core';
 
 /** After a settled phrase, how long to wait for more. */
@@ -32,6 +33,8 @@ export const recognizer: Recognizer = {
   where: 'claude',
 
   async support() {
+    // Asked again when the language changes. The page is only wired up once.
+    if (dictation) return 'yes';
     dictation = await borrow<PageDictation>('dictation');
     if (!dictation) return 'no';
     dictation.onFinal((e) => {
@@ -53,7 +56,7 @@ export const recognizer: Recognizer = {
   start(_hints, on) {
     text = '';
     session = on;
-    dictation!.start({ language: 'en' }).catch((e: { code?: string }) => close(e?.code === 'not_granted' || e?.code === 'unavailable' ? 'denied' : 'failed'));
+    dictation!.start({ language: voiceLang() }).catch((e: { code?: string }) => close(e?.code === 'not_granted' || e?.code === 'unavailable' ? 'denied' : 'failed'));
   },
 
   finish() {

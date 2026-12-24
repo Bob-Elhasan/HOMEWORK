@@ -4,6 +4,27 @@
   "subject": "math",
   "grade": 6,
   "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "6.RP.A"
+    },
+    {
+      "system": "british",
+      "code": "MA-KS3-N-11"
+    },
+    {
+      "system": "ib",
+      "code": "MYP-MA-NU"
+    }
+  ],
+  "order": 10,
   "learning_objectives": [
     {
       "text": "Find a percent of a quantity by turning it into a fraction of the whole.",
@@ -34,7 +55,8 @@
         "Split 80 into 4 equal parts. You save one of them.",
         "Half of 80 is 40. A fourth is half of that.",
         "Share 40 into 2 equal parts. One of those is a fourth of 80."
-      ]
+      ],
+      "key_check": "80*0.25"
     }
   ],
   "misconceptions": [
@@ -527,7 +549,8 @@
           "How many lots of 10% make the whole class?",
           "10% is a tenth of the whole. So split the class into 10 equal groups.",
           "Share 30 children into 10 equal groups. How many are in one group?"
-        ]
+        ],
+        "key_check": "30*0.1"
       },
       {
         "id": "q3",
@@ -540,7 +563,8 @@
           "How many lots of 20% make the whole price?",
           "20% is a fifth of the whole. So split the price into 5 equal parts.",
           "Share 200 pounds into 5 equal parts. How much is one part?"
-        ]
+        ],
+        "key_check": "200*0.2"
       }
     ]
   }

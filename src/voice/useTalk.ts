@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
+import { setVoiceLang, voiceLang, type VoiceLang } from './lang';
 import { mic, useMic } from './mic';
 import { speaker } from './speaker';
 import { spoken } from './spoken';
@@ -7,6 +8,8 @@ import { spoken } from './spoken';
 interface Options {
   /** 0 = grades 2 to 3, 0.5 = main, 1 = grades 6 to 8. */
   age: number;
+  /** The language Eko speaks and listens in on this screen. */
+  lang?: VoiceLang;
   /** What the child said, as plain text. Pass it to `hear`. */
   onHeard: (text: string) => void;
   /** The microphone was open and nobody spoke. */
@@ -26,8 +29,14 @@ interface Say {
 const readingTime = (text: string) => 1200 + text.length * 55;
 
 /** Eko's half and the child's half of a conversation, for any screen. */
-export function useTalk({ age, onHeard, onNothing }: Options) {
+export function useTalk({ age, lang = 'en', onHeard, onNothing }: Options) {
   const { status } = useMic();
+  // Set while rendering, so the very first line is already in the right language.
+  if (voiceLang() !== lang) {
+    setVoiceLang(lang);
+    // A phone can listen in one language and not in another.
+    void mic.checkSupport();
+  }
   const [sound, setSound] = useState(true);
   const [talking, setTalking] = useState(false);
   const run = useRef(0);
@@ -66,7 +75,7 @@ export function useTalk({ age, onHeard, onNothing }: Options) {
         timer.current = setTimeout(done, readingTime(text));
         return;
       }
-      speaker.speak(spoken(text), {
+      speaker.speak(spoken(text, lang), {
         age,
         onStart: () => {
           if (mine === run.current) setTalking(true);
@@ -76,7 +85,7 @@ export function useTalk({ age, onHeard, onNothing }: Options) {
       // Some phones never report the end of a sentence.
       timer.current = setTimeout(done, text.length * 110 + 4000);
     },
-    [age, hush, listen, sound],
+    [age, lang, hush, listen, sound],
   );
 
   /** The big button: interrupt Eko and talk, or finish talking. */

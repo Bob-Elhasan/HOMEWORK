@@ -1,9 +1,9 @@
 import { Platform } from 'react-native';
+import { LISTEN_AS, voiceLang } from './lang';
 import type { EndReason, Recognizer } from './mic-core';
 
 type Speech = typeof import('expo-speech-recognition').ExpoSpeechRecognitionModule;
 
-const LANG = 'en-US';
 /** Children stop to think. Give them longer than an adult would need. */
 const PAUSE_MS = 1800;
 const LONGEST_MS = 25_000;
@@ -38,12 +38,14 @@ export const recognizer: Recognizer = {
     if (!s?.supportsOnDeviceRecognition()) return 'no';
     if (Platform.OS !== 'android') return 'yes';
     const { installedLocales, locales } = await s.getSupportedLocales({ androidRecognitionServicePackage: 'com.google.android.as' });
-    if (installedLocales.some((l) => l.startsWith('en'))) return 'yes';
-    return locales.some((l) => l.startsWith('en')) ? 'needs_download' : 'no';
+    // Asked again whenever the language changes: a phone can have English and not Arabic.
+    const lang = voiceLang();
+    if (installedLocales.some((l) => l.startsWith(lang))) return 'yes';
+    return locales.some((l) => l.startsWith(lang)) ? 'needs_download' : 'no';
   },
 
   async download() {
-    await speech()?.androidTriggerOfflineModelDownload({ locale: LANG });
+    await speech()?.androidTriggerOfflineModelDownload({ locale: LISTEN_AS[voiceLang()] });
   },
 
   start(hints, { onOpen, onEnd }) {
@@ -80,7 +82,7 @@ export const recognizer: Recognizer = {
         if (over) return;
         if (!granted) return mine('', 'denied');
         s.start({
-          lang: LANG,
+          lang: LISTEN_AS[voiceLang()],
           requiresOnDeviceRecognition: true,
           interimResults: true,
           maxAlternatives: 1,

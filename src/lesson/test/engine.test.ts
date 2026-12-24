@@ -125,10 +125,10 @@ test('worked example: on request, on the third hint, and always back to the ques
   let s = answerSpoken(lesson, reach('final'), 'can you show me', false);
   assert.equal(s.log[s.index].hints, 1);
   assert.equal(s.explain?.beat, 0);
-  assert.notDeepEqual(boardOf(lesson, s).bars, s.bars);
+  assert.notDeepEqual(boardOf(lesson, s).board, s.board);
   while (s.explain) s = nextBeat(lesson, s);
   assert.equal(s.say, currentStep(lesson, s).say);
-  assert.deepEqual(boardOf(lesson, s).bars, currentStep(lesson, s).bars);
+  assert.deepEqual(boardOf(lesson, s).board, { kind: 'bars', bars: currentStep(lesson, s).bars });
 
   s = askHint(lesson, askHint(lesson, askHint(lesson, reach('final'))));
   assert.equal(s.explain?.then, 'hint');

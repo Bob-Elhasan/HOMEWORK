@@ -4,6 +4,23 @@
   "subject": "math",
   "grade": 5,
   "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "5.NF.B"
+    },
+    {
+      "system": "ib",
+      "code": "PYP-MA-NU"
+    }
+  ],
+  "order": 50,
   "learning_objectives": [
     {
       "text": "Divide a whole number by a unit fraction and explain why the result is bigger.",
@@ -32,7 +49,8 @@
         "Every metre makes 4 bows. How many metres are there?",
         "You had 8 bows after 2 metres. Add the last metre.",
         "Count in 4s, once for each metre."
-      ]
+      ],
+      "key_check": "3/(1/4)"
     }
   ],
   "misconceptions": [
@@ -677,7 +695,8 @@
           "How many glasses can you fill from just 1 litre?",
           "5 fifths make 1 whole litre. So 1 litre fills 5 glasses.",
           "5 glasses from the first litre, and 5 more from the second."
-        ]
+        ],
+        "key_check": "2/(1/5)"
       },
       {
         "id": "q3",
@@ -690,7 +709,8 @@
           "How many children can share just 1 loaf?",
           "3 thirds make 1 whole loaf. So 1 loaf feeds 3 children.",
           "Count in 3s, once for each loaf."
-        ]
+        ],
+        "key_check": "4/(1/3)"
       }
     ]
   }

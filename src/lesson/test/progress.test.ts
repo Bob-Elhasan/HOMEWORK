@@ -27,7 +27,7 @@ test('closing the app at any point loses nothing', () => {
   let s = askHint(lesson, begin());
   while (s.phase !== 'done') {
     const back = resumeLesson(lesson, openRun(reopen(save(s)), lesson)!);
-    assert.deepEqual([back.phase, back.index, back.hintLevel, back.log, back.bars], [s.phase, s.index, s.hintLevel, s.log, s.bars]);
+    assert.deepEqual([back.phase, back.index, back.hintLevel, back.log, back.board], [s.phase, s.index, s.hintLevel, s.log, s.board]);
     assert.match(back.say, /^Welcome back\. /);
     s = s.phase === 'won' ? goOn(lesson, back) : solve(back);
   }

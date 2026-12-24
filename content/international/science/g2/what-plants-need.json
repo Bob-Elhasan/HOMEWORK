@@ -1,0 +1,237 @@
+{
+  "id": "sc.g2.intl.what-plants-need",
+  "curriculum": "international",
+  "subject": "science",
+  "grade": 2,
+  "status": "draft",
+  "language": "en",
+  "systems": ["american", "british", "ib"],
+  "covers": [
+    { "system": "american", "code": "2-LS2, 2-LS4" },
+    { "system": "british", "code": "SC-Y3-PL-2" },
+    { "system": "ib", "code": "PYP-SC-LT" }
+  ],
+  "order": 10,
+  "learning_objectives": [
+    {
+      "text": "Say what a plant needs to live and grow, and read a fair test that shows it.",
+      "source_outcomes": ["NGSS 2-LS2-1", "England Year 3 science, Plants: what plants need to live and grow", "IB PYP science, Living things"]
+    }
+  ],
+  "skills": ["sc.g2.plants.needs"],
+  "needs": [],
+  "explain": "A plant needs water and light to live and grow. To find out if it needs something, change only that one thing and keep the rest the same.",
+  "questions": [
+    {
+      "id": "q1",
+      "think_prompt": "Nour has two bean plants. Both get water. Plant A sits by a sunny window. Plant B sits in a dark cupboard. Soon Plant B is thin and yellow. What was Plant B missing?",
+      "rubric": ["Sees that both plants got water, so water is not the reason.", "Names light as the thing Plant B did not get."],
+      "answer_key": "light",
+      "accept": ["sunlight", "sun", "sunshine", "daylight"],
+      "hints": [
+        "A cupboard with the door shut. What can't get in?",
+        "Think about what comes in through a window all day long.",
+        "A plant under a box goes pale. Lift the box so the day can reach it, and it turns green again. What reached it?"
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong_idea": "A plant only needs water, so where it sits does not matter.",
+      "exposing_question": "Both plants had the same water. So why did only one turn yellow?"
+    }
+  ],
+  "explain_back": "In your own words, how did Nour's two plants show what a plant needs?",
+  "guided": {
+    "topic": "What plants need",
+    "opening": {
+      "say": "Quick guess first. Can a plant grow well with water and nothing else?",
+      "board": { "kind": "table", "head": ["", "Plant A", "Plant B"], "rows": [["Water", "yes", "yes"], ["Place", "window", "cupboard"]] },
+      "options": [
+        { "text": "Yes, water is enough", "reply": "Okay, keep that guess in your pocket. We'll check it.", "match": ["yes", "water is enough", "it can"] },
+        { "text": "No, it needs more", "reply": "Okay, let's test that idea together.", "match": ["no", "it needs more", "needs more", "it can't"] },
+        { "text": "Not sure", "reply": "That's fine. Nour's two plants will help us.", "match": ["i don't know", "don't know", "maybe"] }
+      ]
+    },
+    "steps": [
+      {
+        "id": "same",
+        "figured_out": "Both plants got water",
+        "practise": "reading what stays the same in a test",
+        "say": "Look at the table. What is the same for both plants?",
+        "board": { "kind": "table", "head": ["", "Plant A", "Plant B"], "rows": [["Water", "yes", "yes"], ["Place", "window", "cupboard"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "The water", "correct": true, "match": ["water", "they both get water", "both get water"] },
+            { "text": "The place", "match": ["place", "where they are", "where they sit"] },
+            { "text": "Nothing", "match": ["nothing is the same"] }
+          ]
+        },
+        "hints": [
+          "Read each row. Which row says the same word two times?",
+          "One row says yes and yes. Is that the water row or the place row?",
+          "If two cups both have juice, the juice is the same for both. Now find the row where both plants match."
+        ],
+        "hint_shows": [null, { "focus": [0] }, null],
+        "win": "Yes. Both plants get water, so water is not the reason."
+      },
+      {
+        "id": "different",
+        "skill": "sc.g2.plants.needs",
+        "figured_out": "Only the place changed",
+        "practise": "spotting the one thing that changes in a test",
+        "say": "So what is different for the two plants?",
+        "board": { "kind": "table", "head": ["", "Plant A", "Plant B"], "rows": [["Water", "yes", "yes"], ["Place", "window", "cupboard"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "The water", "match": ["water"] },
+            { "text": "The place", "correct": true, "match": ["place", "where they are", "where they sit", "window and cupboard"] },
+            { "text": "The kind of plant", "match": ["kind of plant", "the plant", "the beans"] }
+          ]
+        },
+        "hints": [
+          "Which row has two different words in it?",
+          "Both are bean plants, and both get water. What is left?",
+          "Two cups of juice, one in the fridge and one on the table. The juice matches, the spot does not. Now look at the plants."
+        ],
+        "hint_shows": [null, { "focus": [1] }, null],
+        "win": "Right. Only the place changed. That makes it a fair test."
+      },
+      {
+        "id": "final",
+        "skill": "sc.g2.plants.needs",
+        "figured_out": "Plants need light as well as water",
+        "practise": "naming what a plant needs besides water",
+        "say": "Plant B sat in the cupboard and turned thin and yellow. What was it missing in there?",
+        "board": { "kind": "table", "head": ["", "Plant A", "Plant B"], "rows": [["Water", "yes", "yes"], ["Place", "window", "cupboard"]] },
+        "answer": {
+          "type": "text",
+          "question_id": "q1",
+          "replies": {
+            "water": "Both plants got water. Look at the first row again.",
+            "soil": "Both pots had soil, so that is not it. What is different about a cupboard?",
+            "air": "Good thinking, plants do need air. But a cupboard still has air inside. What else is missing in there?"
+          }
+        },
+        "hints": [
+          "A cupboard with the door shut. What can't get in?",
+          "Think about what comes in through a window all day long.",
+          "A plant under a box goes pale. Lift the box so the day can reach it, and it turns green again. What reached it?"
+        ],
+        "hint_shows": [{ "focus": [1] }, null, null],
+        "win": "Yes, light! A plant needs water and light to grow well.",
+        "win_board": { "kind": "table", "head": ["", "Plant A", "Plant B"], "rows": [["Water", "yes", "yes"], ["Light", "yes", "no"]] }
+      },
+      {
+        "id": "fair",
+        "figured_out": "Change one thing to make a test fair",
+        "practise": "saying why a test changes only one thing",
+        "say": "Last one. Why did Nour give both plants the same water?",
+        "board": { "kind": "table", "head": ["", "Plant A", "Plant B"], "rows": [["Water", "yes", "yes"], ["Light", "yes", "no"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "So only one thing is different", "correct": true, "match": ["only one thing is different", "one thing is different", "to make it fair", "so it is fair", "fair test"] },
+            { "text": "Because plants like sharing", "match": ["plants like sharing", "sharing"] },
+            { "text": "To save water", "match": ["save water"] }
+          ]
+        },
+        "hints": [
+          "Think about what would happen if one plant got no water at all.",
+          "If two things change, can we tell which one made Plant B yellow?",
+          "In a race, both runners start from one line. If one started ahead, we could not tell who is faster. A test works that way too."
+        ],
+        "win": "Exactly. Change one thing, keep the rest the same. That is how scientists test."
+      }
+    ],
+    "worked_example": [
+      {
+        "say": "Let me show you another test. Two plants sit by the same window, and both get a drink every day.",
+        "board": { "kind": "table", "head": ["", "Plant C", "Plant D"], "rows": [["Place", "window", "window"], ["Drink", "yes", "yes"]] }
+      },
+      {
+        "say": "Plant C has a big pot. Plant D is squeezed into a tiny cup.",
+        "board": { "kind": "table", "head": ["", "Plant C", "Plant D"], "rows": [["Place", "window", "window"], ["Drink", "yes", "yes"], ["Pot", "big", "tiny"]] },
+        "show": { "focus": [2] }
+      },
+      {
+        "say": "Plant D stays small. Only the pot is different, so Plant D was missing room to grow. Find the one thing that changed, and you find what was missing.",
+        "board": { "kind": "table", "head": ["", "Plant C", "Plant D"], "rows": [["Place", "window", "window"], ["Drink", "yes", "yes"], ["Pot", "big", "tiny"]] },
+        "show": { "focus": [2], "write": ["One change = fair test"] }
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "skill": "sc.g2.plants.needs",
+        "figured_out": "What plants need",
+        "practise": "naming what a plant needs",
+        "say": "This one is about \"What plants need\". What do you think?",
+        "board": { "kind": "table", "head": ["", "Plant A", "Plant B"], "rows": [["Place", "window", "window"], ["Looks", "green", "droopy"]] },
+        "answer": {
+          "type": "text",
+          "question_id": "q2",
+          "replies": {
+            "light": "Both plants sit by the same sunny window. What did Ali forget to give one of them?",
+            "sun": "Both plants sit by the same sunny window. What did Ali forget to give one of them?"
+          }
+        },
+        "hints": [
+          "Both plants have the same place. So what else does a plant need?",
+          "Think about what you pour on a plant from a can.",
+          "A person who runs on a hot day and has no drink feels weak. A plant with no drink goes droopy too. What is a plant's drink?"
+        ],
+        "win": "Yes, water. A plant needs water as well as light."
+      },
+      {
+        "id": "review-2",
+        "skill": "sc.g2.plants.needs",
+        "figured_out": "What plants need",
+        "practise": "naming what a plant needs",
+        "say": "This one is about \"What plants need\". What do you think?",
+        "board": { "kind": "table", "head": ["", "Plant A", "Plant B"], "rows": [["Drink", "yes", "yes"], ["Place", "garden", "box"]] },
+        "answer": {
+          "type": "text",
+          "question_id": "q3",
+          "replies": {
+            "water": "Sara gives both plants a drink every day. What is different about being under a box?"
+          }
+        },
+        "hints": [
+          "What is it like under a box with no holes?",
+          "It is dark under the box. So what never reaches the plant?",
+          "A room with the curtains shut is dim. Open them and the room is bright. What came in?"
+        ],
+        "win": "Yes, light. Under the box the plant gets none, so it turns pale."
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "q2",
+        "think_prompt": "Ali grows two plants by the same sunny window. He forgets to give Plant B a drink for two weeks. Plant B goes droopy. What was Plant B missing?",
+        "rubric": ["Sees that both plants had the same light.", "Names water as the missing thing."],
+        "answer_key": "water",
+        "accept": ["watering", "a drink of water"],
+        "hints": [
+          "Both plants have the same place. So what else does a plant need?",
+          "Think about what you pour on a plant from a can.",
+          "A person who runs on a hot day and has no drink feels weak. A plant with no drink goes droopy too. What is a plant's drink?"
+        ]
+      },
+      {
+        "id": "q3",
+        "think_prompt": "Sara gives two plants a drink every day. Plant A grows in the garden. Plant B grows under a box. Plant B turns pale. What was Plant B missing?",
+        "rubric": ["Sees that both plants had water.", "Names light as the missing thing."],
+        "answer_key": "light",
+        "accept": ["sunlight", "sun", "sunshine", "daylight"],
+        "hints": [
+          "What is it like under a box with no holes?",
+          "It is dark under the box. So what never reaches the plant?",
+          "A room with the curtains shut is dim. Open them and the room is bright. What came in?"
+        ]
+      }
+    ]
+  }
+}

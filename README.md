@@ -23,7 +23,7 @@ Requirements: Node 22.18 or newer, and the Expo Go app on a phone, or an Android
 npm install
 npm run start          # Expo dev server
 npm run typecheck      # TypeScript, strict
-npm run validate:content   # Checks every lesson under content/
+npm run validate:content   # Checks every lesson under content/ (docs/content/lesson-format.md)
 ```
 
 ## Content rules

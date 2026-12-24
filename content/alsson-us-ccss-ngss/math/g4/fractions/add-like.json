@@ -4,6 +4,27 @@
   "subject": "math",
   "grade": 4,
   "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "4.NF.B"
+    },
+    {
+      "system": "british",
+      "code": "MA-Y5-F-4"
+    },
+    {
+      "system": "ib",
+      "code": "PYP-MA-NU"
+    }
+  ],
+  "order": 20,
   "learning_objectives": [
     {
       "text": "Add fractions with the same denominator and explain why the denominator stays.",
@@ -30,7 +51,8 @@
         "Count all the coloured pieces, orange and teal.",
         "The pieces are eighths before and after. Only the count changes.",
         "You have 3 eighths and 4 eighths. Count them together, and keep calling them eighths."
-      ]
+      ],
+      "key_check": "3/8+4/8"
     }
   ],
   "misconceptions": [
@@ -640,7 +662,8 @@
           "Are the pieces the same size?",
           "Only the number of pieces changes. The size stays.",
           "You have 2 sixths and 3 sixths. Count them together, and keep calling them sixths."
-        ]
+        ],
+        "key_check": "2/6+3/6"
       },
       {
         "id": "q3",
@@ -653,7 +676,8 @@
           "Are the pieces the same size?",
           "Only the number of pieces changes. The size stays.",
           "You have 3 tenths and 6 tenths. Count them together, and keep calling them tenths."
-        ]
+        ],
+        "key_check": "3/10+6/10"
       }
     ]
   }

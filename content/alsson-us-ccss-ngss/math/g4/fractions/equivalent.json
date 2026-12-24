@@ -4,6 +4,27 @@
   "subject": "math",
   "grade": 4,
   "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "4.NF.A"
+    },
+    {
+      "system": "british",
+      "code": "MA-Y5-F-2"
+    },
+    {
+      "system": "ib",
+      "code": "PYP-MA-NU"
+    }
+  ],
+  "order": 10,
   "learning_objectives": [
     {
       "text": "Explain why two fractions name the same amount, and find an equivalent fraction.",
@@ -30,7 +51,8 @@
         "Go one big piece at a time, and swap each one.",
         "The first big piece makes 2. The second makes it 4. One more to go.",
         "Count in 2s, once for each of Omar's 3 pieces."
-      ]
+      ],
+      "key_check": "3/4*8"
     }
   ],
   "misconceptions": [
@@ -670,7 +692,8 @@
           "How many of Ali's pieces fit inside one of Sara's?",
           "One strip has 3 pieces and the other has 6. So each big piece holds 2 small ones.",
           "Swap each of Sara's 2 coloured pieces for 2 small ones, then count."
-        ]
+        ],
+        "key_check": "2/3*6"
       },
       {
         "id": "q3",
@@ -683,7 +706,8 @@
           "How many of Adam's pieces fit inside one of Lina's?",
           "Lina coloured half of the length. Adam needs half of the length too.",
           "Share 10 pieces into 2 equal groups. How many are in one group?"
-        ]
+        ],
+        "key_check": "1/2*10"
       }
     ]
   }

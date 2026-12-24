@@ -5,7 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HELPLINES } from '../../supabase/functions/_shared/tutor/safety';
-import { Board } from '../board/Board';
+import { BoardView } from '../board/BoardView';
 import { ageForGrade, Eko } from '../eko/Eko';
 import {
   answerChoice,
@@ -24,7 +24,7 @@ import {
   skipExample,
   type LessonState,
 } from '../lesson/engine';
-import type { GuidedLesson } from '../lesson/types';
+import { languageOf, type GuidedLesson } from '../lesson/types';
 import { useTalk } from '../voice/useTalk';
 import { Button } from './Button';
 import { MicButton } from './MicButton';
@@ -63,8 +63,10 @@ export function LessonScreen({ lesson, start, onChange, end }: Props) {
   const asking = s.phase === 'opening' || s.phase === 'question';
   const paused = s.phase === 'paused';
 
+  const lang = languageOf(lesson);
   const talk = useTalk({
     age,
+    lang,
     onHeard: (text) => setS((now) => answerSpoken(lesson, now, text, showAnswers)),
     onNothing: () => setS((now) => noReply(lesson, now)),
   });
@@ -120,7 +122,7 @@ export function LessonScreen({ lesson, start, onChange, end }: Props) {
   const long = options.some((o) => o.text.length > 18);
   const last = s.phase === 'won' && s.index === total - 1;
   const answersOpen = asking && !s.explain && showAnswers;
-  const { bars, show } = boardOf(lesson, s);
+  const { board, show } = boardOf(lesson, s);
 
   return (
     <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -158,7 +160,7 @@ export function LessonScreen({ lesson, start, onChange, end }: Props) {
         {!paused && (
           <View style={[styles.homework, s.explain && styles.example]}>
             <Text style={styles.question}>{s.explain ? t('lesson.example') : currentQuestion(lesson, s).think_prompt}</Text>
-            <Board bars={bars} show={show} touch={asking && !s.explain} />
+            <BoardView board={board} show={show} touch={asking && !s.explain} />
           </View>
         )}
 
@@ -202,7 +204,7 @@ export function LessonScreen({ lesson, start, onChange, end }: Props) {
             {answersOpen && step?.answer.type === 'fraction' && (
               <FractionInput key={`${step.id}/${s.draft}`} start={s.draft} onCheck={(text) => act((x) => answerText(lesson, x, text))} />
             )}
-            {answersOpen && tapping && <TypeRow onSend={(text) => act((x) => answerText(lesson, x, text))} />}
+            {answersOpen && (tapping || step?.answer.type === 'text') && <TypeRow onSend={(text) => act((x) => answerText(lesson, x, text))} />}
             {s.phase === 'won' && (
               <Button kind="primary" label={t(last ? 'lesson.finish' : 'lesson.continue')} onPress={() => act((x) => goOn(lesson, x))} />
             )}

@@ -4,6 +4,23 @@
   "subject": "math",
   "grade": 5,
   "status": "draft",
+  "language": "en",
+  "systems": [
+    "american",
+    "british",
+    "ib"
+  ],
+  "covers": [
+    {
+      "system": "american",
+      "code": "5.NBT.B"
+    },
+    {
+      "system": "ib",
+      "code": "PYP-MA-NU"
+    }
+  ],
+  "order": 60,
   "learning_objectives": [
     {
       "text": "Add decimals with different numbers of places by matching tenths with tenths.",
@@ -34,7 +51,8 @@
         "Write 0.30 and 0.25 under each other, with the points lined up.",
         "Think of it as 30 hundredths and 25 hundredths.",
         "Put 30 and 25 together, then write that many hundredths after the point."
-      ]
+      ],
+      "key_check": "0.3+0.25"
     }
   ],
   "misconceptions": [
@@ -632,7 +650,8 @@
           "How do you write 0.6 in hundredths?",
           "0.6 is 60 hundredths. The book is 12 hundredths.",
           "Put 60 and 12 together, then write that many hundredths after the point."
-        ]
+        ],
+        "key_check": "0.6+0.12"
       },
       {
         "id": "q3",
@@ -645,7 +664,8 @@
           "How do you write 0.4 in hundredths?",
           "0.4 is 40 hundredths. The milk you add is 35 hundredths.",
           "Put 40 and 35 together, then write that many hundredths after the point."
-        ]
+        ],
+        "key_check": "0.4+0.35"
       }
     ]
   }

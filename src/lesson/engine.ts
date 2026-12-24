@@ -6,12 +6,14 @@
 // lessons come from our server, grading moves there (docs/tutor/README.md).
 
 import { detectIntent } from '../../supabase/functions/_shared/tutor/intent.ts';
-import { checkLeak } from '../../supabase/functions/_shared/tutor/leak-filter.ts';
+import { normalizeText } from '../../supabase/functions/_shared/tutor/leak-filter.ts';
 import { extractNumbers, mentionEquals, parseNumericKey } from '../../supabase/functions/_shared/tutor/numbers.ts';
 import { detectSafety, pausedReply, safetyReply } from '../../supabase/functions/_shared/tutor/safety.ts';
-import type { Cue } from '../board/types.ts';
+import { boardFrom, type Board, type Cue } from '../board/types.ts';
 import { hear, matchTyped, type Expect } from '../voice/hear.ts';
-import type { Beat, FractionBar, GuidedLesson, GuidedStep } from './types.ts';
+import { LINES, type Lines } from './lines.ts';
+import { answersOf, hasPhrase, isRightText, mentionsKey } from './text-answer.ts';
+import { languageOf, type Beat, type GuidedLesson, type GuidedQuestion, type GuidedStep } from './types.ts';
 
 export type Phase = 'opening' | 'question' | 'won' | 'paused' | 'done';
 export type EngineMood = 'hello' | 'talk' | 'hint' | 'again' | 'cheer' | 'rest';
@@ -34,7 +36,8 @@ export interface LessonState {
   log: StepLog[];
   say: string;
   mood: EngineMood;
-  bars: FractionBar[];
+  /** What the whiteboard shows. */
+  board: Board;
   /** Counts messages, so the screen knows to speak even if the words repeat. */
   turn: number;
   showHelplines: boolean;
@@ -54,27 +57,8 @@ export interface LessonState {
   draft?: string;
 }
 
-const REFUSALS = [
-  "You're closer than you think, so here's a clue instead.",
-  'I think you can get this one. Bigger clue.',
-  "Let's do it side by side.",
-];
-const OUT_OF_HINTS = "This one is tricky, and that's okay. Ask a grown-up to look at it with you, then have another go.";
-const NOT_UNDERSTOOD = "I didn't get that. Try different words, or tap an answer.";
-const NOT_UNDERSTOOD_TYPED = {
-  fraction: "I didn't get that. Put your answer in the two boxes.",
-  number: "I didn't get that. Put a number in the box.",
-};
-const MISHEARD = {
-  choice: "I'm not sure I got that. Which one is closest?",
-  number: "I didn't catch that. Say just the number.",
-  fraction: 'I didn\'t catch that. Say it like this: "one half".',
-};
-const MISHEARD_AGAIN = 'My ears missed it again. Put it in here instead.';
-const CHECK_DRAFT = 'Is this what you said? Fix it if I got it wrong.';
-const NO_REPLY = 'Take your time. Talk to me when you are ready, or tap an answer.';
-const MY_MISTAKE = "My mistake. That one doesn't count. Say it again, or tap it.";
-const SAFE_LINE = "Let's slow down. What is one small first step you could try?";
+/** Eko's stock lines, in the lesson's own language. */
+const linesOf = (lesson: GuidedLesson): Lines => LINES[languageOf(lesson)];
 
 export function startLesson(lesson: GuidedLesson): LessonState {
   const { opening, steps } = lesson.guided;
@@ -86,7 +70,7 @@ export function startLesson(lesson: GuidedLesson): LessonState {
     log: steps.map((s) => ({ id: s.id, hints: 0, wrongTries: 0, askedForAnswer: 0, solved: false })),
     say: opening.say,
     mood: 'hello',
-    bars: opening.bars,
+    board: boardFrom(opening),
     turn: 1,
     showHelplines: false,
     misheard: 0,
@@ -107,14 +91,14 @@ export function resumeLesson(
   const { phase, index, hintLevel, log } = saved;
   const step = lesson.guided.steps[index];
   const won = phase === 'won';
-  const s: LessonState = { ...startLesson(lesson), phase, index, hintLevel, log, bars: won ? (step.win_bars ?? step.bars) : step.bars };
-  return reply(lesson, s, `Welcome back. ${won ? step.win : step.say}`, 'talk');
+  const s: LessonState = { ...startLesson(lesson), phase, index, hintLevel, log, board: won ? winBoard(step) : boardFrom(step) };
+  return reply(lesson, s, `${linesOf(lesson).welcomeBack} ${won ? step.win : step.say}`, 'talk');
 }
 
 export const currentStep = (lesson: GuidedLesson, s: LessonState): GuidedStep => lesson.guided.steps[s.index];
 
 /** The homework question on screen: the one this step answers, or the lesson's main one. */
-export function currentQuestion(lesson: GuidedLesson, s: LessonState) {
+export function currentQuestion(lesson: GuidedLesson, s: LessonState): GuidedQuestion {
   const answer = currentStep(lesson, s)?.answer;
   const id = answer && answer.type !== 'choice' ? answer.question_id : lesson.questions[0].id;
   const q = lesson.questions.find((x) => x.id === id);
@@ -125,9 +109,15 @@ export function currentQuestion(lesson: GuidedLesson, s: LessonState) {
 /** True if the line gives away a homework answer the child has not reached. */
 function leaks(lesson: GuidedLesson, s: LessonState, line: string): boolean {
   const q = currentQuestion(lesson, s);
-  const unsolved = lesson.guided.steps.some((step, i) => step.answer.type !== 'choice' && step.answer.question_id === q.id && !s.log[i].solved);
-  return unsolved && checkLeak(line, q.answer_key).leaked;
+  const at = lesson.guided.steps.findIndex((step) => step.answer.type !== 'choice' && step.answer.question_id === q.id);
+  if (at < 0 || s.log[at].solved) return false;
+  // A word lifted from the question itself gives nothing away until Eko is asking for it.
+  if (q.key_in_prompt && s.index !== at) return false;
+  return mentionsKey(line, q);
 }
+
+/** The board after a step is won. */
+const winBoard = (step: GuidedStep): Board => step.win_board ?? (step.win_bars ? { kind: 'bars', bars: step.win_bars } : boardFrom(step));
 
 function reply(lesson: GuidedLesson, s: LessonState, say: string, mood: EngineMood, change: Partial<LessonState> = {}): LessonState {
   const next: LessonState = {
@@ -143,7 +133,7 @@ function reply(lesson: GuidedLesson, s: LessonState, say: string, mood: EngineMo
     mood,
     turn: s.turn + 1,
   };
-  return { ...next, say: leaks(lesson, next, say) ? SAFE_LINE : say };
+  return { ...next, say: leaks(lesson, next, say) ? linesOf(lesson).safeLine : say };
 }
 
 function logStep(s: LessonState, change: (row: StepLog) => Partial<StepLog>): StepLog[] {
@@ -189,8 +179,10 @@ export function skipExample(lesson: GuidedLesson, s: LessonState): LessonState {
 }
 
 /** What the whiteboard shows now. */
-export function boardOf(lesson: GuidedLesson, s: LessonState): { bars: FractionBar[]; show?: Cue } {
-  return s.explain ? workedExample(lesson, s)[s.explain.beat] : { bars: s.bars, show: s.show };
+export function boardOf(lesson: GuidedLesson, s: LessonState): { board: Board; show?: Cue } {
+  if (!s.explain) return { board: s.board, show: s.show };
+  const beat = workedExample(lesson, s)[s.explain.beat];
+  return { board: boardFrom(beat), show: beat.show };
 }
 
 export function askHint(lesson: GuidedLesson, s: LessonState): LessonState {
@@ -200,20 +192,21 @@ export function askHint(lesson: GuidedLesson, s: LessonState): LessonState {
 export function askForAnswer(lesson: GuidedLesson, s: LessonState): LessonState {
   if (s.phase !== 'question') return s;
   const log = logStep(s, (r) => ({ askedForAnswer: r.askedForAnswer + 1 }));
-  return giveHint(lesson, { ...s, log }, REFUSALS[Math.min(s.hintLevel, 2)]);
+  return giveHint(lesson, { ...s, log }, linesOf(lesson).refusals[Math.min(s.hintLevel, 2)]);
 }
 
 function wrong(lesson: GuidedLesson, s: LessonState, targeted?: string): LessonState {
   const counted = { ...s, log: logStep(s, (r) => ({ wrongTries: r.wrongTries + 1 })) };
   if (targeted) return reply(lesson, counted, targeted, 'again');
-  if (s.hintLevel >= 3) return reply(lesson, counted, OUT_OF_HINTS, 'again');
-  return giveHint(lesson, counted, s.hintLevel === 0 ? 'Not quite.' : 'Not that one.', 'again');
+  const L = linesOf(lesson);
+  if (s.hintLevel >= 3) return reply(lesson, counted, L.outOfHints, 'again');
+  return giveHint(lesson, counted, s.hintLevel === 0 ? L.notQuite : L.notThat, 'again');
 }
 
 function right(lesson: GuidedLesson, s: LessonState): LessonState {
   const step = currentStep(lesson, s);
   const log = logStep(s, () => ({ solved: true }));
-  return reply(lesson, { ...s, log }, step.win, 'cheer', { phase: 'won', bars: step.win_bars ?? step.bars });
+  return reply(lesson, { ...s, log }, step.win, 'cheer', { phase: 'won', board: winBoard(step) });
 }
 
 /** The child tapped option `i`. */
@@ -228,12 +221,21 @@ export function answerChoice(lesson: GuidedLesson, s: LessonState, i: number): L
   return answer.options[i].correct ? right(lesson, s) : wrong(lesson, s);
 }
 
+/** The reply written for one known wrong answer, if the child gave it. */
+const replyTo = (replies: Record<string, string> | undefined, said: string) => Object.entries(replies ?? {}).find(([wrong]) => hasPhrase(said, wrong))?.[1];
+
 function answerTyped(lesson: GuidedLesson, s: LessonState, text: string): LessonState {
   const { answer } = currentStep(lesson, s);
   if (answer.type === 'choice') return s;
+  const L = linesOf(lesson);
+  if (answer.type === 'text') {
+    if (isRightText(text, currentQuestion(lesson, s))) return right(lesson, s);
+    // A single letter or a stray mark is a slip of the finger, not a try.
+    return normalizeText(text).length < 2 ? reply(lesson, s, L.notUnderstoodTyped.text, 'again') : wrong(lesson, s, replyTo(answer.replies, text));
+  }
   const key = parseNumericKey(currentQuestion(lesson, s).answer_key);
   const mentions = extractNumbers(text);
-  if (key === null || mentions.length === 0) return reply(lesson, s, NOT_UNDERSTOOD_TYPED[answer.type], 'again');
+  if (key === null || mentions.length === 0) return reply(lesson, s, L.notUnderstoodTyped[answer.type], 'again');
   // The last number is the answer: "8/12 and 3/12 so 11/12".
   const last = mentions[mentions.length - 1];
   if (mentionEquals(last, key)) return right(lesson, s);
@@ -253,18 +255,18 @@ export function answerText(lesson: GuidedLesson, s: LessonState, text: string): 
   // a test build with no reviewer.
   const flag = detectSafety(text, s.turn);
   if (flag) {
-    return reply(lesson, s, safetyReply(flag, lesson.grade, 'en', ''), 'rest', {
+    return reply(lesson, s, safetyReply(flag, lesson.grade, languageOf(lesson), ''), 'rest', {
       phase: 'paused',
       resumePhase: s.phase === 'paused' ? s.resumePhase : s.phase,
       showHelplines: flag.urgency === 'urgent',
     });
   }
   if (s.phase === 'paused') {
-    return reply(lesson, s, pausedReply(lesson.grade, 'en', ''), 'rest', { showHelplines: s.showHelplines });
+    return reply(lesson, s, pausedReply(lesson.grade, languageOf(lesson), ''), 'rest', { showHelplines: s.showHelplines });
   }
   if (s.phase === 'opening') {
     const i = matchTyped(text, lesson.guided.opening.options);
-    return i >= 0 ? answerChoice(lesson, s, i) : reply(lesson, s, NOT_UNDERSTOOD, 'again');
+    return i >= 0 ? answerChoice(lesson, s, i) : reply(lesson, s, linesOf(lesson).notUnderstood, 'again');
   }
   if (s.phase !== 'question') return s;
 
@@ -275,7 +277,7 @@ export function answerText(lesson: GuidedLesson, s: LessonState, text: string): 
   const { answer } = currentStep(lesson, s);
   if (answer.type !== 'choice') return answerTyped(lesson, s, text);
   const i = matchTyped(text, answer.options);
-  return i >= 0 ? answerChoice(lesson, s, i) : reply(lesson, s, NOT_UNDERSTOOD, 'again');
+  return i >= 0 ? answerChoice(lesson, s, i) : reply(lesson, s, linesOf(lesson).notUnderstood, 'again');
 }
 
 /** What kind of spoken reply fits right now. */
@@ -283,7 +285,9 @@ export function expects(lesson: GuidedLesson, s: LessonState): Expect {
   if (s.phase === 'opening') return { type: 'choice', options: lesson.guided.opening.options };
   if (s.phase !== 'question') return { type: 'go_on' };
   const { answer } = currentStep(lesson, s);
-  return answer.type === 'choice' ? { type: 'choice', options: answer.options } : { type: answer.type };
+  if (answer.type === 'choice') return { type: 'choice', options: answer.options };
+  if (answer.type === 'text') return { type: 'text', accept: answersOf(currentQuestion(lesson, s)), wrong: Object.keys(answer.replies ?? {}) };
+  return { type: answer.type };
 }
 
 /**
@@ -311,13 +315,14 @@ export function answerSpoken(lesson: GuidedLesson, s: LessonState, text: string,
     const heard = expect.options[h.index].text;
     return understood(s, next, heard, !optionsShown);
   }
-  if (h.type === 'number') return understood(s, answerTyped(lesson, s, h.text), h.text, true);
-  if (h.type === 'unsure' && h.guess) return reply(lesson, s, CHECK_DRAFT, 'talk', { tapHelp: true, draft: h.guess });
+  if (h.type === 'number' || h.type === 'text') return understood(s, answerTyped(lesson, s, h.text), h.text, true);
+  const L = linesOf(lesson);
+  if (h.type === 'unsure' && h.guess) return reply(lesson, s, L.checkDraft, 'talk', { tapHelp: true, draft: h.guess });
 
   const misheard = s.misheard + 1;
   const kind = expect.type === 'go_on' ? 'choice' : expect.type;
   const tapHelp = s.tapHelp || kind === 'choice' || misheard > 1;
-  return reply(lesson, s, kind !== 'choice' && misheard > 1 ? MISHEARD_AGAIN : MISHEARD[kind], 'again', { misheard, tapHelp });
+  return reply(lesson, s, kind !== 'choice' && misheard > 1 ? L.misheardAgain : L.misheard[kind], 'again', { misheard, tapHelp });
 }
 
 function understood(before: LessonState, next: LessonState, heard: string, spoken: boolean): LessonState {
@@ -328,26 +333,26 @@ function understood(before: LessonState, next: LessonState, heard: string, spoke
 /** "That's not what I said": takes the spoken answer back, as if it never happened. */
 export function notWhatISaid(lesson: GuidedLesson, s: LessonState): LessonState {
   if (s.phase !== 'question' || !s.undo) return s;
-  return reply(lesson, { ...s, ...s.undo }, MY_MISTAKE, 'again', { misheard: 1, tapHelp: true });
+  return reply(lesson, { ...s, ...s.undo }, linesOf(lesson).myMistake, 'again', { misheard: 1, tapHelp: true });
 }
 
 /** The microphone was open and nobody spoke. */
 export function noReply(lesson: GuidedLesson, s: LessonState): LessonState {
   if (s.phase !== 'opening' && s.phase !== 'question') return s;
-  return reply(lesson, s, NO_REPLY, 'talk', { tapHelp: true });
+  return reply(lesson, s, linesOf(lesson).noReply, 'talk', { tapHelp: true });
 }
 
 /** The child pressed Continue after a win, or "Back to the lesson" after a pause. */
 export function goOn(lesson: GuidedLesson, s: LessonState): LessonState {
   if (s.phase === 'paused') {
-    const line = s.resumePhase === 'question' ? currentStep(lesson, s).say : s.resumePhase === 'opening' ? lesson.guided.opening.say : "Okay. Let's carry on.";
+    const line = s.resumePhase === 'question' ? currentStep(lesson, s).say : s.resumePhase === 'opening' ? lesson.guided.opening.say : linesOf(lesson).carryOn;
     return reply(lesson, s, line, 'talk', { phase: s.resumePhase });
   }
   if (s.phase !== 'won') return s;
   const index = s.index + 1;
   const step = lesson.guided.steps[index];
   if (!step) return { ...s, phase: 'done', mood: 'cheer', turn: s.turn + 1 };
-  return reply(lesson, s, step.say, 'talk', { phase: 'question', index, hintLevel: 0, bars: step.bars, tapHelp: false });
+  return reply(lesson, s, step.say, 'talk', { phase: 'question', index, hintLevel: 0, board: boardFrom(step), tapHelp: false });
 }
 
 export interface Recap {
