@@ -114,7 +114,7 @@ function before(a: Atom[], i: number): number {
   if (a[j]?.kind === "s") j--;
   return a[j] && (a[j].kind === "w" || a[j].kind === "n") ? j : -1;
 }
-const wordAt = (a: Atom[], i: number): string => (i >= 0 && a[i].kind === "w" ? a[i].plain : "");
+const wordAt = (a: Atom[], i: number): string => (a[i]?.kind === "w" ? a[i].plain : "");
 
 interface Read {
   value: number;

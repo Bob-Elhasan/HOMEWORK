@@ -32,7 +32,9 @@ From `docs/school/mission.md`:
 Lessons are voice first. Every `say`, hint, reply and `win` line is read aloud, then the microphone opens. So:
 
 - Write lines to be heard: short sentences, one idea, one question at the end.
-- Write sums in words in spoken lines: "3 times 4", "٣ في ٤" written as "3 في 4", "3 fois 4". Symbols such as × ÷ = belong on the whiteboard, which is not read aloud.
+- Write sums in words in spoken lines: "3 times 4", "٣ في ٤" written as "3 في 4", "3 fois 4". Symbols such as × ÷ = belong on the whiteboard, which is not read aloud. In Arabic and French lessons the check looks for them in spoken lines.
+- Say a negative number in words too: "negative 7", "moins 4", "سالب 4".
+- These unit signs are read aloud properly after a number, in the lesson's language: cm², cm³, m², m³, g/cm³, m/s, km/h, °C, °, and in Arabic سم²، سم³، م²، م³، جم/سم³، م/ث، كم/س. Write any other unit sign as a word.
 - Options in a choice step are things a child would say out loud. The buttons stay hidden unless the child needs them. Give each option a `match` list with other ways a child might say it ("water", "they both get water"). Two options must never share a `match` phrase, and no option may contain another option's words.
 - Every step asks the child to do something. No step is only Eko explaining.
 - The whiteboard shows the idea while Eko talks. Use it in every step where a picture helps.
@@ -95,15 +97,18 @@ Religion lessons also need `"review_needed": "religion_specialist"` (section 9).
   "think_prompt": "The question, shown on screen for the whole lesson and read aloud once.",
   "rubric": ["What a good answer shows.", "..."],
   "answer_key": "light",                    // private. Never shown, never said before the child gets there
-  "accept": ["sunlight", "sun"],            // word answers only: other answers that are just as right
+  "accept": ["sunlight", "sun"],            // word answers only: other answers that are just as right, 10 at most
   "key_in_prompt": true,                    // word answers only, see below
   "key_check": "3/4*8",                     // number answers in math: the sum that gives the key
   "hints": ["...", "...", "..."]            // the same three hints as the step that asks this question
 }
 ```
 
-- A **number** key is written in digits: `"24"`, `"0.55"`, `"7/8"`. In math, `key_check` is required and must work out to the key, so write the sum, not the result.
-- A **word** key is one word or a very short phrase, 40 letters at most, that a child would say the same way every time: "light", "الفاعل", "un nom". Add every other right wording to `accept`. Small differences are forgiven already: capital letters, accents, Arabic vowel marks, "the", "le", "ال".
+- A **number** key is written in digits: `"24"`, `"0.55"`, `"7/8"`. In math, `key_check` is required and must work out to the key, so write the sum, not the result. It takes `+ - * / ( )` and `sqrt( )`, as in `"sqrt(9*9+12*12)"`.
+- A number key may be **negative**: `"-4"`. The sign counts. "-4", "minus 4", "moins 4", "سالب 4" and "4 below zero" are right and "4" is not, and for a key of 4 it is the other way round. No line may say the key with its sign, in any spelling. The check does not stop a line that says plain "4", so do not hand over the size of the answer without meaning to. **For now the number box in the app has no minus key**, so a child can say a negative answer but cannot type it. Ask an engineer whether this is fixed before you write such a question.
+- A **word** key is one word or a very short phrase, 40 letters at most, that a child would say the same way every time: "light", "الفاعل", "un nom". Add every other right wording to `accept`, which holds at most 10. Small differences are forgiven already: capital letters, accents, Arabic vowel marks, "ال", and the small words of the lesson's own language (English: the, a, an. French: le, la, les, l', un, une, des, du, de, d'). So "un tied" keeps its "un" in an English lesson.
+- **A small word may be the answer.** "Which word is missing, a or an?" works, with the key `"an"` and a reply to `"a"`. The check stops a line that says the answer in quotes, at the end of a sentence or before the word that follows the blank (`___`) in the question. It cannot stop every hint that uses the word in passing, so read those yourself.
+- **A "no" word may be the answer**, or part of it: "never", "not fair", "لا", "ne jamais", even "لا أعرف". A "no" word that is not part of the answer makes the reply unclear, typed or spoken: "not light" is asked about again and does not count as a try.
 - **`key_in_prompt`**: set it when the answer is a word taken from the question itself, such as "Which word in the sentence is the verb?". Then the sentence may be shown and talked about. The step that asks for the answer still must not say the word, nor may its hints.
 - Pick a question with one clear answer. "Why" questions with many good answers belong in a choice step.
 
@@ -165,12 +170,19 @@ The step that asks for the answer:
 }
 ```
 
+A reply may be written for:
+
+- **a part of the right answer**: "visited" when the answer is "has visited", "carbon" when it is "carbon dioxide". The longest answer the child gave is the one that counts, so the whole answer wins and the part gets its reply.
+- **a negative number**: `"-9"` is said to a child who answers -9, and not to one who answers 9. Write two replies if both may happen.
+
 Rules for hints, checked by the tool:
 
 - Three hints, each a bigger help than the last. The third is a worked example on another case.
 - No hint of the answering step may hold the answer, in any spelling.
 - Nothing before the answering step may hold it either: not a line, not an option, not the board. (With `key_in_prompt` only the answering step and the worked example are held to this.)
 - In a choice step, a hint may not name the right option unless it names a wrong one too.
+- The question (`think_prompt`) stays on screen through every step. So the right option of a choice step may not be readable in it, unless every option of that step is (a "which of these?" step) or the question has `key_in_prompt`.
+- An option such as "I don't know" is picked when a child says or types it. In a step without one, the same words bring a hint.
 - `win` may say the answer. It is said after the child got there.
 
 ### `guided.worked_example`
@@ -195,12 +207,12 @@ Give a step, the opening or a beat a `board`. Pick the kind that shows the idea.
 | `text` | `{ "kind": "text", "lines": ["The cat sleeps."], "mark": ["sleeps"] }` | 1 to 4 lines, 44 letters each. `mark` underlines exact pieces. `___` draws a blank |
 | `cards` | `{ "kind": "cards", "cards": [{ "text": "ice", "note": "solid" }] }` | 2 to 8 cards, 26 letters each |
 | `table` | `{ "kind": "table", "head": ["", "A", "B"], "rows": [["Water", "yes", "no"]] }` | 2 to 4 columns, 1 to 6 rows, 20 letters a cell |
-| `steps` | `{ "kind": "steps", "shape": "cycle", "items": [{ "text": "egg" }, { "text": "larva" }] }` | 2 to 6 items. `shape`: `line`, `cycle` or `timeline` (each item then needs a `label` such as a year) |
+| `steps` | `{ "kind": "steps", "shape": "cycle", "items": [{ "text": "egg" }, { "text": "larva" }] }` | 2 to 6 items. `shape`: `line`, `cycle` or `timeline` (each item then needs a `label` such as a year, 14 letters at most) |
 | `numberline` | `{ "kind": "numberline", "from": 0, "to": 20, "step": 2, "marks": [{ "at": 6 }], "jumps": [{ "from": 6, "to": 14, "label": "+8" }] }` | at most 20 steps |
 | `dots` | `{ "kind": "dots", "groups": [{ "count": 4, "label": "bag 1" }, { "count": 4 }], "per_row": 4 }` | counters. 1 to 6 groups of up to 20. `crossed` strikes some out |
 | `blocks` | `{ "kind": "blocks", "hundreds": 2, "tens": 3, "ones": 5 }` | place value blocks |
 | `shape` | `{ "kind": "shape", "shape": "rectangle", "labels": { "top": "6 cm", "left": "4 cm" }, "grid": { "cols": 6, "rows": 4 } }` | `rectangle`, `square`, `triangle`, `right_triangle`, `circle`, `angle` (with `degrees`) |
-| `grid` | `{ "kind": "grid", "size": 6, "points": [{ "x": 2, "y": 3, "label": "A" }], "lines": [{ "from": [0, 0], "to": [4, 4] }] }` | coordinate grid, size 3 to 12. `"four": true` for all four quarters, size up to 6 |
+| `grid` | `{ "kind": "grid", "size": 6, "points": [{ "x": 2, "y": 3, "label": "A" }], "lines": [{ "from": [0, 0], "to": [4, 4] }] }` | coordinate grid, size 3 to 12. `"four": true` for all four quarters, size up to 6. A point's `label` has 8 letters at most |
 | `chart` | `{ "kind": "chart", "bars": [{ "label": "Mon", "value": 4 }], "unit": "books" }` | bar chart, 2 to 6 bars |
 | `clock` | `{ "kind": "clock", "hour": 3, "minute": 30 }` | a clock face |
 

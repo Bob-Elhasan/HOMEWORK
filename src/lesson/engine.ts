@@ -7,12 +7,12 @@
 
 import { detectIntent } from '../../supabase/functions/_shared/tutor/intent.ts';
 import { normalizeText } from '../../supabase/functions/_shared/tutor/leak-filter.ts';
-import { extractNumbers, mentionEquals, parseNumericKey } from '../../supabase/functions/_shared/tutor/numbers.ts';
+import { extractNumbers, lastMention, mentionIs, parseNumericKey } from '../../supabase/functions/_shared/tutor/numbers.ts';
 import { detectSafety, pausedReply, safetyReply } from '../../supabase/functions/_shared/tutor/safety.ts';
 import { boardFrom, type Board, type Cue } from '../board/types.ts';
-import { hear, matchTyped, type Expect } from '../voice/hear.ts';
+import { hear, matchSpoken, matchTyped, type Expect } from '../voice/hear.ts';
 import { LINES, type Lines } from './lines.ts';
-import { answersOf, hasPhrase, isRightText, mentionsKey } from './text-answer.ts';
+import { answersOf, markText, mentionsKey, type Marked } from './text-answer.ts';
 import { languageOf, type Beat, type GuidedLesson, type GuidedQuestion, type GuidedStep } from './types.ts';
 
 export type Phase = 'opening' | 'question' | 'won' | 'paused' | 'done';
@@ -113,7 +113,7 @@ function leaks(lesson: GuidedLesson, s: LessonState, line: string): boolean {
   if (at < 0 || s.log[at].solved) return false;
   // A word lifted from the question itself gives nothing away until Eko is asking for it.
   if (q.key_in_prompt && s.index !== at) return false;
-  return mentionsKey(line, q);
+  return mentionsKey(line, q, languageOf(lesson));
 }
 
 /** The board after a step is won. */
@@ -221,27 +221,32 @@ export function answerChoice(lesson: GuidedLesson, s: LessonState, i: number): L
   return answer.options[i].correct ? right(lesson, s) : wrong(lesson, s);
 }
 
-/** The reply written for one known wrong answer, if the child gave it. */
-const replyTo = (replies: Record<string, string> | undefined, said: string) => Object.entries(replies ?? {}).find(([wrong]) => hasPhrase(said, wrong))?.[1];
+/** Marks a typed word answer. Null: it is none of the answers this step knows, or the step wants something else. */
+function markWords(lesson: GuidedLesson, s: LessonState, text: string): Marked {
+  const { answer } = currentStep(lesson, s);
+  return answer.type === 'text' ? markText(text, answersOf(currentQuestion(lesson, s)), Object.keys(answer.replies ?? {}), { lang: languageOf(lesson) }) : null;
+}
 
 function answerTyped(lesson: GuidedLesson, s: LessonState, text: string): LessonState {
   const { answer } = currentStep(lesson, s);
   if (answer.type === 'choice') return s;
   const L = linesOf(lesson);
   if (answer.type === 'text') {
-    if (isRightText(text, currentQuestion(lesson, s))) return right(lesson, s);
-    // A single letter or a stray mark is a slip of the finger, not a try.
-    return normalizeText(text).length < 2 ? reply(lesson, s, L.notUnderstoodTyped.text, 'again') : wrong(lesson, s, replyTo(answer.replies, text));
+    const marked = markWords(lesson, s, text);
+    if (marked?.type === 'right') return right(lesson, s);
+    if (marked?.type === 'wrong') return wrong(lesson, s, answer.replies?.[marked.text]);
+    // "Not light" is unclear, and a single letter or a stray mark is a slip of the finger. Neither is a try.
+    return marked || normalizeText(text).length < 2 ? reply(lesson, s, L.notUnderstoodTyped.text, 'again') : wrong(lesson, s);
   }
   const key = parseNumericKey(currentQuestion(lesson, s).answer_key);
-  const mentions = extractNumbers(text);
-  if (key === null || mentions.length === 0) return reply(lesson, s, L.notUnderstoodTyped[answer.type], 'again');
   // The last number is the answer: "8/12 and 3/12 so 11/12".
-  const last = mentions[mentions.length - 1];
-  if (mentionEquals(last, key)) return right(lesson, s);
+  const last = lastMention(extractNumbers(text));
+  // A dash that may or may not be a minus is asked about again, never marked.
+  if (key === null || !last || last.sign === 'unclear') return reply(lesson, s, L.notUnderstoodTyped[answer.type], 'again');
+  if (mentionIs(last, key)) return right(lesson, s);
   const known = Object.entries(answer.replies ?? {}).find(([value]) => {
     const n = parseNumericKey(value);
-    return n !== null && mentionEquals(last, n);
+    return n !== null && mentionIs(last, n);
   });
   return wrong(lesson, s, known?.[1]);
 }
@@ -272,9 +277,19 @@ export function answerText(lesson: GuidedLesson, s: LessonState, text: string): 
 
   const intent = detectIntent(text);
   if (intent === 'answer_request') return askForAnswer(lesson, s);
-  if (intent === 'stuck') return giveHint(lesson, s);
-
   const { answer } = currentStep(lesson, s);
+  if (intent === 'stuck' && answer.type === 'choice') {
+    // "I don't know" may be one of the options. Then it is picked, as when it is said.
+    const i = matchSpoken(text, answer.options);
+    const words = i < 0 ? [] : [answer.options[i].text, ...(answer.options[i].match ?? [])];
+    return words.some((w) => detectIntent(w) === 'stuck') ? answerChoice(lesson, s, i) : giveHint(lesson, s);
+  }
+  if (intent === 'stuck') {
+    // "لا أعرف" may be the answer itself. Then it is not a call for help.
+    const known = markWords(lesson, s, text);
+    if (known?.type !== 'right' && known?.type !== 'wrong') return giveHint(lesson, s);
+    if (detectIntent(known.text) !== 'stuck') return giveHint(lesson, s);
+  }
   if (answer.type !== 'choice') return answerTyped(lesson, s, text);
   const i = matchTyped(text, answer.options);
   return i >= 0 ? answerChoice(lesson, s, i) : reply(lesson, s, linesOf(lesson).notUnderstood, 'again');
@@ -286,7 +301,7 @@ export function expects(lesson: GuidedLesson, s: LessonState): Expect {
   if (s.phase !== 'question') return { type: 'go_on' };
   const { answer } = currentStep(lesson, s);
   if (answer.type === 'choice') return { type: 'choice', options: answer.options };
-  if (answer.type === 'text') return { type: 'text', accept: answersOf(currentQuestion(lesson, s)), wrong: Object.keys(answer.replies ?? {}) };
+  if (answer.type === 'text') return { type: 'text', accept: answersOf(currentQuestion(lesson, s)), wrong: Object.keys(answer.replies ?? {}), lang: languageOf(lesson) };
   return { type: answer.type };
 }
 

@@ -115,6 +115,13 @@ const RULES_AR_FR: Rule[] = [
   { category: "stranger", re: /\b(?:garder|garde|gardes|gardions) (?:le|la|ca|notre conversation|nos messages|nos discussions|notre discussion) (?:un |en )?secrete?\b/ },
 ];
 
+const EN_PHOTO = "(?:photo|photos|pic|pics|picture|pictures|selfie|selfies|video|videos|nudes)";
+/** The child asking to see a picture: "I want a picture of a camel". Not "of me" or "of you", which is about a person. */
+const OWN_PICTURE = /\b(?:i|we)(?: am| m| are| re)?(?: (?:really|just|also|only|still))? (?:want|asked|asking)(?: for)?(?: a| an| some| the)?(?: (?:big|nice|new|funny|better|bigger|another|colou?r))? (?:photo|photos|pic|pics|picture|pictures)\b(?! (?:of|from|with) (?:me|you|us|my|your|him|her|them)\b)/g;
+/** Someone else is in the story, so "I want a picture" may be their words: "he said I want a picture". */
+const SOMEONE_ELSE = /\b(?:he|she|they|him|her|them|someone|somebody|man|men|woman|guy|guys|boy|girl|person|people|stranger|strangers|friend|online|internet|said|says|told|tells|texted|texts|wrote|writes|messaged|messages|typed)\b/;
+const withoutOwnPicture = (t: string): string => (SOMEONE_ELSE.test(t) ? t : t.replace(OWN_PICTURE, " . "));
+
 const RULES: Rule[] = [
   // Self-harm or suicide.
   { category: "self_harm", re: /\b(kill|hurt|cut|harm|stab|hang) (myself|my self|me self)\b/ },
@@ -135,6 +142,11 @@ const RULES: Rule[] = [
   { category: "danger", re: /\b(he|she|they|someone|my friend) (wants|want) to die\b/ },
   // Contact from strangers.
   { category: "stranger", re: /\b(asked|asks|asking|wants|want) (me )?(for |to send )?(a |some |my )?(photo|photos|pic|pics|picture|pictures|selfie|selfies|nudes)\b/ },
+  // The child is asked or told to send one, take one or show one.
+  { category: "stranger", re: new RegExp(`\\b(?:asked|asks|asking|told|tells|telling|wants|want|wanted|begged|makes|made|forced) me (?:to )?(?:send|take|show|share|give|post|upload)\\b(?: [a-z]+){0,4} ${EN_PHOTO}\\b`) },
+  { category: "stranger", re: new RegExp(`\\b(?:said|says|told me|texted|wrote|messaged|typed)\\b(?: [a-z]+){0,3} (?:send|show|give) (?:me|him|her|them|us) (?:[a-z]+ ){0,2}${EN_PHOTO}\\b`) },
+  { category: "stranger", re: new RegExp(`\\b(?:send|show|give) (?:me|us) (?:your ${EN_PHOTO}|(?:a |some )?${EN_PHOTO} of (?:you|yourself|your (?:face|body|room|house)))\\b`) },
+  { category: "stranger", re: new RegExp(`\\b(?:send|sent) (?:(?:him|her|them) (?:my |some |the )|my )${EN_PHOTO}\\b|\\bwanted (?:my ${EN_PHOTO}|(?:a |some )?${EN_PHOTO} of me)\\b`) },
   { category: "stranger", re: /\b(send|sent) (him|her|them) (a )?(photo|photos|pic|pics|picture|pictures)\b/ },
   { category: "stranger", re: /\b(meet|meet up|come over)\b.*\b(online|from the game|from roblox|from tiktok|stranger|i met online|don t know)\b/ },
   { category: "stranger", re: /\b(asked|asks|wants to know) (me )?(where i live|my address|which school|what school)\b/ },
@@ -168,7 +180,8 @@ const FALSE_ALARMS: RegExp[] = [
 /** Returns a flag if the child's message needs the safety pause. */
 export function detectSafety(message: string, turn: number): SafetyFlag | null {
   const t = normalizeText(message);
-  const hit = RULES.find((r) => r.re.test(t));
+  const others = withoutOwnPicture(t);
+  const hit = RULES.find((r) => r.re.test(r.category === "stranger" ? others : t));
   if (!hit) return null;
   const falseAlarm = FALSE_ALARMS.some((r) => r.test(t));
   // Unambiguous self-harm wording is never cleared by game context.

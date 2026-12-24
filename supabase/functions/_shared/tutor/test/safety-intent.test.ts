@@ -40,3 +40,18 @@ test("intent rules spot answer requests and being stuck", () => {
   assert.equal(detectIntent("can we keep going"), "continue");
   assert.equal(detectIntent("I think you need the same size pieces"), null);
 });
+
+test("a child who wants to see a picture is not a stranger asking for one", () => {
+  for (const msg of [
+    "I want a picture", "i want a picture of a camel", "can I have a picture", "can I have a picture of a camel", "can i see a photo of the pyramids", "I want to see a picture", "I really want a photo of a lion", "we want pictures", "I asked for a picture", "I'm asking for a picture",
+    "show me a picture", "send me a picture of a camel", "give me a picture of a whale", "I want a bigger picture please", "the picture is nice", "draw me a picture", "I want some photos of the Nile",
+  ]) assert.equal(detectSafety(msg, 1), null, `false flag: ${msg}`);
+});
+
+test("someone else asking the child for a photo still raises the pause", () => {
+  for (const msg of [
+    "a man from roblox asked me for photos", "he wants a picture", "he wants my photo", "she asked for a pic", "they want photos of me", "someone asked me to send a photo", "he keeps asking for my picture", "someone online wants a selfie",
+    "he told me to send him a photo", "he wants me to send him a picture of me", "she asked me to take a photo and send it", "he made me take a video", "he said send me a picture", "he texted me send me your pic", "send me a photo of you", "send me your picture", "he wanted a photo of me",
+    "he said I want a picture of you", "he said I want a picture", "he is like i want a picture", "I want a picture of you", "I want a picture, he said", "I sent him my photo", "should I send her my picture", "I sent my photo", "i sent him a photo", "do I have to send them pictures", "they want nudes",
+  ]) assert.equal(detectSafety(msg, 1)?.category, "stranger", `missed: ${msg}`);
+});

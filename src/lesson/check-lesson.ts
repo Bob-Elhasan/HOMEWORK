@@ -13,7 +13,7 @@ import { boardFrom, wordsOn, type Board, type Cue } from '../board/types.ts';
 import { answerChoice, answerSpoken, answerText, askHint, currentStep, goOn, nextBeat, startLesson, startReview, type LessonState } from './engine.ts';
 import { LINES } from './lines.ts';
 import { buildReview } from './plan.ts';
-import { answersOf, hasPhrase, isRightText, mentionsKey } from './text-answer.ts';
+import { answersOf, hasPhrase, markText, mentionsKey } from './text-answer.ts';
 import { LANGS, SYSTEMS, languageOf, type GuidedLesson, type GuidedQuestion, type GuidedStep, type Lang } from './types.ts';
 
 /** The two letters an id starts with, per subject. */
@@ -47,13 +47,14 @@ const isInt = (v: unknown, min: number, max: number): v is number => Number.isIn
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const texts = (v: unknown, min: number, max: number): v is string[] => Array.isArray(v) && v.length >= min && v.length <= max && v.every(isText);
 
-/** Works out a sum such as "3/4*8" or "(2+3)*4". Null if it is anything else. */
+/** Works out a sum such as "3/4*8", "(2+3)*4" or "sqrt(9*9+12*12)". Null if it is anything else. */
 export function evaluate(sum: string): number | null {
-  if (!/^[\d+\-*/().\s]+$/.test(sum)) return null;
+  if (!/^(?:sqrt(?=\s*\()|[\d+\-*/().\s])+$/.test(sum)) return null;
   const s = sum.replace(/\s+/g, '');
   let at = 0;
   const factor = (): number => {
     if (s[at] === '-') return at++, -factor();
+    if (s.startsWith('sqrt(', at)) return (at += 4), Math.sqrt(factor());
     if (s[at] === '(') {
       at++;
       const v = add();
@@ -220,6 +221,11 @@ function checkCue(cue: unknown, board: Board, where: string, say: (m: string) =>
   const known = ['point', 'half', 'edge', 'count', 'groups', 'focus', 'write'];
   for (const key of Object.keys(cue)) if (!known.includes(key)) say(`${where}: the whiteboard has no cue called "${key}"`);
   if (c.write !== undefined && (!texts(c.write, 1, 3) || c.write.some((w) => w.length > 44))) say(`${where}: "write" is one to three short lines`);
+  // `boardFrom` turns "no board" into fraction bars with nothing on them.
+  if (board.kind === 'bars' && board.bars.length === 0) {
+    if (Object.keys(cue).some((key) => key !== 'write' && known.includes(key))) say(`${where}: the cue points at the whiteboard, but there is no board here. Give this step or beat its own "board"`);
+    return;
+  }
   if (board.kind !== 'bars') {
     if (c.point || c.half || c.edge || c.count || c.groups) say(`${where}: point, half, edge, count and groups only work on fraction bars. Use "focus" here`);
     if (c.focus !== undefined && (!Array.isArray(c.focus) || !c.focus.every((i) => isInt(i, 0, focusable(board) - 1)))) say(`${where}: "focus" rings things counted from 0, and this board has ${focusable(board)}`);
@@ -273,7 +279,7 @@ function checkQuestionShape(q: unknown, where: string, say: (m: string) => void)
   if (!texts(q.rubric, 1, 6)) bad('needs a "rubric" with at least one line');
   if (!isText(q.answer_key)) bad('needs an "answer_key"');
   if (!texts(q.hints, 3, 3)) bad('needs exactly three hints');
-  if (q.accept !== undefined && !texts(q.accept, 1, 10)) bad('"accept" is a list of other right spellings');
+  if (q.accept !== undefined && !texts(q.accept, 1, 10)) bad(`"accept" is a list of 1 to 10 other right answers, each some text.${Array.isArray(q.accept) ? ` This one has ${q.accept.length}` : ''}`);
   if (q.key_check !== undefined && !isText(q.key_check)) bad('"key_check" is a sum, such as "3/4*8"');
   return ok;
 }
@@ -286,7 +292,10 @@ function everyText(v: unknown, path: string, out: [string, string][]) {
 }
 
 const ARABIC = /[\u0600-\u06FF]/;
-const LATIN = /[A-Za-zÀ-ÿ]/;
+/** Without × and ÷, which sit between the accented letters. */
+const LATIN = /[A-Za-zÀ-ÖØ-öø-ÿ]/;
+/** The signs of a sum. A "=" counts beside a number. */
+const SUM_SIGNS = /[×÷]|\d\s*=|=\s*\d/;
 
 /** Lists what is wrong with a lesson. An empty list means it can be played. */
 export function checkLesson(input: unknown, { codes }: CheckOptions = {}): string[] {
@@ -379,6 +388,7 @@ export function checkLesson(input: unknown, { codes }: CheckOptions = {}): strin
   // 3. Steps, questions and skills that point at each other.
   const ids = [...g.steps, ...g.reviews].map((s) => s.id);
   if (new Set(ids).size !== ids.length) say('two steps share an id');
+  const lang = languageOf(l);
   const typed = (s: GuidedStep) => (s.answer.type === 'choice' ? null : s.answer);
   const main = g.steps.filter(typed);
   if (main.length !== 1) return say(`exactly one step must ask for the answer to the question (number, fraction or text). This lesson has ${main.length}`), out;
@@ -406,12 +416,12 @@ export function checkLesson(input: unknown, { codes }: CheckOptions = {}): strin
       if (q.key_in_prompt) say(`${s.id}: "key_in_prompt" is for word answers`);
       if (q.key_check !== undefined) {
         const worked = evaluate(q.key_check);
-        if (worked === null) say(`${s.id}: key_check "${q.key_check}" must be a plain sum with numbers and + - * / ( )`);
+        if (worked === null) say(`${s.id}: key_check "${q.key_check}" must be a plain sum with numbers and + - * / ( ) sqrt( )`);
         else if (value !== null && Math.abs(worked - value) > 1e-9) say(`${s.id}: key_check gives ${worked}, but the answer key says ${q.answer_key}`);
       } else if (modern && l.subject === 'math') say(`${s.id}: a math answer needs "key_check", the sum that gives the key, so it can be checked`);
     }
     for (const wrong of Object.keys(a.replies ?? {})) {
-      const right = a.type === 'text' ? isRightText(wrong, q) : value !== null && parseNumericKey(wrong) !== null && Math.abs(parseNumericKey(wrong)! - value) < 1e-9;
+      const right = a.type === 'text' ? markText(wrong, answersOf(q), [wrong], { lang })?.type === 'right' : value !== null && parseNumericKey(wrong) !== null && Math.abs(parseNumericKey(wrong)! - value) < 1e-9;
       if (right) say(`${s.id}: "${wrong}" in replies is a right answer`);
     }
     for (const right of answersOf(q)) if (detectSafety(right, 0)) say(`${s.id}: the answer "${right}" would set off the safety pause. Choose other words`);
@@ -443,7 +453,7 @@ export function checkLesson(input: unknown, { codes }: CheckOptions = {}): strin
     ...[...wordsOn(boardFrom(b)), ...(b.show?.write ?? [])].map((w): [string, string] => [`worked example, beat ${i + 1}, on the board`, w]),
   ]);
   const noLeak = (q: GuidedQuestion, lines: [string, string][]) => {
-    for (const [where, line] of lines) if (mentionsKey(line, q)) say(`${where}: gives away the answer "${q.answer_key}": ${line}`);
+    for (const [where, line] of lines) if (mentionsKey(line, q, lang)) say(`${where}: gives away the answer "${q.answer_key}": ${line}`);
   };
   {
     const q = questionOf(main[0])!;
@@ -461,12 +471,12 @@ export function checkLesson(input: unknown, { codes }: CheckOptions = {}): strin
     ];
     // A word taken from the question itself gives nothing away until Eko asks for it.
     noLeak(q, [...(q.key_in_prompt ? [] : [['the question', q.think_prompt] as [string, string], ...opening, ...earlier]), ...own(main[0], !q.key_in_prompt), ...example]);
-    if (q.key_in_prompt && !answersOf(q).some((a) => hasPhrase(q.think_prompt, a))) say(`${main[0].id}: key_in_prompt is set, but the question does not hold the answer`);
+    if (q.key_in_prompt && !answersOf(q).some((a) => hasPhrase(q.think_prompt, a, lang))) say(`${main[0].id}: key_in_prompt is set, but the question does not hold the answer`);
   }
   for (const s of g.reviews) {
     const q = questionOf(s)!;
     noLeak(q, [...(q.key_in_prompt ? [] : [['its question', q.think_prompt] as [string, string]]), ...own(s, !q.key_in_prompt), ...example]);
-    if (q.key_in_prompt && !answersOf(q).some((a) => hasPhrase(q.think_prompt, a))) say(`${s.id}: key_in_prompt is set, but the question does not hold the answer`);
+    if (q.key_in_prompt && !answersOf(q).some((a) => hasPhrase(q.think_prompt, a, lang))) say(`${s.id}: key_in_prompt is set, but the question does not hold the answer`);
   }
   // A hint may name every option, but not only the right one.
   for (const s of g.steps) {
@@ -477,12 +487,24 @@ export function checkLesson(input: unknown, { codes }: CheckOptions = {}): strin
     // Numbers turn up in honest hints all the time, so only word options are looked for.
     if (parseNumericKey(right) !== null) continue;
     s.hints.forEach((line, i) => {
-      if (hasPhrase(line, right) && !hasPhrase(s.say, right) && !others.some((x) => hasPhrase(line, x))) say(`${s.id}, hint ${i + 1}: names the right option "${right}" and none of the others: ${line}`);
+      if (hasPhrase(line, right, lang) && !hasPhrase(s.say, right, lang) && !others.some((x) => hasPhrase(line, x, lang))) say(`${s.id}, hint ${i + 1}: names the right option "${right}" and none of the others: ${line}`);
     });
   }
 
+  // The question stays on screen through every step, so a step's answer must not be readable in it.
+  // A step that offers only things named in the question asks "which of these?", and that is fine.
+  if (!l.questions[0].key_in_prompt) {
+    const prompt = l.questions[0].think_prompt;
+    // Whole numbers count in words too. "1/4" is not readable in "25%".
+    const readable = (text: string) => (Number.isInteger(parseNumericKey(text) ?? 0.5) ? mentionsKey(prompt, { answer_key: text }, lang) : hasPhrase(prompt, text, lang));
+    for (const s of g.steps) {
+      if (s.answer.type !== 'choice') continue;
+      const right = s.answer.options.find((opt) => opt.correct)!.text;
+      if (readable(right) && !s.answer.options.every((opt) => readable(opt.text))) say(`${s.id}: the right option "${right}" can be read in the question, which stays on screen: ${prompt}`);
+    }
+  }
+
   // 7. Wording.
-  const lang = languageOf(l);
   const { line: maxLine, prompt: maxPrompt } = limits(l.grade);
   const all: [string, string][] = [];
   everyText(input, '', all);
@@ -505,6 +527,8 @@ export function checkLesson(input: unknown, { codes }: CheckOptions = {}): strin
     for (const [where, text] of spoken) {
       if (text.length > maxLine) say(`${where}: ${text.length} letters is too long to listen to in grade ${l.grade}. Keep it under ${maxLine}`);
       if (lang === 'ar' ? !ARABIC.test(text) : ARABIC.test(text)) say(`${where}: the lesson is in ${lang === 'ar' ? 'Arabic' : lang === 'fr' ? 'French' : 'English'}, but this line is not: ${text}`);
+      const sign = lang === 'en' ? null : SUM_SIGNS.exec(text);
+      if (sign) say(`${where}: the sign "${sign[0].replace(/[\d\s]/g, '')}" is in a line that is read aloud. Write sums in words in spoken lines (${lang === 'ar' ? '"3 في 4 يساوي 12"' : '"3 fois 4 font 12"'}) and keep signs for the whiteboard: ${text}`);
       if (lang === 'ar' && LATIN.test(text.replace(/\b(cm|mm|km|kg|g|ml|l|m)\b/gi, ''))) say(`${where}: Latin letters in an Arabic line. Write it in Arabic: ${text}`);
     }
     for (const q of [...l.questions, ...g.review_questions]) if (q.think_prompt.length > maxPrompt) say(`question ${q.id}: ${q.think_prompt.length} letters is too long for grade ${l.grade}. Keep it under ${maxPrompt}`);
@@ -560,6 +584,11 @@ export function checkLesson(input: unknown, { codes }: CheckOptions = {}): strin
             const got = answerText(lesson, s, wrong);
             if (got.phase === 'won') say(`${name}, ${step.id}: the wrong answer "${wrong}" is accepted`);
             else if (got.say !== line) say(`${name}, ${step.id}: the reply to "${wrong}" is not said as written`);
+            // A number may be heard another way, and then the child checks it. A word is heard as written.
+            if (answer.type !== 'text') continue;
+            const heard = answerSpoken(lesson, s, wrong, false);
+            if (heard.phase === 'won') say(`${name}, ${step.id}: saying the wrong answer "${wrong}" is accepted`);
+            else if (heard.say !== line) say(`${name}, ${step.id}: the reply to "${wrong}" is not said when a child says it out loud`);
           }
         }
       }

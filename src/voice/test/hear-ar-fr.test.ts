@@ -137,3 +137,56 @@ test('typed words, and points said aloud', () => {
 test('English: "not" and "or" are unsure for numbers too', () => {
   all(number, { "it's not 5": 'unsure', 'it is 5 or 6': 'check 6', "it's 12": '12', 'one and a half': '1 1/2' });
 });
+
+/** What a choice came to, said and typed. */
+const picks = (options: { text: string; match?: string[] }[], cases: Record<string, [number, number]>) => {
+  for (const [text, want] of Object.entries(cases)) {
+    const h = hear(text, { type: 'choice', options });
+    assert.deepEqual([h.type === 'choice' ? h.index : -1, matchTyped(text, options)], want, text);
+  }
+};
+const never = (options: { text: string; match?: string[] }[], wrong: number, list: string[]) => {
+  for (const text of list) {
+    const h = hear(text, { type: 'choice', options });
+    assert.notEqual(h.type === 'choice' ? h.index : -1, wrong, `said: ${text}`);
+    assert.notEqual(matchTyped(text, options), wrong, `typed: ${text}`);
+  }
+};
+
+test('yes and no with the same verb: Arabic', () => {
+  for (const options of [
+    [{ text: 'نعم، يكفي' }, { text: 'لا، لا يكفي' }],
+    [{ text: 'نعم، يكفي', match: ['نعم', 'أيوه', 'يكفي'] }, { text: 'لا، لا يكفي', match: ['لا', 'لا يكفي', 'مش كفاية'] }],
+  ]) {
+    picks(options, { 'نعم، يكفي': [0, 0], 'نعم يكفي': [0, 0], 'أيوه يكفي': [0, 0], 'لا، لا يكفي': [1, 1], 'لا لا يكفي': [1, 1] });
+    never(options, 0, ['لا', 'لأ', 'لا يكفي', 'لا، يكفي', 'لا مش يكفي', 'مش يكفي', 'مايكفيش', 'ما يكفي', 'لن يكفي', 'لا أعتقد أنه يكفي', 'كلا، لا يكفي']);
+    never(options, 1, ['نعم', 'أيوه', 'يكفي', 'نعم هذا يكفي', 'آه يكفي', 'نعم لا يكفي']);
+  }
+  picks([{ text: 'نعم، يكفي', match: ['نعم'] }, { text: 'لا، لا يكفي', match: ['لا', 'لا يكفي'] }], { 'لا يكفي': [1, 1], 'لا': [1, 1], 'نعم': [0, 0], 'أيوه': [0, 0] });
+});
+
+test('yes and no with the same verb: French', () => {
+  for (const options of [
+    [{ text: 'Oui, ça suffit' }, { text: 'Non, ça ne suffit pas' }],
+    [{ text: 'Oui, ça suffit', match: ['oui', 'ça suffit'] }, { text: 'Non, ça ne suffit pas', match: ['non', 'ça ne suffit pas', 'ça suffit pas'] }],
+  ]) {
+    picks(options, { 'oui, ça suffit': [0, 0], 'Oui ca suffit': [0, 0], 'ouais ça suffit': [0, 0], 'non, ça ne suffit pas': [1, 1] });
+    never(options, 0, ['non', 'ça ne suffit pas', 'ça suffit pas', 'non ça suffit pas', 'non, ça suffit', 'euh non ça suffit', 'ça ne suffit jamais', 'nan ça suffit pas']);
+    never(options, 1, ['oui', 'ça suffit', 'ouais', 'oui je crois que ça suffit', "oui, c'est ça"]);
+  }
+});
+
+test('yes and no with the same verb: English', () => {
+  for (const options of [
+    [{ text: 'Yes, it is enough' }, { text: 'No, it is not enough' }],
+    [{ text: 'Yes, it is enough', match: ['yes', 'enough', 'it is enough'] }, { text: 'No, it is not enough', match: ['no', 'not enough', "it isn't enough"] }],
+  ]) {
+    picks(options, { 'yes, it is enough': [0, 0], 'no, it is not enough': [1, 1] });
+    never(options, 0, ['no', 'nope', 'not enough', "it isn't enough", "no it's not enough", 'it is not enough', 'no, it is enough', 'um no it is enough', 'it is never enough']);
+    never(options, 1, ['yes', 'yeah', 'enough', 'it is enough', "yes, I think it's enough"]);
+  }
+});
+
+test('options that differ only by a minus sign', () => {
+  picks([{ text: '4' }, { text: '-4', match: ['minus four'] }, { text: '11' }], { '4': [0, 0], '-4': [1, 1], '\u22124': [1, 1], 'minus four': [1, 1], 'سالب أربعة': [1, 1], 'moins quatre': [1, 1], 'eleven': [2, 2], '-11': [-1, -1] });
+});

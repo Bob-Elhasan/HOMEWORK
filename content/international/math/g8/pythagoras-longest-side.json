@@ -27,7 +27,7 @@
       "think_prompt": "Youssef walks 9 metres east across a field, then 12 metres north. He now walks straight back to where he started. How many metres long is that straight walk?",
       "rubric": ["Sees a right triangle with the straight walk as the longest side.", "Squares the two shorter sides and adds them.", "Takes the square root of the total."],
       "answer_key": "15",
-      "key_check": "(9*9+12*12)/15",
+      "key_check": "sqrt(9*9+12*12)",
       "hints": [
         "Sketch the walk. Where is the square corner, and which side is across from it?",
         "Square each of the two walks, add them, then ask which number times itself gives that total.",
@@ -242,7 +242,7 @@
         "think_prompt": "A right triangle has shorter sides of 6 cm and 8 cm. How many centimetres long is its longest side?",
         "rubric": ["Adds the two squares.", "Takes the square root."],
         "answer_key": "10",
-        "key_check": "(6*6+8*8)/10",
+        "key_check": "sqrt(6*6+8*8)",
         "hints": [
           "Which side faces the square corner?",
           "Square both short sides, add, then find the number that times itself gives the total.",
@@ -254,7 +254,7 @@
         "think_prompt": "A straight wire runs from the top of a 15 m pole to a peg on flat ground, 8 m from the foot of the pole. How many metres long is the wire?",
         "rubric": ["Sees the right angle between the pole and the ground.", "Adds the two squares and takes the square root."],
         "answer_key": "17",
-        "key_check": "(8*8+15*15)/17",
+        "key_check": "sqrt(8*8+15*15)",
         "hints": [
           "The pole stands straight up from flat ground. Where is the square corner?",
           "The wire faces that corner. Square the other two lengths, add, then find the number that fits.",

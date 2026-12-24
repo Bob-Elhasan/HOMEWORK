@@ -105,7 +105,9 @@ test('a lesson only relies on skills an earlier lesson teaches', () => {
 });
 
 test('every lesson passes the lesson check', () => {
-  for (const l of LESSONS) assert.deepEqual(checkLesson(l, { codes: CODES }), [], l.id);
+  // All of them at once, so one lesson with a fault does not hide the next.
+  const faults = LESSONS.map((l) => [l.id, checkLesson(l, { codes: CODES })] as const).filter(([, problems]) => problems.length > 0);
+  assert.deepEqual(Object.fromEntries(faults), {});
 });
 
 test('lesson ids and files match', () => {

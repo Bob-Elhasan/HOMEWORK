@@ -49,6 +49,9 @@
         "Joins it to the front of tied."
       ],
       "answer_key": "untied",
+      "accept": [
+        "un tied"
+      ],
       "hints": [
         "Think of the little part we saw at the front of unhappy.",
         "Say our word part first, then say tied right after it, as one word.",

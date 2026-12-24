@@ -80,3 +80,7 @@ test("the leak guard catches an answer given away as a word", () => {
   ];
   for (const [line, key] of fine) assert.equal(checkLeak(line, key).leaked, false, `should allow ${key}: ${line}`);
 });
+
+test("a stray dash at the end is read, not a crash", () => {
+  for (const t of ["un et-", "trois quarts-", "vingt-", "et \u2212", "سالب-"]) assert.doesNotThrow(() => extractNumbers(t), t);
+});

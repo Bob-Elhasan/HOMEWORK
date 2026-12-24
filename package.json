@@ -23,6 +23,7 @@
     "test:family-db": "node --test scripts/test-family-db.mjs",
     "build:preview": "node scripts/build-preview.mjs",
     "check:lesson": "node scripts/check-lesson.mts",
+    "read:lesson": "node scripts/read-lesson.mts",
     "build:lessons": "node scripts/build-lessons.mjs",
     "build:app-catalog": "node scripts/build-app-catalog.mjs"
   },
