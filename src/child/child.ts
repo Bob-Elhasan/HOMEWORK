@@ -36,6 +36,20 @@ const CHECK_SYSTEMS: readonly System[] = ['american', 'british', 'ib'];
 export const takesCheck = ({ system, grade, subjects }: Pick<Child, 'system' | 'grade' | 'subjects'>) =>
   CHECK_SYSTEMS.includes(system) && CHECK_GRADES.includes(grade) && subjects.includes('math');
 
+/**
+ * What this kind of school usually teaches and the app does not have, so a
+ * parent hears it at setup. "religion" stands for both. National schools have
+ * their whole list.
+ */
+export function notInApp(system: System, grade: Grade): (Subject | 'religion')[] {
+  if (system === 'national') return [];
+  const here = subjectsFor(system, grade);
+  return [
+    ...(['arabic', 'english', 'french', 'social-studies', 'ict'] as const).filter((s) => !here.includes(s)),
+    ...(here.some(isReligion) ? [] : (['religion'] as const)),
+  ];
+}
+
 /** What the lesson plan needs to know about a child. */
 export const planFor = (child: Child) => ({
   system: child.system,

@@ -3,8 +3,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { extractNumbers } from '../../../supabase/functions/_shared/tutor/numbers.ts';
 import { checkLesson } from '../check-lesson.ts';
-import { answerChoice, answerSpoken, answerText, currentStep, goOn, startLesson, type LessonState } from '../engine.ts';
+import { answerChoice, answerSpoken, answerText, askHint, currentStep, goOn, startLesson, type LessonState } from '../engine.ts';
+import { LINES } from '../lines.ts';
 import type { GuidedLesson, GuidedStep } from '../types.ts';
 
 const load = (file: string) => JSON.parse(readFileSync(`content/${file}.json`, 'utf8')) as GuidedLesson;
@@ -75,11 +77,8 @@ test('a negative answer', () => {
 test('a dash that may not be a minus is asked about again', () => {
   const l = withAnswer(PYTHAGORAS, { key: '-4', sum: '3-7', replies: { '4': 'FOUR' } });
   both(l, { '4-': 'unclear', 'my answer - 4': 'unclear', 'plus or minus 4': 'unclear' });
-  // A sum or a range has no minus sign in it. Typed, its last number counts, as before.
-  for (const t of ['8 - 4', '8 minus 4', 'eight minus four', 'pages 2-4', '8\u22124']) {
-    assert.equal(typed(l, t), 'FOUR', t);
-    assert.equal(said(l, t), 'unclear', t);
-  }
+  // A sum or a range has no minus sign in it, and a sum with no result is no answer yet.
+  both(l, { '8 - 4': 'unclear', '8 minus 4': 'unclear', 'eight minus four': 'unclear', 'pages 2-4': 'unclear', '8\u22124': 'unclear', '8 - 4 = 4': 'FOUR' });
 });
 
 test('a lesson with a negative answer passes the check, and may not give it away', () => {
@@ -177,4 +176,124 @@ test('French decimals: 3,05 wins, and 3,5 and 0,35 get their replies', () => {
     '-3,05': 'wrong',
   });
   assert.deepEqual(checkLesson(l), []);
+});
+
+const AREA = 'international/math/g3/area-of-a-rectangle';
+const TREE = 'french/science/g2/est-ce-vivant';
+
+test('the little 2 or 3 of a unit is not a second number', () => {
+  const l = withAnswer(AREA, { key: '24', sum: '6*4', replies: { '2': 'TWO', '3': 'THREE' } });
+  both(l, { '24 m²': 'right', '24 m2': 'right', '24m2': 'right', '24 m^2': 'right', '24 cm2': 'right', '24 cm³': 'right', '24 سم²': 'right', '٢٤ سم٢': 'right', '24 جم/سم3': 'right', '24 g/cm3': 'right', '25 cm2': 'wrong', '2': 'TWO', '3 cm²': 'THREE' });
+});
+
+test('an answer with its reason or its sum', () => {
+  const l = withAnswer(AREA, { key: '28', sum: '7*4', replies: { '4': 'FOUR', '11': 'ADDED' } });
+  both(l, {
+    '28 because 7x4': 'right', '28 car 7 fois 4': 'right', '28 لأن 7 في 4': 'right', '28 لِأَنَّ 7 في 4': 'right', '28 عشان 7 في 4': 'right', "28 parce que 7 x 4 = 28": 'right', '28 because 2 + 3 = 5': 'right', 'because 7 x 4 = 28': 'right',
+    '7 x 4 = 28': 'right', '28 = 7 x 4': 'right', '7 times 4 is 28': 'right', '7 fois 4 font 28': 'right', '7 في 4 يساوي 28': 'right', '7+7=14, 14+14=28': 'right', '20 and 8 so 28': 'right', '7 groups of 4 is 28': 'right', '14 + 14 = 28 not': 'unclear',
+    '11 because 7 + 4': 'ADDED', '7 + 4 = 11': 'ADDED', '27 because 7x4': 'wrong',
+    // No result yet, or an answer and another sum.
+    '7x4': 'unclear', '7 plus 4': 'unclear', '28, 2+3=5': 'unclear',
+  });
+});
+
+test('two answers at once are no answer yet: numbers and fractions', () => {
+  const l = withAnswer(AREA, { key: '6', sum: '2*3', replies: { '5': 'FIVE' } });
+  both(l, {
+    '5 or 6': 'unclear', '6 or 5': 'unclear', '5 6': 'unclear', '5, 6': 'unclear', "it's 5 or 6": 'unclear', '1,2,3,4,5,6': 'unclear', '5 ou 6': 'unclear', '5 أو 6': 'unclear', '6 no wait 7': 'unclear', 'maybe 5 maybe 6': 'unclear', 'between 5 and 6': 'unclear',
+    'more than 6': 'unclear', '6 or more': 'unclear', 'plus de 6': 'unclear', 'أكثر من 6': 'unclear', 'half of 6': 'unclear',
+    '6 6': 'right', '6': 'right', '5': 'FIVE', '7': 'wrong',
+    // Six of the eight pieces, written as a fraction.
+    '6/8': 'unclear',
+  });
+  const half = load('alsson-us-ccss-ngss/math/g5/fractions/add-unlike-denominators');
+  both(half, { '11/12': 'right', '10/12 or 11/12': 'unclear', '8/12 and 3/12 so 11/12': 'right', '8/12 + 3/12 = 11/12': 'right', '11/12 because 8+3=11': 'right', 'not 11/12': 'unclear', '10/12 11/12': 'unclear', '5/12': 'wrong' });
+});
+
+test('"not 12" is no answer, at every kind of step', () => {
+  both(withAnswer(PYTHAGORAS, { key: '12' }), { 'not 12': 'unclear', "it isn't 12": 'unclear', "it can't be 12": 'unclear', 'pas 12': 'unclear', "ce n'est pas 12": 'unclear', 'je pense que ce n\'est pas 12': 'unclear', 'مش 12': 'unclear', 'ليس 12': 'unclear', 'msh 12': 'unclear', '11 not 12': 'unclear', 'مفيش غير 12': 'right', 'no, 12': 'right' });
+});
+
+test('digits inside a word are letters: franco-Arabic', () => {
+  const l = withAnswer(AREA, { key: '2', sum: '1+1', replies: { '3': 'THREE', '7': 'SEVEN' } });
+  both(l, { '2ol el egaba': 'unclear', '3ayez': 'unclear', '7aga': 'unclear', 'a7a': 'unclear', '2cm': 'right', '2kg': 'right', '2 x 1 = 2': 'right', '2x1=2': 'right', '3cm': 'THREE', '2': 'right' });
+  // A right answer with a word stuck to it is asked again, whatever else is there.
+  both(withAnswer(AREA, { key: '12' }), { '12cookies in 3 bags': 'unclear', '12squares': 'right' });
+  assert.equal(typed(withAnswer(PYTHAGORAS, { key: '0.5' }), '1/2cup'), 'right');
+  assert.equal(typed(withAnswer(PYTHAGORAS, { key: '3.5' }), '3.5hours'), 'right');
+});
+
+test('two answers at once: words', () => {
+  both(load('national/english/g3/whose-is-it'), { 'her': 'right', 'his or her': 'unclear', 'his her': 'unclear', 'her, not his': 'unclear' });
+  both(load(PLANTS), { 'light because plants need water': 'right', 'air and light': 'unclear', 'light and air': 'unclear', "light and that's it": 'right', 'light or something': 'unclear', 'I looked and it is light': 'right' });
+  both(withAnswer('national/religion-islamic/g3/adl', { replies: { 'الظلم': 'ظلم' } }), { 'العدل': 'right', 'بالعدل': 'right', 'الكرم والعدل': 'unclear', 'العدل والكرم': 'unclear', 'العدل أم الظلم': 'unclear', 'الظلم': 'ظلم' });
+  // Two wrong ones are no miss either.
+  both(withAnswer(PLANTS, { replies: { water: 'WATER', soil: 'SOIL' } }), { 'water, soil': 'unclear', 'water': 'WATER' });
+});
+
+test('the whole sentence is not the word that was asked for', () => {
+  const l = withAnswer('national/arabic/g4/mubtada-khabar', { key: 'واسعة', replies: {} });
+  l.questions[0].think_prompt = 'في الجملة: «الحديقةُ واسعةٌ». ما الخبر؟';
+  l.questions[0].key_in_prompt = true;
+  both(l, { 'الحديقة واسعة': 'unclear', 'واسعة': 'right', 'الخبر واسعة': 'right', 'الخبر هو واسعة': 'right', 'في الجملة الحديقة واسعة ما الخبر': 'unclear' });
+  const verb = withAnswer('french/french/g2/trouver-le-verbe', { key: 'ferme', accept: ['fermer'], replies: {} });
+  verb.questions[0].think_prompt = 'Voici une phrase : « Adam ferme la porte. » Quel mot est le verbe ?';
+  both(verb, { 'Adam ferme la porte': 'unclear', 'ferme la porte': 'unclear', 'le verbe est ferme': 'right', "c'est ferme": 'right' });
+  // A blank filled in is an answer.
+  both(withAnswer('national/english/g5/how-often', { replies: { never: 'NEVER' } }), { 'always': 'right', 'Omar always reads before bed': 'right' });
+});
+
+test('"without", "except" and "the opposite of" turn an answer around', () => {
+  both(load('international/science/g4/grass-holds-soil'), { 'roots': 'right', 'no roots': 'unclear', 'without roots': 'unclear', 'the opposite of roots': 'unclear', 'everything except the roots': 'unclear' });
+  both(load(TREE), { 'le palmier': 'right', 'sans le palmier': 'unclear', 'tout sauf le palmier': 'unclear', 'le contraire du palmier': 'unclear' });
+  both(load('national/religion-islamic/g3/adl'), { 'بدون العدل': 'unclear', 'عكس العدل': 'unclear', 'كله ما عدا العدل': 'unclear' });
+  // A whole sentence that ends on the answer is fine.
+  both(withAnswer('french/french/g3/contraire-avec-un-prefixe', { replies: {} }), { 'le contraire de poli est impoli': 'right' });
+});
+
+test('a one-letter answer is an answer', () => {
+  const l = withAnswer('national/arabic/g6/hamza-mutawassita', { key: 'ئ', accept: ['الياء'], replies: { 'الواو': 'واو' } });
+  assert.equal(typed(l, 'ئ'), 'right');
+  assert.equal(typed(l, 'ؤ'), 'wrong');
+  assert.equal(typed(l, '؟'), 'unclear');
+  assert.equal(typed(load(PLANTS), 'x'), 'unclear');
+});
+
+test('an answer that starts with a small word: "لماذا" is not "ل" and "ماذا"', () => {
+  both(withAnswer('national/arabic/g3/adawat-al-istifham', { key: 'لماذا', replies: { 'ماذا': 'ماذا هنا' } }), { 'لماذا': 'right', 'ماذا': 'ماذا هنا' });
+});
+
+test('choices: two options, all of them, another number, "not", a reason', () => {
+  const l = load(PLANTS);
+  const [step] = l.guided.steps;
+  const at = goOn(l, answerChoice(l, startLesson(l), 0));
+  const run = (options: [string, string[]?][], cases: Record<string, Mark>) => {
+    step.answer = { type: 'choice', options: options.map(([text, match], i) => ({ text, match, correct: i === 0 })) };
+    for (const [text, want] of Object.entries(cases)) {
+      assert.equal(marked(l, at, answerText(l, at, text)), want, `typed: ${text}`);
+      assert.equal(marked(l, at, answerSpoken(l, at, text, false)), want, `said: ${text}`);
+    }
+  };
+  run([['The salt'], ['The sand'], ['Both of them']], {
+    'the salt': 'right', 'the sand': 'wrong', 'the salt or the sand': 'unclear', 'the salt, the sand, both of them': 'unclear', 'not the salt': 'unclear', 'without the salt': 'unclear', 'no the salt': 'unclear', 'the salt or something': 'unclear',
+    'the salt because the sand stays on top': 'right', 'the sand because the salt is gone': 'wrong',
+  });
+  run([['6'], ['8'], ['12']], { '6': 'right', '5 or 6': 'unclear', '5 6': 'unclear', '6 or 8': 'unclear', 'not 6': 'unclear', '-6': 'unclear', '3 and 3 is 6': 'right', '6 because 3 + 3': 'right', '6aloo': 'unclear', '8': 'wrong' });
+  run([['No, it is too small', ['no', 'too small']], ['Yes, it works', ['yes', 'they are']]], { 'no too small': 'right', 'no, it is too small': 'right', 'they are too small': 'right', 'no they are': 'unclear', 'yes': 'wrong', 'yes no': 'unclear' });
+  // Where the options are reasons, "because" ends nothing.
+  run([['Because it is false'], ['Because it is short']], { 'because it is false': 'right', 'Because it is false, because it is short': 'unclear' });
+});
+
+test('a stuck child is sent to a grown-up, even where the answer is a very common word', () => {
+  const l = withAnswer('national/arabic/g3/adawat-al-istifham', { key: 'من', replies: {} });
+  const stuck: LessonState = { ...atAnswer(l), hintLevel: 3 };
+  assert.equal(answerText(l, stuck, 'هل').say, LINES.ar.outOfHints);
+  const one = withAnswer(PYTHAGORAS, { key: '1', replies: {} });
+  assert.equal(answerText(one, { ...atAnswer(one), hintLevel: 3 }, '7').say, LINES.en.outOfHints);
+  // Only that line. "Say it like this: ..." names a fraction, and may not be said where that is the answer.
+  const [sample] = extractNumbers(LINES.en.misheard.fraction);
+  const same = withAnswer('alsson-us-ccss-ngss/math/g5/fractions/add-unlike-denominators', { key: sample.text });
+  assert.equal(answerSpoken(same, atAnswer(same), 'mumble', false).say, LINES.en.safeLine);
+  mainOf(l).hints[0] = 'السؤال عن الشخص يبدأ بكلمة من.';
+  assert.equal(askHint(l, atAnswer(l)).say, LINES.ar.safeLine);
 });

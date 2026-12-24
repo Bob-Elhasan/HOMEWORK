@@ -50,7 +50,7 @@
       "hints": [
         "Count all the coloured pieces, orange and teal.",
         "The pieces are eighths before and after. Only the count changes.",
-        "You have 3 eighths and 4 eighths. Count them together, and keep calling them eighths."
+        "Another one: 1 ninth and 4 ninths. Count the pieces: 1 and 4 make 5, so it is 5 ninths. Now count your eighths the same way."
       ],
       "key_check": "3/8+4/8"
     }
@@ -150,7 +150,7 @@
         "hints": [
           "Put your finger on one piece of each bar. Is one wider?",
           "How many pieces is each bar cut into?",
-          "Both bars are cut into 8 equal pieces. So one piece from each is...?"
+          "Another pair: a strip cut into 2 and a strip of the same length cut into 5. Their pieces are different sizes. Now count the cuts on your two bars."
         ],
         "hint_shows": [
           {
@@ -229,16 +229,14 @@
         "hints": [
           "Look at the teal bar by itself. How much of it is coloured?",
           "The afternoon alone was half the bottle. And the morning came on top of that.",
-          "Half a bottle and some more is bigger than half. Does 7/16 fit?"
+          "Another case: Sara has half a cake, then eats more cake. A total of 1 fifth is less than half, so it does not fit. Now test 7/16 the same way."
         ],
         "hint_shows": [
           null,
           {
             "half": true
           },
-          {
-            "half": true
-          }
+          null
         ],
         "win": "Good checking. The afternoon alone was half, so the total must be more."
       },
@@ -302,7 +300,7 @@
         "hints": [
           "Imagine sliding slices onto one plate. Do you cut them again?",
           "We only move the pieces. Nobody cuts them.",
-          "If nobody cuts a piece, does it change?"
+          "Another case: cut a slice in 2 and each bit gets smaller. Just moving a slice to a new plate is not cutting. Which of those are we doing?"
         ],
         "hint_shows": [
           null,
@@ -325,7 +323,7 @@
       {
         "id": "final",
         "skill": "ma.g4.fractions.add-like",
-        "figured_out": "The homework answer",
+        "figured_out": "The lesson's question",
         "practise": "adding pieces of the same size",
         "say": "So what fraction of the bottle did Mariam drink altogether?",
         "bars": [
@@ -356,7 +354,7 @@
         "hints": [
           "Count all the coloured pieces, orange and teal.",
           "The pieces are eighths before and after. Only the count changes.",
-          "You have 3 eighths and 4 eighths. Count them together, and keep calling them eighths."
+          "Another one: 1 ninth and 4 ninths. Count the pieces: 1 and 4 make 5, so it is 5 ninths. Now count your eighths the same way."
         ],
         "hint_shows": [
           {
@@ -366,11 +364,7 @@
             }
           },
           null,
-          {
-            "write": [
-              "3 eighths + 4 eighths"
-            ]
-          }
+          null
         ],
         "win": "You got it! 7/8. And the check works: that's more than half.",
         "win_bars": [
@@ -435,7 +429,7 @@
         "hints": [
           "What does the bottom number tell you about a piece?",
           "The top number counts pieces. The bottom number names their size.",
-          "We added pieces but never cut them. So which number changes?"
+          "Another one: 2 fifths and 1 fifth make 3 fifths. The count went up, from 2 to 3. Why did we still say fifths at the end?"
         ],
         "hint_shows": [
           {
@@ -588,7 +582,7 @@
         "hints": [
           "Are the pieces the same size?",
           "Only the number of pieces changes. The size stays.",
-          "You have 2 sixths and 3 sixths. Count them together, and keep calling them sixths."
+          "Another one: 1 ninth and 4 ninths. Count the pieces: 1 and 4 make 5, so it is 5 ninths. Now count your sixths the same way."
         ],
         "win": "Yes, 5/6 of the wall.",
         "win_bars": [
@@ -635,7 +629,7 @@
         "hints": [
           "Are the pieces the same size?",
           "Only the number of pieces changes. The size stays.",
-          "You have 3 tenths and 6 tenths. Count them together, and keep calling them tenths."
+          "Another one: 2 sevenths and 3 sevenths. Count the pieces: 2 and 3 make 5, so it is 5 sevenths. Now count your tenths the same way."
         ],
         "win": "Yes, 9/10 of the book.",
         "win_bars": [
@@ -661,7 +655,7 @@
         "hints": [
           "Are the pieces the same size?",
           "Only the number of pieces changes. The size stays.",
-          "You have 2 sixths and 3 sixths. Count them together, and keep calling them sixths."
+          "Another one: 1 ninth and 4 ninths. Count the pieces: 1 and 4 make 5, so it is 5 ninths. Now count your sixths the same way."
         ],
         "key_check": "2/6+3/6"
       },
@@ -675,7 +669,7 @@
         "hints": [
           "Are the pieces the same size?",
           "Only the number of pieces changes. The size stays.",
-          "You have 3 tenths and 6 tenths. Count them together, and keep calling them tenths."
+          "Another one: 2 sevenths and 3 sevenths. Count the pieces: 2 and 3 make 5, so it is 5 sevenths. Now count your tenths the same way."
         ],
         "key_check": "3/10+6/10"
       }

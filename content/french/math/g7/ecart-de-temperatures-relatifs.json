@@ -155,7 +155,7 @@
         "skill": "ma.g7.relatifs.ecart",
         "figured_out": "Soustraire moins 4, c'est ajouter 4",
         "practise": "soustraire un nombre négatif en ajoutant son opposé",
-        "say": "Cet écart s'écrit 7 moins le nombre moins 4, et il donne 11. Alors, soustraire moins 4, à quoi est-ce que cela revient ?",
+        "say": "Regarde le tableau : cet écart est une soustraction, et il vaut 11. Soustraire moins 4, à quoi cela revient-il ?",
         "board": { "kind": "text", "lines": ["7 − (−4) = 11"], "mark": ["− (−4)"] },
         "answer": {
           "type": "choice",
@@ -185,7 +185,7 @@
       {
         "say": "Puis de zéro à 3 : encore 3 degrés. En tout, la température a monté de 5 degrés.",
         "board": { "kind": "numberline", "from": -5, "to": 5, "step": 1, "marks": [{ "at": -2 }, { "at": 3 }], "jumps": [{ "from": -2, "to": 0, "label": "+2" }, { "from": 0, "to": 3, "label": "+3" }] },
-        "show": { "write": ["3 − (−2) = 2 + 3 = 5"] }
+        "show": { "write": ["3 − (−2) = 3 + 2 = 5"] }
       },
       {
         "say": "À toi avec notre montagne, en passant aussi par zéro.",

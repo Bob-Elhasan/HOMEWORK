@@ -50,7 +50,7 @@
       "hints": [
         "Write 0.30 and 0.25 under each other, with the points lined up.",
         "Think of it as 30 hundredths and 25 hundredths.",
-        "Put 30 and 25 together, then write that many hundredths after the point."
+        "Another one: 0.40 and 0.23. That is 40 hundredths and 23 hundredths, 63 in all, so 0.63. Now add yours the same way."
       ],
       "key_check": "0.3+0.25"
     }
@@ -162,7 +162,7 @@
         "hints": [
           "Look at where the colour stops on each bar.",
           "0.3 is 3 tenths. 0.25 is only 2 tenths and a bit.",
-          "Compare the tenths first: 3 tenths or 2 tenths?"
+          "Another pair: 0.7 and 0.68. 0.7 is 7 tenths, and 0.68 has only 6 tenths and a bit, so 0.7 is longer. Now compare yours."
         ],
         "hint_shows": [
           {
@@ -228,7 +228,7 @@
         "hints": [
           "How far is it just to the shop?",
           "Hana walked 0.3 and then kept walking.",
-          "The total has to be more than 0.3. Is 0.28 more?"
+          "Another case: 0.4 and then 0.12 more. A total of 0.16 would be less than the 0.4 we began with, so it does not fit. Now test 0.28."
         ],
         "hint_shows": [
           {
@@ -295,8 +295,8 @@
         },
         "hints": [
           "Cut every tenth into 10 small pieces. How many pieces do 3 tenths make?",
-          "3 tenths is 30 small pieces out of 100.",
-          "The new number has to stay the same size as 0.3. Only one choice does."
+          "1 tenth makes 10 small pieces, and each small piece is a hundredth. You have 3 tenths.",
+          "Another one: 0.7 is 7 tenths. That makes 70 small pieces out of 100, so we write 0.70. Now do the same with your tenths."
         ],
         "win": "Yes. 0.30 is 30 hundredths, and it covers the same length.",
         "win_bars": [
@@ -320,7 +320,7 @@
       {
         "id": "final",
         "skill": "ma.g5.decimals.add",
-        "figured_out": "The homework answer",
+        "figured_out": "The lesson's question",
         "practise": "adding tenths and hundredths",
         "say": "Now both are in hundredths. How many kilometres altogether?",
         "bars": [
@@ -353,7 +353,7 @@
         "hints": [
           "Write 0.30 and 0.25 under each other, with the points lined up.",
           "Think of it as 30 hundredths and 25 hundredths.",
-          "Put 30 and 25 together, then write that many hundredths after the point."
+          "Another one: 0.40 and 0.23. That is 40 hundredths and 23 hundredths, 63 in all, so 0.63. Now add yours the same way."
         ],
         "hint_shows": [
           {
@@ -435,7 +435,7 @@
         "hints": [
           "What went wrong when the friend added 3 and 25?",
           "The place after the point tells you the size of the piece.",
-          "Just like fractions, you can only count pieces of the same size together."
+          "Another one: in 0.5 plus 0.21, the 5 and the 2 both count tenths. Lined up, the 5 sits over the 2, not over the 1. Why does that help?"
         ],
         "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
       }
@@ -574,7 +574,7 @@
         "hints": [
           "How do you write 0.6 in hundredths?",
           "0.6 is 60 hundredths. The book is 12 hundredths.",
-          "Put 60 and 12 together, then write that many hundredths after the point."
+          "Another one: 0.5 and 0.14. 0.5 is 50 hundredths, and 50 and 14 make 64 hundredths, so 0.64. Now do yours the same way."
         ],
         "win": "Yes, 0.72 of a kilogram.",
         "win_bars": [
@@ -623,7 +623,7 @@
         "hints": [
           "How do you write 0.4 in hundredths?",
           "0.4 is 40 hundredths. The milk you add is 35 hundredths.",
-          "Put 40 and 35 together, then write that many hundredths after the point."
+          "Another one: 0.6 and 0.22. 0.6 is 60 hundredths, and 60 and 22 make 82 hundredths, so 0.82. Now do yours the same way."
         ],
         "win": "Yes, 0.75 of a litre.",
         "win_bars": [
@@ -649,7 +649,7 @@
         "hints": [
           "How do you write 0.6 in hundredths?",
           "0.6 is 60 hundredths. The book is 12 hundredths.",
-          "Put 60 and 12 together, then write that many hundredths after the point."
+          "Another one: 0.5 and 0.14. 0.5 is 50 hundredths, and 50 and 14 make 64 hundredths, so 0.64. Now do yours the same way."
         ],
         "key_check": "0.6+0.12"
       },
@@ -663,7 +663,7 @@
         "hints": [
           "How do you write 0.4 in hundredths?",
           "0.4 is 40 hundredths. The milk you add is 35 hundredths.",
-          "Put 40 and 35 together, then write that many hundredths after the point."
+          "Another one: 0.6 and 0.22. 0.6 is 60 hundredths, and 60 and 22 make 82 hundredths, so 0.82. Now do yours the same way."
         ],
         "key_check": "0.4+0.35"
       }

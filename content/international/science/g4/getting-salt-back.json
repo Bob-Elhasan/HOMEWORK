@@ -24,7 +24,7 @@
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "Lina mixes sand and salt into water, then pours it through a paper filter. The sand stays on the paper. Clear salty water drips through. She leaves it in a dish on a sunny sill. By which process will she get the salt back?",
+      "think_prompt": "Lina stirs two solids into water. Only one dissolves. She filters out the other and leaves the clear water in a dish on a sunny sill. By which process will she get the dissolved solid back?",
       "rubric": ["Knows the salt is still in the water, even though it cannot be seen.", "Names evaporation: the water goes into the air and the salt stays."],
       "answer_key": "evaporation",
       "accept": ["evaporating", "evaporate", "it evaporates", "the water evaporates", "evaporation of the water"],
@@ -45,7 +45,7 @@
   "guided": {
     "topic": "Separating sand and salt",
     "opening": {
-      "say": "Quick guess first. Salt is stirred into water until you cannot see it. Where has it gone?",
+      "say": "A guess first. It doesn't count. Salt is stirred into water until you cannot see it. Where has it gone?",
       "board": { "kind": "cards", "cards": [{ "text": "sand" }, { "text": "salt" }, { "text": "water" }] },
       "options": [
         { "text": "It is still in there", "reply": "Okay, keep that guess. We'll check it.", "match": ["still there", "in the water", "it's in there", "hiding in the water"] },
@@ -70,7 +70,7 @@
           ]
         },
         "hints": [
-          "Think about what you have seen at the beach. Do the grains melt into the sea?",
+          "Think about what you have seen at the beach. Do the grains of sand disappear into the sea?",
           "Which one seems to vanish when you stir it into a pot of soup?",
           "Sugar in tea seems to vanish but small stones in a cup do not. Now compare salt and sand."
         ],
@@ -121,14 +121,14 @@
         ],
         "hint_shows": [{ "focus": [1] }, null, null],
         "win": "Yes, evaporation. The water goes into the air and the salt stays behind.",
-        "win_board": { "kind": "table", "head": ["Step", "Gets out"], "rows": [["Filtering", "sand"], ["Evaporating", "salt"]] }
+        "win_board": { "kind": "table", "head": ["Step", "What we get"], "rows": [["Filtering", "sand"], ["Evaporating", "salt"]] }
       },
       {
         "id": "why",
         "figured_out": "Why filtering misses the salt",
         "practise": "explaining why a filter cannot catch dissolved salt",
         "say": "Last one. Why did the filter not catch the salt?",
-        "board": { "kind": "table", "head": ["Step", "Gets out"], "rows": [["Filtering", "sand"], ["Evaporating", "salt"]] },
+        "board": { "kind": "table", "head": ["Step", "What we get"], "rows": [["Filtering", "sand"], ["Evaporating", "salt"]] },
         "answer": {
           "type": "choice",
           "options": [

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BoardView } from '../src/board/BoardView';
 import { boardFrom, NO_BOARD, type Board, type Cue } from '../src/board/types';
 import { findLesson } from '../src/lesson/lessons';
 import { languageOf } from '../src/lesson/types';
+import { TEST_BUILD } from '../src/lib/build';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
 
 // For the people who make the app: every kind of whiteboard at a glance.
@@ -157,7 +158,12 @@ function Frame({ example }: { example: Example }) {
   );
 }
 
-export default function BoardsScreen() {
+/** Boards show answers, so this page is in the test build only. */
+export default function BoardsRoute() {
+  return TEST_BUILD ? <BoardsScreen /> : <Redirect href="/" />;
+}
+
+function BoardsScreen() {
   const insets = useSafeAreaInsets();
   const { set, lesson } = useLocalSearchParams<{ set?: string; lesson?: string }>();
   const examples = lesson ? inLesson(lesson) : set === 'limits' ? LIMITS : set === 'changes' ? CHANGES : KINDS;

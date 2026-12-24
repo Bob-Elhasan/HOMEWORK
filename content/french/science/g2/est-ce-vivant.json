@@ -30,7 +30,7 @@
       "key_in_prompt": true,
       "hints": [
         "Cherche celui qui grandit tout seul, année après année.",
-        "Passe les quatre en revue. Pour chacun, demande : est-ce qu'il boit et est-ce qu'il grandit ?",
+        "Regarde les cartes une par une. Pour chacune, demande : est-ce qu'elle boit et est-ce qu'elle grandit ?",
         "Entre une cuillère et un poussin, c'est le poussin qui est vivant : il mange et il grandit. Fais le même test avec tes quatre."
       ]
     }
@@ -63,14 +63,14 @@
         "skill": "sc.g2.vivant.reconnaitre",
         "figured_out": "Un être vivant grandit",
         "practise": "dire ce qu'un animal fait et qu'un objet ne fait pas",
-        "say": "Un chaton et une petite voiture jouet. Après un an, qu'est-ce que le chaton a fait, mais pas le jouet ?",
+        "say": "Voici un chaton et une voiture jouet. Un an passe. Qu'est-ce qui a changé chez le chaton ?",
         "board": { "kind": "cards", "cards": [{ "text": "un chaton" }, { "text": "une voiture jouet" }] },
         "answer": {
           "type": "choice",
           "options": [
-            { "text": "Il a grandi", "correct": true, "match": ["grandi", "grandit", "il grandit", "il est devenu grand", "il a poussé"] },
+            { "text": "Il a grandi", "correct": true, "match": ["grandi", "grandit", "il grandit", "il est devenu grand", "il a poussé", "sa taille", "il est plus grand"] },
             { "text": "Il a roulé", "match": ["roulé", "il roule", "rouler"] },
-            { "text": "Il a changé de couleur", "match": ["couleur", "il change de couleur"] }
+            { "text": "Il a changé de piles", "match": ["piles", "changé de piles"] }
           ]
         },
         "hints": [
@@ -85,20 +85,19 @@
         "skill": "sc.g2.vivant.reconnaitre",
         "figured_out": "Un être vivant peut avoir des petits",
         "practise": "savoir qu'un être vivant peut avoir des petits",
-        "say": "Une chatte est adulte. Que peut-elle faire, qu'un robot ne peut pas faire ?",
-        "board": { "kind": "cards", "cards": [{ "text": "une chatte" }, { "text": "un robot" }] },
+        "say": "Une lapine et un robot. Qui peut avoir des bébés ?",
+        "board": { "kind": "cards", "cards": [{ "text": "une lapine" }, { "text": "un robot" }] },
         "answer": {
           "type": "choice",
           "options": [
-            { "text": "Avoir des petits", "correct": true, "match": ["des petits", "des chatons", "des bébés", "faire des bébés", "avoir des chatons"] },
-            { "text": "Faire du bruit", "match": ["du bruit", "faire un bruit", "miauler"] },
-            { "text": "Avancer", "match": ["marcher", "bouger", "elle avance"] }
+            { "text": "La lapine", "correct": true, "match": ["lapine", "le lapin", "lapin"] },
+            { "text": "Le robot", "match": ["robot"] }
           ]
         },
         "hints": [
-          "Un robot aussi peut avancer et faire du bruit. Cherche autre chose.",
-          "Pense à une maman chatte dans un panier. Qui est près d'elle ?",
-          "Une poule pond des œufs, et des poussins en sortent. La poule a fait des poussins. Et la chatte ?"
+          "Un robot est fabriqué dans une usine.",
+          "Pense à un animal et à ses petits.",
+          "Une poule pond des œufs, et des poussins en sortent. Un vélo, non. Et ici ?"
         ],
         "win": "Oui. Les êtres vivants peuvent avoir des petits."
       },
@@ -141,7 +140,7 @@
         },
         "hints": [
           "Cherche celui qui grandit tout seul, année après année.",
-          "Passe les quatre en revue. Pour chacun, demande : est-ce qu'il boit et est-ce qu'il grandit ?",
+          "Regarde les cartes une par une. Pour chacune, demande : est-ce qu'elle boit et est-ce qu'elle grandit ?",
           "Entre une cuillère et un poussin, c'est le poussin qui est vivant : il mange et il grandit. Fais le même test avec tes quatre."
         ],
         "win": "Oui, le palmier ! C'est une plante : il boit, il grandit et il peut donner des dattes."
@@ -181,7 +180,7 @@
         },
         "hints": [
           "Lequel a besoin de manger ?",
-          "Passe les quatre en revue : lequel peut avoir des petits ?",
+          "Regarde les cartes une par une : qu'est-ce qui peut avoir des petits ?",
           "Entre une chaise et une fourmi, la fourmi est vivante : elle mange. Fais le même test ici."
         ],
         "win": "Oui, l'escargot. Il mange, il grandit et il peut avoir des petits."
@@ -219,7 +218,7 @@
         "key_in_prompt": true,
         "hints": [
           "Lequel a besoin de manger ?",
-          "Passe les quatre en revue : lequel peut avoir des petits ?",
+          "Regarde les cartes une par une : qu'est-ce qui peut avoir des petits ?",
           "Entre une chaise et une fourmi, la fourmi est vivante : elle mange. Fais le même test ici."
         ]
       },

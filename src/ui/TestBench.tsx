@@ -21,7 +21,7 @@ const RELIGION_CHIPS = [
 
 /**
  * For grown-ups trying the test build: any class in any school system, without
- * a new setup. Remove it, and `skipDays`, before a child uses the app.
+ * a new setup. Shown only while TEST_BUILD is true (src/lib/build.ts).
  */
 export function TestBench({ child, scroll }: { child: Child; scroll: RefObject<React.ComponentRef<typeof ScrollView> | null> }) {
   const { t } = useTranslation();

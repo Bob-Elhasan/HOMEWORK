@@ -20,10 +20,10 @@
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "Omar and Ali want to play football tomorrow, but the sky may not be clear. Finish in the first conditional: If it rains tomorrow, we ___ at home. (stay)",
+      "think_prompt": "Omar and Ali want to play football tomorrow, but it may rain. Finish their plan in the first conditional: If ..., we ___ at home. (stay)",
       "rubric": ["Sees that the sentence is about a possible future.", "Keeps the present simple after if.", "Builds the result with will and the verb stay."],
       "answer_key": "will stay",
-      "accept": ["we'll stay", "ll stay"],
+      "accept": ["we'll stay", "ll stay", "shall stay", "will have to stay"],
       "hints": [
         "The gap is in the result part, the part that happens after the condition.",
         "The result looks to the future. It needs a future helper, then the plain verb.",
@@ -90,7 +90,7 @@
         },
         "hints": [
           "This pattern surprises many people: after if, we do not use a future helper.",
-          "After if we use the present simple. With it, the verb usually takes an s.",
+          "After if we use the present simple, even when we mean tomorrow.",
           "We say: If Nour calls, not if Nour will call. Now choose the rain part."
         ],
         "hint_shows": [null, { "focus": [0] }, null],
@@ -98,6 +98,7 @@
       },
       {
         "id": "helper",
+        "no_example": true,
         "figured_out": "The result part takes will",
         "practise": "choosing the helper for the result",
         "say": "Now the result part. It happens later, in the future. Which helper shows that?",
@@ -112,8 +113,8 @@
         },
         "hints": [
           "Think about how you talk about next week.",
-          "One of these is for the past and one is for he or she now. Which is left?",
-          "We say I will visit my aunt tomorrow, not I did visit. Do the same here."
+          "The rain comes first. Staying at home comes after it. Which helper talks about later?",
+          "In Did you sleep well?, did points back to last night. Now find the helper that points to tomorrow."
         ],
         "win": "Yes. Will points to the future."
       },
@@ -130,7 +131,8 @@
           "replies": {
             "stayed": "That is the past. The rain has not come yet.",
             "stays": "That s goes with he, she or it, in the present. We need the future with we.",
-            "are staying": "That sounds like a fixed plan. Here the result depends on the rain. Which helper fits?"
+            "are staying": "That sounds like a fixed plan. Here the result depends on the rain. Which helper fits?",
+            "stay": "Good verb. The result is in the future, so what goes before it?"
           }
         },
         "hints": [
@@ -145,17 +147,17 @@
     ],
     "worked_example": [
       {
-        "say": "Here is a smart choice. Hana wants to sleep late, and the bus comes at seven.",
+        "say": "Here is another one. Hana may get up late, and the bus comes at seven.",
         "board": { "kind": "clock", "hour": 7, "minute": 0 }
       },
       {
-        "say": "First the condition, with a present verb: If Hana sleeps late.",
-        "board": { "kind": "text", "lines": ["If Hana sleeps late, ..."], "mark": ["sleeps"] },
+        "say": "First the condition, with a present verb: If Hana gets up late.",
+        "board": { "kind": "text", "lines": ["If Hana gets up late, ..."], "mark": ["gets"] },
         "show": { "write": ["If + present"] }
       },
       {
         "say": "Then the result, with will and the plain verb: she will miss the bus.",
-        "board": { "kind": "text", "lines": ["If Hana sleeps late,", "she will miss the bus."], "mark": ["will miss"] },
+        "board": { "kind": "text", "lines": ["If Hana gets up late,", "she will miss the bus."], "mark": ["will miss"] },
         "show": { "write": ["result: will + verb"] }
       }
     ],
@@ -172,7 +174,8 @@
           "question_id": "q2",
           "replies": {
             "wins": "That is the present. The result comes later.",
-            "won": "That is the past. The match has not been played yet."
+            "won": "That is the past. The match has not been played yet.",
+            "win": "Good verb. The result is in the future, so what goes before it?"
           }
         },
         "hints": [
@@ -194,7 +197,8 @@
           "question_id": "q3",
           "replies": {
             "arrived": "That is the past. We have not left yet.",
-            "arrives": "That s goes with he, she or it. And the result is in the future."
+            "arrives": "That s goes with he, she or it. And the result is in the future.",
+            "arrive": "Good verb. The result is in the future, so what goes before it?"
           }
         },
         "hints": [

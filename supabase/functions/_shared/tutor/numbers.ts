@@ -229,12 +229,29 @@ function signOf(before: string, after: string, comesAfter: "number" | "unit" | n
  * (for example "2 3/4" as a mixed number or as 2 and 3/4), all readings are
  * returned, so a guard that checks "any reading equals the answer" stays safe.
  */
-export function extractNumbers(raw: string): NumberMention[] {
+export const extractNumbers = (raw: string): NumberMention[] => scanNumbers(raw).found.map(({ mention }) => mention);
+
+/** A number, and where it stands in the text that was scanned. */
+export interface FoundNumber {
+  mention: NumberMention;
+  from: number;
+  to: number;
+}
+
+/** The same, with the text as it was read (digits for number words) and the place of each number in it. */
+export function scanNumbers(raw: string): { text: string; found: FoundNumber[] } {
   const clean = normalizeMath(raw);
   const { text: digits, foreign } = readNumberWords(clean);
   const text = digits.replace(/(\w)-(\w)/g, "$1 $2");
   const tokens = tokenize(text);
   const out: NumberMention[] = [];
+  const places: [number, number][] = [];
+  /** Keeps a number made of the tokens `from` up to `end`. A mixed number starts where its whole number did. */
+  const add = (m: NumberMention, from: number, end: number) => {
+    const whole = m.kind === "mixed" ? places[places.length - 2] : undefined;
+    out.push(m);
+    places.push([whole ? whole[0] : tokens[from].from, tokens[end - 1].to]);
+  };
   const consumed = new Set<number>();
   const asides = new Set<number>();
   /** Gives a number its sign, once it is known which words it was made of. */
@@ -272,10 +289,10 @@ export function extractNumbers(raw: string): NumberMention[] {
     if (c.fromWords && c.len === 1 && AMBIGUOUS_ALONE.has(tokens[i].text)) {
       const ord = readOrdinal(tokens, i + 1);
       if (!ord) continue;
-      out.push(signed({ value: 1 / ord.value, decimals: 0, kind: "fraction", text: `1/${ord.value}` }, i, i + 1 + ord.len));
+      add(signed({ value: 1 / ord.value, decimals: 0, kind: "fraction", text: `1/${ord.value}` }, i, i + 1 + ord.len), i, i + 1 + ord.len);
       const prev = out.length >= 2 ? out[out.length - 2] : null;
       if (prev && prev.kind === "integer" && tokens[i - 1]?.text === "and") {
-        out.push(like(prev, { value: prev.value + 1 / ord.value, decimals: 0, kind: "mixed", text: `${prev.text} and 1/${ord.value}` }));
+        add(like(prev, { value: prev.value + 1 / ord.value, decimals: 0, kind: "mixed", text: `${prev.text} and 1/${ord.value}` }), i, i + 1 + ord.len);
       }
       for (let k = i; k < i + 1 + ord.len; k++) consumed.add(k);
       i = i + ord.len;
@@ -296,13 +313,13 @@ export function extractNumbers(raw: string): NumberMention[] {
     if (denom && denom.value !== 0) {
       const value = c.value / denom.value;
       const end = j + connectorLen + denom.len;
-      out.push(signed({ value, decimals: 0, kind: "fraction", text: `${c.value}/${denom.value}` }, i, end));
+      add(signed({ value, decimals: 0, kind: "fraction", text: `${c.value}/${denom.value}` }, i, end), i, end);
       for (let k = i; k < end; k++) consumed.add(k);
       const start = i;
       // Mixed number written with digits: "2 3/4" (integer before fraction).
       const prev = out.length >= 2 ? out[out.length - 2] : null;
       if (prev && prev.kind === "integer" && value < 1 && joins(start, value)) {
-        out.push(like(prev, { value: prev.value + value, decimals: 0, kind: "mixed", text: `${prev.text} ${c.value}/${denom.value}` }));
+        add(like(prev, { value: prev.value + value, decimals: 0, kind: "mixed", text: `${prev.text} ${c.value}/${denom.value}` }), i, end);
       }
       i = end - 1;
       lastEnd = end;
@@ -317,8 +334,8 @@ export function extractNumbers(raw: string): NumberMention[] {
       const d = whole?.kind === "num" ? Number(whole.text) : 0;
       const sum = tokens[at + 2]?.text === "/" || tokens[at + 2]?.text === "%";
       if (d > 0 && Number.isInteger(d) && c.value <= d && !sum) {
-        for (const n of [c.value, d]) out.push({ value: n, decimals: 0, kind: "integer", text: String(n) });
-        out.push({ value: c.value / d, decimals: 0, kind: "fraction", text: `${c.value}/${d}` });
+        for (const n of [c.value, d]) add({ value: n, decimals: 0, kind: "integer", text: String(n) }, i, at + 2);
+        add({ value: c.value / d, decimals: 0, kind: "fraction", text: `${c.value}/${d}` }, i, at + 2);
         for (let k = i; k <= at + 1; k++) consumed.add(k);
         i = at + 1;
         lastEnd = i + 1;
@@ -330,16 +347,16 @@ export function extractNumbers(raw: string): NumberMention[] {
     // and as 1/24 ("twenty-fourth"), both returned.
     const ord = readOrdinal(tokens, j);
     if (ord) {
-      out.push(signed({ value: c.value / ord.value, decimals: 0, kind: "fraction", text: `${c.value}/${ord.value}` }, i, j + ord.len));
+      add(signed({ value: c.value / ord.value, decimals: 0, kind: "fraction", text: `${c.value}/${ord.value}` }, i, j + ord.len), i, j + ord.len);
       if (c.tensOnly !== undefined && c.len >= 1) {
         // "twenty fourths" could also be a garbled "twenty-fourths".
-        out.push({ value: 1 / (c.tensOnly + ord.value), decimals: 0, kind: "fraction", text: `1/${c.tensOnly + ord.value}` });
+        add({ value: 1 / (c.tensOnly + ord.value), decimals: 0, kind: "fraction", text: `1/${c.tensOnly + ord.value}` }, i, j + ord.len);
       }
       for (let k = i; k < j + ord.len; k++) consumed.add(k);
       // Mixed: "one and a half", "two and three quarters".
       const prev = out.length >= 2 ? out[out.length - 2] : null;
       if (prev && prev.kind === "integer" && tokens[i - 1]?.text === "and") {
-        out.push(like(prev, { value: prev.value + c.value / ord.value, decimals: 0, kind: "mixed", text: `${prev.text} and ${c.value}/${ord.value}` }));
+        add(like(prev, { value: prev.value + c.value / ord.value, decimals: 0, kind: "mixed", text: `${prev.text} and ${c.value}/${ord.value}` }), i, j + ord.len);
       }
       i = j + ord.len - 1;
       continue;
@@ -347,23 +364,23 @@ export function extractNumbers(raw: string): NumberMention[] {
 
     // Percent.
     if (next?.text === "%" || next?.text === "percent") {
-      out.push(signed({ value: c.value / 100, decimals: c.decimals + 2, kind: "percent", text: `${c.value}%` }, i, j + 1));
+      add(signed({ value: c.value / 100, decimals: c.decimals + 2, kind: "percent", text: `${c.value}%` }, i, j + 1), i, j + 1);
       for (let k = i; k <= j; k++) consumed.add(k);
       i = j;
       continue;
     }
 
-    out.push(signed({
+    add(signed({
       value: c.value,
       decimals: c.decimals,
       kind: c.decimals > 0 ? "decimal" : "integer",
       text: String(c.value),
-    }, i, j));
+    }, i, j), i, j);
     for (let k = i; k < j; k++) consumed.add(k);
     lastEnd = j;
     i = j - 1;
   }
-  return out;
+  return { text, found: out.map((mention, k) => ({ mention, from: places[k][0], to: places[k][1] })) };
 }
 
 /**

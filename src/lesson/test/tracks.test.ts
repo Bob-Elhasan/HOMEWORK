@@ -1,15 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildWarmUp, classTopics, isListed, lessonsFor, planDay, planSubject, warmUpFor, type Learner } from '../tracks.ts';
+import { classTopics, isListed, lessonsFor, lessonsInGrade, planDay, planSubject, warmUpFor, type Learner } from '../tracks.ts';
 import { planToday } from '../plan.ts';
 import { startLesson } from '../engine.ts';
 import { EMPTY, record, setClassLesson, type Progress } from '../progress.ts';
 import { systemsOf, type GuidedLesson, type Lang, type System } from '../types.ts';
+import { subjectsFor } from '../../catalog/catalog.ts';
+import { CHILDREN } from '../../lib/build.ts';
+import { GRADES } from '../../child/child.ts';
+import { HELD } from '../held.ts';
+import { SYSTEMS } from '../types.ts';
 import { FILES, LESSONS } from './all-lessons.ts';
 
 const DAY = '2027-01-05';
 // The first ten lessons, which never change. New files must not move these tests.
-const TEN = LESSONS.filter((_, i) => FILES[i].startsWith('content/alsson-us-ccss-ngss/'));
+// Signed here, so what is being tested does not depend on the kind of build.
+const TEN = LESSONS.filter((_, i) => FILES[i].startsWith('content/alsson-us-ccss-ngss/')).map((l) => ({ ...l, status: 'reviewed' }));
 const [base] = TEN;
 
 /** A made-up lesson with its own skill, on top of a real one that plays. */
@@ -18,6 +24,7 @@ function lesson(id: string, subject: string, grade: number, systems: System[], l
   const mark = <T extends { skill?: string }>(s: T): T => ({ ...s, ...(s.skill && { skill }) });
   return {
     ...base,
+    review_needed: undefined,
     id,
     subject: subject as GuidedLesson['subject'],
     grade,
@@ -42,8 +49,9 @@ const natArabic = lesson('ar.nat', 'arabic', 4, ['national'], 'ar');
 const natArabic3 = lesson('ar.nat3', 'arabic', 3, ['national'], 'ar');
 const natArabic5 = lesson('ar.nat5', 'arabic', 5, ['national'], 'ar');
 const natMath = lesson('ma.nat', 'math', 4, ['national'], 'ar');
-const natReligion = lesson('is.nat', 'religion-islamic', 4, ['national'], 'ar', { review_needed: 'religion_specialist' });
-const ALL = [intlEnglish, natArabic3, natArabic, natArabic5, natEnglish, natMath, natReligion];
+const natReligion = lesson('is.nat', 'religion-islamic', 4, ['national'], 'ar');
+const natReligion3 = lesson('is.nat3', 'religion-islamic', 3, ['national'], 'ar');
+const ALL = [intlEnglish, natArabic3, natArabic, natArabic5, natEnglish, natMath, natReligion3, natReligion];
 const nadia: Learner = { system: 'national', grade: 4, subjects: ['arabic', 'math', 'english', 'science', 'religion-islamic'] };
 
 test('lessons are chosen by school system as well as subject', () => {
@@ -53,10 +61,72 @@ test('lessons are chosen by school system as well as subject', () => {
   for (const l of lessonsFor(LESSONS, 'american', 'math')) assert.ok(systemsOf(l).includes('american'));
 });
 
-test('lessons waiting for a specialist can be left out of a real build', () => {
-  assert.equal(isListed(natReligion, false), false);
-  assert.equal(isListed(natArabic, false), true);
-  assert.equal(isListed(natReligion, true), true);
+const TEST = { test: true, religionDrafts: false };
+const WITH_RELIGION = { test: true, religionDrafts: true };
+const draft = (l: GuidedLesson, more: object = {}) => ({ ...l, status: 'draft', ...more });
+
+test("in a children's build a lesson is listed only once a human has signed it", () => {
+  assert.equal(isListed(natArabic, CHILDREN), true);
+  for (const status of ['draft', 'in-review', 'published', '', undefined]) assert.equal(isListed({ ...natArabic, status }, CHILDREN), false, status);
+  // Still waiting for someone, whatever its status says.
+  assert.equal(isListed({ ...natArabic, review_needed: 'teacher' }, CHILDREN), false);
+  // The religion switch does nothing in a children's build.
+  assert.equal(isListed(draft(natReligion), { test: false, religionDrafts: true }), false);
+});
+
+test('no lesson is signed today, so in a children\'s build every subject says it has none', () => {
+  const listed = LESSONS.filter((l) => isListed(l, CHILDREN));
+  assert.deepEqual(listed.map((l) => l.id), []);
+  for (const system of SYSTEMS) {
+    for (const grade of GRADES) {
+      const child: Learner = { system, grade, subjects: subjectsFor(system, grade) };
+      const plans = planDay(listed, EMPTY, DAY, child);
+      assert.ok(plans.length > 0 && plans.every((p) => p.status === 'none' && !p.plan.next), `${system} ${grade}`);
+      assert.deepEqual(classTopics(listed, child), []);
+    }
+  }
+});
+
+test('the test build lists drafts, but religion drafts only when they are switched on too', () => {
+  assert.equal(isListed(draft(natArabic), TEST), true);
+  for (const more of [{}, { review_needed: 'religion_specialist' }]) {
+    assert.equal(isListed(draft(natReligion, more), TEST), false);
+    assert.equal(isListed(draft(natReligion, more), WITH_RELIGION), true);
+  }
+  // Every religion file there is, and nothing else, waits behind the second switch.
+  const waiting = LESSONS.filter((l) => !(l.id in HELD) && !isListed(l, TEST));
+  assert.deepEqual([...new Set(waiting.map((l) => l.subject))].sort(), ['religion-christian', 'religion-islamic']);
+  assert.equal(waiting.length, LESSONS.filter((l) => l.subject.startsWith('religion') && !(l.id in HELD)).length);
+});
+
+test('a held lesson is listed in no build at all', () => {
+  const held = { [natArabic.id]: 'a reviewer vetoed it' };
+  for (const build of [CHILDREN, TEST, WITH_RELIGION]) for (const l of [natArabic, draft(natArabic)]) assert.equal(isListed(l, build, held), false);
+  assert.equal(isListed(natMath, CHILDREN, held), true);
+});
+
+test('the held list names real lessons and gives a reason', () => {
+  for (const [id, why] of Object.entries(HELD)) {
+    assert.ok(LESSONS.some((l) => l.id === id), id);
+    assert.ok(why.trim().length > 5, id);
+    for (const build of [CHILDREN, TEST, WITH_RELIGION]) assert.equal(isListed(LESSONS.find((l) => l.id === id)!, build), false);
+  }
+});
+
+test("religion is never adapted: the child's own grade only, and nothing to repeat", () => {
+  const religion = (all: GuidedLesson[], p: Progress, day = DAY) => planSubject(all, p, day, nadia, 'religion-islamic');
+  assert.equal(religion(ALL, EMPTY).plan.next, natReligion);
+  const done = finish(EMPTY, natReligion);
+  assert.deepEqual([religion(ALL, done).status, religion(ALL, done).plan.next], ['done', undefined]);
+  // With nothing for this grade it says so, though a younger grade has one.
+  assert.deepEqual([religion([natReligion3], EMPTY).status, religion([natReligion3], EMPTY).plan.next], ['none', undefined]);
+  // Days later its spare questions stay out of the warm-up, on their own and beside other subjects.
+  const later = '2027-01-08';
+  assert.deepEqual(religion(ALL, done, later).plan.review, []);
+  const mixed = warmUpFor(planDay(ALL, finish(done, natMath), later, nadia), nadia.grade);
+  assert.deepEqual(mixed.map((s) => s.lesson.id), [natMath.id]);
+  // It can still be looked at by grade.
+  assert.deepEqual(lessonsInGrade(ALL, 'national', 'religion-islamic', 3), [natReligion3]);
 });
 
 test("the child's own grade comes first, then easier work, and never anything above", () => {
@@ -108,13 +178,6 @@ test('a warm-up has one language, takes turns between subjects, and gets to the 
   }
   assert.deepEqual(due(p), ['en.nat']);
   assert.deepEqual(warmUpFor(planDay(ALL, EMPTY, DAY, nadia), 4), []);
-});
-
-test('a warm-up with a religion question keeps the draft tag', () => {
-  const spare = (l: GuidedLesson) => ({ lesson: l, step: l.guided.reviews[0] });
-  assert.equal(buildWarmUp([spare(natArabic), spare(natReligion)]).lesson.review_needed, 'religion_specialist');
-  assert.equal(buildWarmUp([spare(natArabic)]).lesson.review_needed, undefined);
-  assert.equal(buildWarmUp([spare(natArabic)]).lesson.language, 'ar');
 });
 
 test('class topics take one from each subject first, and none where there are none', () => {

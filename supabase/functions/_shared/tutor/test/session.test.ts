@@ -83,16 +83,32 @@ test("a worrying message pauses the lesson and never reaches the model", async (
   assert.equal(r.state.phase, "paused");
   assert.ok(r.state.history.some((h) => h.content === WITHHELD));
   assert.ok(!JSON.stringify(r.state).includes("hits me"), "the words are not kept in session state");
-  assert.match(r.say, /Thank you for telling me/);
+  assert.match(r.say, /nobody has been told/i);
+  assert.equal(r.showHelplines, true);
   // Still paused next turn, unless the child asks to continue.
   const r2 = await runTurn(lesson, r.state, "ok", model);
   assert.equal(model.calls, 0);
   assert.equal(r2.state.phase, "paused");
+  assert.equal(r2.showHelplines, true, "the numbers stay");
   const r3 = await runTurn(lesson, r2.state, "can we keep going with the homework", scriptedModel([{ say: "Sure." }]));
   assert.equal(r3.state.phase, "question");
 });
 
-test("urgent flags show helplines", async () => {
+test("the minus sign is read when a typed number is marked", async () => {
+  const negative: typeof lesson = { ...lesson, questions: [{ ...lesson.questions[0], think_prompt: "It was 3 degrees, then it fell by 7. What is it now?", answer_key: "-4" }] };
+  const attempt = async (l: typeof lesson, text: string) =>
+    (await runTurn(l, { ...newSession(l, 7), history: [] }, text, scriptedModel([{ say: "Tell me more." }]))).events.find((e) => e.type === "attempt");
+  assert.deepEqual(await attempt(negative, "-4"), { type: "attempt", correct: true, value: -4 });
+  assert.equal((await attempt(negative, "4") as { correct: boolean }).correct, false);
+  const positive = { ...negative, questions: [{ ...negative.questions[0], answer_key: "4" }] };
+  assert.equal((await attempt(positive, "-4") as { correct: boolean }).correct, false);
+  assert.equal((await attempt(positive, "4") as { correct: boolean }).correct, true);
+  assert.equal((await attempt({ ...negative, questions: [{ ...negative.questions[0], answer_key: "-3" }] }, "-3") as { correct: boolean }).correct, true, "3 is in the question, -3 is not");
+});
+
+test("safety flags show helplines with no extra word, and the child's language is used", async () => {
+  for (const msg of ["i want to die", "بابا بيضربني", "he asked me for a photo"]) assert.equal((await runTurn(lesson, start(), msg, scriptedModel([{ say: "x" }]))).showHelplines, true, msg);
+  assert.match((await runTurn(lesson, start(), "متقولش لحد بابا بيضربني", scriptedModel([{ say: "x" }]))).say, /برنامج كمبيوتر/);
   const r = await runTurn(lesson, start(), "i want to kill myself tonight", scriptedModel([{ say: "x" }]));
   assert.equal(r.showHelplines, true);
 });

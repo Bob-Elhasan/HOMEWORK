@@ -4,18 +4,31 @@
 // National English and international English share a subject id but are
 // different lessons, so lessons are always chosen by system as well as subject.
 
-import { buildReview, planToday, type Spare, type TodayPlan } from './plan.ts';
+import { isReligion } from '../catalog/catalog.ts';
+import { THIS_BUILD, type Build } from '../lib/build.ts';
+import { HELD } from './held.ts';
+import { planToday, type Spare, type TodayPlan } from './plan.ts';
 import { openRun, type Progress } from './progress.ts';
 import { languageOf, systemsOf, type GuidedLesson, type System } from './types.ts';
 
-/**
- * Are lessons listed that are still waiting for a specialist (`review_needed`)?
- * True only because this is a test build for grown-ups. A build that children
- * use must set this to false.
- */
-export const SHOW_UNREVIEWED: boolean = true;
+type Reviewable = Pick<GuidedLesson, 'id' | 'subject' | 'review_needed'> & {
+  /** In every lesson file (content/schema.json). A missing one counts as not signed. */
+  status?: string;
+};
 
-export const isListed = (lesson: Pick<GuidedLesson, 'review_needed'>, showUnreviewed = SHOW_UNREVIEWED) => showUnreviewed || !lesson.review_needed;
+/** A teacher has read this lesson and signed it. Anything short of that is a draft. */
+export const isSigned = ({ status, review_needed }: Reviewable) => status === 'reviewed' && !review_needed;
+
+/**
+ * May this lesson be shown at all? A held one never is. A signed one is, in
+ * every build. A draft is shown only in the test build, and a religion draft
+ * only if that is switched on as well.
+ */
+export function isListed(lesson: Reviewable, build: Build = THIS_BUILD, held = HELD): boolean {
+  if (Object.hasOwn(held, lesson.id)) return false;
+  if (isSigned(lesson)) return true;
+  return build.test && (build.religionDrafts || !(isReligion(lesson.subject) || needsReligionTeacher(lesson)));
+}
 export const needsReligionTeacher = (lesson: Pick<GuidedLesson, 'review_needed'>) => lesson.review_needed === 'religion_specialist';
 
 /** What the plan needs to know about a child. */
@@ -28,7 +41,7 @@ export interface Learner {
   check?: { startLevel?: number };
 }
 
-/** Easier lessons from this many grades down are still offered, as in the quick check. */
+/** Easier lessons from this many grades down are still offered, as in the quick check. Never in religion. */
 const GRADES_DOWN = 2;
 /** Where the math path starts while the check has no answer yet: the first ten lessons begin in Grade 4. */
 const MATH_START = 4;
@@ -46,9 +59,11 @@ const onMathPath = (child: Learner, subject: string) => subject === 'math' && ch
  * The lessons one subject can offer this child, in the order to play them. Never
  * above the child's grade. The math path climbs from easier work, because the
  * check says where to start. Everything else begins with the child's own grade.
+ * Religion is never adapted: the child's own grade and nothing else.
  */
 export function pathFor(lessons: GuidedLesson[], child: Learner, subject: string): GuidedLesson[] {
-  const near = lessonsFor(lessons, child.system, subject).filter((l) => l.grade <= child.grade && l.grade >= child.grade - GRADES_DOWN);
+  const down = isReligion(subject) ? 0 : GRADES_DOWN;
+  const near = lessonsFor(lessons, child.system, subject).filter((l) => l.grade <= child.grade && l.grade >= child.grade - down);
   return onMathPath(child, subject) ? near : near.sort((a, b) => b.grade - a.grade);
 }
 
@@ -65,10 +80,12 @@ export function planSubject(lessons: GuidedLesson[], p: Progress, today: string,
   const math = onMathPath(child, subject);
   // A subject with nothing for this grade says so, instead of offering a younger child's lesson.
   const usable = math || path.some((l) => l.grade === child.grade) ? path : [];
-  const plan = planToday(usable, p, today, {
+  const planned = planToday(usable, p, today, {
     grade: child.grade,
     ...(math && { startLevel: Math.min(child.check?.startLevel ?? MATH_START, child.grade) }),
   });
+  // No spare questions either, so religion never joins a warm-up or a mixed review.
+  const plan = isReligion(subject) ? { ...planned, review: [], askForHelp: [] } : planned;
   return { subject, status: plan.next ? 'next' : path.some((l) => l.grade === child.grade) ? 'done' : 'none', plan };
 }
 
@@ -92,14 +109,6 @@ export function warmUpFor(plans: SubjectPlan[], grade: number): Spare[] {
   return Array.from({ length: turns }, (_, i) => same.flatMap((r) => r[i] ?? []))
     .flat()
     .slice(0, mostQuestions(grade));
-}
-
-/** The warm-up as one short lesson. It keeps the draft tag if any of its questions carries one. */
-export function buildWarmUp(spares: Spare[]): ReturnType<typeof buildReview> {
-  const { lesson, from } = buildReview(spares);
-  const { review_needed: _, ...rest } = lesson;
-  const draft = spares.find((s) => needsReligionTeacher(s.lesson));
-  return { from, lesson: draft ? { ...rest, review_needed: draft.lesson.review_needed } : rest };
 }
 
 /** What a class might be on right now: one lesson from each subject first, then the seconds. */

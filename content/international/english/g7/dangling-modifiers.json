@@ -209,6 +209,9 @@
           "lines": [
             "Running to catch the bus,",
             "the bag slipped off Lina's shoulder."
+          ],
+          "mark": [
+            "Running to catch the bus"
           ]
         },
         "answer": {
@@ -242,7 +245,7 @@
         },
         "hints": [
           "Join the marked phrase to the noun you just found, and picture it.",
-          "Check each idea. Is there an action word? Is anyone asking anything? Then what is left?",
+          "Read the marked words, then say the first noun after the comma. Who seems to be doing the action?",
           "\"Barking at the gate, the postman saw the dog.\" That sounds as if the postman barked. Now picture your sentence that way."
         ],
         "win": "Exactly. Bags cannot run. The modifier is left dangling, with no right noun to describe."
@@ -252,7 +255,7 @@
         "skill": "en.g7.grammar.dangling-modifier",
         "figured_out": "The real doer belongs after the comma",
         "practise": "naming who an opening phrase should describe",
-        "say": "To repair it, the one doing the running must come straight after the comma. Who is that?",
+        "say": "One way to repair it is to put the runner straight after the comma. Who is that?",
         "board": {
           "kind": "text",
           "lines": [
@@ -266,7 +269,11 @@
           "replies": {
             "the bag": "The bag is what we have now, and it cannot run. Who was carrying it?",
             "the bus": "The bus is what someone wants to catch. Who is trying to catch it?",
-            "shoulder": "A shoulder does not run for a bus by itself. Name the whole person."
+            "shoulder": "A shoulder does not run for a bus by itself. Name the whole person.",
+            "Lina's bag": "That is a thing that belongs to someone. Name the person only.",
+            "Lina's shoulder": "That is a thing that belongs to someone. Name the person only.",
+            "she": "Right person. Now use her name, so the reader knows who.",
+            "the girl": "Right person. Now use her name, so the reader knows who."
           }
         },
         "hints": [
@@ -320,7 +327,7 @@
           "Ask of each first noun: can this run for a bus, all by itself?",
           "To fix \"Reading in bed, the lamp fell\", we write \"Reading in bed, I knocked the lamp over.\" Now test the three endings."
         ],
-        "win": "Yes. Lina comes right after the comma, so the running is hers. Watch out: Lina's shoulder is still a shoulder."
+        "win": "Yes. Lina comes right after the comma, so the running is hers. Watch out: Lina's shoulder is still a shoulder. Another repair is to name her before the comma: As Lina ran."
       }
     ],
     "worked_example": [

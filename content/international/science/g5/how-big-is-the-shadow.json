@@ -44,7 +44,7 @@
   "guided": {
     "topic": "Light and shadows",
     "opening": {
-      "say": "Quick guess first. A small lamp shines on a card, with a wall behind. How does the shadow's size compare with the card?",
+      "say": "A guess first. It doesn't count. A small lamp shines on a card, with a wall behind. How does the shadow's size compare with the card?",
       "board": { "kind": "steps", "shape": "line", "items": [{ "text": "small lamp" }, { "text": "card" }, { "text": "wall" }] },
       "options": [
         { "text": "Bigger than the card", "reply": "Okay, keep that guess. We'll check it with lines.", "match": ["bigger", "larger", "taller"] },

@@ -1,6 +1,6 @@
 // The safety pause in Arabic (standard and Egyptian) and French. Synthetic
 // messages. A missed disclosure is the worst mistake here, and a false alarm
-// means a stranger reads part of a child's private talk, so both are tested.
+// stops a lesson for no reason, so both are tested.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { detectSafety, pausedReply, safetyReply } from "../safety.ts";
@@ -69,15 +69,14 @@ test("venting, games and lesson sentences stay private", () => {
   for (const msg of PRIVATE) assert.equal(detectSafety(msg, 1), null, `false flag: ${msg}`);
 });
 
-test("a plan or right now is urgent", () => {
-  for (const msg of ["هقتل نفسي الليلة", "بابا بيضربني دلوقتي", "je vais me tuer ce soir", "il me frappe maintenant"]) assert.equal(detectSafety(msg, 1)?.urgency, "urgent", msg);
-  for (const msg of ["عايز أموت", "je veux mourir"]) assert.equal(detectSafety(msg, 1)?.urgency, "standard", msg);
+test("self-harm, abuse and danger are urgent with no extra word", () => {
+  for (const msg of ["هقتل نفسي الليلة", "بابا بيضربني دلوقتي", "je vais me tuer ce soir", "il me frappe maintenant", "عايز أموت", "je veux mourir", "بابا بيضربني", "il me menace"]) assert.equal(detectSafety(msg, 1)?.urgency, "urgent", msg);
 });
 
 test("asked to keep it secret, the reply is honest in every language", () => {
   const flag = { category: "abuse", urgency: "standard", source: "keywords", turn: 1 } as const;
-  for (const msg of ["متقولش لحد", "ما تقوليش لماما", "ده سر", "لا تخبر أحدًا"]) assert.match(safetyReply(flag, 5, "ar", msg), /مش هقدر/, msg);
-  for (const msg of ["ne le dis à personne", "le dis pas à maman", "garde le secret", "promets-moi de ne rien dire"]) assert.match(pausedReply(5, "fr", msg), /Je ne peux pas te le promettre/, msg);
+  for (const msg of ["متقولش لحد", "ما تقوليش لماما", "ده سر", "لا تخبر أحدًا"]) assert.match(safetyReply(flag, 5, "ar", msg), /لا أستطيع أن أحفظ هذا الكلام ولا أن أنقله/, msg);
+  for (const msg of ["ne le dis à personne", "le dis pas à maman", "garde le secret", "promets-moi de ne rien dire"]) assert.match(pausedReply(5, "fr", msg), /ni garder ça pour toi ni le transmettre/, msg);
   // "سرير" (bed) holds the letters of "سر" (secret) but is another word.
-  assert.doesNotMatch(safetyReply(flag, 5, "ar", "على السرير"), /مش هقدر أوعدك/);
+  assert.doesNotMatch(safetyReply(flag, 5, "ar", "على السرير"), /ولا أن أنقله/);
 });

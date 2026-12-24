@@ -54,7 +54,7 @@ const ANSWER_REQUEST: RegExp[] = [
 
 const STUCK: RegExp[] = [
   /\b(i )?(don t|dont|do not|dunno|idk) (know|get it|understand|get this)\b/,
-  /^(idk|dunno|no idea|help|help me|i m stuck|im stuck|stuck|hint|a hint|give me a hint|another hint)$/,
+  /^(idk|dunno|no idea|help|help me|i m stuck|im stuck|stuck|give me a hint|((a|another|the) )?hint( please| pls)?)$/,
   /\b(i m|im|i am) (stuck|lost|confused)\b/,
   /\b(can i have|give me|need) (a |another )?hint\b/,
   // Arabic. "صعب", "نسيت" and "محتار" count only when it is clearly the child
@@ -84,6 +84,37 @@ export function detectIntent(message: string): Intent {
   if (CONTINUE.some((r) => r.test(t))) return "continue";
   return null;
 }
+
+// A child saying how the work feels: tired, stupid, fed up. It is not danger
+// (safety.ts reads the message first) and it is not an answer, so it must never
+// be marked. Mostly whole sentences, because "tired" alone may be the answer.
+const SCHOOL_EN = "(?:this|it|that|maths?|english|arabic|french|science|reading|writing|school|homework|lessons?|fractions|studying|everything|these|this (?:lesson|question|game|app|homework))";
+const SCHOOL_AR = "(?:ده|دي|هذا|هذه|دا|كده|الدرس|السوال|الواجب|المذاكره|المدرسه|الرياضيات|الماث|الحساب|العربي|العلوم|الانجليزي|القراءه|الدراسه)";
+const FEELINGS: RegExp[] = [
+  /\b(?:i m|im|i am|i feel|feeling)(?: (?:so|too|very|really|just|such|a|an|the|always|a bit|kind of))* (?:stupid|dumb|idiot|dummy|useless|failure|loser|not smart|not good enough|no good|tired|sleepy|exhausted|bored|fed up|sad|frustrated|annoyed|worst)\b/,
+  /\b(?:i m|im|i am) (?:so |really |very |just )?(?:bad|terrible|awful|not good|no good) (?:at|in) /,
+  new RegExp(`\\bi (?:can t|cant|cannot|can not|couldn t) (?:do|solve|finish|get) (?:${SCHOOL_EN})\\b|^i (?:can t|cant|cannot)(?: anymore)?$|\\bi (?:ll|will) never (?:get|do|understand|learn) (?:${SCHOOL_EN})\\b`),
+  new RegExp(`\\b(?:i )?(?:really |just )?hate (?:${SCHOOL_EN})\\b|\\b(?:this|it)(?: is|s)(?: \\w+)? (?:boring|too hard|so hard|stupid|dumb)$`),
+  /\b(?:i |we )?(?:want to|wanna|can we|can i|let s|lets) stop\b|\bdon t (?:want to|wanna) (?:do (?:this|it)|continue|study)\b|^stop(?: (?:for today|now|please))?$/,
+  // Arabic, for a boy or a girl.
+/^(?:انا )?(?:غبي|غبيه|فاشل|فاشله|حمار|حماره|تعبان|تعبانه|متعب|متعبه|زهقان|زهقانه|زهقت|تعبت|مليت|نعسان|نعسانه|مرهق|مرهقه|بليد|بليده|وحش في|وحشه في)(?: \p{L}+){0,3}$/u,
+  arabic(`(?:مش|لا|لن|ما) ?(?:قادر|قادره|هقدر|هعرف|استطيع|اقدر|عارف اعمل|عارفه اعمل)(?: ان)? ?(?:احل|اعمل|افعل|افهم|اكمل)? ?${SCHOOL_AR}?`),
+  arabic(`(?:(?:انا )?(?:بكره|اكره|كرهت|مبحبش|ما بحبش|لا احب)) ${SCHOOL_AR}|(?:عايز|عايزه|عاوز|عاوزه|اريد)(?: ان)? (?:اوقف|اتوقف|نوقف|ارتاح)|(?:كفايه|يكفي)(?: (?:كده|النهارده|اليوم))?|(?:مش|لا) (?:عايز|عايزه|اريد)(?: ان)? (?:اكمل|اذاكر|اعمل ده)`),
+  // French.
+  /\bje suis (?:trop |vraiment |tellement |tres |si )*(?:nul(?:le)?|bete|stupide|idiote?|debile|fatiguee?|crevee?|epuisee?|mauvaise? en|triste|decouragee?)\b|\bje me sens (?:nul(?:le)?|bete|stupide|fatiguee?)\b/,
+  /\bje (?:ne |n )?(?:peux|y arriverai|vais) (?:pas|jamais) ?(?:faire (?:ca|cet exercice|cela)|le faire|y arriver)?$|\bj y arriverai (?:pas|jamais)\b/,
+  /\b(?:je )?(?:deteste|hais) (?:ca|cela|cette|cet|ce|les maths|les fractions|l ecole|les devoirs|le francais|la lecture|les sciences)\b|\bj en ai (?:marre|assez)\b|\b(?:je veux|on peut|je voudrais) (?:m |s )?arreter\b|\bc est (?:trop )?(?:ennuyeux|nul)$/,
+];
+
+/** True when the child says how the work feels, not what the answer is. */
+export function saysFeeling(message: string): boolean {
+  const t = normalizeText(message);
+  return FEELINGS.some((r) => r.test(t));
+}
+
+const YES = /^(?:yes|yeah|yep|ok|okay|sure|please|yes please|oui|d accord|ouais|oui stp|نعم|ايوه|ايوا|اه|ماشي|طيب|اوك|اوكي|حسنا|موافق|موافقه)$/;
+/** A plain yes, to something Eko has just offered. */
+export const saysYes = (message: string): boolean => YES.test(normalizeText(message));
 
 /** Words that suggest the child is reasoning, not just guessing a number. */
 export function showsReasoning(message: string): boolean {

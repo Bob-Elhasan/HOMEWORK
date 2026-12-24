@@ -55,7 +55,7 @@
       "hints": [
         "Think of the little part we saw at the front of unhappy.",
         "Say our word part first, then say tied right after it, as one word.",
-        "Nour did up her coat buttons. Then she opened them all. Button gets our part in front: unbutton. Now try it with tied."
+        "Nour buttoned her coat. Then she opened all the buttons. Button gets our part in front: unbutton. Now try it with tied."
       ]
     }
   ],
@@ -112,6 +112,7 @@
     "steps": [
       {
         "id": "spot",
+        "no_example": true,
         "figured_out": "The new part is un",
         "practise": "spotting a part added to the front of a word",
         "say": "Look at the two cards. What was added to the front of happy?",
@@ -217,7 +218,7 @@
         "skill": "en.g2.words.prefix-un",
         "figured_out": "Un can also mean to undo",
         "practise": "using un to mean the opposite action",
-        "say": "Mum locked the door. Now you unlock it. What are you doing?",
+        "say": "Omar locked his toy box. Now he unlocks it. What is he doing?",
         "board": {
           "kind": "cards",
           "cards": [
@@ -237,7 +238,7 @@
               "match": [
                 "opening the lock",
                 "opening it",
-                "opening the door",
+                "opening it with a key",
                 "open it"
               ],
               "correct": true
@@ -250,16 +251,18 @@
               ]
             },
             {
-              "text": "Painting the door",
+              "text": "Closing the box",
               "match": [
-                "painting",
-                "painting the door"
+                "closing",
+                "closing the box",
+                "closing it",
+                "shutting it"
               ]
             }
           ]
         },
         "hints": [
-          "Think about what a key does when you want to go in.",
+          "Think about what a key does when you want the toys.",
           "The part at the front makes you do the reverse of lock.",
           "To unpack a bag is to take the things back out. It undoes packing. Now what undoes locking?"
         ],
@@ -295,7 +298,7 @@
         "hints": [
           "Think of the little part we saw at the front of unhappy.",
           "Say our word part first, then say tied right after it, as one word.",
-          "Nour did up her coat buttons. Then she opened them all. Button gets our part in front: unbutton. Now try it with tied."
+          "Nour buttoned her coat. Then she opened all the buttons. Button gets our part in front: unbutton. Now try it with tied."
         ],
         "hint_shows": [
           null,
@@ -459,7 +462,7 @@
         "hints": [
           "Think of the little part we saw at the front of unhappy.",
           "Say our word part first, then say zip right after it, as one word.",
-          "Nour did up her coat buttons. Then she opened them all. Button gets our part in front: unbutton. Now try it with zip."
+          "Nour buttoned her coat. Then she opened all the buttons. Button gets our part in front: unbutton. Now try it with zip."
         ],
         "win": "Yes, unzip. It undoes the zip."
       },
@@ -507,12 +510,13 @@
         "answer_key": "unzip",
         "accept": [
           "unzip it",
-          "unzipping"
+          "unzipping",
+          "un zip"
         ],
         "hints": [
           "Think of the little part we saw at the front of unhappy.",
           "Say our word part first, then say zip right after it, as one word.",
-          "Nour did up her coat buttons. Then she opened them all. Button gets our part in front: unbutton. Now try it with zip."
+          "Nour buttoned her coat. Then she opened all the buttons. Button gets our part in front: unbutton. Now try it with zip."
         ]
       },
       {
@@ -522,6 +526,9 @@
           "Adds un- to the front of fair."
         ],
         "answer_key": "unfair",
+        "accept": [
+          "un fair"
+        ],
         "hints": [
           "Think of the little part we saw at the front of unhappy.",
           "Unhappy means not happy. Do the same thing to the word fair.",

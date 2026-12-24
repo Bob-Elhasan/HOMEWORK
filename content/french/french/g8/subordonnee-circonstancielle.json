@@ -16,20 +16,20 @@
   ],
   "skills": ["fr.g8.grammaire.subordonnee-circonstancielle"],
   "needs": [],
-  "explain": "Une phrase complexe a plusieurs verbes conjugués. La subordonnée circonstancielle, introduite par un mot comme « parce que » ou « quand », précise les circonstances de la principale.",
+  "explain": "Une phrase complexe a plusieurs verbes conjugués. La proposition subordonnée circonstancielle, introduite par une conjonction de subordination comme « parce que » ou « quand », précise les circonstances de l'action principale.",
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "« Nour prend son parapluie parce qu'il pleut. » Quelle circonstance la proposition « parce qu'il pleut » exprime-t-elle ?",
+      "think_prompt": "« Comme le métro était en panne, Nour est arrivée en retard au collège. » Dans cette phrase, quelle circonstance la conjonction « comme » introduit-elle ?",
       "rubric": [
         "Voit que la subordonnée répond à la question « pourquoi ? ».",
-        "Nomme la circonstance qui explique ce qui provoque l'action."
+        "Nomme la circonstance qui explique ce qui provoque le retard."
       ],
       "answer_key": "cause",
       "accept": ["causale"],
       "hints": [
-        "Interroge la principale : quelle question sur « Nour prend son parapluie » a pour réponse « parce qu'il pleut » ?",
-        "La subordonnée dit ce qui provoque le geste de Nour, ce qui le fait arriver. Comment nomme-t-on cette circonstance ?",
+        "Interroge la principale : à quelle question sur « Nour est arrivée en retard » la panne du métro répond-elle ?",
+        "La subordonnée dit ce qui provoque le retard de Nour, ce qui le fait arriver. Comment nomme-t-on cette circonstance ?",
         "Dans « Je sortirai quand tu viendras », la subordonnée répond à « quand ? » : elle exprime le temps. Ici, elle répond à « pourquoi ? » : cherche son nom."
       ]
     }
@@ -37,22 +37,22 @@
   "misconceptions": [
     {
       "wrong_idea": "Toute subordonnée qui répond à « pourquoi ? » exprime un but.",
-      "exposing_question": "La pluie est-elle un objectif que Nour veut atteindre, ou un fait qui la pousse à agir ?"
+      "exposing_question": "La panne est-elle un objectif que Nour veut atteindre, ou un fait qui la retarde ?"
     },
     {
       "wrong_idea": "La cause et la conséquence, c'est la même chose.",
-      "exposing_question": "Qu'est-ce qui arrive en premier : la pluie ou le parapluie qu'on prend ?"
+      "exposing_question": "Qu'est-ce qui arrive en premier : la panne ou le retard ?"
     }
   ],
   "explain_back": "Avec tes mots, explique comment tu identifies la circonstance exprimée par une subordonnée.",
   "guided": {
     "topic": "La subordonnée circonstancielle",
     "opening": {
-      "say": "Première intuition : dans cette phrase, qu'est-ce qui arrive en premier, la pluie ou le parapluie que Nour prend ?",
-      "board": { "kind": "text", "lines": ["Nour prend son parapluie", "parce qu'il pleut."] },
+      "say": "Première intuition : dans cette phrase, « comme » sert-il à comparer deux choses ?",
+      "board": { "kind": "text", "lines": ["Comme le métro était en panne,", "Nour est arrivée en retard au collège."] },
       "options": [
-        { "text": "La pluie", "reply": "D'accord, garde cette idée. Elle va nous servir.", "match": ["pluie", "il pleut"] },
-        { "text": "Le parapluie", "reply": "D'accord, garde cette idée. On va la vérifier.", "match": ["parapluie", "nour prend son parapluie"] },
+        { "text": "Oui", "reply": "D'accord, garde cette idée. On va la vérifier.", "match": ["il compare", "il sert à comparer"] },
+        { "text": "Non", "reply": "D'accord, garde cette idée. On va la vérifier.", "match": ["il ne compare pas", "pas à comparer"] },
         { "text": "Je ne sais pas", "reply": "Pas de souci. L'analyse va nous éclairer.", "match": ["je sais pas", "sais pas", "aucune idée"] }
       ]
     },
@@ -63,34 +63,34 @@
         "figured_out": "La phrase a deux verbes conjugués",
         "practise": "compter les verbes conjugués pour compter les propositions",
         "say": "Commençons par les verbes. Combien de verbes conjugués y a-t-il dans la phrase ?",
-        "board": { "kind": "text", "lines": ["Nour prend son parapluie", "parce qu'il pleut."] },
+        "board": { "kind": "text", "lines": ["Comme le métro était en panne,", "Nour est arrivée en retard au collège."] },
         "answer": {
           "type": "choice",
           "options": [
-            { "text": "Deux", "correct": true, "match": ["2", "deux verbes", "il y en a deux", "prend et pleut"] },
+            { "text": "Deux", "correct": true, "match": ["2", "deux verbes", "il y en a deux", "était et est arrivée"] },
             { "text": "Un", "match": ["1", "un seul", "seulement un"] },
             { "text": "Trois", "match": ["3", "trois verbes", "il y en a trois"] }
           ]
         },
         "hints": [
-          "Cherche dans chaque ligne le mot qui change si on met la phrase au passé.",
-          "Mets la phrase à l'imparfait dans ta tête et repère les mots qui se transforment.",
+          "Cherche dans chaque ligne le mot qui change quand le moment change.",
+          "Mets la phrase au présent dans ta tête et repère chaque verbe qui change. Une forme composée ne compte qu'une fois.",
           "Dans « Sami lit pendant que Lina dessine », les verbes sont « lit » et « dessine ». Fais le même repérage ici."
         ],
-        "win": "Oui, deux : « prend » et « pleut ». Il y a donc deux propositions."
+        "win": "Oui, deux : « était » et « est arrivée ». Il y a donc deux propositions."
       },
       {
         "id": "subordonnee",
         "skill": "fr.g8.grammaire.subordonnee-circonstancielle",
-        "figured_out": "La subordonnée est « parce qu'il pleut »",
+        "figured_out": "La subordonnée est « comme le métro était en panne »",
         "practise": "distinguer la proposition principale de la subordonnée",
         "say": "Une des deux propositions ne peut pas rester seule. Laquelle est la subordonnée ?",
-        "board": { "kind": "text", "lines": ["Nour prend son parapluie", "parce qu'il pleut."], "mark": ["prend", "pleut"] },
+        "board": { "kind": "text", "lines": ["Comme le métro était en panne,", "Nour est arrivée en retard au collège."], "mark": ["était", "est arrivée"] },
         "answer": {
           "type": "choice",
           "options": [
-            { "text": "parce qu'il pleut", "correct": true, "match": ["la deuxième", "la proposition 2", "celle avec parce que"] },
-            { "text": "Nour prend son parapluie", "match": ["la première", "la proposition 1", "celle avec Nour"] }
+            { "text": "Comme le métro était en panne", "correct": true, "match": ["la première", "la proposition 1", "celle avec comme"] },
+            { "text": "Nour est arrivée en retard au collège", "match": ["la deuxième", "la proposition 2", "celle avec Nour"] }
           ]
         },
         "hints": [
@@ -98,14 +98,14 @@
           "L'une des deux te laisse attendre la suite. Laquelle ?",
           "Dans « Je sortirai quand tu viendras », on ne peut pas dire seulement « quand tu viendras » : c'est la subordonnée. Et ici ?"
         ],
-        "win": "Oui : « parce qu'il pleut » dépend de la principale."
+        "win": "Oui : « comme le métro était en panne » dépend de la principale."
       },
       {
         "id": "question",
         "figured_out": "La subordonnée répond à « pourquoi ? »",
         "practise": "poser la bonne question à la principale",
-        "say": "À quelle question la subordonnée « parce qu'il pleut » répond-elle ?",
-        "board": { "kind": "text", "lines": ["Nour prend son parapluie...", "parce qu'il pleut."], "mark": ["parce qu'"] },
+        "say": "À quelle question la subordonnée « comme le métro était en panne » répond-elle ?",
+        "board": { "kind": "text", "lines": ["Comme le métro était en panne,", "Nour est arrivée en retard au collège."], "mark": ["Comme"] },
         "answer": {
           "type": "choice",
           "options": [
@@ -115,36 +115,38 @@
           ]
         },
         "hints": [
-          "Essaie les trois questions : laquelle a pour réponse « parce qu'il pleut » ?",
-          "Une réponse qui commence par « parce que » suit presque toujours le même mot interrogatif.",
-          "À « Sami rit parce que c'est drôle », on ne demande ni « où ? » ni « quand ? ». Que demande-t-on ?"
+          "Essaie les trois questions sur le retard de Nour. À laquelle la panne du métro répond-elle ?",
+          "Demande-toi si la panne dit le moment du retard, son endroit, ou ce qui l'a provoqué.",
+          "Pour « Sami rit quand Lina chante », on demande « Quand Sami rit-il ? ». Essaie les trois questions avec Nour."
         ],
-        "win": "Oui : « Pourquoi Nour prend-elle son parapluie ? » Parce qu'il pleut."
+        "win": "Oui : « Pourquoi Nour est-elle arrivée en retard ? » Parce que le métro était en panne."
       },
       {
         "id": "final",
         "skill": "fr.g8.grammaire.subordonnee-circonstancielle",
-        "figured_out": "La circonstance exprimée par « parce qu'il pleut »",
+        "figured_out": "La circonstance exprimée par « comme le métro était en panne »",
         "practise": "nommer la circonstance exprimée par une subordonnée",
-        "say": "La pluie explique le geste de Nour. Comment nomme-t-on la circonstance que cette subordonnée exprime ?",
-        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "il pleut" }, { "text": "Nour prend un parapluie" }] },
+        "say": "La panne explique le retard de Nour. Comment nomme-t-on la circonstance que cette subordonnée exprime ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "métro en panne" }, { "text": "Nour en retard" }] },
         "answer": {
           "type": "text",
           "question_id": "q1",
           "replies": {
-            "but": "Le but, c'est l'objectif visé. La pluie n'est pas un objectif : elle provoque le geste.",
-            "conséquence": "La conséquence, c'est le résultat. Ici, la subordonnée dit ce qui vient avant le geste.",
-            "temps": "La subordonnée de temps répond à « quand ? ». Ici, elle répond à « pourquoi ? »."
+            "but": "Le but, c'est l'objectif visé. La panne n'est pas un objectif : elle provoque le retard.",
+            "conséquence": "La conséquence, c'est le résultat. Ici, la subordonnée dit ce qui vient avant le retard.",
+            "temps": "La subordonnée de temps répond à « quand ? ». Ici, elle répond à « pourquoi ? ».",
+            "comparaison": "« comme » peut comparer, mais pas ici. La panne est-elle comparée à quelque chose ?",
+            "raison": "L'idée est juste. Quel est le terme de grammaire ?"
           }
         },
         "hints": [
-          "Interroge la principale : quelle question sur « Nour prend son parapluie » a pour réponse « parce qu'il pleut » ?",
-          "La subordonnée dit ce qui provoque le geste de Nour, ce qui le fait arriver. Comment nomme-t-on cette circonstance ?",
+          "Interroge la principale : à quelle question sur « Nour est arrivée en retard » la panne du métro répond-elle ?",
+          "La subordonnée dit ce qui provoque le retard de Nour, ce qui le fait arriver. Comment nomme-t-on cette circonstance ?",
           "Dans « Je sortirai quand tu viendras », la subordonnée répond à « quand ? » : elle exprime le temps. Ici, elle répond à « pourquoi ? » : cherche son nom."
         ],
         "hint_shows": [{ "write": ["principale + subordonnée"] }, { "focus": [0] }, { "write": ["quand tu viendras : le temps"] }],
-        "win": "Oui, la cause : « parce qu'il pleut » dit ce qui provoque le geste de Nour.",
-        "win_board": { "kind": "table", "head": ["mot", "circonstance"], "rows": [["parce que", "la cause"]] }
+        "win": "Oui, la cause : la panne a provoqué le retard. C'est une subordonnée circonstancielle de cause.",
+        "win_board": { "kind": "table", "head": ["conjonction", "circonstance"], "rows": [["comme", "la cause"]] }
       }
     ],
     "worked_example": [
@@ -158,7 +160,7 @@
       },
       {
         "say": "Je demande : « Dans quelle intention ? » Karim vise un résultat. La subordonnée exprime le but.",
-        "board": { "kind": "table", "head": ["mot", "circonstance"], "rows": [["pour que", "le but"]] },
+        "board": { "kind": "table", "head": ["conjonction", "circonstance"], "rows": [["pour que", "le but"]] },
         "show": { "focus": [0] }
       }
     ],
@@ -180,7 +182,7 @@
         "hints": [
           "À quelle question la subordonnée répond-elle ?",
           "La cloche indique le moment du départ.",
-          "Avec « Il reste là où il est », on demande « où ? » : c'est le lieu. Quelle question poses-tu ici ?"
+          "Avec « Sara met un manteau parce qu'il fait froid », on demande « pourquoi ? » : c'est la cause. Quelle question poses-tu ici ?"
         ],
         "win": "Oui, le temps : la subordonnée répond à « quand ? »."
       },
@@ -217,7 +219,7 @@
         "hints": [
           "À quelle question la subordonnée répond-elle ?",
           "La cloche indique le moment du départ.",
-          "Avec « Il reste là où il est », on demande « où ? » : c'est le lieu. Quelle question poses-tu ici ?"
+          "Avec « Sara met un manteau parce qu'il fait froid », on demande « pourquoi ? » : c'est la cause. Quelle question poses-tu ici ?"
         ]
       },
       {

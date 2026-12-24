@@ -30,7 +30,7 @@
       "hints": [
         "Pense au chemin du courant quand l'interrupteur laisse un trou.",
         "Cherche le contraire du mot qui décrit l'interrupteur dans la question.",
-        "Une porte qui n'est pas ouverte, on dit comment ? Utilise le même mot pour le circuit de Hana."
+        "Un bracelet défait a un trou : il est ouvert et il tombe. On l'attache : il fait le tour du poignet. Comment est-il alors ? Et le circuit de Hana ?"
       ]
     }
   ],
@@ -74,7 +74,7 @@
         },
         "hints": [
           "Pense à une télécommande qui ne marche plus. Que change-t-on ?",
-          "La lampe reçoit l'électricité. Qui la lui envoie ?",
+          "La lampe reçoit l'électricité. Qu'est-ce qui la lui envoie ?",
           "Un jouet s'arrête. On ouvre son petit couvercle et on change quelque chose : le jouet repart. Qu'a-t-on changé ?"
         ],
         "win": "Oui, la pile. On fait ce montage avec une pile, jamais avec une prise du mur."
@@ -140,7 +140,7 @@
         "hints": [
           "Pense au chemin du courant quand l'interrupteur laisse un trou.",
           "Cherche le contraire du mot qui décrit l'interrupteur dans la question.",
-          "Une porte qui n'est pas ouverte, on dit comment ? Utilise le même mot pour le circuit de Hana."
+          "Un bracelet défait a un trou : il est ouvert et il tombe. On l'attache : il fait le tour du poignet. Comment est-il alors ? Et le circuit de Hana ?"
         ],
         "win": "Oui, fermé ! Le courant fait tout le tour et la lampe brille.",
         "win_board": { "kind": "table", "head": ["circuit", "lampe"], "rows": [["ouvert", "éteinte"], ["fermé", "allumée"]] }
@@ -179,8 +179,8 @@
         },
         "hints": [
           "Le courant peut-il faire tout le tour avec un fil en moins ?",
-          "Le chemin a un trou. Quel mot emploie-t-on, comme pour une porte par où l'air passe ?",
-          "Une boîte avec son couvercle enlevé, on dit comment ? Emploie ce mot pour le circuit."
+          "Le chemin a un trou. Quel mot emploie-t-on pour un bracelet qui n'est pas attaché ?",
+          "Il manque un rail au petit train : il ne fait plus le tour, son chemin est coupé. Et un circuit coupé, quel nom lui donne la question ?"
         ],
         "win": "Oui, ouvert. Un circuit ouvert laisse la lampe éteinte."
       },
@@ -204,7 +204,7 @@
           "Cherche l'objet fait de la même sorte de matière que l'intérieur d'un fil.",
           "Entre un clou en fer et un bouchon en liège, le courant passe par le clou. Et parmi tes trois objets ?"
         ],
-        "win": "Oui, la cuillère en métal. Le métal laisse passer le courant."
+        "win": "Oui, la cuillère en métal. Le métal laisse passer le courant. C'est pourquoi on n'approche jamais de métal d'une prise du mur."
       }
     ],
     "review_questions": [
@@ -217,8 +217,8 @@
         "key_in_prompt": true,
         "hints": [
           "Le courant peut-il faire tout le tour avec un fil en moins ?",
-          "Le chemin a un trou. Quel mot emploie-t-on, comme pour une porte par où l'air passe ?",
-          "Une boîte avec son couvercle enlevé, on dit comment ? Emploie ce mot pour le circuit."
+          "Le chemin a un trou. Quel mot emploie-t-on pour un bracelet qui n'est pas attaché ?",
+          "Il manque un rail au petit train : il ne fait plus le tour, son chemin est coupé. Et un circuit coupé, quel nom lui donne la question ?"
         ]
       },
       {

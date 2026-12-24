@@ -171,7 +171,7 @@
         "hints": [
           "Put your finger on one piece of each bar. Which one is wider?",
           "One pizza is shared by 3 people, another by 4. Does each person get the same amount?",
-          "Sharing with more people makes smaller pieces. So a third and a fourth are...?"
+          "Another pair: one cake is cut into 2 and another just like it into 6. A half is much wider than a sixth. Now compare a third and a fourth."
         ],
         "hint_shows": [
           {
@@ -249,7 +249,7 @@
         "hints": [
           "Look at the 2/3 bar by itself. Is it more or less than half?",
           "Ana ate 2/3 and then ate even more. Can the total shrink?",
-          "2/3 is more than half. 3/7 is less than half. She only added pizza. So does 3/7 fit?"
+          "Another case: someone eats 3/4 of a cake, then a bit more. A total of 1/3 is smaller than 3/4, so it does not fit. Now test 3/7 the same way."
         ],
         "hint_shows": [
           {
@@ -258,9 +258,7 @@
           {
             "half": true
           },
-          {
-            "half": true
-          }
+          null
         ],
         "win": "Good checking. 2/3 is already more than half, so the total can't be less."
       },
@@ -315,7 +313,7 @@
         "hints": [
           "Try counting in 3s, then counting in 4s. Which number shows up in both?",
           "Threes go 3, 6, 9 and one more. Fours go 4, 8 and one more. Where do they meet?",
-          "Try each choice. Does it split into 3 equal groups? And into 4 equal groups? Only one does both."
+          "Another pair: for 2 and 7, count in 2s up to 14, and in 7s: 7, 14. Both land on 14. Now count in 3s and in 4s."
         ],
         "hint_shows": [
           {
@@ -401,7 +399,7 @@
         "hints": [
           "Count the coloured pieces on the orange bar.",
           "Each third got cut into 4 small pieces. Ana ate two of those thirds.",
-          "One third is 4 twelfths. So two thirds is 4 and another 4. How many is that?"
+          "Another one: 3 fifths in tenths. 1 fifth is 2 tenths, so 3 fifths is 2 and 2 and 2, which is 6 tenths. Now do the same with your thirds."
         ],
         "hint_shows": [
           {
@@ -416,12 +414,7 @@
               "of": 4
             }
           },
-          {
-            "groups": {
-              "bar": "2/3",
-              "of": 4
-            }
-          }
+          null
         ],
         "win": "Yes, 8 twelfths. Same pizza, smaller slices."
       },
@@ -475,7 +468,7 @@
         "hints": [
           "Count the coloured pieces on the teal bar.",
           "Twelve small pieces, shared into 4 equal groups. How many in one group?",
-          "Count in 3s to reach 12: 3, 6, 9, 12. That's 4 groups. How many are in each group?"
+          "Another one: 10 small pieces shared into 2 equal groups gives 5 in each. Now share 12 into 4 equal groups."
         ],
         "hint_shows": [
           {
@@ -490,18 +483,14 @@
               "of": 3
             }
           },
-          {
-            "write": [
-              "3, 6, 9, 12"
-            ]
-          }
+          null
         ],
         "win": "Right, 3 twelfths. Now both use the same size piece."
       },
       {
         "id": "final",
         "skill": "ma.g5.fractions.add-unlike",
-        "figured_out": "The homework answer",
+        "figured_out": "The lesson's question",
         "practise": "adding once the pieces match",
         "say": "All the pieces match now. So what fraction of the pizza did Ana eat altogether?",
         "bars": [
@@ -532,7 +521,7 @@
         "hints": [
           "Count all the coloured pieces, orange and teal together.",
           "You're counting pieces of the same size. So the size, the bottom number, stays as it is.",
-          "You have 8 twelfths and 3 twelfths. Count them together, and keep calling them twelfths."
+          "Another one: 4 ninths and 3 ninths. 4 and 3 make 7, so it is 7 ninths. Now count your twelfths the same way."
         ],
         "hint_shows": [
           {
@@ -542,11 +531,7 @@
             }
           },
           null,
-          {
-            "write": [
-              "8 twelfths + 3 twelfths"
-            ]
-          }
+          null
         ],
         "win": "You got it! 11/12. And the check works too: that's more than half.",
         "win_bars": [
@@ -614,7 +599,7 @@
         "hints": [
           "Think back to the first two bars. What was different about the pieces?",
           "Would you count 2 big slices and 1 small slice as 3 of the same thing?",
-          "We had to cut the bars again before we could count. What did that fix?"
+          "Another one: 1 half and 1 sixth can't be counted together yet. Cut the half into 3 sixths, and now we get 4 sixths. Why did yours need cutting too?"
         ],
         "win": "That's the whole idea, and you worked it out. Now write it in your notebook in your own words."
       }
@@ -775,7 +760,7 @@
         "hints": [
           "What number can both 2 and 5 divide into?",
           "Cut both into tenths. 1/2 is 5 tenths. How many tenths is 1/5?",
-          "You have 5 tenths and 2 tenths. Count them together, and keep calling them tenths."
+          "Another one: 1/4 and 3/8. 1 fourth is 2 eighths, and 2 eighths and 3 eighths make 5 eighths. Now do yours in tenths."
         ],
         "win": "Yes, 7/10 of the book.",
         "win_bars": [
@@ -822,7 +807,7 @@
         "hints": [
           "What number can both 3 and 2 divide into?",
           "Cut both into sixths. 1/3 is 2 sixths. How many sixths is 1/2?",
-          "You have 2 sixths and 3 sixths. Count them together, and keep calling them sixths."
+          "Another one: 1/3 and 4/9. 1 third is 3 ninths, and 3 ninths and 4 ninths make 7 ninths. Now do yours in sixths."
         ],
         "win": "Yes, 5/6 of a bucket.",
         "win_bars": [
@@ -848,7 +833,7 @@
         "hints": [
           "What number can both 2 and 5 divide into?",
           "Cut both into tenths. 1/2 is 5 tenths. How many tenths is 1/5?",
-          "You have 5 tenths and 2 tenths. Count them together, and keep calling them tenths."
+          "Another one: 1/4 and 3/8. 1 fourth is 2 eighths, and 2 eighths and 3 eighths make 5 eighths. Now do yours in tenths."
         ],
         "key_check": "1/2+1/5"
       },
@@ -862,7 +847,7 @@
         "hints": [
           "What number can both 3 and 2 divide into?",
           "Cut both into sixths. 1/3 is 2 sixths. How many sixths is 1/2?",
-          "You have 2 sixths and 3 sixths. Count them together, and keep calling them sixths."
+          "Another one: 1/3 and 4/9. 1 third is 3 ninths, and 3 ninths and 4 ninths make 7 ninths. Now do yours in sixths."
         ],
         "key_check": "1/3+1/2"
       }

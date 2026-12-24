@@ -24,7 +24,7 @@
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "Nour has two bean plants. Both get water. Plant A sits by a sunny window. Plant B sits in a dark cupboard. Soon Plant B is thin and yellow. What was Plant B missing?",
+      "think_prompt": "Nour looks after two bean plants. Plant A is by a sunny window. Plant B is in a dark cupboard. Plant B turns thin and yellow. What is it missing?",
       "rubric": ["Sees that both plants got water, so water is not the reason.", "Names light as the thing Plant B did not get."],
       "answer_key": "light",
       "accept": ["sunlight", "sun", "sunshine", "daylight"],
@@ -45,7 +45,7 @@
   "guided": {
     "topic": "What plants need",
     "opening": {
-      "say": "Quick guess first. Can a plant grow well with water and nothing else?",
+      "say": "A guess first. It doesn't count. Can a plant grow well with water and nothing else?",
       "board": { "kind": "table", "head": ["", "Plant A", "Plant B"], "rows": [["Water", "yes", "yes"], ["Place", "window", "cupboard"]] },
       "options": [
         { "text": "Yes, water is enough", "reply": "Okay, keep that guess in your pocket. We'll check it.", "match": ["yes", "water is enough", "it can"] },
@@ -112,6 +112,9 @@
           "replies": {
             "water": "Both plants got water. Look at the first row again.",
             "soil": "Both pots had soil, so that is not it. What is different about a cupboard?",
+            "heat": "Good thinking, plants like warmth too. But this cupboard is as warm as the room. What else is missing in there?",
+            "warmth": "Good thinking, plants like warmth too. But this cupboard is as warm as the room. What else is missing in there?",
+            "warm": "Good thinking, plants like warmth too. But this cupboard is as warm as the room. What else is missing in there?",
             "air": "Good thinking, plants do need air. But a cupboard still has air inside. What else is missing in there?"
           }
         },

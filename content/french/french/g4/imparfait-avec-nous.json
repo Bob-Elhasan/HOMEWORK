@@ -16,7 +16,7 @@
   ],
   "skills": ["fr.g4.conjugaison.imparfait"],
   "needs": [],
-  "explain": "L'imparfait raconte souvent ce qui se passait ou se répétait autrefois. Avec « nous », on prend le présent avec « nous », on enlève « ons » et on ajoute « ions ».",
+  "explain": "L'imparfait raconte souvent ce qui se passait ou se répétait autrefois. Avec « nous », on prend le présent avec « nous », on enlève « ons » et on ajoute « ions ». Attention : « être » fait « nous étions », et « manger » fait « nous mangions ».",
   "questions": [
     {
       "id": "q1",
@@ -72,11 +72,11 @@
           ]
         },
         "hints": [
-          "L'année dernière, est-elle déjà terminée ?",
+          "L'année dernière est-elle déjà terminée ?",
           "Compare avec « en ce moment » et « la semaine prochaine ».",
           "« Hier » parle d'un jour déjà fini. Et « l'année dernière », c'est quel moment ?"
         ],
-        "win": "Oui, le passé. C'est pour cela qu'on emploie l'imparfait ici."
+        "win": "Oui, le passé. L'imparfait raconte ici ce qu'on faisait souvent, jour après jour."
       },
       {
         "id": "present",
@@ -95,7 +95,7 @@
         },
         "hints": [
           "Dis la phrase à voix haute : « Aujourd'hui, en classe, nous... »",
-          "Attention : « finir » est comme « grandir ». Et « finirons » parle de demain.",
+          "« finir » se conjugue comme « grandir ». Et « finirons » parle de demain.",
           "Avec « grandir », on dit « nous grandissons ». Fais pareil avec « finir »."
         ],
         "win": "Oui, nous finissons."
@@ -140,7 +140,7 @@
         "hints": [
           "Compare les deux colonnes du tableau, lettre par lettre.",
           "Dans la colonne de droite, une lettre de plus apparaît juste avant la fin.",
-          "Au présent « nous dansons », à l'imparfait « nous dansions ». Dis les quatre dernières lettres."
+          "Au présent « nous dansons », à l'imparfait « nous dansions ». Quelle lettre s'est ajoutée ? Regarde maintenant ton tableau."
         ],
         "hint_shows": [{ "focus": [0] }, null, null],
         "win": "Oui, « ions ». On entend la différence : chantons, chantions."

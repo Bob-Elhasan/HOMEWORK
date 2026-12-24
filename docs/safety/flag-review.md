@@ -1,5 +1,7 @@
 # Safety Flag Review: Human Steps
 
+> **None of this is running (24 December 2026).** There is no reviewer, no safety team and no case table in use. Nothing leaves the phone, nobody reads a worrying message, and nobody is told. The app says so to the child. This page is the plan for later. Until a trained, named reviewer is on duty, no screen, script or notice may promise one. Even then, the word rules may notice some worrying words and can miss them.
+
 Status: **draft, 2026-11-25.** Council blocker 1 of 4 from [`docs/school/council/2026-11-25-onboarding-voice-flow.md`](../school/council/2026-11-25-onboarding-voice-flow.md).
 Authors: `child-development-specialist`, with the `ai-safety-red-teamer` perspective.
 Review needed: the grade heads, `trust-safety-lead` (owner of safeguarding playbooks), `security-privacy-engineer` (storage and access), `legal-compliance-advisor` (open questions below, for a licensed lawyer).
@@ -26,7 +28,7 @@ Being "named" means the reviewer's identity is recorded against every case they 
 
 ## What the reviewer sees
 - The flagged turn, plus up to **{N_before}** turns before and **{N_after}** turns after (proposed: 3 and 2; to be set by `trust-safety-lead`).
-- The flag category and whether the system marked it urgent or unclear.
+- The flag category and whether the system marked it urgent or unclear. (Since 24 December 2026 the word rules mark all self-harm, abuse and danger as urgent, to bring up the helplines. Reviewers will need a finer way to sort them.)
 - Grade band (2 to 3, 4 to 5, or 6 to 8), session language, date and time.
 - A case ID.
 
@@ -73,7 +75,7 @@ No date of the session, no quote, no category. `legal-compliance-advisor` and `a
 | Standard | **{TBD} hours** | `trust-safety-lead` |
 | Unclear | **{TBD} hours** | `trust-safety-lead` |
 
-Also to be set: the hours the review queue is covered, what happens to urgent flags outside those hours, and how missed targets are reported. The tutor's in-session response (helpline numbers on screen, "go to a grown-up near you") is the only immediate help a child gets; this document does not claim faster human help than we can staff.
+Also to be set: the hours the review queue is covered, what happens to urgent flags outside those hours, and how missed targets are reported. The tutor's in-session response (helpline numbers on screen, "tell a grown-up you trust, and if one does not help, tell another") is the only immediate help a child gets; this document does not claim faster human help than we can staff.
 
 ## Audit
 - Monthly, the safety lead reviews the access log for reads outside an open case.
@@ -94,4 +96,4 @@ For `legal-compliance-advisor` to take to a licensed Egyptian lawyer. None of th
 9. **Deleted profile, open case.** If a parent deletes the child's profile or account while a case is open, may we keep the case until it is closed?
 10. **Liability.** What is our exposure if a flag is missed, reviewed late, or judged wrongly?
 
-Until these are answered, the teen line "not your parents and not your school" in `distress-script.md` and the "deleted when the case closes" rule are provisional.
+Until these are answered, the "deleted when the case closes" rule is provisional, and so is any line that tells a child who will read their words.

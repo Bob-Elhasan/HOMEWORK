@@ -26,7 +26,7 @@
         "Propose un lieu où l'on emprunte des livres."
       ],
       "answer_key": "bibliothèque",
-      "accept": ["médiathèque", "CDI", "centre de documentation"],
+      "accept": ["médiathèque", "CDI", "centre de documentation", "BCD", "biblio"],
       "hints": [
         "Aucun mot du texte ne nomme le lieu. Réunis les indices : que fait-on ici, et avec quoi ?",
         "Cherche un endroit calme, avec des rayons de livres, où l'on rapporte un livre pour en prendre un autre.",
@@ -123,7 +123,7 @@
           "Autre texte : « Le train siffle. Des voyageurs courent sur le quai. » Le train et le quai réunis font penser à une gare. Réunis de même les indices de Lina."
         ],
         "hint_shows": [null, { "focus": [0, 3] }, { "write": ["train + quai = gare"] }],
-        "win": "Oui, une bibliothèque. Aucun mot ne le disait : tes indices l'ont montré."
+        "win": "Oui, une bibliothèque. Aucun mot ne le disait, tes indices l'ont montré : c'est une information implicite."
       },
       {
         "id": "methode",
@@ -143,7 +143,7 @@
           "Un seul indice peut aller avec plusieurs endroits. Est-ce le cas de celui-ci ?",
           "Le mot « table » seul peut faire penser à une cuisine, à un café ou à une classe. Qu'en est-il des rayons ?"
         ],
-        "win": "Exactement. Un bon lecteur croise plusieurs indices avant de conclure."
+        "win": "Exactement. Bien lire, c'est croiser plusieurs indices avant de conclure."
       }
     ],
     "worked_example": [
@@ -223,6 +223,7 @@
         "think_prompt": "Lis : « Mariam demande deux baguettes. Derrière le comptoir, le four est chaud. Une bonne odeur de pain flotte. » Où se trouve Mariam ?",
         "rubric": ["Réunit les baguettes, le comptoir, le four et l'odeur du pain."],
         "answer_key": "boulangerie",
+        "accept": ["chez le boulanger", "le boulanger", "boulangerie pâtisserie"],
         "hints": [
           "Relève les mots qui sont des indices.",
           "Cherche un magasin où l'on cuit du pain dans un four.",

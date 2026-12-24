@@ -23,7 +23,7 @@
       "think_prompt": "Since last January, Nour ___ Luxor two times. Finish the sentence with the verb visit in the present perfect.",
       "rubric": ["Sees that the time starts in the past and reaches now.", "Uses the helper that goes with Nour.", "Adds the third form of visit."],
       "answer_key": "has visited",
-      "accept": ["nour's visited", "she's visited", "has been to"],
+      "accept": ["nour's visited", "she's visited"],
       "hints": [
         "The present perfect has two parts: a helper and a verb form.",
         "First choose the helper for one person, then change visit to its third form.",
@@ -39,7 +39,7 @@
   ],
   "explain_back": "Why does since tell us to use the present perfect and not only the past simple?",
   "guided": {
-    "topic": "Since then until now",
+    "topic": "From then until now",
     "opening": {
       "say": "Quick guess. In the words since last January, is that time over, or does it reach today?",
       "board": { "kind": "text", "lines": ["since last January"] },
@@ -68,13 +68,14 @@
         "hints": [
           "Look at both ends of the time line.",
           "The word since gives the start. Where is the other end?",
-          "If I say I am here since eight o'clock, the time begins at eight and goes on while I speak. Now read Nour's line."
+          "Omar says: I have been here since eight o'clock. The time begins at eight and is still going. Now read Nour's line."
         ],
         "hint_shows": [{ "focus": [0, 3] }, null, null],
         "win": "Yes. It begins in January and comes all the way to now."
       },
       {
         "id": "helper",
+        "no_example": true,
         "skill": "en.g6.grammar.present-perfect",
         "figured_out": "One person takes has",
         "practise": "choosing have or has",
@@ -90,8 +91,8 @@
         },
         "hints": [
           "Nour is one girl. We can call her she.",
-          "Is it she have, she has or she is, when we talk about things she owns?",
-          "My brother has a bike, and my friends have bikes. One person, or many? Now think about Nour."
+          "Nour is one person. The helper changes its form for one person.",
+          "The verb do changes too: I do, you do, but she does. Now change have in the same way for Nour."
         ],
         "hint_shows": [null, { "focus": [1] }, null],
         "win": "Right. Nour is one person, so she takes has."
@@ -102,7 +103,7 @@
         "figured_out": "The third form of visit ends in ed",
         "practise": "choosing the verb form that follows have or has",
         "say": "After the helper we need the third form of the verb. Which is the third form of visit?",
-        "board": { "kind": "table", "head": ["First", "Second", "Third"], "rows": [["play", "played", "played"], ["see", "saw", "seen"], ["visit", "visited", "?"]] },
+        "board": { "kind": "table", "head": ["First", "Second", "Third"], "rows": [["play", "played", "played"], ["see", "saw", "seen"], ["visit", "?", "?"]] },
         "answer": {
           "type": "choice",
           "options": [
@@ -133,7 +134,9 @@
             "have visited": "Good verb form. But Nour is one person. Which helper goes with she?",
             "is visiting": "That is for something happening right now. We are counting from January.",
               "visits": "That is for a habit. We are counting from January until now.",
-            "has visit": "Good helper. Now put visit in its third form."
+            "has visit": "Good helper. Now put visit in its third form.",
+            "has been to": "Good English! Here, use the verb visit.",
+            "visited": "Good verb form. Now, which helper comes before it for Nour?"
           }
         },
         "hints": [
@@ -167,7 +170,7 @@
         "skill": "en.g6.grammar.present-perfect",
         "figured_out": "The present perfect with since",
         "practise": "building the present perfect with since",
-        "say": "This one is about \"Since then until now\". What goes in the gap?",
+        "say": "This one is about \"From then until now\". What goes in the gap?",
         "board": { "kind": "text", "lines": ["Since Monday,", "Adam ___ three stories.", "(read)"] },
         "answer": {
           "type": "text",
@@ -175,7 +178,8 @@
           "replies": {
             "have read": "Adam is one person. Which helper goes with he?",
             "is reading": "That is about this moment. We are counting since Monday.",
-            "reads": "That is for a habit. We are counting since Monday."
+            "reads": "That is for a habit. We are counting since Monday.",
+            "read": "Good verb form. Now, which helper comes before it for Adam?"
           }
         },
         "hints": [
@@ -190,14 +194,15 @@
         "skill": "en.g6.grammar.present-perfect",
         "figured_out": "The present perfect with since",
         "practise": "building the present perfect with since",
-        "say": "This one is about \"Since then until now\". What goes in the gap?",
+        "say": "This one is about \"From then until now\". What goes in the gap?",
         "board": { "kind": "text", "lines": ["Since September,", "my friends ___ five matches.", "(play)"] },
         "answer": {
           "type": "text",
           "question_id": "q3",
           "replies": {
             "has played": "My friends are more than one person. Which helper goes with they?",
-            "are playing": "That is about this moment. We are counting since September."
+            "are playing": "That is about this moment. We are counting since September.",
+            "played": "Good verb form. Now, which helper comes before it for more than one person?"
           }
         },
         "hints": [

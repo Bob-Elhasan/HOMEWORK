@@ -24,13 +24,13 @@
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "Over several years a lemon tree in a big pot gains many kilograms of wood and leaves, yet the soil weighs almost the same. Wood is full of carbon, and water has no carbon in it. Which gas from the air supplies that carbon?",
+      "think_prompt": "Over several years a lemon tree in a big pot gains many kilograms of wood and leaves, yet the soil weighs almost the same. Wood is full of carbon. Which gas from the air supplies that carbon?",
       "rubric": ["Rules out the soil as the main source, because its mass hardly changed.", "Rules out water as the source of carbon, and names carbon dioxide."],
       "answer_key": "carbon dioxide",
       "accept": ["co2", "carbon di oxide", "carbon dioxide gas"],
       "hints": [
         "Water is made of hydrogen and oxygen only. So look for a gas that has carbon in it.",
-        "Think about which gas you breathe out more of than you breathe in.",
+        "Think of the gas that makes the bubbles in a fizzy drink.",
         "A candle flame is a change that runs the other way: the carbon in the wax leaves as a gas. A leaf takes that same gas back in."
       ]
     }
@@ -45,7 +45,7 @@
   "guided": {
     "topic": "Where wood comes from",
     "opening": {
-      "say": "Quick guess first. A small tree grows big in a pot. Where do you think most of its new wood comes from?",
+      "say": "A guess first. It doesn't count. A small tree grows big in a pot. Where do you think most of its new wood comes from?",
       "board": { "kind": "table", "head": ["", "At the start", "Years later"], "rows": [["Tree", "small", "much heavier"], ["Soil", "full pot", "almost same"]] },
       "options": [
         { "text": "Mostly from the soil", "reply": "Okay, keep that guess. We'll test it against the evidence.", "match": ["soil", "from the soil", "the ground"] },
@@ -97,7 +97,7 @@
           "You cannot bake a chocolate cake with only flour and eggs, since no chocolate is in them. What is missing from water?"
         ],
         "hint_shows": [{ "focus": [0, 1] }, null, null],
-        "win": "Right. Water gives hydrogen and more, but the carbon must come from elsewhere."
+        "win": "Right. Water gives the hydrogen, but the carbon must come from elsewhere."
       },
       {
         "id": "final",
@@ -110,13 +110,13 @@
           "type": "text",
           "question_id": "q1",
           "replies": {
-            "oxygen": "Leaves give oxygen out as they make food. Which gas has carbon in its name?",
+            "oxygen": "Leaves give oxygen out as they make food. Oxygen has no carbon in it. Which gas do you breathe out more of than you breathe in?",
             "nitrogen": "Most of the air is nitrogen, but it has no carbon. Which gas does?"
           }
         },
         "hints": [
           "Water is made of hydrogen and oxygen only. So look for a gas that has carbon in it.",
-          "Think about which gas you breathe out more of than you breathe in.",
+          "Think of the gas that makes the bubbles in a fizzy drink.",
           "A candle flame is a change that runs the other way: the carbon in the wax leaves as a gas. A leaf takes that same gas back in."
         ],
         "hint_shows": [{ "focus": [0] }, null, null],
@@ -174,7 +174,7 @@
         "hints": [
           "A leaf makes sugar in the light and lets one gas go.",
           "It is the gas our bodies need from each breath.",
-          "A burning candle under a jar goes out when one gas runs low. A plant in the light puts that gas back."
+          "When a teacher covers a burning candle with a jar, it goes out as one gas runs low. A plant in the light puts that gas back."
         ],
         "win": "Yes, oxygen. The leaf gives it out as it makes sugar."
       },
@@ -204,7 +204,7 @@
         "hints": [
           "A leaf makes sugar in the light and lets one gas go.",
           "It is the gas our bodies need from each breath.",
-          "A burning candle under a jar goes out when one gas runs low. A plant in the light puts that gas back."
+          "When a teacher covers a burning candle with a jar, it goes out as one gas runs low. A plant in the light puts that gas back."
         ]
       },
       {

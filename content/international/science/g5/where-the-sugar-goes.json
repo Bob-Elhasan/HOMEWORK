@@ -43,7 +43,7 @@
   "guided": {
     "topic": "Where the sugar goes",
     "opening": {
-      "say": "Quick guess first. Sugar dissolves in water until you cannot see it. Does the cup get heavier than it was before?",
+      "say": "A guess first. It doesn't count. Sugar dissolves in water until you cannot see it. Does the cup get heavier than it was before?",
       "board": { "kind": "cards", "cards": [{ "text": "cup of water", "note": "250 g" }, { "text": "sugar", "note": "30 g" }] },
       "options": [
         { "text": "Yes, it gets heavier", "reply": "Okay, keep that guess. We'll test it with the scale.", "match": ["yes", "heavier"] },

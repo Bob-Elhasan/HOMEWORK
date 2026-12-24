@@ -4,6 +4,7 @@ import { Redirect, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { isReligion } from '../src/catalog/catalog';
 import { planFor, takesCheck, type Child } from '../src/child/child';
 import { eraseChild, updateChild, useChild } from '../src/child/child-store';
 import { LESSONS } from '../src/lesson/lessons';
@@ -11,15 +12,17 @@ import { parentSummary, setClassLesson, type LessonSummary } from '../src/lesson
 import { eraseProgress, updateProgress, useProgress, useToday } from '../src/lesson/progress-store';
 import { classTopics, lessonsFor, planDay, warmUpFor, type SubjectPlan } from '../src/lesson/tracks';
 import { useAppLanguage, type AppLanguage } from '../src/lib/i18n';
+import { QUICK_CHECK, religionWaits } from '../src/lib/build';
+import { ideasForParent, capital } from '../src/path/ideas';
 import { startingPoint } from '../src/path/check';
 import { Button } from '../src/ui/Button';
-import { DraftsNote, DraftTag } from '../src/ui/Drafts';
+import { ArabicOnly, DraftsNote, DraftTag } from '../src/ui/Drafts';
+import { Ideas } from '../src/ui/Ideas';
 import { Reading, Text } from '../src/ui/Text';
 import { VoiceChoice } from '../src/ui/VoiceChoice';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
 import { useNames } from '../src/ui/words';
 
-const capital = (text: string) => text[0].toUpperCase() + text.slice(1);
 /** Dates in the app's language, with the same digits as everywhere else in the app. */
 const DATES: Record<AppLanguage, string> = { en: 'en-GB', ar: 'ar-EG-u-nu-latn', fr: 'fr-FR' };
 
@@ -54,8 +57,8 @@ export default function ParentsScreen() {
           <>
             <View style={styles.top}>
               <Text style={styles.line}>{t('parents.finished', { count: summary.finished })}</Text>
-              <Text style={styles.line}>{t('parents.alone', { count: summary.alone, total: summary.solved })}</Text>
-              <Text style={styles.line}>{t('recap.parentHints', { count: summary.hints })}</Text>
+              <Text style={styles.line}>{t('parents.aloneNote')}</Text>
+              <Text style={styles.line}>{t('parents.hintNote')}</Text>
             </View>
             {summary.solved > 0 && (
               <View style={styles.section}>
@@ -83,14 +86,14 @@ export default function ParentsScreen() {
 
         <View style={styles.section}>
           <Text style={styles.heading} accessibilityRole="header">{t('parents.next')}</Text>
+          <DraftsNote />
           {review.length > 0 && <Text style={styles.line}>{t('parents.reviewFirst', { count: review.length })}</Text>}
           {plans.map((p) => (
-            <SubjectNews key={p.subject} plan={p} rows={summary.lessons.filter((l) => l.lesson.subject === p.subject)} />
+            <SubjectNews key={p.subject} child={child} plan={p} rows={summary.lessons.filter((l) => l.lesson.subject === p.subject)} />
           ))}
-          <DraftsNote />
         </View>
 
-        {takesCheck(child) && <Start child={child} />}
+        {QUICK_CHECK && takesCheck(child) && <Start child={child} />}
         <View style={styles.section}>
           <Text style={styles.heading} accessibilityRole="header">{t('voice.title', { name: child.name })}</Text>
           <VoiceChoice allowed={child.voice} onChoose={(voice) => updateChild((c) => ({ ...c, voice }))} />
@@ -112,23 +115,27 @@ export default function ParentsScreen() {
 }
 
 /** One subject: what comes next and why, then every lesson played in it. */
-function SubjectNews({ plan: { subject, status, plan }, rows }: { plan: SubjectPlan; rows: LessonSummary[] }) {
+function SubjectNews({ child, plan: { subject, status, plan }, rows }: { child: Child; plan: SubjectPlan; rows: LessonSummary[] }) {
   const { t } = useTranslation();
-  const { subjectName } = useNames();
+  const { subjectName, lowerGrade } = useNames();
+  const lower = plan.next && lowerGrade(child, plan.next);
+  const waits = status === 'none' && isReligion(subject) && religionWaits();
   return (
     <View style={styles.subject}>
       <Text style={styles.subjectName} accessibilityRole="header">{subjectName(subject)}</Text>
+      <ArabicOnly system={child.system} subject={subject} />
       {plan.next && plan.reason ? (
         <>
           <Text style={styles.topic}>{plan.next.guided.topic}</Text>
           <DraftTag lesson={plan.next} />
+          {lower && <Text style={styles.note}>{lower}</Text>}
           <Text style={styles.note}>{t(`parents.why.${plan.reason}`, { topic: plan.helpsWith?.guided.topic })}</Text>
         </>
       ) : (
-        <Text style={styles.note}>{t(status === 'done' ? 'parents.nextNone' : 'parents.noLessonYet')}</Text>
+        <Text style={styles.note}>{t(waits ? 'app.religionWaiting' : status === 'done' ? 'parents.nextNone' : 'parents.noLessonYet')}</Text>
       )}
       {rows.map((l) => (
-        <LessonRow key={l.lesson.id} row={l} />
+        <LessonRow key={l.lesson.id} system={child.system} row={l} />
       ))}
     </View>
   );
@@ -150,10 +157,11 @@ function Start({ child }: { child: Child }) {
 
 function ClassTopic({ child, chosen }: { child: Child; chosen: string | undefined }) {
   const { t } = useTranslation();
+  const { lowerGrade } = useNames();
   const topics = classTopics(LESSONS, planFor(child));
   if (topics.length === 0) return null;
   const known = topics.some((l) => l.id === chosen) ? chosen : undefined;
-  const choices = [{ id: undefined, topic: t('parents.classNone') }, ...topics.map((l) => ({ id: l.id, topic: l.guided.topic }))];
+  const choices = [{ id: undefined, topic: t('parents.classNone') }, ...topics.map((l) => ({ id: l.id, topic: [l.guided.topic, lowerGrade(child, l)].filter(Boolean).join('. ') }))];
   return (
     <View style={styles.section}>
       <Text style={styles.heading} accessibilityRole="header">{t('parents.class')}</Text>
@@ -175,11 +183,13 @@ function ClassTopic({ child, chosen }: { child: Child; chosen: string | undefine
   );
 }
 
-function LessonRow({ row }: { row: LessonSummary }) {
+function LessonRow({ system, row }: { system: Child['system']; row: LessonSummary }) {
   const { t } = useTranslation();
   const { gradeName, subjectName } = useNames();
-  const system = useChild()?.system ?? 'american';
-  const { recap, solved, total, lesson } = row;
+  const { lesson } = row;
+  const progress = useProgress().lessons[lesson.id];
+  const run = progress?.finished.at(-1) ?? progress?.open;
+  const ideas = ideasForParent(lesson, run?.log ?? []);
   const date = new Date(`${row.on}T12:00:00`).toLocaleDateString(DATES[useAppLanguage()], { day: 'numeric', month: 'long' });
   return (
     <View style={styles.lesson}>
@@ -187,17 +197,11 @@ function LessonRow({ row }: { row: LessonSummary }) {
       <DraftTag lesson={lesson} />
       <Text style={styles.note}>{t('parents.subjectGrade', { grade: gradeName(system, lesson.grade), subject: subjectName(lesson.subject) })}</Text>
       <Text style={styles.line}>
-        {row.finished ? t('parents.lessonFinished', { date }) : t('parents.lessonOpen', { count: solved, total })}
+        {row.finished ? t(ideas.notYet.length > 0 ? 'parents.lessonToEnd' : 'parents.lessonFinished', { date }) : t('parents.lessonOpen')}
         {row.again && ` ${t('parents.lessonAgain')}`}
       </Text>
-      {solved > 0 && (
-        <Text style={styles.line}>
-          {t('recap.parentAlone', { count: recap.alone.length, total: solved })} {t('recap.parentHints', { count: recap.hints })}
-        </Text>
-      )}
-      {recap.askedForAnswer > 0 && <Text style={styles.line}>{t('recap.parentAsked', { count: recap.askedForAnswer })}</Text>}
+      <Ideas ideas={ideas} />
       {row.reviews.total > 0 && <Text style={styles.line}>{t('parents.review', { count: row.reviews.total, alone: row.reviews.alone })}</Text>}
-      {row.firstAlone !== undefined && <Text style={styles.line}>{t('parents.firstTime', { count: row.firstAlone, total })}</Text>}
     </View>
   );
 }
@@ -209,7 +213,7 @@ const styles = StyleSheet.create({
   top: { gap: 4, backgroundColor: color.sand, borderRadius: 20, padding: 16 },
   section: { gap: 6 },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  choice: { minHeight: 48, justifyContent: 'center', borderWidth: 2, borderColor: color.line, borderRadius: 16, paddingHorizontal: 14 },
+  choice: { minHeight: 48, maxWidth: '100%', paddingVertical: 8, justifyContent: 'center', borderWidth: 2, borderColor: color.line, borderRadius: 16, paddingHorizontal: 14 },
   chosen: { borderColor: color.ink, backgroundColor: color.sand },
   subject: { gap: 4, paddingTop: 10, borderTopWidth: 2, borderTopColor: color.line },
   subjectName: { fontFamily: font.bold, fontSize: 15, lineHeight: 21, color: color.tealDeep },

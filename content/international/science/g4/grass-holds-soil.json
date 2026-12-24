@@ -44,7 +44,7 @@
   "guided": {
     "topic": "Water and soil",
     "opening": {
-      "say": "Quick guess first. You pour water on a sloping tray of bare soil. What happens to the soil?",
+      "say": "A guess first. It doesn't count. You pour water on a sloping tray of bare soil. What happens to the soil?",
       "board": { "kind": "table", "head": ["", "Tray A", "Tray B"], "rows": [["Slope", "same", "same"], ["Cover", "grass", "bare"]] },
       "options": [
         { "text": "Some washes away", "reply": "Okay, keep that guess. We'll test it.", "match": ["washes away", "it moves", "goes down", "goes with the water"] },
@@ -149,7 +149,7 @@
         "board": { "kind": "table", "head": ["", "Plate C", "Plate D"], "rows": [["Sand", "dry", "dry"], ["Cover", "none", "pebbles"]] }
       },
       {
-        "say": "He fans both plates the same way, away from everyone's eyes. More sand flies off plate C.",
+        "say": "An adult fans both plates the same way, outside, while Adam stands well back. More sand flies off plate C.",
         "board": { "kind": "table", "head": ["", "Plate C", "Plate D"], "rows": [["Cover", "none", "pebbles"], ["Sand lost", "a lot", "a little"]] },
         "show": { "focus": [1] }
       },

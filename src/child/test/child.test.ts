@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { newCheck } from '../../path/check.ts';
 import { subjectsFor } from '../../catalog/catalog.ts';
-import { carrySubjects, moveTo, parseChild, planFor, setUp, takesCheck, type Child } from '../child.ts';
+import { carrySubjects, moveTo, notInApp, parseChild, planFor, setUp, takesCheck, type Child } from '../child.ts';
 
 const check = { ...newCheck(5), days: ['2027-01-05'], answers: [{ item: 'x', level: 4, role: 'scored' as const, outcome: 'wrong' as const, session: 1 }] };
 const nour: Child = { name: 'Nour', sayAs: 'Noor', system: 'american', grade: 5, subjects: ['english', 'math', 'science'], lang: 'en', voice: true, met: true, check };
@@ -62,4 +62,11 @@ test('a new grade brings its own subjects, and what a parent switched off stays 
   const next = carrySubjects({ ...omar, subjects: [...omar.subjects] }, 'national', 4);
   assert.deepEqual(next, subjectsFor('national', 4).filter((s) => s !== 'english' && s !== 'religion-christian'));
   assert.ok(carrySubjects({ ...omar, subjects: ['religion-islamic'] }, 'french', 4).length > 0);
+});
+
+test('setup can say which school subjects the app does not have', () => {
+  assert.deepEqual(notInApp('american', 5), ['arabic', 'french', 'social-studies', 'ict', 'religion']);
+  assert.deepEqual(notInApp('french', 5), ['arabic', 'english', 'social-studies', 'ict', 'religion']);
+  assert.deepEqual(notInApp('national', 5), []);
+  for (const system of ['american', 'british', 'ib', 'french'] as const) for (const s of notInApp(system, 4)) assert.ok(!(subjectsFor(system, 4) as string[]).includes(s));
 });

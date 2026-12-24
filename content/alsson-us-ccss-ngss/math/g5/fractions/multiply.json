@@ -55,7 +55,7 @@
       "hints": [
         "First count the tomato pieces. What is half of 6?",
         "Now count every piece in the garden, planted or empty. That goes on the bottom.",
-        "Half of the 6 planted pieces goes on top. All the pieces in the garden go underneath."
+        "Another one: 4 pieces out of 10 are planted, and half of those are carrots. Half of 4 is 2, and the whole has 10, so 2/10. Now do yours."
       ],
       "key_check": "1/2*3/4"
     }
@@ -139,7 +139,7 @@
         "hints": [
           "If you eat half of your sandwich, is that more or less than the sandwich?",
           "The tomatoes only fill some of the planted part.",
-          "Half of an amount is only part of it. So is it bigger or smaller?"
+          "Another one: a third of 9 sweets is 3 sweets, which is not more than 9. Now picture taking half of your 3/4."
         ],
         "win": "Right. Part of something is smaller than all of it."
       },
@@ -185,7 +185,7 @@
         "hints": [
           "Cut the empty piece too. The whole garden has to match.",
           "The garden had 4 pieces. Each one becomes 2.",
-          "Count in 2s, once for each of the 4 pieces."
+          "Another one: a bar of 3 pieces, each cut in 2, becomes 2, 4, 6 pieces. Now count the same way for your garden."
         ],
         "hint_shows": [
           {
@@ -254,7 +254,7 @@
         "hints": [
           "How many equal pieces is the whole garden cut into?",
           "Count the empty pieces too, not just the planted ones.",
-          "The name comes from all 8 pieces in the garden."
+          "Another one: a bar cut into 10 equal pieces has tenths, so 1 piece is a tenth. Now name 1 piece of your garden."
         ],
         "hint_shows": [
           {
@@ -282,7 +282,7 @@
       {
         "id": "final",
         "skill": "ma.g5.fractions.multiply",
-        "figured_out": "The homework answer",
+        "figured_out": "The lesson's question",
         "practise": "finding a fraction of a fraction",
         "say": "6 small pieces are planted, and half of those are tomatoes. What fraction of the whole garden is that?",
         "bars": [
@@ -306,7 +306,7 @@
         "hints": [
           "First count the tomato pieces. What is half of 6?",
           "Now count every piece in the garden, planted or empty. That goes on the bottom.",
-          "Half of the 6 planted pieces goes on top. All the pieces in the garden go underneath."
+          "Another one: 4 pieces out of 10 are planted, and half of those are carrots. Half of 4 is 2, and the whole has 10, so 2/10. Now do yours."
         ],
         "hint_shows": [
           null,
@@ -387,7 +387,7 @@
         "hints": [
           "What does \"half of\" do to an amount?",
           "2 x 3/4 would be bigger. What is different about 1/2 x 3/4?",
-          "We multiplied by a number smaller than 1. So how much of 3/4 did we take?"
+          "Another one: a third of 6 sweets is 2 sweets. We kept just some of the 6. Now what did we do with the 3/4?"
         ],
         "hint_shows": [
           {
@@ -505,7 +505,7 @@
         "hints": [
           "Cut what's left into 3 equal pieces. Now cut the missing half the same way.",
           "How many pieces like that would the whole cake have?",
-          "Omar ate 1 piece. Put the number of pieces in the whole cake underneath."
+          "Another one: 1/2 of a pie is left, and Nour eats 1/4 of that. The whole pie holds 8 pieces like hers, so it is 1/8. Now count yours."
         ],
         "win": "Yes, 1/6 of the whole cake.",
         "win_bars": [
@@ -546,7 +546,7 @@
         "hints": [
           "Look at the coloured pieces. What is half of them?",
           "The whole class is still 5 pieces. That goes underneath.",
-          "Half of the 4 coloured pieces goes on top. All the pieces in the class go underneath."
+          "Another one: 6/7 of a class likes art, and half of them paint. Half of 6 is 3, out of the whole 7, so 3/7. Now do yours."
         ],
         "win": "Yes, 2/5 of the whole class.",
         "win_bars": [
@@ -572,7 +572,7 @@
         "hints": [
           "Cut what's left into 3 equal pieces. Now cut the missing half the same way.",
           "How many pieces like that would the whole cake have?",
-          "Omar ate 1 piece. Put the number of pieces in the whole cake underneath."
+          "Another one: 1/2 of a pie is left, and Nour eats 1/4 of that. The whole pie holds 8 pieces like hers, so it is 1/8. Now count yours."
         ],
         "key_check": "1/3*1/2"
       },
@@ -586,7 +586,7 @@
         "hints": [
           "Look at the coloured pieces. What is half of them?",
           "The whole class is still 5 pieces. That goes underneath.",
-          "Half of the 4 coloured pieces goes on top. All the pieces in the class go underneath."
+          "Another one: 6/7 of a class likes art, and half of them paint. Half of 6 is 3, out of the whole 7, so 3/7. Now do yours."
         ],
         "key_check": "1/2*4/5"
       }

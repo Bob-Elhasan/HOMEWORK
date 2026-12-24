@@ -8,7 +8,9 @@ import { LESSONS } from '../src/lesson/lessons';
 import { setClassLesson } from '../src/lesson/progress';
 import { updateProgress } from '../src/lesson/progress-store';
 import { classTopics } from '../src/lesson/tracks';
-import { SayRow, TalkScreen, type Option } from '../src/ui/TalkScreen';
+import { QUICK_CHECK } from '../src/lib/build';
+import { DraftsNote } from '../src/ui/Drafts';
+import { TalkScreen, type Option } from '../src/ui/TalkScreen';
 import { useNames } from '../src/ui/words';
 
 type Step = 'ready' | 'hello' | 'name' | 'fixName' | 'grade' | 'privacy' | 'topic';
@@ -17,7 +19,7 @@ const TOPICS_SHOWN = 5;
 /** The child's first minutes: who Eko is, who sees what, and what class is on. */
 export default function MeetScreen() {
   const { t } = useTranslation();
-  const { gradeName } = useNames();
+  const { gradeName, lowerGrade } = useNames();
   const router = useRouter();
   const child = useChild();
   const [{ step, unclear, turn }, setAt] = useState<{ step: Step; unclear: boolean; turn: number }>({ step: 'ready', unclear: false, turn: 0 });
@@ -29,11 +31,11 @@ export default function MeetScreen() {
   const toParent = () => router.replace('/setup');
 
   // Topics from the child's own subjects, shown without grades.
-  const topics = classTopics(LESSONS, planFor(child), TOPICS_SHOWN).map((lesson) => ({ id: lesson.id, topic: lesson.guided.topic }));
+  const topics = classTopics(LESSONS, planFor(child), TOPICS_SHOWN).map((lesson) => ({ id: lesson.id, topic: lesson.guided.topic, from: lowerGrade(child, lesson) }));
   const start = (lessonId?: string) => {
     updateChild((c) => ({ ...c, met: true }));
     updateProgress((p) => setClassLesson(p, lessonId));
-    router.replace(lessonId ? `/lesson/${lessonId}` : takesCheck(child) ? '/check' : '/');
+    router.replace(lessonId ? `/lesson/${lessonId}` : QUICK_CHECK && takesCheck(child) ? '/check' : '/');
   };
   /** With no lesson to offer yet, there is nothing to ask about. */
   const askTopic = () => (topics.length > 0 ? go('topic') : start());
@@ -47,7 +49,7 @@ export default function MeetScreen() {
     privacy: { options: [{ label: t('meet.gotIt'), kind: 'primary', onPress: askTopic }], heard: (text) => (yesOrNo(text) ? askTopic() : unsure()) },
     topic: {
       options: [
-        ...topics.map(({ id, topic }) => ({ label: topic, onPress: () => start(id) })),
+        ...topics.map(({ id, topic, from }) => ({ label: from ? `${topic}. ${from}` : topic, onPress: () => start(id) })),
         { label: t('meet.notSure'), kind: 'quiet' as const, onPress: () => start() },
       ],
       heard: (text) => {
@@ -86,18 +88,20 @@ export default function MeetScreen() {
       onSaid={heard}
       unclear={unclear}
       onLeave={toParent}
-    >
-      {step === 'fixName' && (
-        <SayRow
-          label={t('meet.soundsLike')}
-          send={t('meet.tryIt')}
-          start={sayAs}
-          onSend={(text) => {
-            updateChild((c) => ({ ...c, sayAs: text.trim().slice(0, MAX_NAME) }));
-            go('name');
-          }}
-        />
-      )}
-    </TalkScreen>
+      board={step === 'topic' && <DraftsNote />}
+      box={
+        step === 'fixName'
+          ? {
+              label: t('meet.soundsLike'),
+              send: t('meet.tryIt'),
+              start: sayAs,
+              onSend: (text) => {
+                updateChild((c) => ({ ...c, sayAs: text.trim().slice(0, MAX_NAME) }));
+                go('name');
+              },
+            }
+          : undefined
+      }
+    />
   );
 }

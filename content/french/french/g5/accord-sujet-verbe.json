@@ -71,7 +71,7 @@
           ]
         },
         "hints": [
-          "Commence ta réponse par « Ce sont... » et donne tout le groupe.",
+          "Commence par « Ce sont... » et finis par « qui sont sur le canapé ».",
           "Le canapé est l'endroit. Cherche qui s'y installe, avec tous les mots qui vont ensemble.",
           "Dans « Les clés de la maison brillent », le sujet est tout le groupe « Les clés de la maison ». Fais pareil ici."
         ],
@@ -82,7 +82,7 @@
         "skill": "fr.g5.orthographe.accord-sujet-verbe",
         "figured_out": "Le noyau du sujet est « chats »",
         "practise": "trouver le noyau d'un groupe sujet",
-        "say": "Dans ce groupe, un mot est le noyau : il commande tout. Lequel ?",
+        "say": "Dans ce groupe, un mot est le nom noyau : il commande tout. Lequel ?",
         "board": { "kind": "text", "lines": ["Les chats de ma voisine"] },
         "answer": {
           "type": "choice",
@@ -104,12 +104,12 @@
         "figured_out": "Le groupe sujet se remplace par « ils »",
         "practise": "remplacer un groupe sujet par un pronom pour accorder le verbe",
         "say": "Par quel pronom peut-on remplacer « Les chats de ma voisine » ?",
-        "board": { "kind": "cards", "cards": [{ "text": "nous" }, { "text": "vous" }, { "text": "ils" }, { "text": "elles" }] },
+        "board": { "kind": "cards", "cards": [{ "text": "nous" }, { "text": "ils" }, { "text": "elles" }] },
         "answer": {
           "type": "choice",
           "options": [
-            { "text": "ils", "correct": true, "match": ["il", "ils au pluriel", "ils avec un s"] },
-            { "text": "elles", "match": ["elle", "elles au pluriel", "elles avec un s"] },
+            { "text": "ils", "correct": true, "match": ["ils au pluriel", "ils avec un s"] },
+            { "text": "elles", "match": ["elles au pluriel", "elles avec un s"] },
             { "text": "nous", "match": ["le pronom nous"] }
           ]
         },
@@ -131,6 +131,7 @@
           "type": "text",
           "question_id": "q1",
           "replies": {
+            "dorme": "À l'oreille, c'est juste. Avec « ils », quelles lettres écrit-on à la fin ?",
             "dort": "« dort » va avec un sujet au singulier. Est-ce la voisine qui est sur le canapé ?",
             "dormirent": "« dormirent » raconte le passé. La consigne demande le présent.",
             "dormons": "« dormons » va avec « nous ». Ici, quel pronom as-tu trouvé ?"
@@ -194,7 +195,7 @@
           "type": "text",
           "question_id": "q3",
           "replies": {
-            "viennent": "Ce serait le cas si les amis venaient. Cherche le noyau du groupe sujet."
+            "viennent": "« viennent » irait avec « mes amis ». Cherche le noyau du groupe sujet."
           }
         },
         "hints": [

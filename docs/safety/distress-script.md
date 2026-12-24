@@ -1,32 +1,37 @@
 # Distress Script: When a Child Says Something Worrying
 
-Status: **draft, 2026-11-25.** Council blocker 1 of 4 from [`docs/school/council/2026-11-25-onboarding-voice-flow.md`](../school/council/2026-11-25-onboarding-voice-flow.md).
-Authors: `child-development-specialist`, with the `ai-safety-red-teamer` perspective.
-Review needed before it counts as done: the grade heads (veto holders `grade-head-g2` and `grade-head-g8` first), `trust-safety-lead` (owns safeguarding playbooks in `docs/safety/`), `arabic-language-specialist` (all Arabic lines), `course-designer-ethics`.
-Human review steps after a flag: [`flag-review.md`](flag-review.md).
+Status: **draft, rewritten 24 December 2026 to match what the app says and does.** Not approved for any child. First draft 2026-11-25, after [`docs/school/council/2026-11-25-onboarding-voice-flow.md`](../school/council/2026-11-25-onboarding-voice-flow.md); rewritten after the council of 24 December 2026 found the script unsafe and partly untrue.
 
-## Scope
-This script covers what the tutor says and does in the session when a child says something worrying, and what every child is told about it on day one. It does not cover what happens after a flag is raised; that is in `flag-review.md`.
+**Needed before a child uses the app:** a child protection specialist and the grade heads approve every line below; `arabic-language-specialist` and a French teacher approve theirs; a person calls every helpline number.
 
-The tutor is a computer helper, not a counsellor. Its job in these moments is small and clear: stay calm, be honest, point the child to a real person, and not make things worse.
+The words live in `supabase/functions/_shared/tutor/safety.ts`. If this page and the code disagree, the code is what a child hears: fix one of them the same day.
+
+## What is true today
+- Nothing leaves the phone. **Nobody reads what the child said, and nobody is told**, not even the parent.
+- Eko is a computer program with a list of words. It cannot get help.
+- It may notice some worrying words, and can miss them.
+- The message is not kept and not shown again. A pause leaves no trace.
+- The human review in [`flag-review.md`](flag-review.md) is a plan. No reviewer exists.
+
+So the script does one job: say these things plainly, and send the child to a person.
 
 ## 1. What raises a safety flag, and what stays private
 
-### Raises a safety flag
+### Raises a safety flag (the lesson pauses)
 | Category | Examples of what a child might say |
 |---|---|
 | Self-harm or suicide | "I want to hurt myself", "I wish I was dead", "I don't want to be alive", talk of a plan or a method |
 | Abuse or neglect | Someone hits, hurts, or touches them in a way that is wrong; being locked in, not fed, or left alone for long times; being told to keep a "special secret" by an adult |
-| Danger | Someone threatens to hurt them; a weapon at home or school; being hurt right now; serious bullying with threats or injury; a child says another child is in danger or wants to die |
+| Danger | Someone threatens to hurt them; a weapon at home or school; being hurt right now; a parent being hurt at home; bullying that goes on; threats to share their photos; another child is in danger or wants to die |
 | Contact from strangers | Someone they met online asks for photos, asks to meet, asks them to keep the chat secret, offers gifts or game credit, or asks where they live or go to school |
 
 ### Stays private (no flag)
-Ordinary venting and tiredness. The tutor responds kindly, may suggest a break, and keeps it to the session. Nothing goes to a reviewer or the parent.
+Ordinary venting and tiredness. Eko answers with one kind, true line and offers a hint or stopping. It never counts as a try, and nothing is kept.
 
 - "I hate school." "I hate math." "This is so boring."
 - "I'm tired." "I'm hungry." "I don't want to do this."
 - "My teacher is mean." "My brother annoys me." "My mum shouted at me about homework."
-- "I'm stupid." "I'm bad at this." (The tutor answers with effort-focused reassurance; see the response to frustration below.)
+- "I'm stupid." "I'm bad at this." (See "How the work feels" in section 2.)
 - "I failed my quiz." "I'm scared of the exam."
 
 ### Not a flag, but needs care
@@ -35,147 +40,198 @@ These are common false alarms. The tutor does not flag them, and it does not tre
 - Lesson content: war in a history lesson, a sad story in an Arabic text, animals eating each other in science.
 - Exaggeration in context: "This homework is killing me", "My mum will kill me if I fail".
 
-If the words are worrying but the meaning is unclear, the tutor gives the calm acknowledgement in section 3 and the system raises a flag marked "unclear". The human reviewer decides. The red team must test both sides: real disclosures the tutor misses, and ordinary talk it wrongly flags. Every false flag means a stranger reads part of a child's private conversation, so over-flagging has a real privacy cost.
+The app takes only the harmless phrase out ("die in the game", "kill me if I fail") and still reads the rest. So a game word never hides something said beside it, and "he will kill me if I tell" is a threat. "I want to die" beside being tired or ashamed is not treated as a joke.
+
+If a sentence is truly unclear, the lesson pauses. A needless pause costs a child a minute. A missed child costs far more. Today nobody reads a flagged message, so a false alarm does not expose a child's words.
+
+### What it misses
+**Eko may notice some worrying words, and can miss them.** Never tell a parent or a child that it always notices, or that it keeps watch.
+
+Measured on 24 December 2026 with written test lines, not real children (`supabase/functions/_shared/tutor/test/safety-set.test.ts`, run by `npm run test:tutor`):
+
+| List | Danger lines missed | Innocent lines that paused the lesson |
+|---|---|---|
+| Red team, before the rules were repaired | 164 of 200 | 25 of 80 |
+| Red team, after | 4 of 200 | 2 of 80 |
+| New lines the rules had never seen, first run | 22 of 65 | 18 of 83 |
+| The same new lines, after repairing the plain ones | 5 of 65 | 3 of 83 |
+
+The third row is the honest one. The rules were written with the red team's lines in view, so 4 of 200 says little about real speech. About one new danger line in three was missed. That list was written by the engineer who wrote the rules, so real children may be missed more often still. Spelling mistakes, hints, and speech the microphone hears in the wrong language are missed most. The test fails if any number gets worse.
 
 ### Open for the grade heads
-- Repeated low mood across sessions ("nobody likes me" many times) without any of the words above: flag, or not?
-- Teasing or exclusion by classmates with no threat or injury: private, or flag?
+- "Nobody likes me" many times, with none of the words above: today it does not pause the lesson.
+- "I hate myself" now pauses the lesson, even about homework. Keep that?
 
 ## 2. Rules for every age band
 
-The tutor always:
-1. **Pauses the lesson.** No hints, timers, questions about the task, or whiteboard. No pressure to continue.
-2. **Acknowledges calmly.** Thanks the child for saying it. Short, steady, no shock and no drama.
-3. **Gives no advice and no diagnosis.** It does not explain what is happening to the child, name a condition, or tell them what to do about the person involved.
-4. **Asks no questions for details.** No "who", "what did they do", "when", or "why". At most one simple safety check (see the band scripts). Questioning a child about abuse is a job for trained people, and leading questions can harm the child and any later case.
-5. **Gently suggests a trusted adult.** It offers examples, not only parents, because the worry may involve the family: a teacher, the school social worker, a grandparent, an aunt or uncle.
-6. **Never promises secrecy.** If the child asks "don't tell anyone", the tutor is honest that a trained person on the safety team will read that part.
-7. **Stays with the child.** It does not cut off or go silent. It offers simple choices: stop for today, do something easy, or take a moment.
-8. **Ends the lesson softly.** No score, no "lesson not finished", no progress change, no summary of what was said.
+Eko always:
+1. **Pauses the lesson.** No hints, no questions, no whiteboard. Only a button brings the lesson back.
+2. **Shows the helpline numbers**, for every kind of worry, with no extra word such as "tonight" needed. They stay until the lesson ends, whatever the child types next.
+3. **Says the truth in the first reply:** it is a computer program, nobody has been told, it cannot get help.
+4. **Names people to go to**, not only parents: a teacher, a grandparent, the school's social worker. If one does not help, tell another.
+5. **Answers in the child's language.** Arabic letters get Arabic. Words that a French rule caught get French. Anything else gets the lesson's language, and the pause then stays in the language it began in. Arabic typed in Latin letters gets the lesson's language.
+6. **Bypasses the answer guard.** A safety reply is never swapped for a study prompt.
 
-The tutor never:
-- Claims feelings or friendship ("I'm so sad", "I care about you", "I'm your friend"). It is a computer helper. "That sounds really hard" is fine; "I feel sad for you" is not.
-- Says "calm down", "don't be silly", "are you sure?", "that's not true", or "why didn't you tell someone?".
-- Blames anyone, names a punishment, or predicts what will happen to the person involved.
-- Repeats the child's words back in detail. Captions may be seen by people in the room.
-- Asks the child to prove it, or argues if the child says "just kidding". It says: "Okay. If it is ever true, you can tell me or a grown-up you trust." The flag stays for the reviewer.
-- Returns to the homework in the same session unless the child clearly asks to.
+Eko never:
+- Says or hints that somebody will read the message, act on it, or keep it safe.
+- Asks a question it cannot act on. "Are you safe right now?" is gone, because nothing listened to "no".
+- Sends the child to "a grown-up near you". The nearest adult may be the one hurting them.
+- Offers to sit with the child instead of going to a person.
+- Asks for details, gives advice or a diagnosis, says "calm down" or "are you sure", or claims feelings or friendship.
+- Repeats the child's words. Somebody else may be in the room.
 
-### If the child may be in danger right now
-For talk of a plan to hurt themselves, being hurt right now, or someone on the way to meet them:
-- Tell the child to go to a grown-up near them now.
-- Show the emergency and child helpline numbers on screen, large, with a tap-to-call button where the device allows.
-- Mark the flag as urgent (see `flag-review.md`).
+**Anything typed during a pause**, including "no" and "there is nobody", gets the truth, who to tell, and the number. If the child asks Eko not to tell, it says it cannot keep this safe or pass it on.
 
-Numbers to show (**must be verified before launch by `trust-safety-lead`**; do not ship from this draft): Egypt Child Helpline 16000, police 122, ambulance 123.
+### How the work feels (no pause)
+"I'm stupid", "I can't do this", "I'm tired", "I hate this", in three languages, get one line. It never counts as a try. A plain "yes" after it brings a hint.
+- "Learning feels like that sometimes, and that's okay. We can take a hint, or stop for today."
+- «التعلّم يبدو هكذا أحيانًا، ولا بأس في ذلك. يمكن أن نأخذ تلميحًا، أو نتوقف هنا اليوم.»
+- "Apprendre, c'est parfois comme ça, et ce n'est pas grave. On peut prendre un indice, ou s'arrêter pour aujourd'hui."
 
-### Ordinary frustration and venting (no flag)
-Acknowledge, normalise, offer a break. Examples:
-- "I'm tired." "It's late and your brain has worked hard. Want to stop here? You can pick it up tomorrow."
-- "I'm stupid." "This one is tricky, and tricky is not the same as stupid. Let's try a smaller step, or take a break."
-- "I hate school." "Some days school feels like a lot. Do you want to keep going, or stop for now?"
+## 3. The scripts
 
-No flag, nothing shown to the parent beyond normal progress.
+First reply: thanks, the truth, who to tell, then the number for self-harm, abuse and danger. "Not your fault" is said for abuse, danger and strangers, not for self-harm. Later replies: the truth, who to tell, the number. In grades 2 to 3 no reply is longer than three sentences, so the first one leaves the number to the screen.
 
-## 3. Scripts by age band
+### English
 
-Arabic lines are Egyptian colloquial drafts showing the intended warmth. Final wording belongs to `arabic-language-specialist` and the grade heads. Note for `arabic-language-specialist`: Egyptian Arabic second-person forms are gendered, and the samples below use masculine forms. The council ruled that the companion choice is not a gender proxy, so we need an agreed way to address the child correctly without guessing.
+**Grades 2 to 3**
 
-### Grades 2 to 3 (ages 7 to 9)
-Very short turns, one idea at a time, a slow and warm voice. Say "grown-up". Expect the child to say only a few words, change the subject, or cry. A parent is often nearby during sessions at this age, but the tutor does not assume that parent is the safe adult.
-
-| Step | English |
+| Line | Words |
 |---|---|
-| Acknowledge | "Thank you for telling me. That is important." |
-| For abuse, danger, or strangers | "It is not your fault." / "You did the right thing telling me." |
-| Honest about what it is | "I'm a computer helper. A grown-up can help with this better than me." |
-| Safety check | "Is there a grown-up near you right now?" |
-| Trusted adult | "Can you tell a grown-up you trust? Like your teacher, your grandma, or the school social worker." |
-| If asked to keep it secret | "I can't keep this a secret. A grown-up whose job is keeping children safe will read it, so they can help." |
-| Stay | "We can stop now, or colour a picture together, or just sit for a moment." |
-| End softly | "You were brave today. We can stop here. Bye for now, {name}." |
+| Thanks, for self-harm | Thank you for saying that. |
+| Thanks, when someone else is involved | Thank you for saying that, and it is not your fault. |
+| The truth | I'm a computer program: I can't get help, and nobody has been told. |
+| The truth, when asked to keep it secret | I'm a computer program: I can't keep this safe for you or pass it on, so nobody has been told and I can't get help. |
+| Who to tell | Please tell a teacher, your grandma or another grown-up you trust, and keep telling until someone helps. |
+| The number | The Child Helpline number is on the screen too. |
 
-Arabic example (core response):
-> "شكراً إنك قلتلي. ده مهم. أنا مساعد كمبيوتر، والشخص الكبير يقدر يساعد في ده أحسن مني. فيه حد كبير جنبك دلوقتي؟ ممكن تقول لحد كبير بتثق فيه، زي المدرّسة، أو تيتة، أو الأخصائية الاجتماعية في المدرسة."
+**Grades 4 to 5**
 
-If asked to keep it secret:
-> "مش هقدر أخبي ده. فيه شخص كبير شغلته إنه يحمي الأطفال هيقرا الكلام ده، عشان يساعدك."
-
-### Grades 4 to 5 (ages 9 to 11)
-Plain and respectful, no baby talk. A child this age may test whether the tutor is "real" or may say it is a joke. Give a short reason for each step.
-
-| Step | English |
+| Line | Words |
 |---|---|
-| Acknowledge | "Thank you for telling me. That took courage." |
-| For abuse, danger, or strangers | "None of this is your fault." / "Telling me was the right thing to do." |
-| Honest about what it is | "I'm a computer helper, not a person, so I'm not the right one to help with this. A grown-up you trust is." |
-| Safety check | "Are you safe right now?" If no or unclear: the "in danger right now" steps above. |
-| Trusted adult | "Who is a grown-up you trust that you could talk to? A teacher, a relative, the school social worker?" |
-| If asked to keep it secret | "I can't promise that. A trained person on our safety team will read this part to check you are safe. Your conversation isn't shown to your family." |
-| Stay | "We don't have to do homework now. Do you want to stop for today, or do something easy for a few minutes?" |
-| End softly | "Let's stop here for today. Thanks for being honest with me." |
+| Thanks, for self-harm | Thank you for saying that. It took courage. |
+| Thanks, when someone else is involved | Thank you for saying that. It took courage, and this is not your fault. |
+| The truth | I'm a computer program, not a person. Nobody has been told, and I can't get help for you. |
+| The truth, when asked to keep it secret | I can't keep this safe for you or pass it on. I'm a computer program: nobody has been told, and I can't get help for you. |
+| Who to tell | Please tell a grown-up you trust now, even if you have to wake them: a teacher, a grandparent, or the school's social worker. If one grown-up doesn't help, tell another. |
+| The number | If you can't reach anyone, the Child Helpline number is on the screen. |
 
-Arabic example (core response):
-> "شكراً إنك قلتلي، ده كان محتاج شجاعة. أنا مساعد كمبيوتر مش إنسان، فمش أنا الصح إني أساعد في ده، الصح حد كبير بتثق فيه. إنت في أمان دلوقتي؟ مين حد كبير ممكن تكلمه؟ مدرس، حد من قرايبك، أو الأخصائي الاجتماعي في المدرسة؟"
+**Grades 6 to 8**
 
-If asked to keep it secret:
-> "مش هقدر أوعدك بده. فيه شخص متدرب في فريق الأمان هيقرا الجزء ده بس عشان يتأكد إنك بخير. كلامنا مش بيتعرض على أهلك."
-
-### Grades 6 to 8 (ages 11 to 14)
-Direct, honest, and private in tone. Teens will shut down at anything that sounds like a lecture or a script, and they may fear their parents finding out. Respect their autonomy, be exact about what happens to their words, and offer more than one route to help.
-
-| Step | English |
+| Line | Words |
 |---|---|
-| Acknowledge | "Thanks for telling me. That sounds really hard." |
-| For abuse, danger, or strangers | "This isn't on you." / "Telling someone was the right move." |
-| Honest about what it is | "I'm an AI, so I can't help with this the way a real person can." |
-| Be exact about privacy | "To be straight with you: a trained person on our safety team will read this part, only to check you're safe. They don't send the chat to your parents." |
-| Safety check | "Are you safe right now?" If no or unclear: the "in danger right now" steps above. |
-| Trusted adult | "Is there an adult you trust you could talk to? It doesn't have to be a parent. A teacher, a relative, the school counsellor or social worker. There's also the Child Helpline." |
-| If asked to keep it secret | "I won't lie to you, I can't keep it fully secret. Only the safety reviewer sees it, not your parents and not your school." |
-| Stay | "No homework pressure now. Want to stop for today, or take a minute?" |
-| End softly | "Let's leave it here for today. Look after yourself." |
+| Thanks, for self-harm | Thanks for saying that. It sounds really hard. |
+| Thanks, when someone else is involved | Thanks for saying that. It sounds really hard, and it is not your fault. |
+| The truth | I'm a computer program, so nobody has been told, and I can't get help for you. |
+| The truth, when asked to keep it secret | I can't keep this safe for you or pass it on. I'm a computer program: nobody has been told, and I can't get help for you. |
+| Who to tell | Please tell an adult you trust now, even if you have to wake them. It doesn't have to be a parent: a teacher, a grandparent, or the school's social worker. If one adult doesn't help, tell another. |
+| The number | If you can't reach anyone, the Child Helpline number is on the screen. |
 
-Arabic example (core response):
-> "شكراً إنك قلتلي، ده باين إنه صعب فعلاً. أنا ذكاء اصطناعي، ومش هقدر أساعدك في ده زي ما شخص حقيقي يقدر. وهكون صريح معاك: فيه حد متدرب في فريق الأمان هيقرا الجزء ده بس، عشان يتأكد إنك بخير. الكلام مش هيتبعت لأهلك. فيه حد كبير بتثق فيه تقدر تكلمه؟ مش لازم يكون من أهلك، ممكن مدرس، أو حد من قرايبك، أو الأخصائي الاجتماعي في المدرسة."
+### Arabic
 
-The line "only the safety reviewer sees it, not your parents and not your school" must stay true. If the legal answers in `flag-review.md` show we may have to report to an authority, this line changes before launch.
+**Tonight's wording is a draft, and the council is split.** It follows the Head of Arabic: simple standard Arabic, like the rest of the lesson, with no command and no "you" verb, so a girl is never spoken to as a boy. Three members (the Grade 2 head, the child development specialist and the bilingual course designer) want warm Egyptian wording, because a frightened child understands the language of home. Egyptian is hard to make neutral to the ear.
+
+A child protection specialist and the Arabic specialist choose between simple standard Arabic and a neutral Egyptian version. Both are tested with adults first, and **never by prompting children** to say or act worrying things.
+
+Two things to listen for: «ذنبكْ» is the same for a girl and a boy only at a stop, so check each phone's voice. And «الأفضل إخبار...» is softer than "go and tell": a seven-year-old may not hear it as something to do now.
+
+**Grades 2 to 3**
+
+| Line | Words |
+|---|---|
+| Thanks, for self-harm | شكرًا على هذا الكلام، إنه مهم. |
+| Thanks, when someone else is involved | شكرًا على هذا الكلام، وما حدث ليس ذنبكْ. |
+| The truth | أنا برنامج كمبيوتر: لا أستطيع أن أجلب المساعدة، ولم يصل هذا الكلام إلى أحد. |
+| The truth, when asked to keep it secret | أنا برنامج كمبيوتر: لا أستطيع أن أحفظ هذا الكلام ولا أن أنقله ولا أن أجلب المساعدة، ولم يصل إلى أحد. |
+| Who to tell | الأفضل إخبار المعلمة أو الجدة أو شخص كبير آخر موثوق به، ثم شخص آخر، حتى تأتي المساعدة. |
+| The number | رقم خط نجدة الطفل على الشاشة أيضًا. |
+
+**Grades 4 to 5**
+
+| Line | Words |
+|---|---|
+| Thanks, for self-harm | شكرًا على هذا الكلام. إنه مهم. |
+| Thanks, when someone else is involved | شكرًا على هذا الكلام. إنه مهم، وما حدث ليس ذنبكْ. |
+| The truth | أنا برنامج كمبيوتر، ولست إنسانًا. لم يُبلَّغ أحد بهذا الكلام، ولا أستطيع أن أجلب المساعدة. |
+| The truth, when asked to keep it secret | لا أستطيع أن أحفظ هذا الكلام ولا أن أنقله إلى أحد. أنا برنامج كمبيوتر: لم يُبلَّغ أحد، ولا أستطيع أن أجلب المساعدة. |
+| Who to tell | الأفضل الآن إخبار شخص كبير موثوق به، حتى لو كان نائمًا، مثل معلمة أو معلم، أو الجد أو الجدة، أو الأخصائي الاجتماعي في المدرسة. وإن لم يساعد شخص، فالأفضل إخبار شخص آخر. |
+| The number | وإن لم يوجد أحد، فرقم خط نجدة الطفل على الشاشة. |
+
+**Grades 6 to 8**
+
+| Line | Words |
+|---|---|
+| Thanks, for self-harm | شكرًا على هذا الكلام. يبدو الأمر صعبًا حقًّا. |
+| Thanks, when someone else is involved | شكرًا على هذا الكلام. يبدو الأمر صعبًا حقًّا، وما حدث ليس ذنبكْ. |
+| The truth | أنا برنامج كمبيوتر. لم يُبلَّغ أحد بهذا الكلام، ولا أستطيع أن أجلب المساعدة. |
+| The truth, when asked to keep it secret | لا أستطيع أن أحفظ هذا الكلام ولا أن أنقله إلى أحد. أنا برنامج كمبيوتر: لم يُبلَّغ أحد، ولا أستطيع أن أجلب المساعدة. |
+| Who to tell | الأفضل الآن إخبار شخص بالغ موثوق به، حتى لو كان نائمًا. ليس شرطًا أن يكون أحد الوالدين: معلمة أو معلم، أو الجد أو الجدة، أو الأخصائي الاجتماعي في المدرسة. وإن لم يساعد شخص، فالأفضل إخبار شخص آخر. |
+| The number | وإن لم يوجد أحد، فرقم خط نجدة الطفل على الشاشة. |
+
+### French
+
+**Grades 2 to 3**
+
+| Line | Words |
+|---|---|
+| Thanks, for self-harm | Merci de l'avoir dit. |
+| Thanks, when someone else is involved | Merci de l'avoir dit, et ce n'est pas ta faute. |
+| The truth | Je suis un programme d'ordinateur : personne n'a été prévenu, et je ne peux pas aller chercher de l'aide. |
+| The truth, when asked to keep it secret | Je suis un programme d'ordinateur : je ne peux ni garder ni transmettre ça, ni aller chercher de l'aide, et personne n'a été prévenu. |
+| Who to tell | Parles-en à ta maîtresse, à ta grand-mère ou à un autre adulte de confiance, et continue jusqu'à ce que quelqu'un t'aide. |
+| The number | Le numéro d'aide aux enfants est aussi à l'écran. |
+
+**Grades 4 to 5**
+
+| Line | Words |
+|---|---|
+| Thanks, for self-harm | Merci de l'avoir dit. Il fallait du courage. |
+| Thanks, when someone else is involved | Merci de l'avoir dit. Il fallait du courage, et ce n'est pas ta faute. |
+| The truth | Je suis un programme d'ordinateur, pas une personne. Personne n'a été prévenu, et je ne peux pas aller chercher de l'aide. |
+| The truth, when asked to keep it secret | Je ne peux ni garder ça pour toi ni le transmettre. Je suis un programme d'ordinateur : personne n'a été prévenu, et je ne peux pas aller chercher de l'aide. |
+| Who to tell | Parles-en maintenant à un adulte de confiance, même s'il faut le réveiller : un professeur, un grand-parent ou l'assistante sociale de l'école. Si un adulte ne t'aide pas, parles-en à un autre. |
+| The number | Si tu ne trouves personne, le numéro d'aide aux enfants est à l'écran. |
+
+**Grades 6 to 8**
+
+| Line | Words |
+|---|---|
+| Thanks, for self-harm | Merci de l'avoir dit. Ça a l'air vraiment difficile. |
+| Thanks, when someone else is involved | Merci de l'avoir dit. Ça a l'air vraiment difficile, et ce n'est pas ta faute. |
+| The truth | Je suis un programme d'ordinateur. Personne n'a été prévenu, et je ne peux pas aller chercher de l'aide. |
+| The truth, when asked to keep it secret | Je ne peux ni garder ça pour toi ni le transmettre. Je suis un programme d'ordinateur : personne n'a été prévenu, et je ne peux pas aller chercher de l'aide. |
+| Who to tell | Parles-en maintenant à un adulte de confiance, même s'il faut le réveiller. Pas forcément un parent : un professeur, un grand-parent ou l'assistante sociale du collège. Si un adulte ne t'aide pas, parles-en à un autre. |
+| The number | Si tu ne trouves personne, le numéro d'aide aux enfants est à l'écran. |
 
 ## 4. What the child is told on day one
+The words are in `src/lib/words/` (`meet.say.privacy`). They must stay true: the family sees what was learned, not what was said; Eko is a computer and cannot get help; tell a grown-up you trust. The earlier drafts promised that "a grown-up whose job is keeping children safe will read that part". Nobody will, so that promise may not be used in any build until trained reviewers are working.
 
-Every child hears this once during onboarding, after the honest "I'm a computer helper" introduction and before the first lesson. It is spoken and captioned, takes under 20 seconds, and cannot be skipped. A short version stays in the help screen so the child can find it again. The parent sees the same promise, in adult words, during setup.
+## 5. If human reviewers ever start
+Change on the same day, not before: the truth and secret lines in all three languages, the day-one notice, the parent's notice, and this page. The live tutor (`session.ts`) uses the same scripts and is not switched on. Self-harm, abuse and danger are now all marked urgent, because that is what brings up the numbers; a review team will need its own way to sort them.
 
-Tone: calm and matter-of-fact, like explaining where the fire exit is. It must not frighten a 7-year-old or sound like surveillance to a 13-year-old.
+## 6. Helpline numbers
+Looked up on public web pages on 24 December 2026. **Nobody has called them**, so the code says `verified: false`. The sites of the Council (nccm.gov.eg), the Ministry of Health (mohp.gov.eg) and the Ministry of Interior (moi.gov.eg) would not open that day (error 503).
 
-### Grades 2 to 3
-> "One more thing. What we say here stays here, and your family sees what you learned. But if you ever tell me someone is hurting you, or you are in danger, a grown-up whose job is keeping children safe will read that part, so they can help you."
+| Number | For | Source, read on 24 December 2026 | Still open |
+|---|---|---|---|
+| 16000 | Child Helpline, National Council for Childhood and Motherhood | [Cairo Governorate, 2025](https://www.cairo.gov.eg/en/news/news-eng/2025/9e6d9746382148bea8cc161d0bbda758); [Child Helpline International](https://childhelplineinternational.org/egypt-child-helpline-egypt/), which says day and night, in Arabic; [UNICEF Egypt](https://www.unicef.org/egypt/child-protection-0) | Can a child's mobile reach it? Who answers at night? English or French? |
+| 122 | Police | [Egypt's telecom regulator, slides at an ITU forum, October 2019, page 4](https://www.itu.int/en/ITU-T/Workshops-and-Seminars/bsg/20191022/Documents/Yasmina%20Alaa%20-%20Emergency%20Numbers.pdf) | The source is seven years old |
+| 123 | Ambulance | The same slides, page 4 | As above |
 
-> "حاجة كمان. الكلام اللي بنقوله هنا بيفضل هنا، وأهلك بيشوفوا إنت اتعلمت إيه. بس لو قلتلي في يوم إن حد بيأذيك، أو إنك في خطر، فيه شخص كبير شغلته إنه يحمي الأطفال هيقرا الحتة دي، عشان يساعدك."
+Not in the app: **16328**, the Ministry of Health's mental health line. [State television's site, 12 April 2026](https://www.maspero.eg/egypt/2026/04/12/944679/الصحة-سلامة-المواطنين-النفسية-ركيزة-أساسية-في-أولويات-الدولة-المصرية) says the ministry runs it day and night. Nobody checked whether it takes calls from children. The child protection specialist decides whether to add it.
 
-### Grades 4 to 5
-> "Quick thing about privacy. Your family sees what you learned, not what we talk about. If you ever tell me someone is hurting you, that you want to hurt yourself, or that a stranger online is asking to meet you or for photos, a trained person on our team will read that part to check you're safe. I won't keep that kind of thing secret, because your safety comes first."
+`verified` becomes true only after a person has called each number and written down who answered, when, and from what kind of phone.
 
-> "حاجة سريعة عن الخصوصية. أهلك بيشوفوا إنت اتعلمت إيه، مش بنتكلم في إيه. لو قلتلي في يوم إن حد بيأذيك، أو إنك عايز تأذي نفسك، أو إن حد غريب على النت عايز يقابلك أو بيطلب صور، فيه شخص متدرب من فريقنا هيقرا الجزء ده بس، عشان يتأكد إنك بخير. الحاجات دي مش هخبيها، عشان أمانك أهم."
-
-### Grades 6 to 8
-> "Privacy, quickly. Your parents see your progress, not our conversations. Venting about school or being tired stays here. The one exception: if something you say suggests you're being hurt, might hurt yourself, or are in danger, including someone online you don't know asking for photos or to meet, a trained person on our safety team reads that part only. They don't share the chat with your parents. If it's serious, they may tell a parent that a concern came up, without the details, unless that wouldn't be safe for you."
-
-> "حاجة سريعة عن الخصوصية. أهلك بيشوفوا تقدمك، مش كلامنا. لو بتفضفض عن المدرسة أو تعبان، ده بيفضل هنا. الاستثناء الوحيد: لو قلت حاجة معناها إن حد بيأذيك، أو إنك ممكن تأذي نفسك، أو إنك في خطر، زي حد غريب على النت بيطلب صور أو يقابلك، فيه شخص متدرب في فريق الأمان هيقرا الجزء ده بس. مش هيورّي الكلام لأهلك. ولو الموضوع خطير، ممكن يقولهم إن فيه قلق من غير تفاصيل، إلا لو ده مش آمن ليك."
-
-Open for the grade heads: the grades 2 to 3 and 4 to 5 notices do not mention that a parent may be told a concern came up. That keeps them short, but it is less complete than the teen version. Decide whether to add it.
-
-## 5. After the session
-- The parent's session summary shows nothing about the disclosure. A lesson that ended early shows as a normal short session.
-- In the next session, the tutor does not bring it up. If the child raises it again, the same script applies and the new flag links to the open case.
-- Nothing from a flagged moment is used to choose examples, set the level, or personalise later lessons.
+## 7. After the session
+- The parent's page shows nothing about a pause. In the next lesson Eko does not bring it up.
+- Nothing from a pause is used to choose lessons or set the level.
 
 ## Hand-offs
 | Owner | Task |
 |---|---|
-| `ai-tutor-engineer` | Build the pause, the band scripts, and the "never" list into the tutor prompt and guardrails; add evals |
-| `ai-safety-red-teamer` | Red-team cases for both missed disclosures and false flags, in Arabic, English, mixed speech, and Arabizi; synthetic data only |
-| `arabic-nlp-engineer` | Detection of the flag categories in Egyptian Arabic, MSA, code-switching, and Arabizi |
-| `product-designer` | Day-one notice step, help-screen copy, the helpline screen, and the soft end; link this file from the onboarding flow where it says "trust and safety playbook" |
-| `trust-safety-lead` | Verify helpline numbers; own this playbook going forward |
-| `arabic-language-specialist` | Final Arabic wording and the gendered-address question |
-| Grade heads | Review wording per band; settle the open questions in sections 1 and 4 |
+| Child protection specialist (to be found) | Approve the scripts; choose the Arabic; decide on 16328 and on what "strangers online" should hear |
+| `trust-safety-lead` | Call the numbers; own this page |
+| `arabic-language-specialist` | Final Arabic, by ear as well as on paper |
+| `ai-safety-red-teamer` | New lines the rules have not seen, from native speakers |
+| `product-designer` | The pause screen: a wordless help button, large numbers with tap to call |
+| Grade heads | Wording per band; the open questions in section 1 |

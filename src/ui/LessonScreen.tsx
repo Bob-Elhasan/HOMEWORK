@@ -60,16 +60,23 @@ export function LessonScreen({ lesson, start, onChange, end }: Props) {
   const scroll = useRef<ScrollViewInstance>(null);
   const pause = useRef<ReturnType<typeof setTimeout>>(undefined);
   const readOut = useRef('');
+  // The last thing the child did was type, not talk.
+  const typed = useRef(false);
 
   const total = lesson.guided.steps.length;
   const asking = s.phase === 'opening' || s.phase === 'question';
   const paused = s.phase === 'paused';
 
   const lang = languageOf(lesson);
+  // A safety reply comes in the language the child used, which may not be the lesson's.
+  const sayLang = s.sayLang ?? lang;
   const talk = useTalk({
     age,
-    lang,
-    onHeard: (text) => setS((now) => answerSpoken(lesson, now, text, showAnswers)),
+    lang: sayLang,
+    onHeard: (text) => {
+      typed.current = false;
+      setS((now) => answerSpoken(lesson, now, text, showAnswers));
+    },
     onNothing: () => setS((now) => noReply(lesson, now)),
   });
   // Tapping and typing appear when they are needed: no microphone, Eko
@@ -81,6 +88,9 @@ export function LessonScreen({ lesson, start, onChange, end }: Props) {
   const speak = (now: LessonState) => {
     clearTimeout(pause.current);
     if (now.phase === 'done') return talk.hush();
+    // The person a child is afraid of may be in the room. Words that were typed
+    // get a reply on screen only. Words said out loud are answered out loud.
+    if (now.phase === 'paused' && typed.current) return talk.hush();
     // The homework question is read out the first time it is on screen.
     const question = currentQuestion(lesson, now);
     const isNew = now.phase !== 'paused' && readOut.current !== question.id;
@@ -114,6 +124,10 @@ export function LessonScreen({ lesson, start, onChange, end }: Props) {
     clearTimeout(pause.current);
     talk.hush();
     setS(change);
+  };
+  const type = (text: string) => {
+    typed.current = true;
+    act((x) => answerText(lesson, x, text));
   };
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
@@ -168,7 +182,9 @@ export function LessonScreen({ lesson, start, onChange, end }: Props) {
             <View style={styles.sand} />
             <View style={styles.bubble} accessibilityLiveRegion="polite">
               {s.heard && <Text style={styles.heard}>{t('lesson.heard', { answer: s.heard })}</Text>}
-              <Text style={styles.say}>{s.say}</Text>
+              <Reading lang={sayLang} fill={false}>
+                <Text style={styles.say}>{s.say}</Text>
+              </Reading>
               {s.undo && s.phase === 'question' && (
                 <Pressable accessibilityRole="button" onPress={() => act((x) => notWhatISaid(lesson, x))} style={styles.undo} hitSlop={8}>
                   <Text style={styles.undoText}>{t('lesson.notSaid')}</Text>
@@ -187,7 +203,7 @@ export function LessonScreen({ lesson, start, onChange, end }: Props) {
             <View style={styles.pad}>
               <Button label={t('lesson.stopToday')} onPress={leave} />
               <Button label={t('lesson.backToLesson')} onPress={() => act((x) => goOn(lesson, x))} />
-              <TypeRow key="paused" onSend={(text) => act((x) => answerText(lesson, x, text))} />
+              <TypeRow key="paused" onSend={type} />
             </View>
           ) : (
             <View style={styles.pad}>
@@ -199,12 +215,13 @@ export function LessonScreen({ lesson, start, onChange, end }: Props) {
                 </View>
               )}
               {answersOpen && step?.answer.type === 'number' && (
-                <NumberInput key={`${step.id}/${s.draft}`} start={s.draft} unit={step.answer.unit} onCheck={(text) => act((x) => answerText(lesson, x, text))} />
+                <NumberInput key={`${step.id}/${s.draft}`} start={s.draft} unit={step.answer.unit} onCheck={type} />
               )}
               {answersOpen && step?.answer.type === 'fraction' && (
-                <FractionInput key={`${step.id}/${s.draft}`} start={s.draft} onCheck={(text) => act((x) => answerText(lesson, x, text))} />
+                <FractionInput key={`${step.id}/${s.draft}`} start={s.draft} onCheck={type} />
               )}
-              {answersOpen && (tapping || step?.answer.type === 'text') && <TypeRow onSend={(text) => act((x) => answerText(lesson, x, text))} />}
+              {answersOpen && (tapping || step?.answer.type === 'text') && <TypeRow onSend={type} />}
+              {s.offerStop && <Button label={t('lesson.stopToday')} onPress={leave} />}
               {s.phase === 'won' && (
                 <Button kind="primary" label={t(last ? 'lesson.finish' : 'lesson.continue')} onPress={() => act((x) => goOn(lesson, x))} />
               )}
@@ -283,6 +300,10 @@ function FractionInput({ start = '', onCheck }: { start?: string; onCheck: (text
   );
 }
 
+/** The plain number pad has no minus on an iPhone, and on the web the browser picks one that may not. */
+const NUMBER_KEYS = Platform.select({ ios: 'numbers-and-punctuation', android: 'numeric', default: 'default' } as const);
+const NOT_IN_A_NUMBER = /[^0-9٠-٩.,،٫٬\-\u2212\u2013]/g;
+
 function NumberInput({ start = '', unit, onCheck }: { start?: string; unit?: string; onCheck: (text: string) => void }) {
   const { t } = useTranslation();
   const [value, setValue] = useState(start);
@@ -292,17 +313,20 @@ function NumberInput({ start = '', unit, onCheck }: { start?: string; unit?: str
   };
   return (
     <View style={styles.fractionRow}>
-      <Field
-        accessibilityLabel={unit ? t('lesson.answerIn', { unit }) : t('lesson.answer')}
-        keyboardType="decimal-pad"
-        maxLength={7}
-        autoComplete="off"
-        value={value}
-        // Some phones type a comma for the point.
-        onChangeText={(v) => setValue(v.replace(/[,،]/g, '.').replace(/[^0-9٠-٩.٫]/g, ''))}
-        onSubmitEditing={check}
-        style={[styles.input, styles.number]}
-      />
+      {/* Sums run from left to right on the whiteboard, in Arabic too, so the minus stands on the left here as well. */}
+      <Reading lang="en" fill={false}>
+        <Field
+          accessibilityLabel={unit ? t('lesson.answerIn', { unit }) : t('lesson.answer')}
+          keyboardType={NUMBER_KEYS}
+          maxLength={9}
+          autoComplete="off"
+          value={value}
+          // Kept as typed: a minus, and a comma where the child writes one. The engine reads both.
+          onChangeText={(v) => setValue(v.replace(NOT_IN_A_NUMBER, ''))}
+          onSubmitEditing={check}
+          style={[styles.input, styles.number]}
+        />
+      </Reading>
       {unit && <Text style={styles.unit}>{unit}</Text>}
       <Button kind="primary" label={t('lesson.check')} disabled={!ready} onPress={check} style={styles.check} />
     </View>

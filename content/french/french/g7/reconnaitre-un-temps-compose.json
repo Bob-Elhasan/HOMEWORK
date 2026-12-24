@@ -20,7 +20,7 @@
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "« Nous avions fini notre exposé avant la sonnerie. » À quel temps le verbe « avions fini » est-il conjugué ?",
+      "think_prompt": "« Nous avions fini notre exposé avant la sonnerie. » À quel temps est conjugué le verbe « finir » dans cette phrase ?",
       "rubric": [
         "Repère l'auxiliaire « avoir » et le participe passé « fini ».",
         "Reconnaît que l'auxiliaire est à l'imparfait et en déduit le nom du temps composé."
@@ -60,6 +60,7 @@
     "steps": [
       {
         "id": "deux-mots",
+        "no_example": true,
         "skill": "fr.g7.conjugaison.temps-composes",
         "figured_out": "La forme réunit un auxiliaire et un participe passé",
         "practise": "distinguer un temps simple d'un temps composé",
@@ -82,6 +83,7 @@
       },
       {
         "id": "quel-auxiliaire",
+        "no_example": true,
         "figured_out": "L'auxiliaire est « avoir »",
         "practise": "reconnaître l'infinitif de l'auxiliaire",
         "say": "De quel verbe vient la forme « avions » ?",
@@ -196,7 +198,8 @@
           "type": "text",
           "question_id": "q2",
           "replies": {
-            "futur simple": "Au futur simple, il n'y a qu'un mot. Ici, il y en a deux."
+            "futur simple": "Au futur simple, il n'y a qu'un mot. Ici, il y en a deux.",
+            "futur": "L'auxiliaire est au futur. Avec le participe, quel est le nom complet du temps ?"
           }
         },
         "hints": [
@@ -231,7 +234,7 @@
     "review_questions": [
       {
         "id": "q2",
-        "think_prompt": "« Tu auras terminé. » À quel temps le verbe « auras terminé » est-il conjugué ?",
+        "think_prompt": "« Tu auras terminé. » À quel temps est conjugué le verbe « terminer » dans cette phrase ?",
         "rubric": ["Reconnaît un auxiliaire au futur suivi d'un participe passé."],
         "answer_key": "futur antérieur",
         "accept": ["futur antérieur de l'indicatif"],
@@ -243,7 +246,7 @@
       },
       {
         "id": "q3",
-        "think_prompt": "« Elle a chanté. » À quel temps le verbe « a chanté » est-il conjugué ?",
+        "think_prompt": "« Elle a chanté. » À quel temps est conjugué le verbe « chanter » dans cette phrase ?",
         "rubric": ["Reconnaît un auxiliaire au présent suivi d'un participe passé."],
         "answer_key": "passé composé",
         "accept": ["passé composé de l'indicatif"],

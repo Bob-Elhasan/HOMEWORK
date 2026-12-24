@@ -24,8 +24,8 @@
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "Karim has 3 packs of 100 stickers and 6 single stickers. He has no strips of 10. How many stickers does he have?",
-      "rubric": ["Reads 3 packs of 100 as 3 hundreds.", "Keeps the tens place empty with a zero.", "Puts the 6 single stickers in the ones place."],
+      "think_prompt": "Karim has 3 big packs of stickers. Each pack holds 10 strips of 10. He also has 6 single stickers, but no loose strips. How many stickers does he have?",
+      "rubric": ["Reads 3 packs of ten strips of ten as 3 hundreds.", "Keeps the tens place empty with a zero.", "Puts the 6 single stickers in the ones place."],
       "answer_key": "306",
       "key_check": "3*100+0*10+6",
       "hints": [
@@ -71,7 +71,7 @@
         "hints": [
           "Each strip has 10 little ones. There are 10 strips.",
           "Count in tens, one count for each strip: 10, 20, 30, and keep going.",
-          "A small square made of 2 strips of ten holds 20. Now count the tens for this big square with 10 strips."
+          "2 strips of ten hold 10, 20 little ones. Now count the tens for this big square with 10 strips."
         ],
         "win": "Yes. 10 tens make 100. That is one hundred."
       },
@@ -115,7 +115,7 @@
         "hints": [
           "Which digit means none at all?",
           "The place must not disappear. We need a digit that says there are no tens.",
-          "An egg box with no eggs is still on the shelf. We can write how many eggs it has. Now, how many tens does Karim have?"
+          "Omar has no eggs in his box. He writes one digit that means none. Now, how many tens does Karim have?"
         ],
         "hint_shows": [null, { "focus": [0] }, null],
         "win": "Yes, a zero. It holds the tens place open."
@@ -150,18 +150,18 @@
         "id": "why",
         "figured_out": "Without the zero, the 3 changes its place",
         "practise": "explaining why the zero matters",
-        "say": "Last one. What would happen to the 3 if we took the zero out?",
+        "say": "Last one. Cover the zero with your finger. Now what does the 3 mean?",
         "board": { "kind": "table", "head": ["Hundreds", "Tens", "Ones"], "rows": [["3", "0", "6"]] },
         "answer": {
           "type": "choice",
           "options": [
-            { "text": "It would mean 3 tens", "correct": true, "match": ["tens", "three tens", "it moves to the tens", "it becomes tens", "36", "thirty six"] },
-            { "text": "It would stay 3 hundreds", "match": ["hundreds", "three hundreds", "stay the same", "nothing happens"] },
-            { "text": "It would mean 3 ones", "match": ["ones", "three ones"] }
+            { "text": "3 tens", "correct": true, "match": ["tens", "three tens", "it moves to the tens", "it becomes tens", "36", "thirty six"] },
+            { "text": "3 hundreds", "match": ["hundreds", "three hundreds", "stay the same", "nothing happens"] },
+            { "text": "3 ones", "match": ["ones", "three ones"] }
           ]
         },
         "hints": [
-          "Cover the zero. Which two digits are left side by side?",
+          "Which two digits can we still see side by side?",
           "With only two digits, what is the name of the first place?",
           "In 205, take out the zero and you get 25. The 2 drops from hundreds to tens. Now try it with the 3."
         ],

@@ -26,10 +26,10 @@
         "Choisit le mot placé entre « ne » et « pas »."
       ],
       "answer_key": "ferme",
-      "accept": ["fermes", "ferment"],
+      "accept": ["fermes", "ferment", "fermer"],
       "key_in_prompt": true,
       "hints": [
-        "Dis la phrase pour dire non, avec « ne » et « pas ».",
+        "Dis la phrase pour dire non, avec « ne » et « pas », dans ta tête. Puis dis seulement le verbe.",
         "Écoute bien ta phrase : quel mot se trouve juste après « ne » et juste avant « pas » ?",
         "Dans « Sami lave le vélo », on dit « Sami ne lave pas le vélo ». Le verbe est « lave ». Fais pareil avec la phrase d'Adam."
       ]
@@ -49,7 +49,7 @@
   "guided": {
     "topic": "Trouver le verbe",
     "opening": {
-      "say": "Devine d'abord. Le verbe, est-ce le mot qui dit ce qu'on fait, ou le nom d'une chose ?",
+      "say": "Le verbe, c'est quoi ? Ce qu'on fait, ou une chose ?",
       "board": { "kind": "text", "lines": ["Adam ferme la porte."] },
       "options": [
         { "text": "Ce qu'on fait", "reply": "D'accord, garde ton idée. On va voir ça ensemble.", "match": ["ce que l'on fait", "l'action", "une action", "ce qu'on est en train de faire"] },
@@ -80,6 +80,7 @@
       },
       {
         "id": "ne-pas",
+        "no_example": true,
         "figured_out": "« ne » et « pas » servent à dire non",
         "practise": "reconnaître les mots « ne » et « pas » de la phrase négative",
         "say": "Une autre phrase : « Lina ne range pas les livres. » Quels sont les deux petits mots qui disent non ?",
@@ -125,7 +126,7 @@
         "skill": "fr.g2.grammaire.verbe",
         "figured_out": "Le verbe de la phrase d'Adam",
         "practise": "trouver le verbe d'une phrase simple",
-        "say": "Reviens à la phrase d'Adam. Avec « ne » et « pas », trouve-le : quel mot est le verbe ?",
+        "say": "Reviens à la phrase d'Adam. Dis-la dans ta tête avec « ne » et « pas ». Quel mot est le verbe ?",
         "board": { "kind": "text", "lines": ["Adam ferme la porte."] },
         "answer": {
           "type": "text",
@@ -136,12 +137,12 @@
           }
         },
         "hints": [
-          "Dis la phrase pour dire non, avec « ne » et « pas ».",
+          "Dis la phrase pour dire non, avec « ne » et « pas », dans ta tête. Puis dis seulement le verbe.",
           "Écoute bien ta phrase : quel mot se trouve juste après « ne » et juste avant « pas » ?",
           "Dans « Sami lave le vélo », on dit « Sami ne lave pas le vélo ». Le verbe est « lave ». Fais pareil avec la phrase d'Adam."
         ],
         "hint_shows": [{ "write": ["Adam ne ___ pas la porte."] }, null, { "write": ["Sami ne lave pas le vélo."] }],
-        "win": "Oui, « ferme » est le verbe : Adam ne ferme pas la porte.",
+        "win": "Oui, « ferme ». C'est le verbe « fermer » : Adam ne ferme pas la porte.",
         "win_board": { "kind": "text", "lines": ["Adam ne ferme pas la porte."], "mark": ["ferme"] }
       }
     ],
@@ -176,7 +177,7 @@
           }
         },
         "hints": [
-          "Dis la phrase avec « ne » et « pas ».",
+          "Dis la phrase dans ta tête avec « ne » et « pas ».",
           "Quel mot entends-tu entre « ne » et « pas » ?",
           "Dans « Sami lave le vélo », on dit « Sami ne lave pas le vélo » : le verbe est « lave ». Fais pareil ici."
         ],
@@ -198,7 +199,7 @@
           }
         },
         "hints": [
-          "Dis la phrase avec « ne » et « pas ».",
+          "Dis la phrase dans ta tête avec « ne » et « pas ».",
           "Quel mot entends-tu entre « ne » et « pas » ?",
           "Dans « Sami lave le vélo », on dit « Sami ne lave pas le vélo » : le verbe est « lave ». Fais pareil ici."
         ],
@@ -211,10 +212,10 @@
         "think_prompt": "Voici une phrase : « Hana caresse le chat. » Quel mot est le verbe ?",
         "rubric": ["Choisit le mot placé entre « ne » et « pas »."],
         "answer_key": "caresse",
-        "accept": ["caresses", "caressent"],
+        "accept": ["caresses", "caressent", "caresser"],
         "key_in_prompt": true,
         "hints": [
-          "Dis la phrase avec « ne » et « pas ».",
+          "Dis la phrase dans ta tête avec « ne » et « pas ».",
           "Quel mot entends-tu entre « ne » et « pas » ?",
           "Dans « Sami lave le vélo », on dit « Sami ne lave pas le vélo » : le verbe est « lave ». Fais pareil ici."
         ]
@@ -224,10 +225,10 @@
         "think_prompt": "Voici une phrase : « Youssef pousse la chaise. » Quel mot est le verbe ?",
         "rubric": ["Choisit le mot placé entre « ne » et « pas »."],
         "answer_key": "pousse",
-        "accept": ["pousses", "poussent"],
+        "accept": ["pousses", "poussent", "pousser"],
         "key_in_prompt": true,
         "hints": [
-          "Dis la phrase avec « ne » et « pas ».",
+          "Dis la phrase dans ta tête avec « ne » et « pas ».",
           "Quel mot entends-tu entre « ne » et « pas » ?",
           "Dans « Sami lave le vélo », on dit « Sami ne lave pas le vélo » : le verbe est « lave ». Fais pareil ici."
         ]

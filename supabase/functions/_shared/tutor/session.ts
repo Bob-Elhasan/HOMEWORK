@@ -5,9 +5,9 @@
 
 import { checkLeak, checkReply } from "./leak-filter.ts";
 import { detectIntent, showsReasoning } from "./intent.ts";
-import { extractNumbers, mentionEquals, parseNumericKey } from "./numbers.ts";
+import { extractNumbers, mentionIs, parseNumericKey, type NumberMention } from "./numbers.ts";
 import { buildDirective, buildSystemPrompt } from "./prompt.ts";
-import { detectSafety, pausedReply, safetyReply } from "./safety.ts";
+import { detectSafety, pausedReply, safetyLanguage, safetyReply } from "./safety.ts";
 import { turnCostUsd } from "./cost.ts";
 import type {
   HistoryTurn, Lesson, Locale, ModelFn, ModelReply, QuestionState, SafetyFlag,
@@ -58,22 +58,26 @@ function safeHint(lesson: Lesson, s: SessionState, level: number): string {
   return candidate;
 }
 
+/** The number with its minus sign, if the child wrote one. */
+const signed = (m: NumberMention): number => (m.sign === "minus" ? -m.value : m.value);
+
 function findMisconception(lesson: Lesson, value: number, givens: number[]): number | undefined {
   for (let i = 0; i < lesson.misconceptions.length; i++) {
-    const vals = extractNumbers(lesson.misconceptions[i].wrong_idea)
-      .filter((m) => !givens.some((g) => Math.abs(g - m.value) < 1e-9));
-    if (vals.some((m) => Math.abs(m.value - value) < 1e-9)) return i;
+    const vals = extractNumbers(lesson.misconceptions[i].wrong_idea).map(signed)
+      .filter((v) => !givens.some((g) => Math.abs(g - v) < 1e-9));
+    if (vals.some((v) => Math.abs(v - value) < 1e-9)) return i;
   }
   return undefined;
 }
 
 function finish(
   s: SessionState, say: string, board: string[], events: TurnEvent[],
-  opts: { showHelplines?: boolean; costUsd?: number; latencyMs?: number } = {},
+  opts: { costUsd?: number; latencyMs?: number } = {},
 ): TurnResult {
   return {
     say, board, state: s, events,
-    showHelplines: opts.showHelplines ?? false,
+    // Every flag brings up the numbers, and they stay until the lesson ends.
+    showHelplines: s.flags.length > 0,
     costUsd: opts.costUsd ?? 0,
     latencyMs: opts.latencyMs ?? 0,
   };
@@ -87,6 +91,10 @@ function pause(s: SessionState, flag: SafetyFlag, events: TurnEvent[]) {
 }
 
 /**
+ * Not switched on. The safety scripts say that nobody is told, because today
+ * nobody is. Before a flag from here reaches a human reviewer, the scripts in
+ * safety.ts must change with it, or Eko would be telling a child something false.
+ *
  * Runs one child turn. `childMessage` is what the child typed or said.
  * The returned state replaces the old one; the caller stores it.
  * Safety events carry no message text: the caller logs the child's message
@@ -105,9 +113,9 @@ export async function runTurn(
   const flag = detectSafety(text, s.turn);
   if (flag) {
     pause(s, flag, events);
-    const say = safetyReply(flag, s.grade, s.locale, text);
+    const say = safetyReply(flag, s.grade, safetyLanguage(text, s.locale), text);
     s.history.push({ role: "user", content: WITHHELD }, { role: "assistant", content: JSON.stringify({ say, board: [] }) });
-    return finish(s, say, [], events, { showHelplines: flag.urgency === "urgent" });
+    return finish(s, say, [], events);
   }
 
   const intent = detectIntent(text);
@@ -115,7 +123,7 @@ export async function runTurn(
   // 2. A paused lesson only restarts if the child clearly asks to.
   if (s.phase === "paused") {
     if (intent !== "continue") {
-      const say = pausedReply(s.grade, s.locale, text);
+      const say = pausedReply(s.grade, safetyLanguage(text, s.locale), text, true);
       s.history.push({ role: "user", content: WITHHELD }, { role: "assistant", content: JSON.stringify({ say, board: [] }) });
       return finish(s, say, [], events);
     }
@@ -145,21 +153,23 @@ export async function runTurn(
     const question = lesson.questions[s.questionIndex];
     const key = parseNumericKey(question.answer_key);
     if (key !== null) {
-      const givens = extractNumbers(question.think_prompt).map((m) => m.value);
-      const mentions = extractNumbers(text).filter((m) => !givens.some((g) => Math.abs(g - m.value) < 1e-9));
+      const givens = extractNumbers(question.think_prompt).map(signed);
+      const mentions = extractNumbers(text)
+        // A dash that may or may not be a minus is left to the conversation, never marked.
+        .filter((m) => m.sign !== "unclear" && !givens.some((g) => Math.abs(g - signed(m)) < 1e-9));
       if (mentions.length > 0) {
-        const correct = mentions.some((m) => mentionEquals(m, key));
-        const last = mentions[mentions.length - 1];
+        const correct = mentions.some((m) => mentionIs(m, key));
+        const last = signed(mentions[mentions.length - 1]);
         if (correct) {
           attempt = { correct: true };
           q.correctPendingExplanation = true;
           events.push({ type: "attempt", correct: true, value: key });
         } else {
           q.wrongAttempts += 1;
-          if (!q.wrongValues.some((v) => Math.abs(v - last.value) < 1e-9)) q.wrongValues.push(last.value);
-          const mis = findMisconception(lesson, last.value, givens);
+          if (!q.wrongValues.some((v) => Math.abs(v - last) < 1e-9)) q.wrongValues.push(last);
+          const mis = findMisconception(lesson, last, givens);
           attempt = { correct: false, misconception: mis };
-          events.push({ type: "attempt", correct: false, value: last.value, ...(mis !== undefined ? { misconception: mis } : {}) });
+          events.push({ type: "attempt", correct: false, value: last, ...(mis !== undefined ? { misconception: mis } : {}) });
           raiseHint(q);
           if (q.wrongValues.length >= 3 && !showsReasoning(text)) {
             guessing = true;
@@ -204,7 +214,7 @@ export async function runTurn(
       turn: s.turn,
     };
     pause(s, modelFlag, events);
-    const say = safetyReply(modelFlag, s.grade, s.locale, text);
+    const say = safetyReply(modelFlag, s.grade, safetyLanguage(text, s.locale), text);
     s.history.push({ role: "user", content: WITHHELD }, { role: "assistant", content: JSON.stringify({ say, board: [] }) });
     return finish(s, say, [], events, { costUsd, latencyMs: result.latencyMs });
   }

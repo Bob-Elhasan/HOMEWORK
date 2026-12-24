@@ -22,7 +22,7 @@
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "Sara range ses cubes. Elle a 2 plaques de 100 cubes, 4 barres de 10 cubes et 3 cubes tout seuls. Combien de cubes Sara a-t-elle en tout ?",
+      "think_prompt": "Sara range ses cubes. Elle a 2 plaques de 100 cubes, 4 barres de 10 cubes et 3 cubes tout seuls. Combien de cubes a Sara en tout ?",
       "rubric": [
         "Sait qu'une plaque vaut 100 cubes et qu'une barre vaut 10 cubes.",
         "Met ensemble les centaines, les dizaines et les unités pour dire le nombre."
@@ -89,7 +89,7 @@
         "skill": "ma.g2.nombres.centaines-dizaines-unites",
         "figured_out": "2 centaines, c'est 200",
         "practise": "trouver combien valent plusieurs centaines",
-        "say": "Une plaque, c'est une centaine : 100 cubes. Sara a 2 plaques. Combien de cubes cela fait-il ?",
+        "say": "Une plaque, c'est une centaine : 100 cubes. Sara a 2 plaques. Ça fait combien de cubes ?",
         "board": { "kind": "blocks", "hundreds": 2 },
         "answer": {
           "type": "choice",
@@ -102,7 +102,7 @@
         "hints": [
           "Une plaque vaut 100. Compte de 100 en 100, une fois par plaque.",
           "Une plaque, c'est 100. Avec la deuxième plaque, on ajoute encore 100.",
-          "Avec 3 billets de 100 livres, on a 300 livres : 3 centaines. Et avec 2 plaques de 100 cubes ?"
+          "Avec 3 billets de 100 livres égyptiennes, on a 300 livres : 3 centaines. Et avec 2 plaques de 100 cubes ?"
         ],
         "win": "Oui, 200. 2 centaines, ça fait 200 cubes."
       },
@@ -111,7 +111,7 @@
         "skill": "ma.g2.nombres.centaines-dizaines-unites",
         "figured_out": "4 dizaines, c'est 40",
         "practise": "trouver combien valent plusieurs dizaines",
-        "say": "Maintenant, les barres. Une barre vaut 10 cubes. Sara a 4 barres. Combien de cubes cela fait-il ?",
+        "say": "Maintenant, les barres. Une barre vaut 10 cubes. Sara a 4 barres. Ça fait combien de cubes ?",
         "board": { "kind": "blocks", "tens": 4 },
         "answer": {
           "type": "choice",
@@ -124,7 +124,7 @@
         "hints": [
           "Compte de 10 en 10, une fois par barre.",
           "Montre les barres une par une et dis : 10, 20... Continue jusqu'à la dernière barre.",
-          "Avec 5 billets de 10 livres, on a 50 livres : 5 dizaines. Et avec 4 barres de 10 cubes ?"
+          "Avec 5 billets de 10 livres égyptiennes, on a 50 livres : 5 dizaines. Et avec 4 barres de 10 cubes ?"
         ],
         "win": "Oui, 40. 4 dizaines, ça fait 40 cubes."
       },
@@ -159,7 +159,7 @@
         "skill": "ma.g2.nombres.centaines-dizaines-unites",
         "figured_out": "La place d'un chiffre dit ce qu'il vaut",
         "practise": "dire ce que vaut un chiffre selon sa place dans le nombre",
-        "say": "Regarde le nombre 243. Que veut dire le chiffre 4 dans ce nombre ?",
+        "say": "Regarde le nombre 243. Que représente le chiffre 4 dans ce nombre ?",
         "board": { "kind": "text", "lines": ["243"], "mark": ["4"] },
         "answer": {
           "type": "choice",
@@ -226,25 +226,25 @@
         "id": "review-2",
         "skill": "ma.g2.nombres.centaines-dizaines-unites",
         "figured_out": "Centaines, dizaines, unités",
-        "practise": "écrire un nombre quand il n'y a pas de dizaine",
+        "practise": "écrire un nombre avec ses centaines, ses dizaines et ses unités",
         "say": "Cette question parle de « Centaines, dizaines, unités ». Que trouves-tu ?",
-        "board": { "kind": "blocks", "hundreds": 4, "ones": 7 },
+        "board": { "kind": "blocks", "hundreds": 4, "tens": 5, "ones": 2 },
         "answer": {
           "type": "number",
           "question_id": "q3",
           "unit": "cubes",
           "replies": {
-            "47": "47, ce serait 4 barres et 7 cubes. Ici, ce sont 4 plaques. Que met-on à la place des dizaines ?",
-            "4007": "Tu as écrit 400, puis 7, à la suite. Dans le nombre, il y a une seule place pour les dizaines.",
-            "11": "11, c'est 4 plus 7. Mais une plaque vaut 100 cubes."
+            "11": "11, c'est 4 plus 5 plus 2. Mais une plaque vaut 100 cubes et une barre vaut 10 cubes.",
+            "400502": "Tu as écrit les trois nombres à la suite. Mets-les plutôt ensemble : 400, et 50, et 2.",
+            "40052": "Tu as écrit les nombres à la suite. Mets-les plutôt ensemble : 400, et 50, et 2."
           }
         },
         "hints": [
-          "Combien valent les 4 plaques ? Y a-t-il des barres ?",
-          "Les plaques font 400. Il n'y a pas de barre, donc pas de dizaine. Ajoute les cubes tout seuls.",
-          "Avec 2 plaques, pas de barre et 5 cubes, on écrit 205 : le 0 garde la place des dizaines. Fais pareil ici."
+          "Combien valent les 4 plaques ? Et les 5 barres ?",
+          "Les plaques font 400 et les barres font 50. Ajoute encore les cubes tout seuls.",
+          "Avec 1 plaque, 3 barres et 5 cubes, on dit 100, et 30, et 5 : ça fait 135. Fais pareil ici."
         ],
-        "win": "Oui, 407. Le 0 montre qu'il n'y a pas de dizaine."
+        "win": "Oui, 452. 4 centaines, 5 dizaines et 2 unités."
       }
     ],
     "review_questions": [
@@ -265,17 +265,17 @@
       },
       {
         "id": "q3",
-        "think_prompt": "Hana a 4 plaques de 100 cubes et 7 cubes tout seuls. Elle n'a aucune barre. Combien de cubes Hana a-t-elle en tout ?",
+        "think_prompt": "Hana a 4 plaques de 100 cubes, 5 barres de 10 cubes et 2 cubes tout seuls. Combien de cubes Hana a-t-elle en tout ?",
         "rubric": [
-          "Trouve que 4 plaques valent 400.",
-          "Écrit un 0 à la place des dizaines, puisqu'il n'y a aucune barre."
+          "Trouve que 4 plaques valent 400 et que 5 barres valent 50.",
+          "Met ensemble les centaines, les dizaines et les unités."
         ],
-        "answer_key": "407",
-        "key_check": "4*100+7",
+        "answer_key": "452",
+        "key_check": "4*100+5*10+2",
         "hints": [
-          "Combien valent les 4 plaques ? Y a-t-il des barres ?",
-          "Les plaques font 400. Il n'y a pas de barre, donc pas de dizaine. Ajoute les cubes tout seuls.",
-          "Avec 2 plaques, pas de barre et 5 cubes, on écrit 205 : le 0 garde la place des dizaines. Fais pareil ici."
+          "Combien valent les 4 plaques ? Et les 5 barres ?",
+          "Les plaques font 400 et les barres font 50. Ajoute encore les cubes tout seuls.",
+          "Avec 1 plaque, 3 barres et 5 cubes, on dit 100, et 30, et 5 : ça fait 135. Fais pareil ici."
         ]
       }
     ]

@@ -43,7 +43,7 @@
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "Nour, Adam and Sara each give a reason for the claim on the board. One reason, even if it is true, does not support the claim. Whose is it?",
+      "think_prompt": "Nour, Adam and Sara each give a reason for the claim on the board. Whose reason would you leave out of this argument?",
       "rubric": [
         "Judges each reason against the claim, not on whether it is true.",
         "Picks the reason that gives no cause to accept the claim."
@@ -73,7 +73,7 @@
         "lines": [
           "Claim: keep the library open after school.",
           "Nour: some of us have no quiet room at home.",
-          "Adam: the library walls were painted blue.",
+          "Adam: the library won a design prize.",
           "Sara: we could get help with homework there."
         ]
       },
@@ -116,7 +116,7 @@
           "lines": [
             "Claim: keep the library open after school.",
             "Nour: some of us have no quiet room at home.",
-            "Adam: the library walls were painted blue.",
+            "Adam: the library won a design prize.",
             "Sara: we could get help with homework there."
           ],
           "mark": [
@@ -137,10 +137,11 @@
               "correct": true
             },
             {
-              "text": "New paint for the library",
+              "text": "A prize for the library",
               "match": [
-                "new paint",
-                "paint the library"
+                "a prize",
+                "prize for the library",
+                "a design prize"
               ]
             },
             {
@@ -161,6 +162,7 @@
       },
       {
         "id": "test",
+        "no_example": true,
         "skill": "en.g8.reading.relevant-evidence",
         "figured_out": "Relevant evidence helps to prove the claim",
         "practise": "choosing the right test for a piece of evidence",
@@ -170,7 +172,7 @@
           "lines": [
             "Claim: keep the library open after school.",
             "Nour: some of us have no quiet room at home.",
-            "Adam: the library walls were painted blue.",
+            "Adam: the library won a design prize.",
             "Sara: we could get help with homework there."
           ]
         },
@@ -213,6 +215,7 @@
       },
       {
         "id": "nour",
+        "no_example": true,
         "skill": "en.g8.reading.relevant-evidence",
         "figured_out": "A reason that shows a need supports the claim",
         "practise": "explaining how a reason supports a claim",
@@ -222,7 +225,7 @@
           "lines": [
             "Claim: keep the library open after school.",
             "Nour: some of us have no quiet room at home.",
-            "Adam: the library walls were painted blue.",
+            "Adam: the library won a design prize.",
             "Sara: we could get help with homework there."
           ],
           "mark": [
@@ -279,7 +282,7 @@
           "lines": [
             "Claim: keep the library open after school.",
             "Nour: some of us have no quiet room at home.",
-            "Adam: the library walls were painted blue.",
+            "Adam: the library won a design prize.",
             "Sara: we could get help with homework there."
           ]
         },
@@ -296,19 +299,20 @@
           "Finish this sentence with each reason in turn: the library should stay open because ... Listen for the one that does not follow.",
           "Claim: we need new footballs. \"Ours are burst\" supports it. \"The pitch is by the gate\" may be true but changes nothing. Now test the library reasons."
         ],
-        "win": "Yes, Adam's. The colour of the walls gives nobody a reason to keep the library open."
+        "win": "Yes, Adam's. A prize tells us the building is good. It doesn't tell us why it should stay open later."
       },
       {
         "id": "why",
+        "no_example": true,
         "figured_out": "Irrelevant evidence does not bear on the claim",
         "practise": "saying why evidence is irrelevant",
-        "say": "Suppose the walls really are blue. Why is that still weak evidence here?",
+        "say": "Suppose the library really did win that prize. Why is it still weak evidence here?",
         "board": {
           "kind": "text",
           "lines": [
             "Claim: keep the library open after school.",
             "Nour: some of us have no quiet room at home.",
-            "Adam: the library walls were painted blue.",
+            "Adam: the library won a design prize.",
             "Sara: we could get help with homework there."
           ]
         },
@@ -345,7 +349,7 @@
         },
         "hints": [
           "We supposed it is true. So which idea can you already rule out?",
-          "Would the case for opening late be any different if the walls were white?",
+          "Would the case for opening late be any weaker without the prize?",
           "If I argue for a school trip and say my shoes are new, you may believe me and still see no reason for a trip."
         ],
         "win": "Exactly. Evidence can be true and still irrelevant. Always test it against the claim."
@@ -420,7 +424,7 @@
           "lines": [
             "Claim: our class should grow a garden.",
             "Hana: we could watch how plants grow.",
-            "Seif: my uncle drives a green car.",
+            "Seif: gardens are in many famous paintings.",
             "Lina: we would have fresh herbs to share."
           ]
         },
@@ -437,7 +441,7 @@
           "Finish this sentence with each reason in turn: we should grow a garden because ... Listen for the one that does not follow.",
           "Claim: we should visit a museum. \"We can see old objects\" supports it. \"My bag is heavy\" may be true but changes nothing. Now test the garden reasons."
         ],
-        "win": "Yes, Seif's. An uncle's car has no bearing on whether the class grows a garden."
+        "win": "Yes, Seif's. Famous paintings give our class no reason to grow a garden."
       },
       {
         "id": "review-2",
@@ -450,7 +454,7 @@
           "lines": [
             "Claim: we need a water break in PE.",
             "Malak: running in the heat makes us thirsty.",
-            "Karim: my bottle has a football on it.",
+            "Karim: our PE lesson moved to Tuesday.",
             "Youssef: a drink helps us keep going."
           ]
         },
@@ -467,7 +471,7 @@
           "Finish this sentence with each reason in turn: we need a water break because ... Listen for the one that does not follow.",
           "Claim: we need more shade. \"The yard is very hot at noon\" supports it. \"The bell is loud\" may be true but changes nothing. Now test the PE reasons."
         ],
-        "win": "Yes, Karim's. A picture on a bottle gives no cause for a break."
+        "win": "Yes, Karim's. The day of the lesson gives no cause for a break."
       }
     ],
     "review_questions": [

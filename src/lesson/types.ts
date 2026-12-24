@@ -57,8 +57,10 @@ export interface GuidedStep {
   win: string;
   win_bars?: FractionBar[];
   win_board?: Board;
-  /** Set only when a warm-up mixes lessons. Otherwise the lesson's own is used. */
+  /** An example made for this step. Without one the lesson's shared example is used, where it fits (see example.ts). */
   worked_example?: Beat[];
+  /** The lesson's shared example is about something else, or helps too much here. The step plays none. */
+  no_example?: boolean;
 }
 
 /** A homework question as a guided lesson stores it. */

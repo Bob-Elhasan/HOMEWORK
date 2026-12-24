@@ -22,7 +22,7 @@
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "Au magasin, tous les cahiers ont le même prix. 4 cahiers coûtent 36 livres. Combien coûtent 7 cahiers ?",
+      "think_prompt": "Au magasin, tous les cahiers ont le même prix. 4 cahiers coûtent 36 livres égyptiennes. Combien coûtent 7 cahiers ?",
       "rubric": [
         "Trouve le prix d'un cahier en partageant 36 livres en 4.",
         "Multiplie le prix d'un cahier par 7."
@@ -75,7 +75,7 @@
           ]
         },
         "hints": [
-          "Imagine deux paquets identiques de 4 cahiers. Que paies-tu ?",
+          "Imagine deux paquets identiques de 4 cahiers. Combien paies-tu ?",
           "Pour le deuxième paquet, tu paies encore le même prix que pour le premier.",
           "Si 2 gâteaux coûtent 10 livres, 4 gâteaux coûtent 10 livres et encore 10 livres. Et pour les cahiers ?"
         ],

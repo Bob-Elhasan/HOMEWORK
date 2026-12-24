@@ -62,3 +62,32 @@ test('messages say what is really wrong', () => {
 
   assert.match(after('international/science/g2/what-plants-need', (l) => (l.questions[0].accept = 'abcdefghijk'.split(''))), /"accept" is a list of 1 to 10 other right answers.*This one has 11/);
 });
+
+test('the question may hold words that give nothing away', () => {
+  const lesson = 'international/math/g8/pythagoras-longest-side';
+  const LEAK = /can be read in the question/;
+  const step = (prompt: string, line: string, right: string, others: string[]) =>
+    after(lesson, (l) => {
+      l.questions[0].think_prompt = prompt;
+      l.guided.steps[0].say = line;
+      l.guided.steps[0].answer = { type: 'choice', options: [{ text: right, correct: true }, ...others.map((text) => ({ text }))] };
+    });
+  // The step's own line says it already.
+  assert.doesNotMatch(step('She walks 0.3 km, then 0.25 km. How far is it?', 'Which is longer, 0.3 or 0.25?', '0.3', ['0.25', 'The same']), LEAK);
+  assert.doesNotMatch(step('It rose from minus 9 degrees to 7 degrees. By how many?', 'From zero up to 7, how many degrees?', '7 degrees', ['3 degrees']), LEAK);
+  assert.match(step('It rose from minus 9 degrees to 7 degrees. By how many?', 'And after zero, how much further?', '7 degrees', ['3 degrees']), LEAK);
+  // Another amount of a thing the step counts itself.
+  assert.doesNotMatch(step('He walks 2/5 of a mile a day. How far after 4 days?', 'How many fifths after 2 days?', '4', ['2', '10']), LEAK);
+  assert.match(step('He walks 2/5 of a mile a day. How far after 4 days?', 'How many days does he walk?', '4', ['2', '10']), LEAK);
+  assert.match(step('He has 3 packs of 100 stickers. How many is that?', 'The square has 10 strips of ten. How many squares are in it?', '100', ['10', '1000']), LEAK);
+  // Which of these? Every option is made of words from the question.
+  assert.doesNotMatch(step('In the yard Omar sees his shadow, and the sun is low. Where does it fall?', 'What does the torch stand for?', 'The sun', ['His shadow', 'The low yard']), LEAK);
+  assert.match(step('In the yard Omar sees his shadow, and the sun is low. Where does it fall?', 'What does the torch stand for?', 'The sun', ['His shadow', 'The moon']), LEAK);
+});
+
+test('"no_example" is a yes or no on a step', () => {
+  const lesson = 'international/math/g8/pythagoras-longest-side';
+  const set = (value: unknown) => after(lesson, (l) => Object.assign(l.guided.steps[0], { no_example: value }));
+  assert.equal(set(true), after(lesson, () => {}));
+  assert.match(set('yes'), /"no_example" is true or false/);
+});

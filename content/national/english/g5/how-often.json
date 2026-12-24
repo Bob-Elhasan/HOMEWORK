@@ -20,14 +20,14 @@
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "Omar reads before bed on all seven days of the week. He does not miss one night. Finish: Omar ___ reads before bed. Say always, sometimes or never.",
+      "think_prompt": "Omar does not miss one night of reading before bed. Finish: Omar ___ reads before bed. Say always, sometimes or never.",
       "rubric": ["Sees that Omar reads on every day of the week.", "Picks the word that means every time."],
       "answer_key": "always",
       "key_in_prompt": true,
       "hints": [
         "Count the days with a yes. How many days are left without reading?",
         "Choose the word for something that happens every single time.",
-        "Ali does not eat fish on any day, so Ali never eats fish. Omar is the other way round: every day. Which word fits?"
+        "Ali eats fish on zero days, so Ali never eats fish. Omar reads on seven days. Which word fits?"
       ]
     }
   ],
@@ -73,6 +73,7 @@
       },
       {
         "id": "zero",
+        "no_example": true,
         "skill": "en.g5.grammar.frequency",
         "figured_out": "Never means on no day",
         "practise": "using never for something that does not happen",
@@ -89,7 +90,7 @@
         "hints": [
           "Zero days. Does it happen at all?",
           "One word means every time, one means a few times, and one means at no time.",
-          "If a shop is closed on all days, it never opens, and it is not always open. Now think about Ali."
+          "A shop opens on all seven days. We say it always opens. Ali is different: zero days. Which word is for zero?"
         ],
         "win": "Right. Never means not on any day."
       },
@@ -109,14 +110,15 @@
           ]
         },
         "hints": [
-          "She walks on some days, not on all of them.",
-          "If it were every day, or no day, would the bus and walking both be in the chart?",
-          "Karim has rice on two days and pasta on the other days. He sometimes has rice, not always. Now think about Sara."
+          "Look at the chart. Find the walks bar.",
+          "Look at both bars. How many days does she walk? How many days does she not?",
+          "Karim has rice on all seven days. We say he always has rice. Sara walks on some days only. Which word fits?"
         ],
         "win": "Yes. Sara sometimes walks to school."
       },
       {
         "id": "place",
+        "no_example": true,
         "skill": "en.g5.grammar.frequency",
         "figured_out": "The how often word comes before the action",
         "practise": "putting the how often word before the action word",
@@ -133,7 +135,7 @@
         "hints": [
           "Find the action words: plays and walks.",
           "Look left and right of the marked words. What is next to them?",
-          "In the sentence: I often help Mum, the word often sits just before help. Look at our two lines."
+          "Read this: I often help Mum. Find help, then find often. Which one comes first? Now look at our two lines."
         ],
         "win": "Exactly: name, how often word, then the action."
       },
@@ -157,7 +159,7 @@
         "hints": [
           "Count the days with a yes. How many days are left without reading?",
           "Choose the word for something that happens every single time.",
-          "Ali does not eat fish on any day, so Ali never eats fish. Omar is the other way round: every day. Which word fits?"
+          "Ali eats fish on zero days, so Ali never eats fish. Omar reads on seven days. Which word fits?"
         ],
         "hint_shows": [{ "focus": [0] }, null, null],
         "win": "Yes! Omar always reads before bed."
@@ -170,11 +172,11 @@
     ],
     "reviews": [
       {"id": "review-1", "skill": "en.g5.grammar.frequency", "figured_out": "How often words", "practise": "choosing how often something happens", "say": "This one is about \"How often?\". Which word goes in the gap?", "board": {"kind": "text", "lines": ["Mariam rides her bike on 2 days.", "Mariam ___ rides her bike."]}, "answer": {"type": "text", "question_id": "q2", "replies": {"always": "Always means every time. Does Mariam ride every day?", "usually": "Usually means most days. Is two most of the week?"}}, "hints": ["Two days out of seven. Is that all, most, or a few?", "Which word means on some days only?", "If Seif has tea on all seven days, he always has tea. Mariam rides, but only now and then."], "win": "Yes. Mariam sometimes rides her bike."},
-      {"id": "review-2", "skill": "en.g5.grammar.frequency", "figured_out": "How often words", "practise": "choosing how often something happens", "say": "This one is about \"How often?\". Which word goes in the gap?", "board": {"kind": "text", "lines": ["Seif eats fruit on 6 days.", "Seif ___ eats fruit."]}, "answer": {"type": "text", "question_id": "q3", "replies": {"always": "Always means every time. Did Seif miss a day?", "sometimes": "Six days is more than a few. Which word means most days?"}}, "hints": ["Six days out of seven. He misses just one.", "Which word means on most days, but not on all?", "If Lina swims on two days, she sometimes swims. Seif does it much more than that."], "win": "Yes. Seif usually eats fruit."}
+      {"id": "review-2", "skill": "en.g5.grammar.frequency", "figured_out": "How often words", "practise": "choosing how often something happens", "say": "This one is about \"How often?\". Which word goes in the gap?", "board": {"kind": "text", "lines": ["Seif eats fruit on 6 days.", "Seif ___ eats fruit."]}, "answer": {"type": "text", "question_id": "q3", "replies": {"always": "Always means every time. Did Seif miss a day?", "sometimes": "Six days is more than a few. Which word means most days?", "often": "Often is good English too. Now pick one of the three words in the question."}}, "hints": ["Six days out of seven. He misses just one.", "Which word means on most days, but not on all?", "If Lina swims on two days, she sometimes swims. Seif does it much more than that."], "win": "Yes. Seif usually eats fruit."}
     ],
     "review_questions": [
       {"id": "q2", "think_prompt": "Mariam rides her bike on two days of the week, not on the other days. Finish: Mariam ___ rides her bike. Say always, usually or sometimes.", "rubric": ["Picks the word that means on some days."], "answer_key": "sometimes", "key_in_prompt": true, "hints": ["Two days out of seven. Is that all, most, or a few?", "Which word means on some days only?", "If Seif has tea on all seven days, he always has tea. Mariam rides, but only now and then."], "accept": ["some times"]},
-      {"id": "q3", "think_prompt": "Seif eats fruit on six days of the week and misses one day. Finish: Seif ___ eats fruit. Say always, usually or sometimes.", "rubric": ["Picks the word that means on most days."], "answer_key": "usually", "key_in_prompt": true, "hints": ["Six days out of seven. He misses just one.", "Which word means on most days, but not on all?", "If Lina swims on two days, she sometimes swims. Seif does it much more than that."]}
+      {"id": "q3", "think_prompt": "Seif eats fruit on six days of the week and misses one day. Finish: Seif ___ eats fruit. Say always, usually or sometimes.", "rubric": ["Picks the word that means on most days."], "answer_key": "usually", "key_in_prompt": true, "accept": ["almost always"], "hints": ["Six days out of seven. He misses just one.", "Which word means on most days, but not on all?", "If Lina swims on two days, she sometimes swims. Seif does it much more than that."]}
     ]
   }
 }

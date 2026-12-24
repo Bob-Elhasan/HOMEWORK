@@ -24,7 +24,7 @@
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "Karim buys 4 notebooks that all cost the same. He pays 52 pounds. Write an equation using n for the price of one notebook. What is n?",
+      "think_prompt": "Karim buys 4 notebooks that all cost the same. He pays 52 pounds altogether. Write an equation with the letter n for what we don't know. What is n?",
       "rubric": ["Writes 4n = 52, or says 4 times n is 52.", "Divides both sides by 4.", "Checks that 4 lots of the value make 52."],
       "answer_key": "13",
       "key_check": "52/4",
@@ -65,7 +65,7 @@
         "id": "unknown",
         "figured_out": "n stands for the price of one notebook",
         "practise": "saying what a letter stands for",
-        "say": "Before we solve anything, what does n stand for here?",
+        "say": "Before we solve anything, what don't we know yet, that n should stand for?",
         "bars": [{ "label": "4n", "parts": 4, "fills": [4] }],
         "answer": {
           "type": "choice",
@@ -76,7 +76,7 @@
           ]
         },
         "hints": [
-          "Read the question again. What is n used for?",
+          "Read the story again. Which amount are we not told?",
           "We already know how many notebooks and how much money. What is still unknown?",
           "If 6 pens cost the same each and p is the unknown, p is what a single pen costs. Now do the same for n."
         ],
@@ -115,7 +115,7 @@
         "practise": "choosing the inverse operation",
         "say": "We want n on its own. n has been multiplied by 4. What undoes that?",
         "bars": [
-          { "label": "4n", "parts": 4, "fills": [1] },
+          { "label": "4n", "parts": 4, "fills": [4] },
           { "label": "52", "parts": 1, "fills": [1] }
         ],
         "answer": {
@@ -142,7 +142,7 @@
         "say": "Now solve it. 4 times n equals 52. What is n?",
         "bars": [
           { "label": "4n", "parts": 4, "fills": [1] },
-          { "label": "52", "parts": 1, "fills": [1] }
+          { "label": "52", "parts": 4, "fills": [1] }
         ],
         "answer": {
           "type": "number",

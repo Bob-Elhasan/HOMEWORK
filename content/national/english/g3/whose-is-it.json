@@ -67,7 +67,7 @@
         "hints": [
           "Omar is talking about himself.",
           "Hold up your own pencil. What do you say?",
-          "Lina has a pen. It is Lina's own pen. Lina says: This is my pen, not your pen. Now help Omar."
+          "You have a pen. I talk to you and say: This is your pen. Now Omar has the book, and Omar is talking."
         ],
         "win": "Yes. This is my book. My is for my own things.",
         "win_board": { "kind": "text", "lines": ["Omar: This is my book."], "mark": ["my"] }
@@ -109,9 +109,9 @@
           ]
         },
         "hints": [
-          "It is not our ball, and we are not talking to Ali.",
+          "Think about who has the ball.",
           "Ali is a boy. Which word goes with he?",
-          "Seif has a car. We talk about Seif to a friend and say: This is his car, not my car. Now talk about Ali."
+          "You have a car. I talk to you and say: This is your car. But now we talk about Ali, not to Ali. Which word goes with he?"
         ],
         "win": "Right. This is his ball. His goes with he.",
         "win_board": { "kind": "table", "head": ["Who?", "Word"], "rows": [["I", "my"], ["he", "his"]] }
@@ -131,7 +131,8 @@
             "his": "His is for a boy. Is Sara a boy?",
             "your": "Your is when we talk to Sara. Omar is talking to you about Sara.",
             "she": "She is Sara. Before the word bag we need another word.",
-            "sara": "Yes, the bag is Sara's. Now say it with one small word, not with the name."
+            "sara": "Yes, the bag is Sara's. Now say it with one small word, not with the name.",
+            "hers": "Very close. Hers stands alone. Before the word bag we need the shorter word."
           }
         },
         "hints": [

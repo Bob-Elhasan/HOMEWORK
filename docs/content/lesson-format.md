@@ -20,11 +20,12 @@ The check reads the shape of the file, looks for anything that gives an answer a
 
 From `docs/school/mission.md`:
 
-1. **Never the answer.** No line, hint, option reply or drawing may give the answer to the question the child is working on. The third hint is a worked example on a different case, never the child's own question with the answer filled in. This covers the number written as a word too ("six" gives away 6).
+1. **Never the answer.** No line, hint, option reply or drawing may give the answer to the question the child is working on. The third hint is a different worked case, never the child's own case with one step left to do. The question on screen and the boards may not give away any step either, not only the last one. This covers the number written as a word too ("six" gives away 6).
 2. **Teach the book.** Every lesson teaches a topic from the curriculum catalog for that system and grade. Look topics up with `node scripts/topics.mjs <system> <subject> <grade>` (systems: american, british, ib, french, national). We only have the headings, not the books. Never copy or quote a textbook, a poem or a reading passage from a book, and never claim to know what is on a page. Write your own short sentences and examples.
 3. **Age first.** Word the lesson for the grade (`docs/school/age-groups.md`). Short spoken lines. One question at a time. No baby talk from grade 4 up, nothing that sounds like a lecture.
 4. **Safe and kind.** A wrong answer gets a helpful nudge, never "wrong" or "no!". Praise the thinking, not the child's cleverness. No scary, violent, romantic or political content. People in examples are ordinary Egyptian children and families. Use names that any family could have: Omar, Nour, Sara, Ali, Lina, Adam, Mariam, Youssef, Hana, Karim, Malak, Seif.
-5. **Honest.** Only facts you are sure of. If you are not sure of a date, a number or a rule, leave it out or choose another topic. Do not invent.
+   **No unsafe experiments**, not even as a story: no sealed container while a gas is made, no flame, no mains electricity (batteries only), no harsh chemicals such as bleach, drain cleaner or strong acid.
+5. **Honest.** Only facts you are sure of. Eko is a character in an app: no family, no body, no past. Never "my mother", "when I was small" or "I ate an apple". Give the story to a child in the example. If you are not sure of a date, a number or a rule, leave it out or choose another topic. Do not invent.
 6. **No long dashes** anywhere. Use a comma, a full stop, or the word "to".
 
 ## 2. Eko talks, the child talks
@@ -153,6 +154,7 @@ Three to five steps in grades 2 and 3, three to seven above. Four or five is bes
   },
   "hints": ["A nudge.", "How to go about it.", "A worked example on a different case, ending by turning back to this one."],
   "hint_shows": [null, { "focus": [1] }, null],   // optional: what the board points at during each hint
+  "no_example": true,                       // optional: do not play the shared example at this step, see guided.worked_example
   "win": "Right. Only the place changed. That makes it a fair test.",
   "win_board": { }                          // optional: what the board shows once the step is won
 }
@@ -175,19 +177,34 @@ A reply may be written for:
 - **a part of the right answer**: "visited" when the answer is "has visited", "carbon" when it is "carbon dioxide". The longest answer the child gave is the one that counts, so the whole answer wins and the part gets its reply.
 - **a negative number**: `"-9"` is said to a child who answers -9, and not to one who answers 9. Write two replies if both may happen.
 
-Rules for hints, checked by the tool:
+How a typed or spoken answer is read:
 
-- Three hints, each a bigger help than the last. The third is a worked example on another case.
+- **Counted**: the answer with small words, a unit ("28 cm²", "28 cm2") or its sum ("7 x 4 = 28"), and the answer with its reason ("28 because 7x4", "28 لأن 7 في 4").
+- **Asked again, never a miss**: two answers at once ("5 or 6", "his or her", every option in a row), "not 12", "without roots", "more than 6", a sum with no result ("7x4"), a digit inside a word ("2ol"), and the whole sentence copied from the question when one word of it was asked for.
+- So a known wrong answer in `replies` also protects the right one: a child who writes both is asked which one it is.
+
+Rules for hints. The tool checks what it can:
+
+- Three hints, each a bigger help than the last. The third is a different worked case with other numbers or words, ending by turning back to this one. "You have 8 twelfths and 3 twelfths, count them together" is the child's own case with one step left, and is not allowed.
 - No hint of the answering step may hold the answer, in any spelling.
 - Nothing before the answering step may hold it either: not a line, not an option, not the board. (With `key_in_prompt` only the answering step and the worked example are held to this.)
 - In a choice step, a hint may not name the right option unless it names a wrong one too.
-- The question (`think_prompt`) stays on screen through every step. So the right option of a choice step may not be readable in it, unless every option of that step is (a "which of these?" step) or the question has `key_in_prompt`.
+- The question (`think_prompt`) stays on screen through every step. So the right option of a choice step may not be readable in it, unless every option of that step is (a "which of these?" step) or the question has `key_in_prompt`. Three things are let through: words the step's own `say` has just said, an amount of something the step counts with its own number ("4 days" in the question, "after 2 days" in the step), and options that are all made of words from the question. The check sees only the right option as it is written, so read the question again yourself for each step. The same goes for the step's own board.
 - An option such as "I don't know" is picked when a child says or types it. In a step without one, the same words bring a hint.
 - `win` may say the answer. It is said after the child got there.
 
 ### `guided.worked_example`
 
-Two to six beats that show the same idea on a different case. It can be played during any step and during the spare questions, so it must not hold the answer to the question or to either spare question.
+Two to six beats that show the same idea on a different case. This is the lesson's **shared example**. It is written for the question the lesson works towards and is played there and at the spare questions, so it must not hold the answer to any of the three.
+
+An example is played when a child asks "show me", and with the third hint. At a choice step it works like this:
+
+1. A step with its own `worked_example` (two to six beats, written the same way) plays that one. Use a case with another answer: the check fails if a line or a board of it names the step's right option.
+2. A step without one plays the shared example, but only if no line and no board of it names the step's right option.
+3. With `"no_example": true` the step never plays the shared example. Set it when the shared example is about something else, or helps too much in other words. The app compares the words of the right option only, so an example that says the same thing in another way is yours to catch. Do not give `no_example` together with the step's own `worked_example`.
+4. In a religion lesson the shared example is played at the question only, never at a choice step.
+
+Where no example is played, the third hint is just the written one, and "show me" brings the next hint. So the third hint has to stand on its own.
 
 ```jsonc
 { "say": "Plant C has a big pot. Plant D is squeezed into a tiny cup.", "board": { }, "show": { "focus": [2] } }
@@ -227,7 +244,8 @@ Cues (`hint_shows`, and `show` in a beat) make the board point while Eko talks:
 ## 6. Arabic lessons
 
 - Simple Modern Standard Arabic, the way a good primary teacher speaks it. No dialect in Eko's lines. In `match` lists, add the Egyptian ways a child might say an option.
-- **Never show whether the child is a boy or a girl.** The app does not ask. So no commands and no present-tense "you" verbs (انظر / انظري, تعرف / تعرفين). Use "we" (لننظر، هيا نعدّ، نبحث عن), questions (ما الكلمة التي...؟), or the past tense (هل لاحظت). The ending ك is fine.
+- **Never show whether the child is a boy or a girl.** The app does not ask. So no commands to the child (انظر / انظري) and no "you" verbs (تعرف / تعرفين). Nothing may be said differently to a boy and a girl, even where it is written the same: لاحظتَ / لاحظتِ and كتابكَ / كتابكِ sound different when Eko reads them aloud. Use "we" (لننظر، هيا نعدّ، نبحث عن) and questions (ما الكلمة التي...؟).
+- **Praise the answer, not the child.** No «أحسنت», and no «ممتاز» on its own. Write «إجابة صحيحة.» or «إجابة ممتازة!».
 - Add vowel marks where they help a child read: on the example sentences, and more of them in grades 2 and 3.
 - Digits are 0 to 9. Units are written in Arabic (سم، كجم، متر).
 - Quote with « ».
@@ -260,6 +278,6 @@ These are read by a qualified religion teacher before any child sees them. Until
 1. `npm run check:lesson -- <your file>` passes.
 2. Read the whole lesson aloud as Eko. Does every line sound like a kind teacher talking to a child of that age?
 3. Work the question and both spare questions yourself, from scratch. Is every key right? Is every `accept` really right, and every wrong option really wrong?
-4. Could a child answer any step just by reading the board?
+4. Could a child answer any step just by reading the board or the question on screen?
 5. Is every fact true and every example sentence correct in its language?
 6. If something in this guide stops you from writing a good lesson, say so in your report instead of working around it.

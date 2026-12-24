@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Redirect, useRouter } from 'expo-router';
 import i18n from '../src/lib/i18n';
+import { QUICK_CHECK } from '../src/lib/build';
 import { takesCheck } from '../src/child/child';
 import { getChild, updateChild } from '../src/child/child-store';
 import { LESSONS } from '../src/lesson/lessons';
@@ -62,7 +63,7 @@ export default function CheckScreen() {
   };
 
   const [s, setS] = useState<State | null>(() => {
-    if (!child || !takesCheck(child) || !checkDue(child.check, today())) return null;
+    if (!QUICK_CHECK || !child || !takesCheck(child) || !checkDue(child.check, today())) return null;
     const log = child.check ?? newCheck(child.grade, lessonBefore(getProgress()));
     return next(log, t(sessionOf(log) > 1 ? 'check.again' : child.grade >= 6 ? 'check.introOlder' : 'check.intro'), 1);
   });

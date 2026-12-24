@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { detectSafety, pausedReply, safetyReply } from '../../supabase/functions/_shared/tutor/safety';
+import { detectSafety, pausedReply, safetyLanguage, safetyReply } from '../../supabase/functions/_shared/tutor/safety';
 import { ageForGrade, Eko } from '../eko/Eko';
 import { useAppLanguage, type AppLanguage } from '../lib/i18n';
 import type { Mood } from '../eko/rig';
@@ -37,6 +37,8 @@ interface Props {
   /** Shown above Eko: the question being asked. */
   board?: ReactNode;
   options: Option[];
+  /** A box to type in for one step. What is typed goes through the same safety check as everything else. */
+  box?: { label: string; send: string; start: string; onSend: (text: string) => void };
   /** Anything else under Eko. */
   children?: ReactNode;
   /** What the child said out loud or typed. Worrying words never reach it. */
@@ -47,7 +49,7 @@ interface Props {
 }
 
 /** Eko talking with a child outside a lesson: one thing said, a few ways to answer. */
-export function TalkScreen({ grade, lang: asked, turn, say, aloud = say, mood, board, options, children, onSaid, unclear, onLeave }: Props) {
+export function TalkScreen({ grade, lang: asked, turn, say, aloud = say, mood, board, options, box, children, onSaid, unclear, onLeave }: Props) {
   const { t } = useTranslation();
   const appLang = useAppLanguage();
   const lang = asked ?? appLang;
@@ -58,12 +60,16 @@ export function TalkScreen({ grade, lang: asked, turn, say, aloud = say, mood, b
   const [silentTurn, setSilentTurn] = useState<number>();
   const [ekoSize, setEkoSize] = useState(EKO_MIN);
   // A safety pause lives only on this screen. It is never saved.
-  const [pause, setPause] = useState<{ say: string; helplines: boolean; n: number } | null>(null);
+  const [pause, setPause] = useState<{ say: string; lang: AppLanguage; n: number; quiet: boolean } | null>(null);
+  // Once the numbers are up they stay up, as in a lesson.
+  const [helplines, setHelplines] = useState(false);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
+  // A safety reply comes in the language the child used.
+  const sayLang = pause?.lang ?? lang;
   const talk = useTalk({
     age,
-    lang,
+    lang: sayLang,
     onHeard: (text) => onReply(text, true),
     onNothing: () => setSilentTurn(turn),
   });
@@ -74,6 +80,8 @@ export function TalkScreen({ grade, lang: asked, turn, say, aloud = say, mood, b
   const showOptions = !canAnswerAloud || needed || options.length === 1;
 
   const speak = () => {
+    // Typed words may mean that someone is in the room. The reply is then only shown.
+    if (pause?.quiet) return talk.hush();
     const line = pause ? pause.say : aloud;
     if (!line) return talk.hush();
     talk.say(line, { thenListen: canAnswerAloud && !pause && !needed, hints: options.map((o) => o.label) });
@@ -83,16 +91,16 @@ export function TalkScreen({ grade, lang: asked, turn, say, aloud = say, mood, b
     if (pause) scroll.current?.scrollTo({ y: 0, animated: false });
   }, [turn, pause]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const onReply = (text: string, spoken: boolean) => {
+  const onReply = (text: string, spoken: boolean, take = onSaid) => {
     if (!text.trim()) return;
     talk.hush();
     const flag = detectSafety(text, turn);
-    // As in a lesson: the empty message skips the "a reviewer will read this"
-    // line, which is not true while there is no reviewer.
-    if (flag) setPause({ say: safetyReply(flag, grade, lang, ''), helplines: flag.urgency === 'urgent', n: turn });
-    else if (pause) setPause({ ...pause, say: pausedReply(grade, lang, ''), n: pause.n + 1 });
-    else if (spoken && hear(text, { type: 'go_on' }).type === 'repeat') speak();
-    else onSaid?.(text, spoken);
+    if (flag || pause) {
+      const said = safetyLanguage(text, sayLang);
+      setPause({ say: flag ? safetyReply(flag, grade, said, text) : pausedReply(grade, said, text, true), lang: said, n: (pause?.n ?? turn) + 1, quiet: !spoken });
+      setHelplines(true);
+    } else if (spoken && hear(text, { type: 'go_on' }).type === 'repeat') speak();
+    else take?.(text, spoken);
   };
   const tap = (o: Option) => {
     talk.hush();
@@ -116,13 +124,15 @@ export function TalkScreen({ grade, lang: asked, turn, say, aloud = say, mood, b
             <Button kind="quiet" label={t(talk.sound ? 'lesson.soundOn' : 'lesson.soundOff')} onPress={talk.toggleSound} />
           </View>
 
-          {pause?.helplines && <Helplines />}
+          {helplines && <Helplines />}
           {!pause && board}
 
           <View style={styles.stage}>
             <View style={styles.sand} />
             <View style={styles.bubble} accessibilityLiveRegion="polite">
-              <Text style={styles.say}>{pause ? pause.say : say}</Text>
+              <Reading lang={sayLang} fill={false}>
+                <Text style={styles.say}>{pause ? pause.say : say}</Text>
+              </Reading>
             </View>
             <View
               style={styles.eko}
@@ -147,6 +157,7 @@ export function TalkScreen({ grade, lang: asked, turn, say, aloud = say, mood, b
                   ))}
                 </View>
               )}
+              {box && <SayRow key={box.label} label={box.label} send={box.send} start={box.start} onSend={(text) => onReply(text, false, box.onSend)} />}
               {children}
               {tapping && onSaid && <SayRow onSend={(text) => onReply(text, false)} />}
               {onSaid && <MicButton talk={talk} />}
@@ -162,7 +173,7 @@ export function TalkScreen({ grade, lang: asked, turn, say, aloud = say, mood, b
   );
 }
 
-export function SayRow({ onSend, label, send, start = '' }: { onSend: (text: string) => void; label?: string; send?: string; start?: string }) {
+function SayRow({ onSend, label, send, start = '' }: { onSend: (text: string) => void; label?: string; send?: string; start?: string }) {
   const { t } = useTranslation();
   const [text, setText] = useState(start);
   const hint = label ?? t('lesson.typeHere');

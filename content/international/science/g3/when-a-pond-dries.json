@@ -32,7 +32,7 @@
       "hints": [
         "Think about where each animal puts its eggs.",
         "One of the three starts life as a tiny swimmer. Which one?",
-        "A fish lays eggs in a river, so a dry river is big trouble for it. Now find the pond animal whose babies must swim."
+        "A fish lays eggs in a river, so a dry river is big trouble for it. Now look at your three. Whose eggs need water?"
       ]
     }
   ],
@@ -46,7 +46,7 @@
   "guided": {
     "topic": "When a place changes",
     "opening": {
-      "say": "Quick guess first. If a pond dries up, is that bad in the same way for every animal nearby?",
+      "say": "A guess first. It doesn't count. If a pond dries up, is that bad in the same way for every animal nearby?",
       "board": { "kind": "steps", "shape": "line", "items": [{ "text": "pond with water" }, { "text": "dry pond" }] },
       "options": [
         { "text": "Yes, the same for all", "reply": "Okay, keep that guess. We'll check it.", "match": ["yes", "the same", "same for all"] },
@@ -117,7 +117,7 @@
         "hints": [
           "Think about where each animal puts its eggs.",
           "One of the three starts life as a tiny swimmer. Which one?",
-          "A fish lays eggs in a river, so a dry river is big trouble for it. Now find the pond animal whose babies must swim."
+          "A fish lays eggs in a river, so a dry river is big trouble for it. Now look at your three. Whose eggs need water?"
         ],
         "win": "Yes, the frog. Its eggs and tadpoles need water."
       },
@@ -184,11 +184,11 @@
         "board": { "kind": "cards", "cards": [{ "text": "cactus" }, { "text": "water lily" }, { "text": "palm tree" }] },
         "answer": { "type": "text", "question_id": "q3" },
         "hints": [
-          "Which of the three lives right on top of water?",
+          "Which of the three grows in a pond?",
           "Think about the plant with flat leaves that float.",
-          "If a tree is cut down, the bird nesting in it loses its place. Here the water goes. Which plant sat on it?"
+          "If a tree is cut down, the bird nesting in it loses its place. Here the water goes. Which plant was growing in it?"
         ],
-        "win": "Yes, the water lily. Its leaves float, so it needs water."
+        "win": "Yes, the water lily. It grows in the mud under the water, and the water holds up its leaves."
       }
     ],
     "review_questions": [
@@ -208,14 +208,14 @@
       {
         "id": "q3",
         "think_prompt": "A pool in a park dries up. A cactus, a water lily and a palm tree grow in the park. Which plant is in the most trouble?",
-        "rubric": ["Sees that the water is what changed.", "Picks the plant that floats on water."],
+        "rubric": ["Sees that the water is what changed.", "Picks the plant that grows in the water."],
         "answer_key": "water lily",
         "accept": ["lily", "the water lily", "lilies", "water lilies"],
         "key_in_prompt": true,
         "hints": [
-          "Which of the three lives right on top of water?",
+          "Which of the three grows in a pond?",
           "Think about the plant with flat leaves that float.",
-          "If a tree is cut down, the bird nesting in it loses its place. Here the water goes. Which plant sat on it?"
+          "If a tree is cut down, the bird nesting in it loses its place. Here the water goes. Which plant was growing in it?"
         ]
       }
     ]

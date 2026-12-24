@@ -16,11 +16,11 @@
   ],
   "skills": ["sc.g6.vivant.conditions-de-germination"],
   "needs": [],
-  "explain": "Pour germer, une graine de lentille a besoin d'eau, d'air et d'une température assez douce. Elle n'a pas besoin de lumière : elle utilise ses réserves. Pour le prouver, on ne change qu'un facteur à la fois.",
+  "explain": "Pour germer, une graine de lentille a besoin d'eau, d'air et d'une température assez douce : au froid, elle germe très lentement. Elle n'a pas besoin de lumière : elle utilise ses réserves. Pour le prouver, on ne change qu'un facteur à la fois.",
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "Malak pose des lentilles sur du coton. A : mouillé, près d'une fenêtre tiède. B : sec, au même endroit. C : mouillé, dans un placard noir et tiède. D : mouillé, dans le frigo noir. Seules A et C germent. De l'eau, de la lumière et de la chaleur, de quoi la graine peut-elle se passer ?",
+      "think_prompt": "Malak pose des lentilles sur du coton. A : mouillé, près d'une fenêtre tiède. B : sec, au même endroit. C : mouillé, dans un placard sombre et tiède. D : mouillé, dans le réfrigérateur, sans lumière. Après 5 jours, seules A et C ont germé. De l'eau, de la lumière et de la chaleur, de quoi la graine peut-elle se passer ?",
       "rubric": [
         "Compare deux boîtes qui ne diffèrent que par un facteur.",
         "Conclut que la graine germe aussi dans le noir."
@@ -64,7 +64,7 @@
         "figured_out": "La graine a besoin d'eau",
         "practise": "comparer deux boîtes et dire quel facteur change",
         "say": "Compare les boîtes A et B. Quel est le seul facteur qui change entre elles ?",
-        "board": { "kind": "table", "head": ["boîte", "coton", "place", "germe ?"], "rows": [["A", "mouillé", "fenêtre", "oui"], ["B", "sec", "fenêtre", "non"]] },
+        "board": { "kind": "table", "head": ["boîte", "coton", "place", "germé en 5 j ?"], "rows": [["A", "mouillé", "fenêtre", "oui"], ["B", "sec", "fenêtre", "non"]] },
         "answer": {
           "type": "choice",
           "options": [
@@ -84,10 +84,10 @@
       {
         "id": "temperature",
         "skill": "sc.g6.vivant.conditions-de-germination",
-        "figured_out": "La graine a besoin de douceur",
+        "figured_out": "Le froid freine la germination",
         "practise": "trouver le facteur testé par deux boîtes",
         "say": "Regarde maintenant C et D. Les deux sont mouillées et dans le noir. Quel facteur change ?",
-        "board": { "kind": "table", "head": ["boîte", "coton", "place", "germe ?"], "rows": [["C", "mouillé", "placard", "oui"], ["D", "mouillé", "frigo", "non"]] },
+        "board": { "kind": "table", "head": ["boîte", "coton", "place", "germé en 5 j ?"], "rows": [["C", "mouillé", "placard", "oui"], ["D", "mouillé", "frigo", "non"]] },
         "answer": {
           "type": "choice",
           "options": [
@@ -101,7 +101,7 @@
           "Le placard est tiède. Comment est l'air dans le frigo ?",
           "Un bol de lait dehors et un bol au frigo : le second est bien frais. Qu'est-ce qui change entre les deux ?"
         ],
-        "win": "Oui, la température. Au froid du frigo, les lentilles ne germent pas."
+        "win": "Oui, la température. Au froid du frigo, les lentilles n'ont pas germé en 5 jours."
       },
       {
         "id": "paire",
@@ -109,7 +109,7 @@
         "figured_out": "Choisir les deux boîtes à comparer",
         "practise": "choisir deux boîtes qui ne diffèrent que par un facteur",
         "say": "On veut savoir si le noir empêche de germer. Quelles deux boîtes faut-il comparer ?",
-        "board": { "kind": "table", "head": ["boîte", "coton", "place", "germe ?"], "rows": [["A", "mouillé", "fenêtre", "oui"], ["B", "sec", "fenêtre", "non"], ["C", "mouillé", "placard", "oui"], ["D", "mouillé", "frigo", "non"]] },
+        "board": { "kind": "table", "head": ["boîte", "coton", "place", "germé en 5 j ?"], "rows": [["A", "mouillé", "fenêtre", "oui"], ["B", "sec", "fenêtre", "non"], ["C", "mouillé", "placard", "oui"], ["D", "mouillé", "frigo", "non"]] },
         "answer": {
           "type": "choice",
           "options": [
@@ -123,7 +123,7 @@
           "Cherche une boîte éclairée et une boîte sombre, avec tout le reste pareil.",
           "Pour tester l'eau, on a pris A et B : une seule différence. Fais de même pour le noir."
         ],
-        "win": "Oui, A et C : même eau, même douceur, seul l'éclairage change."
+        "win": "Oui, A et C : même eau, même température, seul l'éclairage change."
       },
       {
         "id": "final",
@@ -131,13 +131,13 @@
         "figured_out": "Ce dont la graine peut se passer",
         "practise": "tirer une conclusion d'une expérience",
         "say": "Conclus. Des trois choses citées dans la question, de laquelle la graine peut-elle se passer pour germer ?",
-        "board": { "kind": "table", "head": ["boîte", "coton", "place", "germe ?"], "rows": [["A", "mouillé", "fenêtre", "oui"], ["C", "mouillé", "placard", "oui"]] },
+        "board": { "kind": "table", "head": ["boîte", "coton", "place", "germé en 5 j ?"], "rows": [["A", "mouillé", "fenêtre", "oui"], ["C", "mouillé", "placard", "oui"]] },
         "answer": {
           "type": "text",
           "question_id": "q1",
           "replies": {
             "l'eau": "La boîte B, restée sèche, n'a pas germé. L'eau est donc nécessaire.",
-            "la chaleur": "La boîte D, au froid, n'a pas germé. Cherche un autre facteur."
+            "la chaleur": "La boîte D, au froid, n'a pas germé en 5 jours. Cherche un autre facteur."
           }
         },
         "hints": [
@@ -172,7 +172,7 @@
         "figured_out": "Reconnaître le facteur testé",
         "practise": "nommer le facteur qu'une expérience teste",
         "say": "Regarde bien le tableau. Quel facteur cette expérience teste-t-elle ?",
-        "board": { "kind": "table", "head": ["boîte", "coton", "place", "germe ?"], "rows": [["G", "mouillé", "étagère à 25 °C", "oui"], ["H", "mouillé", "frigo à 4 °C", "non"]] },
+        "board": { "kind": "table", "head": ["boîte", "coton", "place", "germé en 5 j ?"], "rows": [["G", "mouillé", "étagère à 25 °C", "oui"], ["H", "mouillé", "frigo à 4 °C", "non"]] },
         "answer": {
           "type": "text",
           "question_id": "q2",
@@ -192,7 +192,7 @@
         "skill": "sc.g6.vivant.conditions-de-germination",
         "figured_out": "Ce qui manque à une graine sèche",
         "practise": "dire ce qui manque à une graine qui ne germe pas",
-        "say": "Des pois restent des mois dans un paquet fermé, sans germer. Puis on les fait tremper et ils germent. Que leur manquait-il ?",
+        "say": "Des pois restent des mois dans un paquet fermé, sans germer. On les trempe une nuit, puis on les garde sur un coton humide, et ils germent. Que leur manquait-il ?",
         "board": { "kind": "cards", "cards": [{ "text": "pois secs" }, { "text": "pois trempés" }] },
         "answer": {
           "type": "text",
@@ -212,7 +212,7 @@
     "review_questions": [
       {
         "id": "q2",
-        "think_prompt": "Seif mouille deux boîtes de lentilles. G reste sur une étagère à 25 °C et germe. H va au frigo à 4 °C et ne germe pas. Quel facteur cette expérience teste-t-elle ?",
+        "think_prompt": "Seif mouille deux boîtes de lentilles. Après 5 jours, G, sur une étagère à 25 °C, a germé. H, au frigo à 4 °C, n'a pas germé. Quel facteur cette expérience teste-t-elle ?",
         "rubric": ["Voit que seules les températures diffèrent."],
         "answer_key": "la température",
         "accept": ["température", "la chaleur", "chaleur", "le froid"],
@@ -224,7 +224,7 @@
       },
       {
         "id": "q3",
-        "think_prompt": "Des pois secs restent des mois dans un paquet sans germer. Lina les fait tremper toute une nuit, et ils germent. Que leur manquait-il dans le paquet ?",
+        "think_prompt": "Des pois secs restent des mois dans un paquet sans germer. Lina les fait tremper une nuit, puis les garde sur un coton humide, et ils germent. Que leur manquait-il dans le paquet ?",
         "rubric": ["Nomme l'eau."],
         "answer_key": "l'eau",
         "accept": ["eau", "de l'eau", "de l'humidité", "humidité"],

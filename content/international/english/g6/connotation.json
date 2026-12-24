@@ -53,7 +53,7 @@
       "hints": [
         "Imagine each word in a sentence that a proud parent says to friends.",
         "Rule out any word you might hear in a complaint about someone. What is left praises good sense with money.",
-        "A nice smell can be called an aroma and a bad one a stench. Both are smells, but one praises. Now sort the three money words that way."
+        "The same strong cheese smell can be called an aroma by someone who loves it, and a stench by someone who does not. Now sort the three money words that way."
       ]
     }
   ],
@@ -297,7 +297,7 @@
         "hints": [
           "Imagine each word in a sentence that a proud parent says to friends.",
           "Rule out any word you might hear in a complaint about someone. What is left praises good sense with money.",
-          "A nice smell can be called an aroma and a bad one a stench. Both are smells, but one praises. Now sort the three money words that way."
+          "The same strong cheese smell can be called an aroma by someone who loves it, and a stench by someone who does not. Now sort the three money words that way."
         ],
         "win": "Yes, thrifty! It says he spends wisely, and it sounds like praise."
       },
@@ -344,7 +344,7 @@
         },
         "hints": [
           "It sounds a lot like the word for the plain meaning.",
-          "One choice is about commas and one about how we say words. Which is left?",
+          "The word for the plain meaning starts with de. The word we want has the same ending and a different start.",
           "The word home has the plain meaning of a place to live, plus a warm feeling. That extra has a special name. Which choice fits?"
         ],
         "win": "Exactly. That is connotation. Good writers choose words for it."

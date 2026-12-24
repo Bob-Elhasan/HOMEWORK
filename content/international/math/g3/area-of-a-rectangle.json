@@ -203,7 +203,7 @@
         "hints": [
           "How many squares are in one row, and how many rows are there?",
           "Count in 6s, one number for each row.",
-          "A box top with 2 rows of 6 has 6, 12, so 12 squares. Now keep counting for every row of this one."
+          "A box top with 3 rows of 4 has 4, 8, 12, so 12 squares. Now count the rows of this one in 6s."
         ],
         "win": "Yes, 30 squares."
       },
@@ -226,7 +226,7 @@
         "hints": [
           "How many rows are there, and how long is each one?",
           "Count in 9s, one number for each row.",
-          "A shelf with 2 rows of 9 squares has 9, 18, so 18. Now count every row of this one."
+          "A shelf with 4 rows of 5 squares has 5, 10, 15, 20, so 20. Now count the rows of this one in 9s."
         ],
         "win": "Yes, 27 squares."
       }
@@ -241,7 +241,7 @@
         "hints": [
           "How many squares are in one row, and how many rows are there?",
           "Count in 6s, one number for each row.",
-          "A box top with 2 rows of 6 has 6, 12, so 12 squares. Now keep counting for every row of this one."
+          "A box top with 3 rows of 4 has 4, 8, 12, so 12 squares. Now count the rows of this one in 6s."
         ]
       },
       {
@@ -253,7 +253,7 @@
         "hints": [
           "How many rows are there, and how long is each one?",
           "Count in 9s, one number for each row.",
-          "A shelf with 2 rows of 9 squares has 9, 18, so 18. Now count every row of this one."
+          "A shelf with 4 rows of 5 squares has 5, 10, 15, 20, so 20. Now count the rows of this one in 9s."
         ]
       }
     ]

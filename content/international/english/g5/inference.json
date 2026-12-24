@@ -55,7 +55,10 @@
         "it rained",
         "a rainy day",
         "pouring",
-        "it was pouring"
+        "it was pouring",
+        "rain storm",
+        "rainstorm",
+        "drizzling"
       ],
       "hints": [
         "Put two clues side by side: the water on Karim, and the thing he carried.",
@@ -161,7 +164,7 @@
           "The first two lines both show the same thing about him. What is it?",
           "If a text says a dog came in caked in mud, we know the dog is dirty. Now read about Karim's hair and shoes."
         ],
-        "win": "Yes, he is wet. The first two lines show it."
+        "win": "Yes, he is wet. Now let's find the proof."
       },
       {
         "id": "evidence",
@@ -289,7 +292,9 @@
             "sunny": "A sunny sky would not leave his hair dripping. Which clues talk about water?",
             "cold": "It may have been cold, but cold alone does not make hair drip. What soaked him?",
             "windy": "Wind could tear an umbrella. But what made his hair and shoes so wet?",
-            "wet": "Wet is a good start. What was coming down to make everything wet?"
+            "wet": "Wet is a good start. What was coming down to make everything wet?",
+            "storm": "A storm could fit. What was falling from the sky to make his hair drip?",
+            "stormy": "A storm could fit. What was falling from the sky to make his hair drip?"
           }
         },
         "hints": [
@@ -301,6 +306,7 @@
       },
       {
         "id": "how",
+        "no_example": true,
         "figured_out": "To infer is to join clues with what we know",
         "practise": "explaining how an inference was made",
         "say": "Last one. The text never told you. How did you work it out?",

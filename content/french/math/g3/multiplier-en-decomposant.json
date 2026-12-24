@@ -18,7 +18,7 @@
   ],
   "skills": ["ma.g3.operations.multiplier-decomposer"],
   "needs": [],
-  "explain": "Pour calculer 4 fois 13, on coupe 13 en 10 et 3. On calcule 4 fois 10, puis 4 fois 3, et on ajoute les deux résultats.",
+  "explain": "Pour calculer 4 fois 13, on décompose 13 en 10 et 3. On calcule 4 fois 10, puis 4 fois 3, et on ajoute les deux résultats.",
   "questions": [
     {
       "id": "q1",
@@ -46,9 +46,9 @@
       "exposing_question": "Avec deux rangées seulement, as-tu déjà plus de 17 chaises ?"
     }
   ],
-  "explain_back": "Avec tes mots, explique pourquoi on peut couper 13 en 10 et 3 pour calculer 4 fois 13.",
+  "explain_back": "Avec tes mots, explique pourquoi on peut décomposer 13 en 10 et 3 pour calculer 4 fois 13.",
   "guided": {
-    "topic": "Multiplier en coupant le nombre",
+    "topic": "Multiplier en décomposant",
     "opening": {
       "say": "Devine d'abord. Avec 4 rangées de 13 chaises, a-t-on plus de 40 chaises, ou moins de 40 ?",
       "board": { "kind": "dots", "groups": [{ "count": 13 }, { "count": 13 }, { "count": 13 }, { "count": 13 }], "per_row": 10 },
@@ -86,7 +86,7 @@
         "skill": "ma.g3.operations.multiplier-decomposer",
         "figured_out": "13, c'est 10 et 3",
         "practise": "décomposer un nombre en dizaines et en unités",
-        "say": "Regarde une rangée. On veut couper 13 en une dizaine et des unités. Que choisis-tu ?",
+        "say": "Regarde une rangée. On veut décomposer 13 en une dizaine et des unités. Que choisis-tu ?",
         "board": { "kind": "dots", "groups": [{ "count": 13, "label": "une rangée" }], "per_row": 10 },
         "answer": {
           "type": "choice",
@@ -99,7 +99,7 @@
         "hints": [
           "Le dessin montre une ligne pleine, puis une petite ligne. Combien de points dans chacune ?",
           "Dans 13, le chiffre 1 ne vaut pas 1. Il est à la place des dizaines.",
-          "Pour 27, on coupe en 20 et 7. Fais pareil pour 13."
+          "Pour 27, on décompose en 20 et 7. Fais pareil pour 13."
         ],
         "win": "Oui, 10 et 3. C'est la dizaine et les unités."
       },
@@ -127,6 +127,7 @@
       },
       {
         "id": "unites",
+        "no_example": true,
         "skill": "ma.g3.operations.multiplier-decomposer",
         "figured_out": "4 fois 3 font 12",
         "practise": "les tables de multiplication de 3 et de 4",
@@ -143,7 +144,7 @@
         "hints": [
           "Compte de 3 en 3, une fois par groupe.",
           "4 fois 3, c'est 3 et 3 et 3 et 3.",
-          "5 fois 3, c'est 3, 6, 9, 12, 15. Arrête-toi au quatrième nombre pour 4 fois 3."
+          "3 fois 5, c'est 5, 10, 15 : un nombre par groupe. Fais pareil avec 4 groupes de 3."
         ],
         "win": "Oui, 12. On a les deux morceaux."
       },
@@ -180,7 +181,7 @@
         "board": { "kind": "dots", "groups": [{ "count": 14 }, { "count": 14 }, { "count": 14 }], "per_row": 10 }
       },
       {
-        "say": "Je coupe 14 en 10 et 4. D'abord, 3 fois 10 font 30.",
+        "say": "Je décompose 14 en 10 et 4. D'abord, 3 fois 10 font 30.",
         "board": { "kind": "dots", "groups": [{ "count": 14 }, { "count": 14 }, { "count": 14 }], "per_row": 10 },
         "show": { "write": ["14 = 10 + 4", "3 fois 10 = 30"] }
       },
@@ -198,9 +199,9 @@
       {
         "id": "review-1",
         "skill": "ma.g3.operations.multiplier-decomposer",
-        "figured_out": "Multiplier en coupant le nombre",
+        "figured_out": "Multiplier en décomposant",
         "practise": "multiplier un nombre à deux chiffres",
-        "say": "Cette question parle de « Multiplier en coupant le nombre ». Que trouves-tu ?",
+        "say": "Cette question parle de « Multiplier en décomposant ». Que trouves-tu ?",
         "board": { "kind": "dots", "groups": [{ "count": 12 }, { "count": 12 }, { "count": 12 }, { "count": 12 }, { "count": 12 }], "per_row": 10 },
         "answer": {
           "type": "number",
@@ -212,7 +213,7 @@
           }
         },
         "hints": [
-          "Coupe 12 en une dizaine et des unités.",
+          "Décompose 12 en une dizaine et des unités.",
           "Calcule 5 fois 10, puis 5 fois 2, et ajoute les deux résultats.",
           "Pour 2 fois 16 : 2 fois 10 font 20, 2 fois 6 font 12, puis 20 et 12 font 32. Fais pareil ici."
         ],
@@ -221,9 +222,9 @@
       {
         "id": "review-2",
         "skill": "ma.g3.operations.multiplier-decomposer",
-        "figured_out": "Multiplier en coupant le nombre",
+        "figured_out": "Multiplier en décomposant",
         "practise": "multiplier un nombre à deux chiffres avec une retenue",
-        "say": "Cette question parle de « Multiplier en coupant le nombre ». Que trouves-tu ?",
+        "say": "Cette question parle de « Multiplier en décomposant ». Que trouves-tu ?",
         "board": { "kind": "dots", "groups": [{ "count": 18 }, { "count": 18 }, { "count": 18 }], "per_row": 10 },
         "answer": {
           "type": "number",
@@ -235,7 +236,7 @@
           }
         },
         "hints": [
-          "Coupe 18 en une dizaine et des unités.",
+          "Décompose 18 en une dizaine et des unités.",
           "Calcule 3 fois 10, puis 3 fois 8, et ajoute les deux résultats.",
           "Pour 2 fois 16 : 2 fois 10 font 20, 2 fois 6 font 12, puis 20 et 12 font 32. Fais pareil ici."
         ],
@@ -253,7 +254,7 @@
         "answer_key": "60",
         "key_check": "5*12",
         "hints": [
-          "Coupe 12 en une dizaine et des unités.",
+          "Décompose 12 en une dizaine et des unités.",
           "Calcule 5 fois 10, puis 5 fois 2, et ajoute les deux résultats.",
           "Pour 2 fois 16 : 2 fois 10 font 20, 2 fois 6 font 12, puis 20 et 12 font 32. Fais pareil ici."
         ]
@@ -268,7 +269,7 @@
         "answer_key": "54",
         "key_check": "3*18",
         "hints": [
-          "Coupe 18 en une dizaine et des unités.",
+          "Décompose 18 en une dizaine et des unités.",
           "Calcule 3 fois 10, puis 3 fois 8, et ajoute les deux résultats.",
           "Pour 2 fois 16 : 2 fois 10 font 20, 2 fois 6 font 12, puis 20 et 12 font 32. Fais pareil ici."
         ]

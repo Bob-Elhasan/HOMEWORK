@@ -7,14 +7,15 @@
 // It cannot tell whether the teaching is good or the facts are true. A
 // teacher has to read the lesson for that.
 
-import { parseNumericKey } from '../../supabase/functions/_shared/tutor/numbers.ts';
+import { extractNumbers, mentionEquals, parseNumericKey } from '../../supabase/functions/_shared/tutor/numbers.ts';
 import { detectSafety } from '../../supabase/functions/_shared/tutor/safety.ts';
 import { boardFrom, wordsOn, type Board, type Cue } from '../board/types.ts';
 import { answerChoice, answerSpoken, answerText, askHint, currentStep, goOn, nextBeat, startLesson, startReview, type LessonState } from './engine.ts';
+import { namesAnswer, wordsIn } from './example.ts';
 import { LINES } from './lines.ts';
 import { buildReview } from './plan.ts';
 import { answersOf, hasPhrase, markText, mentionsKey } from './text-answer.ts';
-import { LANGS, SYSTEMS, languageOf, type GuidedLesson, type GuidedQuestion, type GuidedStep, type Lang } from './types.ts';
+import { LANGS, SYSTEMS, languageOf, type Beat, type GuidedLesson, type GuidedQuestion, type GuidedStep, type Lang } from './types.ts';
 
 /** The two letters an id starts with, per subject. */
 export const SUBJECT_CODES: Record<string, string> = {
@@ -239,6 +240,19 @@ function checkCue(cue: unknown, board: Board, where: string, say: (m: string) =>
   if (c.groups && !find(c.groups.bar)) say(`${where}: no bar called ${c.groups.bar}`);
 }
 
+function checkBeats(beats: unknown, name: string, say: (m: string) => void): beats is Beat[] {
+  if (!Array.isArray(beats) || beats.length < 2 || beats.length > 6) return say(`${name}: two to six beats`), false;
+  let ok = true;
+  beats.forEach((b, i) => {
+    const where = `${name}, beat ${i + 1}`;
+    if (!isRecord(b) || !isText(b.say)) return (ok = false), say(`${where}: needs "say"`);
+    if (b.board !== undefined && b.bars !== undefined) say(`${where}: give "board" or "bars", not both`);
+    if (b.board !== undefined && !checkBoard(b.board, where, say)) ok = false;
+    if (b.bars !== undefined && !checkBoard({ kind: 'bars', bars: b.bars }, where, say)) ok = false;
+  });
+  return ok;
+}
+
 function checkStepShape(s: unknown, where: string, typedOnly: boolean, say: (m: string) => void): s is GuidedStep {
   if (!isRecord(s)) return say(`${where}: not a step`), false;
   let ok = true;
@@ -251,6 +265,9 @@ function checkStepShape(s: unknown, where: string, typedOnly: boolean, say: (m: 
   if (s.bars !== undefined && !checkBoard({ kind: 'bars', bars: s.bars }, where, say)) ok = false;
   if (s.win_board !== undefined && !checkBoard(s.win_board, `${where}, win_board`, say)) ok = false;
   if (s.win_bars !== undefined && !checkBoard({ kind: 'bars', bars: s.win_bars }, `${where}, win_bars`, say)) ok = false;
+  if (s.no_example !== undefined && typeof s.no_example !== 'boolean') bad('"no_example" is true or false');
+  if (s.worked_example !== undefined && s.no_example === true) bad('give "worked_example" or "no_example", not both');
+  if (s.worked_example !== undefined && !checkBeats(s.worked_example, `${where}, worked_example`, say)) ok = false;
   if (s.hint_shows !== undefined && (!Array.isArray(s.hint_shows) || s.hint_shows.length !== 3)) bad('"hint_shows" needs three entries, each a cue or null');
   const a = s.answer;
   if (!isRecord(a)) return bad('needs an "answer"'), false;
@@ -296,6 +313,20 @@ const ARABIC = /[\u0600-\u06FF]/;
 const LATIN = /[A-Za-zÀ-ÖØ-öø-ÿ]/;
 /** The signs of a sum. A "=" counts beside a number. */
 const SUM_SIGNS = /[×÷]|\d\s*=|=\s*\d/;
+
+/**
+ * True if a bare number stands in the question only as an amount of something
+ * the step counts with its own number: "4 days" there, "after 2 days" here.
+ */
+function otherAmount(prompt: string, line: string, number: string): boolean {
+  const n = parseNumericKey(number);
+  const amounts = (text: string) => [...text.matchAll(/(?<![\d.,/])(\d+)(?![.,/]?\d)\s*(\p{L}*)/gu)].map((m) => ({ n: Number(m[1]), of: m[2].toLowerCase() }));
+  const same = amounts(prompt).filter((a) => a.n === n);
+  const counted = amounts(line);
+  // Every place the question holds the number has to be such an amount.
+  const places = extractNumbers(prompt).filter((m) => n !== null && mentionEquals(m, n)).length;
+  return same.length > 0 && same.length === places && same.every((a) => a.of.length > 2 && counted.some((c) => c.of === a.of && c.n !== n));
+}
 
 /** Lists what is wrong with a lesson. An empty list means it can be played. */
 export function checkLesson(input: unknown, { codes }: CheckOptions = {}): string[] {
@@ -376,13 +407,7 @@ export function checkLesson(input: unknown, { codes }: CheckOptions = {}): strin
   if (!Array.isArray(g.review_questions) || g.review_questions.length !== 2) return say('guided.review_questions: exactly two, one per spare question'), out;
   g.review_questions.forEach((q, i) => (checkQuestionShape(q, `review_questions[${i}]`, say) ? null : (shaped = false)));
   if (!Array.isArray(g.worked_example) || g.worked_example.length < 2 || g.worked_example.length > 6) return say('guided.worked_example: two to six beats'), out;
-  g.worked_example.forEach((b, i) => {
-    const where = `worked example, beat ${i + 1}`;
-    if (!isRecord(b) || !isText(b.say)) return (shaped = false), say(`${where}: needs "say"`);
-    if (b.board !== undefined && b.bars !== undefined) say(`${where}: give "board" or "bars", not both`);
-    if (b.board !== undefined && !checkBoard(b.board, where, say)) shaped = false;
-    if (b.bars !== undefined && !checkBoard({ kind: 'bars', bars: b.bars }, where, say)) shaped = false;
-  });
+  if (!checkBeats(g.worked_example, 'worked example', say)) shaped = false;
   if (!shaped) return out;
 
   // 3. Steps, questions and skills that point at each other.
@@ -435,6 +460,8 @@ export function checkLesson(input: unknown, { codes }: CheckOptions = {}): strin
   for (const s of [...g.steps, ...g.reviews]) s.hint_shows?.forEach((cue, i) => checkCue(cue, boardFrom(s), `${s.id}, hint ${i + 1}`, say));
   g.worked_example.forEach((b, i) => checkCue(b.show, boardFrom(b), `worked example, beat ${i + 1}`, say));
 
+  for (const s of [...g.steps, ...g.reviews]) s.worked_example?.forEach((b, i) => checkCue(b.show, boardFrom(b), `${s.id}, worked_example, beat ${i + 1}`, say));
+
   // 6. Nothing gives an answer away before the child has worked it out.
   const cueWords = (s: GuidedStep) => (s.hint_shows ?? []).flatMap((c) => c?.write ?? []);
   const own = (s: GuidedStep, withBoard = true): [string, string][] => {
@@ -444,6 +471,7 @@ export function checkLesson(input: unknown, { codes }: CheckOptions = {}): strin
       ...s.hints.map((h, i): [string, string] => [`${s.id}, hint ${i + 1}`, h]),
       ...(a.type === 'choice' ? [] : Object.values(a.replies ?? {}).map((r): [string, string] => [`${s.id}, a reply to a wrong answer`, r])),
       ...cueWords(s).map((w): [string, string] => [`${s.id}, written on the board during a hint`, w]),
+      ...(s.worked_example ?? []).flatMap((b, i) => wordsIn(b).map((w): [string, string] => [`${s.id}, worked_example, beat ${i + 1}`, w])),
       // The sentence a word is picked from has to be on the board.
       ...(withBoard ? wordsOn(boardFrom(s)).map((w): [string, string] => [`${s.id}, on the board`, w]) : []),
     ];
@@ -478,6 +506,12 @@ export function checkLesson(input: unknown, { codes }: CheckOptions = {}): strin
     noLeak(q, [...(q.key_in_prompt ? [] : [['its question', q.think_prompt] as [string, string]]), ...own(s, !q.key_in_prompt), ...example]);
     if (q.key_in_prompt && !answersOf(q).some((a) => hasPhrase(q.think_prompt, a, lang))) say(`${s.id}: key_in_prompt is set, but the question does not hold the answer`);
   }
+  // An example made for a step teaches it with another case, so it may not name that step's answer.
+  for (const s of g.steps) {
+    if (!s.worked_example || s.answer.type !== 'choice') continue;
+    const line = namesAnswer(l, s, s.worked_example);
+    if (line !== undefined) say(`${s.id}, worked_example: names the right option "${s.answer.options.find((opt) => opt.correct)!.text}". Use a case with another answer: ${line}`);
+  }
   // A hint may name every option, but not only the right one.
   for (const s of g.steps) {
     if (s.answer.type !== 'choice') continue;
@@ -492,15 +526,22 @@ export function checkLesson(input: unknown, { codes }: CheckOptions = {}): strin
   }
 
   // The question stays on screen through every step, so a step's answer must not be readable in it.
-  // A step that offers only things named in the question asks "which of these?", and that is fine.
+  // Three things are fine. A step that offers only things named in the question asks "which of these?".
+  // A step whose own line says the words gives nothing more away in the question. And "4 days" in the
+  // question is another amount than the "4" of a step that counts "2 days" itself.
   if (!l.questions[0].key_in_prompt) {
     const prompt = l.questions[0].think_prompt;
     // Whole numbers count in words too. "1/4" is not readable in "25%".
     const readable = (text: string) => (Number.isInteger(parseNumericKey(text) ?? 0.5) ? mentionsKey(prompt, { answer_key: text }, lang) : hasPhrase(prompt, text, lang));
+    /** Every word of it is there, in any order: "4 degrés" in "de moins 4, de combien de degrés". */
+    const holds = (text: string, phrase: string) => phrase.trim().split(/\s+/).every((w) => hasPhrase(text, w, lang));
+    const named = (text: string) => readable(text) || (parseNumericKey(text) === null && holds(prompt, text));
+    const inLine = (line: string, right: string) => (parseNumericKey(right) === null ? holds(line, right) : mentionsKey(line, { answer_key: right }, lang));
     for (const s of g.steps) {
       if (s.answer.type !== 'choice') continue;
       const right = s.answer.options.find((opt) => opt.correct)!.text;
-      if (readable(right) && !s.answer.options.every((opt) => readable(opt.text))) say(`${s.id}: the right option "${right}" can be read in the question, which stays on screen: ${prompt}`);
+      if (inLine(s.say, right) || otherAmount(prompt, s.say, right)) continue;
+      if (readable(right) && !s.answer.options.every((opt) => named(opt.text))) say(`${s.id}: the right option "${right}" can be read in the question, which stays on screen: ${prompt}`);
     }
   }
 
@@ -519,6 +560,7 @@ export function checkLesson(input: unknown, { codes }: CheckOptions = {}): strin
       [`${s.id}, say`, s.say],
       [`${s.id}, win`, s.win],
       ...s.hints.map((h, i): [string, string] => [`${s.id}, hint ${i + 1}`, h]),
+      ...(s.worked_example ?? []).map((b, i): [string, string] => [`${s.id}, worked_example, beat ${i + 1}`, b.say]),
       ...(s.answer.type === 'choice' ? [] : Object.values(s.answer.replies ?? {}).map((r): [string, string] => [`${s.id}, reply`, r])),
     ]),
     ...g.worked_example.map((b, i): [string, string] => [`worked example, beat ${i + 1}`, b.say]),

@@ -85,7 +85,7 @@
           ]
         },
         "hints": [
-          "We have two snakes, not one and not three.",
+          "How many snakes are we comparing?",
           "Look at the word than. The word before it usually has an ending.",
           "Two boys: Ali is old, but next to Omar we say Ali is older than Omar. Now try the snakes."
         ],
@@ -113,7 +113,7 @@
           "The word thin becomes thinner. Count the letter n in both words. Now look at hot."
         ],
         "hint_shows": [null, { "focus": [1] }, null],
-        "win": "Yes. In words like hot, thin and big, we write the last letter twice."
+        "win": "Yes. In short words like hot and thin, we write the last letter twice."
       },
       {
         "id": "final",
@@ -127,6 +127,8 @@
           "question_id": "q1",
           "replies": {
             "more big": "Big is a short word. Short words take an ending, not the word more.",
+            "more bigger": "The ending already does the job. Take away the word more.",
+            "biger": "Good ending! Now check the spelling. What happened to the last letter of hot?",
             "biggest": "That ending is for three or more. We have only two animals.",
             "big": "Big is for one animal. Here we compare two. What do we add?"
           }
@@ -169,6 +171,7 @@
           "question_id": "q2",
           "replies": {
             "more tall": "Tall is a short word. It takes an ending, not the word more.",
+            "more taller": "The ending already does the job. Take away the word more.",
             "tallest": "That ending is for three or more. Here we have two.",
             "tall": "We compare two animals. What ending does tall need?"
           }
@@ -185,23 +188,25 @@
         "skill": "en.g4.grammar.comparatives",
         "figured_out": "Comparing two animals",
         "practise": "comparing two animals with er and than",
-        "say": "This one is about \"Comparing animals\". Change the word fast. What do you say?",
-        "board": { "kind": "text", "lines": ["fast", "A horse is ___ than a tortoise."] },
+        "say": "This one is about \"Comparing animals\". Finish it with the word hot. What do you say?",
+        "board": { "kind": "text", "lines": ["hot", "Summer is ___ than winter."] },
         "answer": {
           "type": "text",
           "question_id": "q3",
           "replies": {
-            "more fast": "Fast is a short word. It takes an ending, not the word more.",
-            "fastest": "That ending is for three or more. Here we have two.",
-            "fast": "We compare two animals. What ending does fast need?"
+            "more hot": "Hot is a short word. It takes an ending, not the word more.",
+            "more hotter": "The ending already does the job. Take away the word more.",
+            "hottest": "That ending is for three or more. Here we have two.",
+            "hoter": "Good ending! Now look at the last letter of hot.",
+            "hot": "We compare two seasons. What ending does hot need?"
           }
         },
         "hints": [
-          "There are two animals here.",
-          "Add the ending we use to compare two things.",
-          "A crocodile is long. We say: A crocodile is longer than a fish. Now do the same with fast."
+          "There are two seasons here.",
+          "Add the ending for two things. Then check the last letter.",
+          "A pencil is thin. We say: A pencil is thinner than a pen. Now do the same with hot."
         ],
-        "win": "Yes. A horse is faster than a tortoise."
+        "win": "Yes. Summer is hotter than winter."
       }
     ],
     "review_questions": [
@@ -218,13 +223,13 @@
       },
       {
         "id": "q3",
-        "think_prompt": "Finish the sentence with the word fast in the right form: A horse is ___ than a tortoise.",
-        "rubric": ["Uses the form of fast that compares two things."],
-        "answer_key": "faster",
+        "think_prompt": "Finish the sentence with the word hot in the right form: Summer is ___ than winter.",
+        "rubric": ["Uses the form of hot that compares two things, with the double letter."],
+        "answer_key": "hotter",
         "hints": [
-          "There are two animals here.",
-          "Add the ending we use to compare two things.",
-          "A crocodile is long. We say: A crocodile is longer than a fish. Now do the same with fast."
+          "There are two seasons here.",
+          "Add the ending for two things. Then check the last letter.",
+          "A pencil is thin. We say: A pencil is thinner than a pen. Now do the same with hot."
         ]
       }
     ]

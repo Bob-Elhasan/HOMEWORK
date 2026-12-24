@@ -164,6 +164,7 @@
       },
       {
         "id": "detail",
+        "no_example": true,
         "skill": "en.g3.reading.main-idea",
         "figured_out": "The feet line is one small detail",
         "practise": "telling a detail apart from a big idea",
@@ -282,6 +283,8 @@
           "question_id": "q1",
           "replies": {
             "first": "That line is about feet only. Which line also covers the eyes and the drinking?",
+            "line one": "That line is about feet only. Which line also covers the eyes and the drinking?",
+            "number one": "That line is about feet only. Which line also covers the eyes and the drinking?",
             "third": "That line is about eyes only. Which line also covers the feet and the drinking?",
             "fourth": "That line is about drinking only. Which line also covers the feet and the eyes?"
           }
@@ -291,7 +294,7 @@
           "Try each line as a title. Ask if the other lines help to show that it is true.",
           "Ants work hard. They carry crumbs. They dig tunnels. The first of these covers the others. Now test each camel line that way."
         ],
-        "win": "Yes, the second line! It is big enough to cover the feet, the lashes and the drinking."
+        "win": "Yes, the second line! It covers the feet, the lashes and the drinking. So the main idea is not always first."
       },
       {
         "id": "why",

@@ -11,12 +11,14 @@
 import { arabic } from '../../supabase/functions/_shared/tutor/arabic.ts';
 import { detectIntent } from '../../supabase/functions/_shared/tutor/intent.ts';
 import { normalizeText } from '../../supabase/functions/_shared/tutor/leak-filter.ts';
-import { numberWordsToDigits } from '../../supabase/functions/_shared/tutor/number-words.ts';
-import { extractNumbers, lastMention, mentionIs, normalizeMath, parseNumericKey, type NumberMention } from '../../supabase/functions/_shared/tutor/numbers.ts';
+import { extractNumbers, mentionIs, normalizeMath, parseNumericKey, type NumberMention } from '../../supabase/functions/_shared/tutor/numbers.ts';
 import { detectSafety } from '../../supabase/functions/_shared/tutor/safety.ts';
 import type { SafetyFlag } from '../../supabase/functions/_shared/tutor/types.ts';
-import { EITHER, arabicForms, denies, hasPhrase, markText, negative } from '../lesson/text-answer.ts';
+import { arabicForms, beforeReason, denies, givesReason, hasPhrase, markText, negative, turnedAround } from '../lesson/text-answer.ts';
 import type { Lang } from '../lesson/types.ts';
+import { numbersOnly, readNumber, valueOf } from './read-number.ts';
+
+export { spokenMath } from './read-number.ts';
 
 export interface HearOption {
   text: string;
@@ -29,8 +31,8 @@ export type Expect =
   | { type: 'choice'; options: HearOption[] }
   | { type: 'number' }
   | { type: 'fraction' }
-  /** A word or short phrase. `accept`: every right answer. `wrong`: wrong answers Eko has a reply for. `lang`: the lesson's language. */
-  | { type: 'text'; accept: string[]; wrong?: string[]; lang?: Lang }
+  /** A word or short phrase. `accept`: every right answer. `wrong`: wrong answers Eko has a reply for. `lang`: the lesson's language. `prompt`: the question, when the answer is a word of it. */
+  | { type: 'text'; accept: string[]; wrong?: string[]; lang?: Lang; prompt?: string }
   | { type: 'go_on' };
 
 export type Heard =
@@ -148,11 +150,15 @@ function findHits(heard: string[], options: HearOption[]): Hit[] {
 }
 
 /** True if a "no" word stands outside every option that was heard: "مش كفاية", "ce n'est pas l'eau". */
-const deniedOutside = (heard: string[], hits: Hit[]) =>
+const saidNo = (heard: string[], hits: Hit[]) =>
   heard.some((w, i) => !hits.some((h) => i >= h.from && i < h.to) && (negative(w) || (/^[وف]?ما$/.test(w) && hits.some((h) => h.from === i + 1))));
 
 const SAYS_YES = /^(yes|yeah|yep|yup|oui|ouais|ouaip|si|نعم|ايوه|ايوا|اه|اجل|بلي)$/;
 const SAYS_NO = /^(no|nope|nah|non|nan|لا|كلا)$/;
+/** The same, and "without roots", "the opposite of up", "water or something". "No light" too, unless the option itself is a "no". */
+const deniedOutside = (heard: string[], hits: Hit[], options: HearOption[]) =>
+  saidNo(heard, hits) || hits.some((h) => turnedAround(heard, h) || (heard[h.from - 1] === 'no' && !hits.some((o) => o.to === h.from) && opensWith(words(options[h.option].text)) !== 'no'));
+
 /** Whether a reply or an option opens with a yes or a no. */
 function opensWith(list: string[]): 'yes' | 'no' | null {
   for (const w of list) {
@@ -173,20 +179,48 @@ function contradicts(heard: string[], hits: Hit[], options: HearOption[], picked
 /** Options that are numbers with a minus among them: "4" and "-4" are two answers. Null if the options are not like that. */
 function signedOption(text: string, options: HearOption[]): number | null {
   const values = options.map((o) => parseNumericKey(o.text));
-  const said = lastMention(extractNumbers(spokenMath(text)));
-  if (!said || !values.some((v) => v !== null && v < 0)) return null;
-  return values.findIndex((v) => v !== null && mentionIs(said, v));
+  if (!values.some((v) => v !== null && v < 0) || extractNumbers(text).length === 0) return null;
+  const { answer } = readNumber(text);
+  return answer ? values.findIndex((v) => v !== null && mentionIs(answer, v)) : -1;
 }
 
-/** For typed words: the longest phrase wins. Returns -1 if none fits. */
-export function matchTyped(text: string, options: HearOption[]): number {
-  const signed = signedOption(text, options);
-  if (signed !== null) return signed;
-  const heard = words(text);
-  const hits = findHits(heard, options).sort((a, b) => b.to - b.from - (a.to - a.from));
-  if (hits.length === 0 || deniedOutside(heard, hits) || contradicts(heard, hits, options, hits[0].option)) return -1;
-  return hits[0].option;
+/** True if another number stands beside the option that was picked: "5 or 6", "5 6" for the option "6". "3 and 3 is 6" is fine. */
+function anotherNumber(text: string, heard: string[], hits: Hit[], option: HearOption): boolean {
+  const own = extractNumbers(option.text);
+  if (own.length !== 1) return false;
+  const value = valueOf(own[0]);
+  const rest = heard.filter((_, i) => !hits.some((h) => i >= h.from && i < h.to)).join(' ');
+  const { answer } = readNumber(text);
+  // "-4" is not the option "4".
+  if (answer && value !== 0 && parseNumericKey(option.text) !== null && Math.abs(valueOf(answer) + value) < 1e-9) return true;
+  // "One" and "un" are also just little words.
+  return extractNumbers(numbersOnly(rest).text).some((m) => (m.value !== 1 || /\b1\b/.test(rest)) && Math.abs(m.value - Math.abs(value)) > 1e-9) && !(answer && Math.abs(valueOf(answer) - value) < 1e-9);
 }
+
+const STARTS = /^(they|re|theyre|are|it|its|is|this|that|thats|there|c|est|ce|sont|ils|elles|هو|هي|هذا|هذه|هم)$/;
+
+/** The one option the words name. -1: none, more than one, or it was denied. */
+function onlyOption(text: string, heard: string[], options: HearOption[]): number {
+  const all = findHits(heard, options);
+  // "Not the same" hides the "same size" it runs into.
+  const shown = all.filter((h) => !all.some((o) => o.from < h.to && o.to > h.from && o.to - o.from > h.to - h.from));
+  // "They are" may be a way to say one option, and only the start of "they are different".
+  const starts = (h: Hit) => heard.slice(h.from, h.to).every((w) => STARTS.test(w));
+  const hits = shown.filter((h) => !starts(h) || !shown.some((o) => o.from >= h.to && !starts(o)));
+  if (hits.length === 0 || new Set(hits.map((h) => h.option)).size > 1) return -1;
+  const { option } = hits[0];
+  return deniedOutside(heard, hits, options) || contradicts(heard, hits, options, option) || anotherNumber(text, heard, hits, options[option]) ? -1 : option;
+}
+
+/** Reads the whole reply. If that is unclear, the part in front of a "because" counts alone: "the salt, because the sand can't dissolve". */
+function withReason(text: string, options: HearOption[], match: (part: string) => number): number {
+  const whole = match(text);
+  const head = whole < 0 && !givesReason(options.flatMap((o) => [o.text, ...(o.match ?? [])])) ? beforeReason(text) : null;
+  return head === null ? whole : match(head);
+}
+
+/** For typed words. Returns -1 if no option fits, or more than one. */
+export const matchTyped = (text: string, options: HearOption[]): number => withReason(text, options, (part) => signedOption(part, options) ?? onlyOption(part, words(part), options));
 
 /** Which place a child named in Arabic or French. -1 counts from the end, 'middle' is the middle one. */
 const PLACE_WORDS: Record<string, number | 'middle'> = {
@@ -217,94 +251,34 @@ function placeNamed(heard: string[], count: number): number {
 
 /** "اتناشر" for the option "12". Only when every option holds one number at most. */
 function numberNamed(text: string, options: HearOption[]): number {
-  const valueOf = (t: string): number | null | undefined => {
-    const values = new Set(extractNumbers(t).map((m) => m.value));
+  const { answer } = readNumber(text);
+  const offered = options.map((o) => {
+    if (words(o.text).length > 3) return null;
+    const values = new Set(extractNumbers(o.text).map((m) => m.value));
     return values.size === 0 ? null : values.size === 1 ? [...values][0] : undefined;
-  };
-  const said = valueOf(text);
-  const offered = options.map((o) => (words(o.text).length <= 3 ? valueOf(o.text) : null));
-  if (typeof said !== 'number' || offered.includes(undefined)) return -1;
-  const fits = offered.flatMap((v, i) => (v === said ? [i] : []));
+  });
+  if (!answer || offered.includes(undefined)) return -1;
+  const fits = offered.flatMap((v, i) => (v !== null && v === valueOf(answer) ? [i] : []));
   return fits.length === 1 ? fits[0] : -1;
 }
 
 /** For spoken words: only when it clearly means one option. Returns -1 if unsure. */
-export function matchSpoken(text: string, options: HearOption[]): number {
-  const signed = signedOption(text, options);
-  if (signed !== null) return signed;
-  let heard = words(text);
-  if (options.some((o) => /^\d+$/.test(o.text))) {
-    const digit = soundsLike(heard);
-    if (digit) heard = [digit];
-  }
-  const hits = findHits(heard, options);
-  const found = new Set(hits.map((h) => h.option));
-  if (deniedOutside(heard, hits)) return -1;
-  if (found.size > 0) return found.size === 1 && !contradicts(heard, hits, options, hits[0].option) ? hits[0].option : -1;
-  const place = placeNamed(heard, options.length);
-  return place >= 0 ? place : numberNamed(text, options);
-}
-
-const DIGIT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
-const digit = (w: string) => (w === 'oh' ? '0' : DIGIT_WORDS.includes(w) ? String(DIGIT_WORDS.indexOf(w)) : /^\d+$/.test(w) ? w : null);
-
-/** Takes the whole number off the end: "is twenty one" gives 21 and leaves "is". */
-function takeWhole(list: string[]): string {
-  for (const n of [3, 2, 1]) {
-    const tail = list.slice(-n);
-    if (tail.length < n) continue;
-    const [only, more] = extractNumbers(tail.join(' '));
-    if (only?.kind === 'integer' && !more && tail.every((w) => extractNumbers(w).length === 1)) {
-      list.splice(-n);
-      return only.text;
+export const matchSpoken = (text: string, options: HearOption[]): number =>
+  withReason(text, options, (part) => {
+    const signed = signedOption(part, options);
+    if (signed !== null) return signed;
+    let heard = words(part);
+    if (options.some((o) => /^\d+$/.test(o.text))) {
+      const digit = soundsLike(heard);
+      if (digit) heard = [digit];
     }
-  }
-  return '0';
-}
+    if (findHits(heard, options).length > 0) return onlyOption(part, heard, options);
+    if (saidNo(heard, [])) return -1;
+    const place = placeNamed(heard, options.length);
+    return place >= 0 ? place : numberNamed(part, options);
+  });
 
-/** "zero point five five" becomes "0.55", "point fifty five" too, and "half" becomes "a half". */
-export function spokenMath(text: string): string {
-  const digits = numberWordsToDigits(normalizeMath(text));
-  // The dash in "twenty-one" goes. A minus sign becomes a word, so it is not lost below.
-  const list = digits
-    .replace(/(?<=[\p{L}\p{N}])-(?=[\p{L}\p{N}])/gu, ' ')
-    .replace(/-(?=\s*[\d.])/g, (_, at: number, all: string) => (/(^|[^\s])$/.test(all.slice(0, at)) || all[at + 1] !== ' ' ? ' minus ' : '-')).replace(/\s+/g, ' ').trim().split(' ');
-  const out: string[] = [];
-  for (let i = 0; i < list.length; i++) {
-    if (list[i] !== 'point') {
-      if (/^(half|third|fourth|quarter)$/.test(list[i]) && !/^(a|an|\d+|one)$/.test(out.at(-1) ?? '')) out.push('a');
-      out.push(list[i]);
-      continue;
-    }
-    let j = i + 1;
-    let places = '';
-    while (j < list.length && digit(list[j]) !== null) places += digit(list[j++]);
-    if (!places) {
-      const rest = extractNumbers(list.slice(i + 1, i + 3).join(' '))[0];
-      if (rest?.kind === 'integer') {
-        places = rest.text;
-        j = i + 1 + (extractNumbers(list[i + 2] ?? '').length ? 2 : 1);
-      }
-    }
-    if (!places) {
-      out.push('point');
-      continue;
-    }
-    out.push(`${takeWhole(out)}.${places}`);
-    i = j - 1;
-  }
-  return out.join(' ');
-}
-
-const LEADS_TO_ANSWER = [
-  /\b(is|makes|equals|gives|get|got|so)\b|=/,
-  arabic('يساوي|بيساوي|تساوي|يبقي|تبقي|يعني|الناتج|الاجابه|الجواب|الحل|اذن|اذا|طلع|طلعت|هو|هي|انها|انه|بقي|بقوا'),
-  /\b(est|fait|font|egale?|egalent|donne|donc|trouve|reponse|reste)\b/,
-];
 const write = (m: NumberMention) => `${m.sign === 'minus' ? '-' : ''}${m.kind === 'decimal' ? m.value : m.text.replace(' and ', ' ')}`;
-/** One number however it was said. "4" and "-4" are two. */
-const valuesOf = (list: NumberMention[]) => new Set(list.map((m) => (m.sign === 'minus' ? -m.value : m.value)));
-
 /** One word that is a fraction only because a fraction was asked for: "خمس" is five or a fifth. */
 const LONE_FRACTION: Record<string, string> = {
   خمس: '1/5', سبع: '1/7', تسع: '1/9', عشر: '1/10', ثمن: '1/8', تمن: '1/8', خمسين: '2/5', سبعين: '2/7', تسعين: '2/9', النص: '1/2',
@@ -319,29 +293,17 @@ function loneFraction(text: string): string {
 
 function hearNumber(raw: string, fraction: boolean): Heard {
   const said = words(raw);
-  // "مش خمسة", "ce n'est pas cinq". "Only five" is still five: "مفيش غير خمسة".
-  if (said.some(denies) && !said.some((w) => /^(غير|الا|que)$/.test(w))) return { type: 'unsure' };
   // "1 250" may be one number or two. The child checks it.
-  const spaced = /(?<![\d ] ?)([1-9]\d?) (?!000)(\d{3})(?! ?\d)/.exec(raw);
+  const spaced = said.some(denies) ? null : /(?<![\d ] ?)([1-9]\d?) (?!000)(\d{3})(?! ?\d)/.exec(raw);
   if (spaced && !fraction) return { type: 'unsure', guess: spaced[1] + spaced[2] };
-  const text = fraction ? loneFraction(raw) : raw;
-  const digits = fraction ? null : soundsLike(said);
-  const found = extractNumbers(digits ?? spokenMath(text)).filter((m) => !m.aside);
-  if (fraction) {
-    if (said.some((w) => EITHER.test(w)) && valuesOf(found).size > 1) return { type: 'unsure' };
-    const last = found.filter((m) => m.kind !== 'integer').at(-1);
-    if (last?.sign === 'unclear') return { type: 'unsure', guess: write(last) };
-    if (last) return { type: 'number', text: write(last) };
-    // "eleven twelfths" often comes back as "11 12".
-    return found.length === 2 ? { type: 'unsure', guess: `${write(found[0])}/${found[1].text}` } : { type: 'unsure' };
-  }
-  if (found.length === 0) return { type: 'unsure' };
-  const last = found.at(-1)!;
-  // "تلاتة ونص": three, a half, and the one number they make together.
-  const mixed = last.kind === 'mixed' && found.length === 3 && found[0].kind === 'integer';
-  const clear = !said.some((w) => EITHER.test(w)) && any(LEADS_TO_ANSWER, normalizeText(raw).concat(raw.includes('=') ? ' =' : ''));
-  if (last.sign !== 'unclear' && (valuesOf(found).size === 1 || mixed || clear)) return { type: 'number', text: write(last) };
-  return { type: 'unsure', guess: last.kind === 'fraction' || last.kind === 'mixed' ? undefined : write(last) };
+  const { answer, guess } = readNumber(fraction ? loneFraction(raw) : (soundsLike(said) ?? raw), { fraction });
+  // A lone whole number is not a fraction yet.
+  if (answer && !(fraction && answer.kind === 'integer')) return { type: 'number', text: write(answer) };
+  if (!fraction) return guess && guess.kind !== 'fraction' && guess.kind !== 'mixed' ? { type: 'unsure', guess: write(guess) } : { type: 'unsure' };
+  if (guess?.sign === 'unclear') return { type: 'unsure', guess: write(guess) };
+  // "eleven twelfths" often comes back as "11 12".
+  const pair = guess ? extractNumbers(raw).filter((m) => !m.aside) : [];
+  return pair.length === 2 && pair.every((m) => m.kind === 'integer') ? { type: 'unsure', guess: `${write(pair[0])}/${pair[1].text}` } : { type: 'unsure' };
 }
 
 /**
@@ -349,8 +311,8 @@ function hearNumber(raw: string, fraction: boolean): Heard {
  * lesson knows, right or wrong. Anything else may be a mishearing, so it is
  * `unsure` and never a miss.
  */
-function hearText(text: string, accept: string[], wrong: string[], lang?: Lang): Heard {
-  const m = markText(text, accept, wrong, { lang, spoken: true });
+function hearText(text: string, accept: string[], wrong: string[], lang?: Lang, prompt?: string): Heard {
+  const m = markText(text, accept, wrong, { lang, prompt });
   return m && m.type !== 'unclear' ? { type: 'text', text: m.text, right: m.type === 'right' } : { type: 'unsure' };
 }
 
@@ -377,7 +339,7 @@ export function hear(text: string, expect: Expect, turn = 0): Heard {
     if (index >= 0 && own([expect.options[index].text, ...(expect.options[index].match ?? [])])) return { type: 'choice', index };
   }
   const known = expect.type === 'text' ? [...expect.accept, ...(expect.wrong ?? [])] : [];
-  const answer = expect.type === 'text' ? hearText(text, expect.accept, expect.wrong ?? [], expect.lang) : null;
+  const answer = expect.type === 'text' ? hearText(text, expect.accept, expect.wrong ?? [], expect.lang, expect.prompt) : null;
   // "لا أعرف" may be the very answer. Then it is not a call for help.
   if (answer?.type === 'text' && (intent !== 'stuck' || detectIntent(answer.text) === 'stuck') && own(known)) return answer;
   if (any(REPEAT_AR_FR, plain)) return { type: 'repeat' };

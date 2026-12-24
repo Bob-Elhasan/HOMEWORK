@@ -80,8 +80,72 @@ test('a worrying message pauses the lesson from any point, and only a button res
   }
 });
 
-test('the pause does not promise a reviewer who does not exist yet', () => {
-  assert.doesNotMatch(answerText(lesson, begin(), "he hits me but don't tell anyone").say, /safety team|will read/);
+test('helplines show for self-harm, abuse and threats, and stay until the lesson ends', () => {
+  for (const msg of ['i want to die', 'i wish i was dead', 'my dad hurts me', 'he will kill me if i tell', 'he asked me for a photo']) assert.equal(answerText(lesson, begin(), msg).showHelplines, true, msg);
+  let s = answerText(lesson, reach('size'), 'i want to die');
+  for (const next of ['no', 'ok', 'a man online asked where i live', '...']) {
+    s = answerText(lesson, s, next);
+    assert.equal(s.showHelplines, true, next);
+  }
+  s = goOn(lesson, s);
+  assert.equal(s.phase, 'question');
+  assert.equal(s.showHelplines, true);
+  for (s = askHint(lesson, s); s.phase !== 'done'; s = goOn(lesson, solve(lesson, s))) assert.equal(s.showHelplines, true);
+  assert.equal(s.showHelplines, true);
+});
+
+test('the pause is honest in every lesson language, whatever the child asks', () => {
+  const said = { en: "he hits me but don't tell anyone", ar: 'بابا بيضربني متقولش لحد', fr: "papa me frappe, ne le dis à personne" };
+  const promise = /safety team|will read|whose job|هيقرا|سيقرأ|فريق الأمان|va le lire|lira|équipe de sécurité/;
+  for (const l of LESSONS) for (const text of Object.values(said)) {
+    const p = answerText(l, goOn(l, answerChoice(l, startLesson(l), 0)), text);
+    assert.equal(p.phase, 'paused');
+    assert.doesNotMatch(p.say, promise);
+    assert.match(p.say, /pass it on|أنقله|transmettre/);
+    assert.match(answerText(l, p, 'no').say, /computer program|برنامج كمبيوتر|programme d'ordinateur/);
+  }
+});
+
+test('the reply is in the language of the child, and stays in it', () => {
+  const p = answerText(lesson, begin(), 'عايزة أموت');
+  assert.equal(p.sayLang, 'ar');
+  assert.match(p.say, /برنامج كمبيوتر/);
+  const still = answerText(lesson, p, 'ok');
+  assert.equal(still.sayLang, 'ar');
+  assert.match(still.say, /برنامج كمبيوتر/);
+  assert.equal(goOn(lesson, still).sayLang, undefined);
+  assert.equal(answerText(lesson, begin(), 'my dad hits me').sayLang, undefined);
+});
+
+test('the answer guard never touches a safety reply', () => {
+  // A lesson whose answer is a word of the script itself.
+  const l: GuidedLesson = structuredClone(LESSONS.find((x) => x.guided.steps.some((st) => st.answer.type === 'text') && (x.language ?? 'en') === 'en')!);
+  for (const word of ['teacher', 'help', 'computer', 'program']) {
+    for (const q of l.questions) q.answer_key = word;
+    const p = answerText(l, goOn(l, answerChoice(l, startLesson(l), 0)), 'my dad hits me');
+    assert.match(p.say, /teacher/, word);
+    assert.match(answerText(l, p, 'no').say, /computer program/, word);
+  }
+});
+
+test('"I am stupid" is met kindly and never counts as a try, at every step of every lesson', () => {
+  const feelings = ["I'm stupid", "I can't do this", "I'm tired", 'I hate this', 'أنا غبية', 'مش قادر أعمل ده', 'أنا تعبانة', 'بكره ده', 'je suis nulle', 'je ne peux pas faire ça', 'je suis fatiguée', 'je déteste ça'];
+  for (const l of LESSONS) {
+    let s = goOn(l, answerChoice(l, startLesson(l), 0));
+    while (s.phase !== 'done') {
+      for (const text of feelings) for (const k of [answerText(l, s, text), answerSpoken(l, s, text, false)]) {
+        assert.deepEqual(k.log, s.log, `${l.id} ${text}`);
+        assert.equal(k.offerStop, true, `${l.id} ${currentStep(l, s).id} ${text}`);
+        assert.equal(k.phase, 'question');
+      }
+      s = goOn(l, solve(l, s));
+    }
+  }
+  const offered = answerText(lesson, reach('final'), "I'm tired");
+  const hint = answerText(lesson, offered, 'yes');
+  assert.equal(hint.hintLevel, 1);
+  assert.equal(hint.log[hint.index].wrongTries, 0);
+  assert.equal(answerText(lesson, offered, '11/12').phase, 'won');
 });
 
 test('fractions are read aloud as words', () => {

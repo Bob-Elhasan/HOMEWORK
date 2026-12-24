@@ -43,7 +43,7 @@
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "\"The girl who won the race is my cousin.\" An extra part tells us more about the girl. What is the word that begins that part?",
+      "think_prompt": "\"The girl who won the race is my cousin.\" One part of this sentence could be lifted out. What is the word that begins that part?",
       "rubric": [
         "Finds the extra part of the sentence.",
         "Names the word at its start, not the noun or the verb."
@@ -167,8 +167,7 @@
             {
               "text": "who won the race",
               "match": [
-                "who won the race",
-                "won the race"
+                "who won the race"
               ],
               "correct": true
             },
@@ -194,7 +193,7 @@
           "Cover the words you hear in the short sentence. What is left showing?",
           "\"The boy in blue is Ali\" can lose \"in blue\" and still be a sentence. Now compare your sentences."
         ],
-        "win": "Right. That part is extra. It tells us which girl we mean."
+        "win": "Right. We can lift that part out and still have a sentence."
       },
       {
         "id": "noun",
@@ -271,51 +270,48 @@
       },
       {
         "id": "job",
-        "figured_out": "A relative clause tells more about a noun",
-        "practise": "saying what a relative clause is for",
-        "say": "Last one. This extra part is called a relative clause. What job does it do here?",
+        "skill": "en.g4.grammar.relative-clause",
+        "figured_out": "Found the relative clause in a new sentence",
+        "practise": "finding the relative clause in a new sentence",
+        "say": "Here is a new sentence. Which part is the relative clause?",
         "board": {
           "kind": "text",
           "lines": [
-            "The girl who won the race is my cousin."
+            "The boy who lost his bag is sad."
           ]
         },
         "answer": {
           "type": "choice",
           "options": [
             {
-              "text": "Tells us which girl",
+              "text": "who lost his bag",
               "match": [
-                "which girl",
-                "tells us which girl",
-                "tells more about the girl",
-                "more about the girl",
-                "describes the girl"
+                "who lost his bag"
               ],
               "correct": true
             },
             {
-              "text": "Asks a question",
+              "text": "The boy",
               "match": [
-                "asks a question",
-                "a question"
+                "boy",
+                "the boy"
               ]
             },
             {
-              "text": "Ends the sentence",
+              "text": "is sad",
               "match": [
-                "ends the sentence",
-                "finish the sentence"
+                "sad",
+                "is sad"
               ]
             }
           ]
         },
         "hints": [
-          "Read the end of the sentence. Is there a question mark?",
-          "Imagine five girls in a room. How do we know the one you mean?",
-          "In \"The pen that leaks is in the bin\", the words that leaks tell us the pen we mean. Now think about the girl."
+          "Find the noun first. What comes just after it?",
+          "Lift a part out. Do you still have a whole sentence?",
+          "In \"The cat that naps all day is ours\", the relative clause is \"that naps all day\". Now try the boy."
         ],
-        "win": "Exactly. A relative clause tells us more about a noun."
+        "win": "Yes. It begins with a relative word and tells us about the boy."
       }
     ],
     "worked_example": [

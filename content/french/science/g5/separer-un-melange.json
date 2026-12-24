@@ -20,7 +20,7 @@
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "Youssef a mélangé de l'eau, du sel et du sable. Avec un filtre à café, il a retiré le sable. Il pose l'eau salée dans une assiette au soleil. Comment s'appelle le changement qui fait partir l'eau et laisse le sel ?",
+      "think_prompt": "Youssef a mélangé de l'eau, du sel et du sable. Avec un filtre à café, il a retiré le sable. Il pose l'eau salée dans une assiette au soleil. Comment s'appelle ce changement d'état de l'eau, qui laisse le sel dans l'assiette ?",
       "rubric": [
         "Sait que le sel dissous reste quand l'eau s'en va.",
         "Nomme le passage de l'eau liquide à l'état de gaz."
@@ -118,7 +118,7 @@
         },
         "hints": [
           "Le sel dissous fait-il encore des grains ?",
-          "Le sel est mélangé à l'eau jusque dans ses plus petites parties. Il suit donc le liquide.",
+          "Les morceaux de sel dissous sont bien plus petits que les trous du filtre. Que font-ils ?",
           "Le thé sucré passe par une passoire très fine : le thé qui coule reste sucré. Et l'eau salée ?"
         ],
         "win": "Oui. Le sel dissous passe à travers le filtre avec l'eau."
@@ -128,7 +128,7 @@
         "skill": "sc.g5.matiere.separer-un-melange",
         "figured_out": "Comment récupérer le sel",
         "practise": "nommer le changement qui permet de récupérer un solide dissous",
-        "say": "L'assiette reste au soleil. Après quelques jours, il n'y a plus que du sel. Comment s'appelle le changement qu'a subi l'eau ?",
+        "say": "L'assiette reste au soleil. Après quelques jours, il n'y a plus que du sel. Comment s'appelle ce changement d'état de l'eau ?",
         "board": { "kind": "steps", "shape": "line", "items": [{ "text": "eau salée" }, { "text": "au soleil" }, { "text": "sel" }] },
         "answer": {
           "type": "text",
@@ -136,7 +136,7 @@
           "replies": {
             "filtration": "La filtration a retenu le sable, mais le sel passe le filtre. Ici, c'est l'eau qui part dans l'air.",
             "fusion": "La fusion, c'est un solide qui devient liquide. Ici, l'eau était déjà liquide.",
-            "condensation": "La condensation, c'est le chemin inverse : un gaz qui devient liquide."
+            "condensation": "C'est l'inverse : la vapeur d'eau redevient liquide."
           }
         },
         "hints": [
@@ -189,23 +189,23 @@
       {
         "id": "review-2",
         "skill": "sc.g5.matiere.separer-un-melange",
-        "figured_out": "Laisser reposer une eau boueuse",
-        "practise": "nommer la méthode où l'on laisse reposer un mélange",
-        "say": "On laisse reposer une eau boueuse, et la terre tombe au fond. Comment s'appelle cette méthode ?",
-        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "eau boueuse" }, { "text": "repos" }, { "text": "terre au fond" }] },
+        "figured_out": "Nommer la filtration",
+        "practise": "nommer la méthode qui retient la terre dans un filtre",
+        "say": "On verse de l'eau boueuse dans un filtre à café, et la terre reste dedans. Comment s'appelle cette méthode ?",
+        "board": { "kind": "steps", "shape": "line", "items": [{ "text": "eau boueuse" }, { "text": "filtre" }, { "text": "eau plus claire" }] },
         "answer": {
           "type": "text",
           "question_id": "q3",
           "replies": {
-            "filtration": "Pour filtrer, il faut un filtre. Ici, on attend seulement."
+            "évaporation": "L'évaporation fait partir l'eau dans l'air. Ici, l'eau coule à travers le papier."
           }
         },
         "hints": [
-          "Ici, on ne filtre pas et on ne chauffe pas : on attend que le plus lourd descende.",
-          "Le nom de la méthode commence par « dé » et finit par « tion ».",
-          "Un bocal d'eau et de gravier a été secoué : on attend, le gravier retombe, puis on verse doucement l'eau du dessus. Quel nom porte cette méthode ?"
+          "La terre n'est pas dissoute : elle peut être retenue.",
+          "Le nom de la méthode vient de l'objet que Karim utilise.",
+          "Dans une cafetière, la poudre reste en haut et le café coule. Quel nom donne-t-on à cette façon de séparer ?"
         ],
-        "win": "Oui, la décantation. Les particules lourdes tombent au fond."
+        "win": "Oui, la filtration. Le filtre retient la terre."
       }
     ],
     "review_questions": [
@@ -223,14 +223,14 @@
       },
       {
         "id": "q3",
-        "think_prompt": "Karim laisse reposer un verre d'eau boueuse. La terre tombe peu à peu au fond. Comment s'appelle cette méthode de séparation ?",
-        "rubric": ["Nomme la décantation."],
-        "answer_key": "la décantation",
-        "accept": ["décantation", "décanter", "une décantation"],
+        "think_prompt": "Karim verse de l'eau boueuse dans un filtre à café. La terre reste dans le filtre. Comment s'appelle cette méthode de séparation ?",
+        "rubric": ["Nomme la filtration."],
+        "answer_key": "la filtration",
+        "accept": ["filtration", "filtrer", "une filtration"],
         "hints": [
-          "Ici, on ne filtre pas et on ne chauffe pas : on attend que le plus lourd descende.",
-          "Le nom de la méthode commence par « dé » et finit par « tion ».",
-          "Un bocal d'eau et de gravier a été secoué : on attend, le gravier retombe, puis on verse doucement l'eau du dessus. Quel nom porte cette méthode ?"
+          "La terre n'est pas dissoute : elle peut être retenue.",
+          "Le nom de la méthode vient de l'objet que Karim utilise.",
+          "Dans une cafetière, la poudre reste en haut et le café coule. Quel nom donne-t-on à cette façon de séparer ?"
         ]
       }
     ]

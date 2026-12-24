@@ -20,13 +20,13 @@
   "questions": [
     {
       "id": "q1",
-      "think_prompt": "Ajoute un préfixe au début du mot « poli » pour dire le contraire. Quel mot trouves-tu ?",
+      "think_prompt": "Ajoute un préfixe de deux lettres au mot « poli » pour dire le contraire. Quel mot trouves-tu ?",
       "rubric": [
         "Ajoute un préfixe au début du mot, sans changer le reste.",
         "Choisit « im » parce que le mot commence par p."
       ],
       "answer_key": "impoli",
-      "accept": ["impolie", "impolis", "impolies", "malpoli"],
+      "accept": ["impolie", "impolis", "impolies"],
       "hints": [
         "Place une petite partie devant le mot « poli », celle qui veut dire le contraire.",
         "On a vu « in » et « im ». Regarde la première lettre de « poli » pour choisir.",
@@ -80,6 +80,7 @@
       },
       {
         "id": "prefixe",
+        "no_example": true,
         "figured_out": "Le préfixe se place au début du mot",
         "practise": "le mot « préfixe » et sa place",
         "say": "Dans « inconnu », la petite partie « in » s'appelle un préfixe. Où est-elle placée ?",
@@ -100,6 +101,7 @@
       },
       {
         "id": "im",
+        "no_example": true,
         "skill": "fr.g3.vocabulaire.prefixe-contraire",
         "figured_out": "Devant m, b ou p, « in » devient « im »",
         "practise": "la règle : « im » devant m, b ou p",
@@ -115,7 +117,7 @@
         "hints": [
           "Sur chaque carte, regarde la lettre qui vient juste après « im ».",
           "Dis les trois lettres qui suivent « im » sur les cartes, une par une.",
-          "Pour le son « on » dans « pompe », on écrit « om » devant un p. La même règle marche ici : cherche les lettres après « im »."
+          "Dans « incapable » et « injuste », après « in », je lis c et j. Fais pareil avec les cartes : que lis-tu juste après « im » ?"
         ],
         "win": "Oui : devant m, b ou p, on écrit « im »."
       },
@@ -124,13 +126,14 @@
         "skill": "fr.g3.vocabulaire.prefixe-contraire",
         "figured_out": "Le contraire du mot « poli »",
         "practise": "former un contraire avec le bon préfixe",
-        "say": "À toi. Ajoute un préfixe au mot « poli » pour dire le contraire. Quel mot trouves-tu ?",
+        "say": "À toi. Ajoute un préfixe de deux lettres au mot « poli » pour dire le contraire. Quel mot trouves-tu ?",
         "board": { "kind": "text", "lines": ["___ + poli"] },
         "answer": {
           "type": "text",
           "question_id": "q1",
           "replies": {
             "inpoli": "Ton idée est bonne. Regarde la première lettre de « poli » : devant elle, « in » change.",
+            "malpoli": "« malpoli » existe aussi. Ici, cherche avec un préfixe de deux lettres.",
             "dépoli": "« dépoli » se dit d'un verre qui n'est pas lisse. Pour une personne, essaie un autre préfixe."
           }
         },
@@ -208,7 +211,7 @@
         "think_prompt": "Avec un préfixe, dis le contraire du mot « patient ». Quel mot trouves-tu ?",
         "rubric": ["Ajoute « im » devant le p."],
         "answer_key": "impatient",
-        "accept": ["impatiente", "impatients"],
+        "accept": ["impatiente", "impatients", "impatientes"],
         "hints": [
           "Ajoute un préfixe devant le mot, celui qui dit le contraire.",
           "Regarde la première lettre du mot : est-ce m, b ou p ?",

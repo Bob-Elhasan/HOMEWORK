@@ -45,7 +45,7 @@
   "guided": {
     "topic": "Balanced forces",
     "opening": {
-      "say": "Quick guess first. A box is sliding at a steady speed. Which is bigger, the push forwards or the friction backwards?",
+      "say": "A guess first. It doesn't count. A box is sliding at a steady speed. Which is bigger, the push forwards or the friction backwards?",
       "board": { "kind": "table", "head": ["Force", "Direction"], "rows": [["push", "forwards"], ["friction", "backwards"]] },
       "options": [
         { "text": "The push is bigger", "reply": "Okay, hold on to that guess. We'll test it.", "match": ["push", "push is bigger", "forwards"] },

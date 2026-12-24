@@ -68,8 +68,8 @@
         "answer": {
           "type": "choice",
           "options": [
-            { "text": "Trouver x pour que les deux membres soient égaux", "correct": true, "match": ["trouver x", "égaux", "les deux côtés égaux", "égalité vraie", "la valeur de x"] },
-            { "text": "Effacer tous les x", "match": ["effacer", "supprimer les x", "enlever les x"] },
+            { "text": "Trouver x pour que les deux membres soient égaux", "correct": true, "match": ["égaux", "les deux côtés égaux", "égalité vraie", "la valeur de x"] },
+            { "text": "Trouver x pour que chaque membre soit égal à 0", "match": ["égal à zéro", "chaque membre égal à zéro", "donner zéro"] },
             { "text": "Additionner tous les nombres", "match": ["additionner", "tout ajouter", "faire la somme"] }
           ]
         },
@@ -100,7 +100,29 @@
           "À droite, il y a 2x en trop. Quelle opération les fait disparaître, sans rompre l'égalité ?",
           "Pour 6x égale 4x plus 10, on retire 4x à gauche et à droite, et il reste 2x égale 10. Fais de même ici."
         ],
-        "win": "Oui. Il reste 3x moins 9 égale 15.",
+        "win": "Oui, des deux côtés, pour garder l'égalité."
+      },
+      {
+        "id": "nouvelle-equation",
+        "skill": "ma.g8.algebre.equation-premier-degre",
+        "figured_out": "Il reste 3x moins 9 égale 15",
+        "practise": "écrire la nouvelle équation après une opération sur les deux membres",
+        "say": "Tu as soustrait 2x des deux côtés. Quelle équation obtient-on ?",
+        "board": { "kind": "table", "head": ["membre de gauche", "membre de droite"], "rows": [["5x − 9", "2x + 15"]] },
+        "answer": {
+          "type": "choice",
+          "options": [
+            { "text": "3x − 9 = 15", "correct": true, "match": ["3x moins 9 égale 15", "trois x moins neuf égale quinze"] },
+            { "text": "7x − 9 = 15", "match": ["7x moins 9 égale 15", "sept x moins neuf égale quinze"] },
+            { "text": "3x − 9 = 4x + 15", "match": ["3x moins 9 égale 4x plus 15", "trois x moins neuf égale quatre x plus quinze"] }
+          ]
+        },
+        "hints": [
+          "Retire 2x à gauche, puis retire 2x à droite. Écris ce qui reste de chaque côté.",
+          "À gauche, on part de 5x et on retire 2x. À droite, on part de 2x et on retire 2x.",
+          "Pour 7x moins 1 égale 3x plus 9, on retire 3x des deux côtés : il reste 4x moins 1 égale 9. Fais de même ici."
+        ],
+        "win": "Oui, il reste 3x moins 9 égale 15.",
         "win_board": { "kind": "table", "head": ["membre de gauche", "membre de droite"], "rows": [["3x − 9", "15"]] }
       },
       {
@@ -108,7 +130,7 @@
         "skill": "ma.g8.algebre.equation-premier-degre",
         "figured_out": "On ajoute 9 aux deux membres",
         "practise": "isoler le terme en x en faisant disparaître un nombre",
-        "say": "On a maintenant 3x moins 9 égale 15. Comment laisser 3x tout seul à gauche ?",
+        "say": "On a maintenant 3x moins 9 égale 15. Comment isoler 3x, c'est-à-dire le laisser tout seul à gauche ?",
         "board": { "kind": "table", "head": ["membre de gauche", "membre de droite"], "rows": [["3x − 9", "15"]] },
         "answer": {
           "type": "choice",
@@ -148,7 +170,7 @@
           "Pour 4x égale 28, on divise les deux membres par 4 et on trouve x égale 7. Fais la même chose avec ton équation."
         ],
         "hint_shows": [null, { "write": ["3 × x = 24"] }, { "write": ["4x = 28, donc x = 7"] }],
-        "win": "Oui, x vaut 8 ! En divisant les deux membres par 3."
+        "win": "Oui, x vaut 8 : on a divisé les deux membres par 3."
       },
       {
         "id": "verifier",

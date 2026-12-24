@@ -8,11 +8,13 @@ import { startReview, type LessonState } from '../src/lesson/engine';
 import { planFor } from '../src/child/child';
 import { getChild } from '../src/child/child-store';
 import { LESSONS } from '../src/lesson/lessons';
-import { buildWarmUp, planDay, warmUpFor } from '../src/lesson/tracks';
+import { buildReview } from '../src/lesson/plan';
+import { planDay, warmUpFor } from '../src/lesson/tracks';
 import { recordReview } from '../src/lesson/progress';
 import { getProgress, today, updateProgress } from '../src/lesson/progress-store';
 import { kindOf } from '../src/path/skills';
 import { Button } from '../src/ui/Button';
+import { DraftsNote } from '../src/ui/Drafts';
 import { LessonScreen } from '../src/ui/LessonScreen';
 import { Text } from '../src/ui/Text';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
@@ -22,7 +24,7 @@ export default function ReviewRoute() {
   const [review] = useState(() => {
     const child = getChild();
     const due = child ? warmUpFor(planDay(LESSONS, getProgress(), today(), planFor(child)), child.grade) : [];
-    return due.length > 0 ? buildWarmUp(due) : null;
+    return due.length > 0 ? buildReview(due) : null;
   });
   const [saved] = useState(() => new Set<number>());
   if (!review) return <Redirect href="/" />;
@@ -62,6 +64,7 @@ function ReviewEnd({ topics, grade, onHome }: { topics: string[]; grade: number;
           <Text key={topic} style={styles.topic}>{topic}</Text>
         ))}
         <Text style={styles.note}>{t('recap.reviewNote')}</Text>
+        <DraftsNote />
         <Button kind="primary" label={t('recap.home')} onPress={onHome} />
       </View>
     </ScrollView>

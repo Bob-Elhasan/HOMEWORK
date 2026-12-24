@@ -5,15 +5,17 @@
 // The answer key is on the device here, which is fine for a test build. Once
 // lessons come from our server, grading moves there (docs/tutor/README.md).
 
-import { detectIntent } from '../../supabase/functions/_shared/tutor/intent.ts';
+import { detectIntent, saysFeeling, saysYes } from '../../supabase/functions/_shared/tutor/intent.ts';
 import { normalizeText } from '../../supabase/functions/_shared/tutor/leak-filter.ts';
-import { extractNumbers, lastMention, mentionIs, parseNumericKey } from '../../supabase/functions/_shared/tutor/numbers.ts';
-import { detectSafety, pausedReply, safetyReply } from '../../supabase/functions/_shared/tutor/safety.ts';
+import { extractNumbers, mentionIs, parseNumericKey } from '../../supabase/functions/_shared/tutor/numbers.ts';
+import { detectSafety, pausedReply, safetyLanguage, safetyReply } from '../../supabase/functions/_shared/tutor/safety.ts';
 import { boardFrom, type Board, type Cue } from '../board/types.ts';
 import { hear, matchSpoken, matchTyped, type Expect } from '../voice/hear.ts';
+import { readNumber } from '../voice/read-number.ts';
+import { exampleFor } from './example.ts';
 import { LINES, type Lines } from './lines.ts';
 import { answersOf, markText, mentionsKey, type Marked } from './text-answer.ts';
-import { languageOf, type Beat, type GuidedLesson, type GuidedQuestion, type GuidedStep } from './types.ts';
+import { languageOf, type Beat, type GuidedLesson, type GuidedQuestion, type GuidedStep, type Lang } from './types.ts';
 
 export type Phase = 'opening' | 'question' | 'won' | 'paused' | 'done';
 export type EngineMood = 'hello' | 'talk' | 'hint' | 'again' | 'cheer' | 'rest';
@@ -40,7 +42,12 @@ export interface LessonState {
   board: Board;
   /** Counts messages, so the screen knows to speak even if the words repeat. */
   turn: number;
+  /** The helpline numbers. Once on, they stay on until the lesson ends, whatever the child types next. */
   showHelplines: boolean;
+  /** The language of `say` when it is not the lesson's: a worried child is answered in their own words' language. */
+  sayLang?: Lang;
+  /** Eko has just offered a hint or stopping, because the child said how the work feels. */
+  offerStop?: true;
   /** What the whiteboard points at. */
   show?: Cue;
   /** The worked example is playing. `then` is what follows it. */
@@ -122,7 +129,8 @@ const winBoard = (step: GuidedStep): Board => step.win_board ?? (step.win_bars ?
 function reply(lesson: GuidedLesson, s: LessonState, say: string, mood: EngineMood, change: Partial<LessonState> = {}): LessonState {
   const next: LessonState = {
     ...s,
-    showHelplines: false,
+    sayLang: undefined,
+    offerStop: undefined,
     show: undefined,
     explain: undefined,
     heard: undefined,
@@ -133,7 +141,10 @@ function reply(lesson: GuidedLesson, s: LessonState, say: string, mood: EngineMo
     mood,
     turn: s.turn + 1,
   };
-  return { ...next, say: leaks(lesson, next, say) ? linesOf(lesson).safeLine : say };
+  // The line that sends a stuck child to a grown-up is the same in every lesson, so it tells nothing, even where
+  // the answer is a word as common as «من». The other stock lines stay guarded: one of them names a fraction.
+  const always = say === linesOf(lesson).outOfHints;
+  return { ...next, say: !always && leaks(lesson, next, say) ? linesOf(lesson).safeLine : say };
 }
 
 function logStep(s: LessonState, change: (row: StepLog) => Partial<StepLog>): StepLog[] {
@@ -144,8 +155,8 @@ function giveHint(lesson: GuidedLesson, s: LessonState, lead = '', mood: EngineM
   const level = Math.min(3, s.hintLevel + 1);
   const log = level > s.hintLevel ? logStep(s, (r) => ({ hints: r.hints + 1 })) : s.log;
   const next = { ...s, log, hintLevel: level };
-  // Words didn't do it twice, so the last hint comes with a drawn example.
-  return level > s.hintLevel && level === 3 ? playBeat(lesson, next, 0, 'hint', lead) : sayHint(lesson, next, lead, mood);
+  // Words didn't do it twice, so the last hint comes with a drawn example, where one fits.
+  return level > s.hintLevel && level === 3 && hasExample(lesson, s) ? playBeat(lesson, next, 0, 'hint', lead) : sayHint(lesson, next, lead, mood);
 }
 
 function sayHint(lesson: GuidedLesson, s: LessonState, lead = '', mood: EngineMood = 'hint'): LessonState {
@@ -154,15 +165,17 @@ function sayHint(lesson: GuidedLesson, s: LessonState, lead = '', mood: EngineMo
   return reply(lesson, s, `${lead} ${step.hints[i]}`.trim(), mood, { show: step.hint_shows?.[i] ?? undefined });
 }
 
-const workedExample = (lesson: GuidedLesson, s: LessonState): Beat[] => currentStep(lesson, s).worked_example ?? lesson.guided.worked_example;
+const workedExample = (lesson: GuidedLesson, s: LessonState): Beat[] => exampleFor(lesson, currentStep(lesson, s)) ?? [];
+const hasExample = (lesson: GuidedLesson, s: LessonState) => workedExample(lesson, s).length > 0;
 
 function playBeat(lesson: GuidedLesson, s: LessonState, beat: number, then: 'ask' | 'hint', lead = ''): LessonState {
   return reply(lesson, s, `${lead} ${workedExample(lesson, s)[beat].say}`.trim(), 'hint', { explain: { beat, then } });
 }
 
-/** The child asked to be shown. It is help, so it counts as at least one hint. */
+/** The child asked to be shown. It is help, so it counts as at least one hint. With no example for this step, the next hint is the help. */
 export function showMe(lesson: GuidedLesson, s: LessonState): LessonState {
   if (s.phase !== 'question') return s;
+  if (!hasExample(lesson, s)) return s.hintLevel < 3 ? giveHint(lesson, s) : reply(lesson, s, linesOf(lesson).outOfHints, 'hint');
   return playBeat(lesson, { ...s, log: logStep(s, (r) => ({ hints: Math.max(1, r.hints) })) }, 0, 'ask');
 }
 
@@ -192,7 +205,9 @@ export function askHint(lesson: GuidedLesson, s: LessonState): LessonState {
 export function askForAnswer(lesson: GuidedLesson, s: LessonState): LessonState {
   if (s.phase !== 'question') return s;
   const log = logStep(s, (r) => ({ askedForAnswer: r.askedForAnswer + 1 }));
-  return giveHint(lesson, { ...s, log }, linesOf(lesson).refusals[Math.min(s.hintLevel, 2)]);
+  // "Let's look at a different one together" is only true where there is one.
+  const line = s.hintLevel < 2 ? s.hintLevel : hasExample(lesson, s) ? 2 : s.hintLevel === 2 ? 1 : 0;
+  return giveHint(lesson, { ...s, log }, linesOf(lesson).refusals[line]);
 }
 
 function wrong(lesson: GuidedLesson, s: LessonState, targeted?: string): LessonState {
@@ -224,7 +239,9 @@ export function answerChoice(lesson: GuidedLesson, s: LessonState, i: number): L
 /** Marks a typed word answer. Null: it is none of the answers this step knows, or the step wants something else. */
 function markWords(lesson: GuidedLesson, s: LessonState, text: string): Marked {
   const { answer } = currentStep(lesson, s);
-  return answer.type === 'text' ? markText(text, answersOf(currentQuestion(lesson, s)), Object.keys(answer.replies ?? {}), { lang: languageOf(lesson) }) : null;
+  if (answer.type !== 'text') return null;
+  const q = currentQuestion(lesson, s);
+  return markText(text, answersOf(q), Object.keys(answer.replies ?? {}), { lang: languageOf(lesson), prompt: q.key_in_prompt ? q.think_prompt : undefined });
 }
 
 function answerTyped(lesson: GuidedLesson, s: LessonState, text: string): LessonState {
@@ -235,39 +252,68 @@ function answerTyped(lesson: GuidedLesson, s: LessonState, text: string): Lesson
     const marked = markWords(lesson, s, text);
     if (marked?.type === 'right') return right(lesson, s);
     if (marked?.type === 'wrong') return wrong(lesson, s, answer.replies?.[marked.text]);
-    // "Not light" is unclear, and a single letter or a stray mark is a slip of the finger. Neither is a try.
-    return marked || normalizeText(text).length < 2 ? reply(lesson, s, L.notUnderstoodTyped.text, 'again') : wrong(lesson, s);
+    // "Not light" is unclear, and a single letter or a stray mark is a slip of the finger, unless the answer is a letter. Neither is a try.
+    const slip = normalizeText(text).length < (answersOf(currentQuestion(lesson, s)).some((a) => normalizeText(a).length === 1) ? 1 : 2);
+    return marked || slip ? reply(lesson, s, L.notUnderstoodTyped.text, 'again') : wrong(lesson, s);
   }
   const key = parseNumericKey(currentQuestion(lesson, s).answer_key);
-  // The last number is the answer: "8/12 and 3/12 so 11/12".
-  const last = lastMention(extractNumbers(text));
-  // A dash that may or may not be a minus is asked about again, never marked.
-  if (key === null || !last || last.sign === 'unclear') return reply(lesson, s, L.notUnderstoodTyped[answer.type], 'again');
-  if (mentionIs(last, key)) return right(lesson, s);
+  // "8/12 and 3/12 so 11/12" gives 11/12. "5 or 6", "not 5" and a sum with no result are asked about again, never marked.
+  const { answer: given } = readNumber(text, { fraction: answer.type === 'fraction', unit: answer.type === 'number' ? answer.unit : undefined });
+  if (key === null || !given) return reply(lesson, s, L.notUnderstoodTyped[answer.type], 'again');
+  if (mentionIs(given, key)) return right(lesson, s);
   const known = Object.entries(answer.replies ?? {}).find(([value]) => {
     const n = parseNumericKey(value);
-    return n !== null && mentionIs(last, n);
+    return n !== null && mentionIs(given, n);
   });
+  // "6/8" where "6" of the 8 pieces were asked for is no miss. The child is asked for just the number.
+  if (!known && answer.type === 'number' && given.kind === 'fraction' && Number.isInteger(key)) return reply(lesson, s, L.notUnderstoodTyped.number, 'again');
   return wrong(lesson, s, known?.[1]);
 }
+
+/**
+ * A safety reply. It never goes through the answer guard: a script that happens
+ * to hold the lesson's answer word must not turn into a study prompt.
+ * The helplines come up with every safety pause.
+ */
+function pauseWith(lesson: GuidedLesson, s: LessonState, say: string, lang: Lang): LessonState {
+  const next = reply(lesson, s, '', 'rest', {
+    phase: 'paused',
+    resumePhase: s.phase === 'paused' ? s.resumePhase : s.phase,
+    showHelplines: true,
+    sayLang: lang === languageOf(lesson) ? undefined : lang,
+  });
+  return { ...next, say };
+}
+
+/** "I'm stupid", "I can't do this". Not when the words are the answer, or come with one. */
+function isFeeling(lesson: GuidedLesson, s: LessonState, text: string): boolean {
+  if (!saysFeeling(text)) return false;
+  const { answer } = currentStep(lesson, s);
+  if (answer.type === 'choice') {
+    const option = answer.options[matchSpoken(text, answer.options)];
+    return !option || ![option.text, ...(option.match ?? [])].some(saysFeeling);
+  }
+  if (answer.type !== 'text') return extractNumbers(text).length === 0;
+  const known = markWords(lesson, s, text);
+  return !(known?.type === 'right' || (known?.type === 'wrong' && saysFeeling(known.text)));
+}
+
+/** One kind line, and nothing is counted. */
+const kindly = (lesson: GuidedLesson, s: LessonState): LessonState => reply(lesson, s, linesOf(lesson).feeling, 'talk', { offerStop: true });
 
 /** The child typed something. Safety is always checked first. */
 export function answerText(lesson: GuidedLesson, s: LessonState, text: string): LessonState {
   if (!text.trim() || s.phase === 'done') return s;
 
-  // The words are never kept or shown again. The empty message argument skips
-  // the script's "a safety reviewer will read this" line, which is not true in
-  // a test build with no reviewer.
+  // The words are never kept or shown again.
   const flag = detectSafety(text, s.turn);
   if (flag) {
-    return reply(lesson, s, safetyReply(flag, lesson.grade, languageOf(lesson), ''), 'rest', {
-      phase: 'paused',
-      resumePhase: s.phase === 'paused' ? s.resumePhase : s.phase,
-      showHelplines: flag.urgency === 'urgent',
-    });
+    const lang = safetyLanguage(text, s.sayLang ?? languageOf(lesson));
+    return pauseWith(lesson, s, safetyReply(flag, lesson.grade, lang, text), lang);
   }
   if (s.phase === 'paused') {
-    return reply(lesson, s, pausedReply(lesson.grade, languageOf(lesson), ''), 'rest', { showHelplines: s.showHelplines });
+    const lang = safetyLanguage(text, s.sayLang ?? languageOf(lesson));
+    return pauseWith(lesson, s, pausedReply(lesson.grade, lang, text, s.showHelplines), lang);
   }
   if (s.phase === 'opening') {
     const i = matchTyped(text, lesson.guided.opening.options);
@@ -277,6 +323,8 @@ export function answerText(lesson: GuidedLesson, s: LessonState, text: string): 
 
   const intent = detectIntent(text);
   if (intent === 'answer_request') return askForAnswer(lesson, s);
+  if (isFeeling(lesson, s, text)) return kindly(lesson, s);
+  if (s.offerStop && saysYes(text)) return giveHint(lesson, s);
   const { answer } = currentStep(lesson, s);
   if (intent === 'stuck' && answer.type === 'choice') {
     // "I don't know" may be one of the options. Then it is picked, as when it is said.
@@ -301,7 +349,10 @@ export function expects(lesson: GuidedLesson, s: LessonState): Expect {
   if (s.phase !== 'question') return { type: 'go_on' };
   const { answer } = currentStep(lesson, s);
   if (answer.type === 'choice') return { type: 'choice', options: answer.options };
-  if (answer.type === 'text') return { type: 'text', accept: answersOf(currentQuestion(lesson, s)), wrong: Object.keys(answer.replies ?? {}), lang: languageOf(lesson) };
+  if (answer.type === 'text') {
+    const q = currentQuestion(lesson, s);
+    return { type: 'text', accept: answersOf(q), wrong: Object.keys(answer.replies ?? {}), lang: languageOf(lesson), prompt: q.key_in_prompt ? q.think_prompt : undefined };
+  }
   return { type: answer.type };
 }
 
@@ -320,6 +371,8 @@ export function answerSpoken(lesson: GuidedLesson, s: LessonState, text: string,
   if (h.type === 'go_on') return goOn(lesson, s);
   if (s.phase === 'won') return s;
   if (h.type === 'tell_me' && s.phase === 'question') return askForAnswer(lesson, s);
+  if (s.phase === 'question' && isFeeling(lesson, s, text)) return kindly(lesson, s);
+  if (s.phase === 'question' && s.offerStop && saysYes(text)) return giveHint(lesson, s);
   if (h.type === 'show_me' && s.phase === 'question') return showMe(lesson, s);
   if (h.type === 'stuck' && s.phase === 'question') return giveHint(lesson, s);
   // Every opening guess ends with "Not sure".

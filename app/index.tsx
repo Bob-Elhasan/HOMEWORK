@@ -4,17 +4,19 @@ import { Redirect, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { planFor, takesCheck } from '../src/child/child';
+import { isReligion } from '../src/catalog/catalog';
+import { planFor, takesCheck, type Child } from '../src/child/child';
 import { useChild } from '../src/child/child-store';
 import { ageForGrade, Eko } from '../src/eko/Eko';
 import { LESSONS } from '../src/lesson/lessons';
 import { openRun, type Progress } from '../src/lesson/progress';
 import { useProgress, useToday } from '../src/lesson/progress-store';
 import { planDay, warmUpFor, type SubjectPlan } from '../src/lesson/tracks';
+import { QUICK_CHECK, religionWaits, TEST_BUILD } from '../src/lib/build';
 import { checkDue } from '../src/path/check';
 import { Button } from '../src/ui/Button';
 import { Chevron } from '../src/ui/Chevron';
-import { DraftsNote, DraftTag } from '../src/ui/Drafts';
+import { ArabicOnly, DraftsNote, DraftTag } from '../src/ui/Drafts';
 import { TestBench } from '../src/ui/TestBench';
 import { Reading, Text } from '../src/ui/Text';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
@@ -36,13 +38,11 @@ export default function TodayScreen() {
   // The first check waits for the first math lesson, unless the child had no topic in mind.
   const sessions = child.check?.days.length ?? 0;
   const playedMath = LESSONS.some((l) => l.subject === 'math' && progress.lessons[l.id]?.finished.length);
-  const check = takesCheck(child) && checkDue(child.check, day) && (sessions > 0 || playedMath || !progress.classLesson);
+  const check = QUICK_CHECK && takesCheck(child) && checkDue(child.check, day) && (sessions > 0 || playedMath || !progress.classLesson);
   // A check is that day's warm-up, so the usual one waits.
   const warmUp = !check && !(takesCheck(child) && child.check?.days.includes(day)) && review.length > 0;
   const finishedToday = plans.some((p) => p.plan.finishedToday);
 
-  // Grades are left off on purpose: a child should not see that a lesson comes
-  // from a lower year.
   return (
     <Reading>
       <ScrollView ref={scroll} style={styles.page} contentContainerStyle={styles.content}>
@@ -67,19 +67,19 @@ export default function TodayScreen() {
           {warmUp && (
             <Extra title={t('home.reviewTitle')} why={t('home.reviewCount', { count: review.length })} go={t('home.reviewStart')} onGo={() => router.push('/review')} />
           )}
+          <DraftsNote />
           {plans.map((p) => (
             <SubjectRow
               key={p.subject}
+              child={child}
               plan={p}
               progress={progress}
               onSubject={() => router.push(`/subject/${p.subject}`)}
               onLesson={(id) => router.push(`/lesson/${id}`)}
             />
           ))}
-          <DraftsNote />
-
           <Button kind="quiet" label={t('home.parents')} onPress={() => router.push('/parents')} />
-          <TestBench child={child} scroll={scroll} />
+          {TEST_BUILD && <TestBench child={child} scroll={scroll} />}
         </View>
       </ScrollView>
     </Reading>
@@ -100,6 +100,7 @@ function Extra({ title, why, go, onGo }: { title: string; why: string; go: strin
 }
 
 interface RowProps {
+  child: Child;
   plan: SubjectPlan;
   progress: Progress;
   onSubject: () => void;
@@ -107,10 +108,12 @@ interface RowProps {
 }
 
 /** One subject: its name opens the subject's page, and the button opens the next lesson. */
-function SubjectRow({ plan: { subject, status, plan }, progress, onSubject, onLesson }: RowProps) {
+function SubjectRow({ child, plan: { subject, status, plan }, progress, onSubject, onLesson }: RowProps) {
   const { t } = useTranslation();
-  const { subjectName } = useNames();
+  const { subjectName, lowerGrade } = useNames();
   const { next } = plan;
+  const lower = next && lowerGrade(child, next);
+  const waits = status === 'none' && isReligion(subject) && religionWaits();
   const open = next && openRun(progress, next);
   const why = !next
     ? undefined
@@ -136,8 +139,10 @@ function SubjectRow({ plan: { subject, status, plan }, progress, onSubject, onLe
         </View>
         {next && <Text style={styles.topic}>{next.guided.topic}</Text>}
         {next && <DraftTag lesson={next} />}
+        {lower && <Text style={styles.small}>{lower}</Text>}
+        <ArabicOnly system={child.system} subject={subject} />
         {why && <Text style={styles.small}>{why}</Text>}
-        {!next && <Text style={styles.small}>{t(status === 'done' ? 'home.allDone' : 'home.noLesson')}</Text>}
+        {!next && <Text style={styles.small}>{t(waits ? 'app.religionWaiting' : status === 'done' ? 'home.allDone' : 'home.noLesson')}</Text>}
       </Pressable>
       {next && <Button kind="primary" label={t(open ? 'home.carryOn' : 'home.startLesson')} onPress={() => onLesson(next.id)} />}
     </View>

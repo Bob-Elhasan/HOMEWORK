@@ -61,23 +61,23 @@
       {
         "id": "shape",
         "figured_out": "The walk makes a right triangle",
-        "practise": "spotting a right triangle in a real situation",
-        "say": "East and then north, then straight back. What shape does Youssef walk?",
+        "practise": "spotting the right angle that Pythagoras' theorem needs",
+        "say": "Which fact lets us use Pythagoras' theorem here?",
         "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "9 m east", "left": "12 m north", "right": "back: c" } },
         "answer": {
           "type": "choice",
           "options": [
-            { "text": "A right triangle", "correct": true, "match": ["right triangle", "right angled triangle", "triangle with a right angle", "triangle"] },
-            { "text": "A square", "match": ["square"] },
-            { "text": "A rectangle", "match": ["rectangle"] }
+            { "text": "East and north meet at a right angle", "correct": true, "match": ["right angle", "square corner", "90 degrees", "ninety degrees", "perpendicular"] },
+            { "text": "The two distances are different", "match": ["different", "not the same length"] },
+            { "text": "He ends where he began", "match": ["ends where he began", "back to the start", "where he started"] }
           ]
         },
         "hints": [
-          "Count the straight parts of the whole trip.",
-          "Think about the angle between going east and going north.",
-          "Walk 2 metres south, then 2 west, then straight home: three sides and one square corner. Now name Youssef's shape."
+          "Pythagoras' theorem doesn't work for every triangle. What does it need?",
+          "Look at the corner where he turns.",
+          "A ladder on a wall works because the wall and the floor make a square corner. What plays that part here?"
         ],
-        "win": "Yes, a right triangle. East and north meet at a square corner."
+        "win": "Yes. East and north meet at a right angle, so we have a right triangle."
       },
       {
         "id": "longest",

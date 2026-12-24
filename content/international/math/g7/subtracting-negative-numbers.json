@@ -138,6 +138,8 @@
           "unit": "degrees",
           "replies": {
             "2": "That is the gap between 7 and 5. The night was below zero, on the other side.",
+            "-2": "That is 5 minus 7. The start was negative 7, so keep its sign.",
+            "-12": "Check the sign. Did the temperature go up or down?",
             "7": "That only takes us back to zero. There is still the climb to noon."
           }
         },
@@ -198,7 +200,8 @@
           "question_id": "q2",
           "unit": "degrees",
           "replies": {
-            "2": "That is the gap between 8 and 6. The start is below zero."
+            "2": "That is the gap between 8 and 6. The start is below zero.",
+            "-2": "That is 6 minus 8. The start was negative 8, so keep its sign."
           }
         },
         "hints": [
@@ -220,7 +223,8 @@
           "question_id": "q3",
           "unit": "metres",
           "replies": {
-            "12": "That crosses zero, but negative 3 is still below zero. Check where you finish."
+            "12": "That crosses zero, but negative 3 is still below zero. Check where you finish.",
+            "-12": "That is negative 3 minus 9. The start was negative 9, so keep its sign."
           }
         },
         "hints": [

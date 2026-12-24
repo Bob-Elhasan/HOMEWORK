@@ -22,6 +22,7 @@
     "test:lesson": "node --test src/*/test/*.test.ts",
     "test:family-db": "node --test scripts/test-family-db.mjs",
     "build:preview": "node scripts/build-preview.mjs",
+    "check:release": "node scripts/check-release.mts",
     "check:lesson": "node scripts/check-lesson.mts",
     "read:lesson": "node scripts/read-lesson.mts",
     "build:lessons": "node scripts/build-lessons.mjs",

@@ -37,18 +37,18 @@
   "misconceptions": [
     {
       "wrong_idea": "Mass is destroyed when something fizzes and the reading drops.",
-      "exposing_question": "What could you do to the cup so that whatever the bubbles carry cannot get away?"
+      "exposing_question": "If the bubbles carry something out of the cup, where has that mass gone?"
     }
   ],
   "explain_back": "In your own words, why did the cup end up lighter than what you put in, without breaking any rule of science?",
   "guided": {
     "topic": "Mass in a fizzing reaction",
     "opening": {
-      "say": "Quick guess first. Vinegar and baking soda fizz in an open cup. What happens to the reading on the scale by the end?",
+      "say": "A guess first. It doesn't count. Vinegar and baking soda fizz in an open cup, and it ends up lighter than what went in. Why, do you think?",
       "board": { "kind": "cards", "cards": [{ "text": "vinegar", "note": "100 g" }, { "text": "baking soda", "note": "4 g" }] },
       "options": [
-        { "text": "Less than was put in", "reply": "Okay, keep that guess. We'll explain it or rule it out.", "match": ["less", "lighter", "it goes down"] },
-        { "text": "Exactly what was put in", "reply": "Okay, let's test that against the result.", "match": ["exactly", "the same", "equal", "no change"] },
+        { "text": "Something left the cup", "reply": "Okay, keep that guess. We'll check it.", "match": ["something left", "it left", "escaped", "went into the air"] },
+        { "text": "Some matter was destroyed", "reply": "Okay, let's test that against the numbers.", "match": ["destroyed", "it disappeared", "vanished", "it's gone"] },
         { "text": "Not sure", "reply": "That's fine. The numbers will help us.", "match": ["i don't know", "don't know", "maybe"] }
       ]
     },
@@ -64,7 +64,7 @@
           "options": [
             { "text": "A gas made by reaction", "correct": true, "match": ["a gas", "gas", "new gas", "carbon dioxide"] },
             { "text": "Boiling water", "match": ["boiling", "steam"] },
-            { "text": "Baking soda melting", "match": ["melting"] }
+            { "text": "Air trapped in the powder", "match": ["trapped air", "air in the powder", "just air"] }
           ]
         },
         "hints": [
@@ -124,24 +124,24 @@
       },
       {
         "id": "check",
-        "figured_out": "A closed container can test the idea",
-        "practise": "designing a check that traps the gas",
-        "say": "A friend says the mass was destroyed. Which test would settle it?",
-        "board": { "kind": "table", "head": ["Set up", "Gas can escape?"], "rows": [["open cup", "yes"], ["new idea", "no"]] },
+        "figured_out": "A reaction with no gas can test the idea",
+        "practise": "choosing a safe, fair check for lost mass",
+        "say": "A friend says reacting can destroy mass. Which safe test, in an open cup, would check that?",
+        "board": { "kind": "table", "head": ["Set up", "Gas can escape?"], "rows": [["fizzing cup", "yes"], ["new test", "?"]] },
         "answer": {
           "type": "choice",
           "options": [
-            { "text": "Trap the gas, weigh all", "correct": true, "match": ["trap the gas", "catch the gas", "use a balloon", "close it", "seal it"] },
+            { "text": "Weigh a reaction with no gas", "correct": true, "match": ["no gas", "no bubbles", "makes no gas", "without gas", "no fizz"] },
             { "text": "Use a bigger open cup", "match": ["bigger cup"] },
             { "text": "Stir it more quickly", "match": ["stir"] }
           ]
         },
         "hints": [
-          "What is the one thing the open cup lets happen?",
-          "Choose a set up where nothing can get in or out, so you can compare before and after fairly.",
-          "To check whether a melting ice cube loses mass, you would keep every drop in a bag. What would do the same job for a gas?"
+          "In the fizzing cup, something got away. What kind of reaction would let nothing get away?",
+          "Choose a reaction where everything new stays in the open cup, then compare before and after.",
+          "To check whether melting ice loses mass, weigh it in a cup before and after. Nothing floats off. Which reaction is like that?"
         ],
-        "win": "Exactly. Keep the gas in, for example with a balloon on a bottle, and weigh the whole thing."
+        "win": "Exactly. With no gas to leave, the open cup reads the same before and after. Never close a fizzing bottle at home: it can burst."
       }
     ],
     "worked_example": [
@@ -150,7 +150,7 @@
         "board": { "kind": "table", "head": ["", "Mass"], "rows": [["iron wool", "10 g"], ["after rusting", "more"]] }
       },
       {
-        "say": "The iron joined with oxygen from the air. The extra mass is the oxygen that came in.",
+        "say": "The iron joined with oxygen and a little water from the air. The extra mass is what came in.",
         "board": { "kind": "steps", "shape": "line", "items": [{ "text": "iron" }, { "text": "+ oxygen" }, { "text": "rust" }] },
         "show": { "focus": [1] }
       },
@@ -179,17 +179,17 @@
       {
         "id": "review-2",
         "skill": "sc.g8.reactions.mass-conservation",
-        "figured_out": "Mass in a sealed reaction",
-        "practise": "using conservation of mass in a closed system",
+        "figured_out": "Mass in a reaction with no gas",
+        "practise": "using conservation of mass when no gas forms",
         "say": "This one is about \"Mass in a fizzing reaction\". What do you get?",
-        "board": { "kind": "table", "head": ["Sealed bag", "Mass"], "rows": [["liquid", "60 g"], ["powder", "3 g"], ["after", "?"]] },
+        "board": { "kind": "table", "head": ["Open beaker", "Mass"], "rows": [["first liquid", "60 g"], ["second liquid", "3 g"], ["after", "?"]] },
         "answer": { "type": "number", "question_id": "q3", "unit": "g" },
         "hints": [
-          "Can anything get in or out of the sealed bag?",
+          "No gas forms. Did anything leave the beaker?",
           "Nothing leaves, so the total mass stays what it was at the start.",
-          "A sealed bag with 40 g of one thing and 2 g of another still holds 42 g after they react. Now add yours."
+          "A beaker with 40 g of one liquid gets 2 g of another. A solid forms, no gas, and it holds 42 g. Now add yours."
         ],
-        "win": "Yes, 63 grams. In a sealed bag nothing can leave."
+        "win": "Yes, 63 grams. No gas formed, so nothing left the beaker."
       }
     ],
     "review_questions": [
@@ -206,13 +206,13 @@
       },
       {
         "id": "q3",
-        "think_prompt": "A sealed bag holds 60 g of liquid and 3 g of powder. They are mixed and fizz, and the bag does not burst or leak. What is the total mass of the contents afterwards, in grams?",
-        "rubric": ["Sees that nothing can leave a sealed bag.", "Adds the two starting masses."],
+        "think_prompt": "In a lab, a teacher adds 3 g of one liquid to 60 g of another in an open beaker. A solid forms, but no gas. Nothing splashes out. What is the total mass of the contents afterwards, in grams?",
+        "rubric": ["Sees that no gas forms, so nothing leaves the beaker.", "Adds the two starting masses."],
         "answer_key": "63",
         "hints": [
-          "Can anything get in or out of the sealed bag?",
+          "No gas forms. Did anything leave the beaker?",
           "Nothing leaves, so the total mass stays what it was at the start.",
-          "A sealed bag with 40 g of one thing and 2 g of another still holds 42 g after they react. Now add yours."
+          "A beaker with 40 g of one liquid gets 2 g of another. A solid forms, no gas, and it holds 42 g. Now add yours."
         ]
       }
     ]

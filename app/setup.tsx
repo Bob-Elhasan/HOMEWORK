@@ -5,14 +5,16 @@ import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { defaultSubjects, isReligion, RELIGIONS, subjectsFor, type Subject } from '../src/catalog/catalog';
-import { carrySubjects, GRADES, MAX_NAME, setUp, type Grade } from '../src/child/child';
+import { carrySubjects, GRADES, MAX_NAME, notInApp, setUp, type Grade } from '../src/child/child';
 import { saveChild, useChild } from '../src/child/child-store';
 import { LESSONS } from '../src/lesson/lessons';
 import { lessonsInGrade } from '../src/lesson/tracks';
 import { SYSTEMS, type System } from '../src/lesson/types';
 import { LANGUAGE_NAMES, setAppLanguage, SUPPORTED_LANGUAGES, useAppLanguage } from '../src/lib/i18n';
+import { religionWaits, TEST_BUILD } from '../src/lib/build';
 import { Button } from '../src/ui/Button';
 import { Chips } from '../src/ui/Chips';
+import { TestNotice } from '../src/ui/Drafts';
 import { Field, Reading, Text } from '../src/ui/Text';
 import { VoiceChoice } from '../src/ui/VoiceChoice';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
@@ -49,7 +51,9 @@ export default function SetupScreen() {
   const subjects = picked?.of === of ? picked.subjects : usual;
   const religions = offered.filter((s) => RELIGIONS.includes(s));
   const chosen = offered.filter((s) => (isReligion(s) ? s === religion : subjects.includes(s)));
-  const someEmpty = !!system && !!grade && chosen.some((s) => lessonsInGrade(LESSONS, system, s, grade).length === 0);
+  // A religion that waits for its teacher has a line of its own.
+  const waits = religionWaits();
+  const someEmpty = !!system && !!grade && chosen.some((s) => !(waits && isReligion(s)) && lessonsInGrade(LESSONS, system, s, grade).length === 0);
   const toggle = (s: Subject) => setPicked({ of, subjects: subjects.includes(s) ? subjects.filter((x) => x !== s) : [...subjects, s] });
 
   const next = () => (at < steps.length - 1 ? setAt(at + 1) : finish());
@@ -73,6 +77,9 @@ export default function SetupScreen() {
     router.replace('/');
   };
 
+  // Nobody should hand a test build to a child.
+  const words = step === 'hand' && TEST_BUILD ? 'handTest' : step;
+  const missing = system && grade ? notInApp(system, grade).map((s) => (s === 'religion' ? t('setup.subjects.religion') : subjectName(s))) : [];
   const blanks = { name: name.trim(), ...(system && grade && { grade: gradeName(system, grade) }) };
   return (
     <Reading>
@@ -92,9 +99,10 @@ export default function SetupScreen() {
               onPress={setAppLanguage}
             />
           )}
+          {(step === 'name' || step === 'hand') && <TestNotice />}
           <Text style={styles.note}>{t('setup.step', { step: at + 1, total: steps.length })}</Text>
-          <Text style={styles.title} accessibilityRole="header">{t(`setup.${step}.title`, blanks)}</Text>
-          {step !== 'voice' && <Text style={styles.line}>{t(`setup.${step}.body`, blanks)}</Text>}
+          <Text style={styles.title} accessibilityRole="header">{t(`setup.${words}.title`, blanks)}</Text>
+          {step !== 'voice' && <Text style={styles.line}>{t(step === 'subjects' && religions.length > 0 ? 'setup.subjects.bodyReligion' : `setup.${words}.body`, blanks)}</Text>}
 
           {step === 'name' && (
             <>
@@ -141,6 +149,8 @@ export default function SetupScreen() {
                 chosen={subjects}
                 onPress={toggle}
               />
+              {system === 'national' && <Text style={styles.note}>{`${t('setup.subjects.mathAndScience')}: ${t('app.inArabic')}`}</Text>}
+              {missing.length > 0 && <Text style={styles.line}>{t('setup.subjects.missing', { list: missing.join(lang === 'ar' ? '، ' : ', ') })}</Text>}
               {religions.length > 0 && (
                 <View style={styles.list}>
                   <Text style={styles.heading} accessibilityRole="header">{t('setup.subjects.religion')}</Text>
@@ -151,6 +161,7 @@ export default function SetupScreen() {
                     onPress={setReligion}
                   />
                   <Text style={styles.note}>{t('setup.subjects.religionNote')}</Text>
+                  {waits && religion && religion !== 'neither' && <Text style={styles.line}>{t('app.religionWaiting')}</Text>}
                 </View>
               )}
               {someEmpty && <Text style={styles.note}>{t('setup.subjects.some')}</Text>}
@@ -166,17 +177,17 @@ export default function SetupScreen() {
           {step === 'who' && (
             <>
               <View style={styles.box}>
-                <Text style={styles.line}>{t('setup.who.testBuild', blanks)}</Text>
+                <Text style={styles.line}>{t('setup.who.safety')}</Text>
               </View>
               <Button kind="primary" label={t('setup.who.done')} onPress={next} />
             </>
           )}
-          {step === 'hand' && <Button kind="primary" label={t('setup.hand.done', blanks)} onPress={finish} />}
+          {step === 'hand' && <Button kind="primary" label={t(`setup.${words === 'handTest' ? words : 'hand'}.done`, blanks)} onPress={finish} />}
 
           {(at > 0 || child) && (
             <Button kind="quiet" label={t(at > 0 ? 'setup.back' : 'setup.cancel')} onPress={() => (at > 0 ? setAt(at - 1) : cancel())} />
           )}
-          {step === 'name' && !child && (
+          {TEST_BUILD && step === 'name' && !child && (
             <View style={styles.test}>
               <Button kind="quiet" label={t('setup.lookAround')} onPress={lookAround} />
               <Text style={styles.note}>{t('setup.lookAroundWhy')}</Text>

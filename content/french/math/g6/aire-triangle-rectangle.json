@@ -32,7 +32,7 @@
       "hints": [
         "Imagine le rectangle qui entoure le jardin. Quelle part de ce rectangle le jardin occupe-t-il ?",
         "Le rectangle a une aire de 48 mètres carrés. Le jardin en est la moitié.",
-        "Un triangle rectangle de côtés 10 m et 4 m : le rectangle mesure 40 m², et la moitié donne 20 m². Fais pareil avec le jardin."
+        "Les côtés de l'angle droit mesurent 10 m et 4 m : l'aire du rectangle est 40 m², et la moitié donne 20 m². Fais pareil avec le jardin."
       ]
     }
   ],
@@ -130,7 +130,7 @@
         "skill": "ma.g6.aires.triangle-rectangle",
         "figured_out": "L'aire du jardin triangulaire",
         "practise": "prendre la moitié de l'aire du rectangle",
-        "say": "Le rectangle mesure 48 mètres carrés, et le jardin en est la moitié. Quelle est l'aire du jardin ?",
+        "say": "L'aire du rectangle est 48 mètres carrés, et le jardin en occupe la moitié. Quelle est l'aire du jardin ?",
         "board": { "kind": "shape", "shape": "right_triangle", "labels": { "bottom": "8 m", "left": "6 m" } },
         "answer": {
           "type": "number",
@@ -139,13 +139,13 @@
           "replies": {
             "48": "48 mètres carrés, c'est tout le rectangle. Le jardin n'en occupe qu'une partie.",
             "14": "14, c'est 8 plus 6. L'aire ne s'obtient pas en ajoutant les longueurs.",
-            "28": "28, c'est le tour du rectangle, en mètres. On cherche la surface du jardin."
+            "28": "28, c'est le périmètre du rectangle, en mètres. On cherche l'aire du jardin."
           }
         },
         "hints": [
           "Imagine le rectangle qui entoure le jardin. Quelle part de ce rectangle le jardin occupe-t-il ?",
           "Le rectangle a une aire de 48 mètres carrés. Le jardin en est la moitié.",
-          "Un triangle rectangle de côtés 10 m et 4 m : le rectangle mesure 40 m², et la moitié donne 20 m². Fais pareil avec le jardin."
+          "Les côtés de l'angle droit mesurent 10 m et 4 m : l'aire du rectangle est 40 m², et la moitié donne 20 m². Fais pareil avec le jardin."
         ],
         "hint_shows": [null, { "write": ["Jardin = moitié de 48 m²"] }, { "write": ["10 × 4 ÷ 2 = 20 m²"] }],
         "win": "Oui, 24 m². La moitié de 48 mètres carrés.",
@@ -188,7 +188,7 @@
         "hints": [
           "Pense au rectangle qui entoure le triangle.",
           "Multiplie les deux côtés de l'angle droit, puis prends la moitié.",
-          "Avec 10 m et 4 m, le rectangle mesure 40 m² et le triangle 20 m². Fais pareil ici."
+          "Avec 10 m et 4 m, le rectangle a une aire de 40 m² et le triangle 20 m². Fais pareil ici."
         ],
         "win": "Oui, 18 cm². La moitié de 36 cm²."
       },
@@ -211,7 +211,7 @@
         "hints": [
           "Pense au rectangle qui entoure le triangle.",
           "Multiplie les deux côtés de l'angle droit, puis prends la moitié.",
-          "Avec 10 m et 4 m, le rectangle mesure 40 m² et le triangle 20 m². Fais pareil ici."
+          "Avec 10 m et 4 m, le rectangle a une aire de 40 m² et le triangle 20 m². Fais pareil ici."
         ],
         "win": "Oui, 30 m². La moitié de 60 m²."
       }
@@ -229,7 +229,7 @@
         "hints": [
           "Pense au rectangle qui entoure le triangle.",
           "Multiplie les deux côtés de l'angle droit, puis prends la moitié.",
-          "Avec 10 m et 4 m, le rectangle mesure 40 m² et le triangle 20 m². Fais pareil ici."
+          "Avec 10 m et 4 m, le rectangle a une aire de 40 m² et le triangle 20 m². Fais pareil ici."
         ]
       },
       {
@@ -244,7 +244,7 @@
         "hints": [
           "Pense au rectangle qui entoure le triangle.",
           "Multiplie les deux côtés de l'angle droit, puis prends la moitié.",
-          "Avec 10 m et 4 m, le rectangle mesure 40 m² et le triangle 20 m². Fais pareil ici."
+          "Avec 10 m et 4 m, le rectangle a une aire de 40 m² et le triangle 20 m². Fais pareil ici."
         ]
       }
     ]
