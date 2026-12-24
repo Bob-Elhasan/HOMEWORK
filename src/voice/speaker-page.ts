@@ -1,100 +1,28 @@
 import { SPEAK_AS, voiceLang } from './lang';
-import { ownVoice } from './own-voice';
-import type { SpeakOptions } from './speaker';
+import { createPageSpeaker, type Line, type Synth } from './page-speech';
 
-const synth = (): SpeechSynthesis | undefined => (typeof speechSynthesis === 'undefined' ? undefined : speechSynthesis);
+/**
+ * At the app's own web address Eko speaks with the device's own voice, so the
+ * words go nowhere. How it copes with each browser is in page-speech.ts.
+ */
+export const speaker = createPageSpeaker({
+  synth: () => (typeof speechSynthesis === 'undefined' ? undefined : (speechSynthesis as unknown as Synth)),
+  line: (text) => new SpeechSynthesisUtterance(text) as unknown as Line,
+  lang: () => SPEAK_AS[voiceLang()],
+});
 
-/** A browser fills in its list of voices a moment after the page opens. */
-function voices(s: SpeechSynthesis): Promise<SpeechSynthesisVoice[]> {
-  const now = s.getVoices();
-  if (now.length > 0) return Promise.resolve(now);
-  return new Promise((done) => {
-    const give = () => done(s.getVoices());
-    s.addEventListener('voiceschanged', give, { once: true });
-    setTimeout(give, 1200);
-  });
-}
+// A browser fills in its list of voices only after it is asked for it. Asked
+// now, the list is there by the first touch.
+if (typeof speechSynthesis !== 'undefined') speechSynthesis.getVoices();
 
-/** With no voice to speak with, how long the words stay on the screen. */
-const readingTime = (text: string) => 1200 + text.length * 55;
-/** A voice that has not started by now is not coming. */
-const NO_VOICE_MS = 4000;
-
-let latest = 0;
-/** Held on to, because some browsers forget a line they are still speaking. */
-let current: SpeechSynthesisUtterance | undefined;
-
-// A phone only lets a page speak once someone has touched it, and some want
-// the first words to come straight from that touch. The first touch anywhere
-// says nothing, quietly, so that Eko may speak afterwards.
+// A phone only lets a page speak once it has spoken from inside a touch. So
+// the first touches anywhere say nothing, quietly, and after that Eko may
+// speak. An iPhone counts the end of a touch, a click and a key press, and
+// not the start of a touch.
 if (typeof document !== 'undefined') {
-  document.addEventListener(
-    'pointerdown',
-    () => {
-      const s = synth();
-      if (!s || s.speaking || s.pending) return;
-      const nothing = new SpeechSynthesisUtterance(' ');
-      nothing.volume = 0;
-      s.speak(nothing);
-    },
-    { once: true, capture: true },
-  );
+  const TOUCHES = ['touchend', 'pointerup', 'click', 'keydown'] as const;
+  const onTouch = () => {
+    if (speaker.prime()) TOUCHES.forEach((type) => document.removeEventListener(type, onTouch, true));
+  };
+  TOUCHES.forEach((type) => document.addEventListener(type, onTouch, { capture: true, passive: true }));
 }
-
-/** At the app's own web address Eko speaks with the device's own voice, so the words go nowhere. */
-export const speaker = {
-  async speak(text: string, { age, onStart, onEnd }: SpeakOptions) {
-    const mine = ++latest;
-    const asked = Date.now();
-    const s = synth();
-    const voice = s ? ownVoice(await voices(s), SPEAK_AS[voiceLang()]) : null;
-    if (mine !== latest) return;
-    let started = false;
-    let ended = false;
-    let wait: ReturnType<typeof setTimeout> | undefined;
-    /** No voice: the words stay on the screen for as long as reading them takes. */
-    const silent = () => {
-      if (started || ended || mine !== latest) return;
-      ended = true;
-      clearTimeout(wait);
-      // A voice that turns up late must not talk over the child.
-      s?.cancel();
-      setTimeout(
-        () => {
-          if (mine === latest) onEnd();
-        },
-        Math.max(0, readingTime(text) - (Date.now() - asked)),
-      );
-    };
-    if (!s || voice === null) return silent();
-    const line = new SpeechSynthesisUtterance(text);
-    current = line;
-    line.lang = voice?.lang ?? SPEAK_AS[voiceLang()];
-    if (voice) line.voice = voice;
-    line.pitch = age >= 1 ? 1 : 1.15;
-    line.rate = 1;
-    const end = () => {
-      // Stopped on purpose: whoever stopped it carries on.
-      if (ended || mine !== latest) return;
-      ended = true;
-      clearTimeout(wait);
-      if (current === line) current = undefined;
-      onEnd();
-    };
-    line.onstart = () => {
-      started = true;
-      clearTimeout(wait);
-      if (mine === latest) onStart();
-    };
-    line.onend = end;
-    // A line that broke off is over. One that never began is read instead.
-    line.onerror = () => (started ? end() : silent());
-    wait = setTimeout(silent, NO_VOICE_MS);
-    s.speak(line);
-  },
-  stop() {
-    latest += 1;
-    current = undefined;
-    synth()?.cancel();
-  },
-};
