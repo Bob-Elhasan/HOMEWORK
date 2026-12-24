@@ -20,7 +20,8 @@ const why = (e: unknown) => (e as { code?: string })?.code ?? 'no reason given';
 
 export async function voiceReport(): Promise<string[]> {
   const { Brand, Model, Release } = Platform.constants as { Brand?: string; Model?: string; Release?: string };
-  const lines = [`Phone: ${[Brand, Model].filter(Boolean).join(' ') || 'not named'}, ${Platform.OS} ${Release ?? ''} (${Platform.Version})`];
+  const system = Platform.OS === 'android' ? `Android ${Release ?? ''} (level ${Platform.Version})` : `${Platform.OS} ${Platform.Version}`;
+  const lines = [`Phone: ${[Brand, Model].filter(Boolean).join(' ') || 'not named'}, ${system}`];
 
   const s = speech();
   if (!s) return [...lines, 'Listening is not part of this build.'];

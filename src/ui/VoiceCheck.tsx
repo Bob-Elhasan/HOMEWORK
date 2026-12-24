@@ -45,7 +45,7 @@ export function VoiceCheck({ child }: { child: Child }) {
       <Text style={styles.title} accessibilityRole="header">Voice check</Text>
       <Text style={styles.note}>For grown-ups testing. Switch voice on, tap the check, then send a screenshot of this box to the people building the app.</Text>
       <VoiceChoice allowed={child.voice} onChoose={(voice) => updateChild((c) => ({ ...c, voice }))} />
-      <Button kind="quiet" label="Check this phone" onPress={() => void check()} />
+      <Button kind="quiet" label={mic.where === 'phone' ? 'Check this phone' : 'Check this page'} onPress={() => void check()} />
       {lines?.map((line) => (
         <Text key={line} style={styles.line}>{line}</Text>
       ))}
