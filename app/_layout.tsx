@@ -3,6 +3,8 @@ import { Stack } from 'expo-router';
 import { useFonts } from 'expo-font';
 import { Nunito_600SemiBold } from '@expo-google-fonts/nunito/600SemiBold';
 import { Nunito_800ExtraBold } from '@expo-google-fonts/nunito/800ExtraBold';
+import { BalooBhaijaan2_500Medium } from '@expo-google-fonts/baloo-bhaijaan-2/500Medium';
+import { BalooBhaijaan2_700Bold } from '@expo-google-fonts/baloo-bhaijaan-2/700Bold';
 import { BalooBhaijaan2_800ExtraBold } from '@expo-google-fonts/baloo-bhaijaan-2/800ExtraBold';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { initI18n } from '../src/lib/i18n';
@@ -15,7 +17,7 @@ import { color } from '../src/ui/theme';
 initI18n('en');
 
 export default function RootLayout() {
-  const [loaded, failed] = useFonts({ Nunito_600SemiBold, Nunito_800ExtraBold, BalooBhaijaan2_800ExtraBold });
+  const [loaded, failed] = useFonts({ Nunito_600SemiBold, Nunito_800ExtraBold, BalooBhaijaan2_500Medium, BalooBhaijaan2_700Bold, BalooBhaijaan2_800ExtraBold });
   const [ready, setReady] = useState(false);
   useEffect(() => {
     void mic.checkSupport();

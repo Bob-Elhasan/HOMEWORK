@@ -21,4 +21,14 @@ export const font = {
   title: 'BalooBhaijaan2_800ExtraBold',
 } as const;
 
+/** Nunito has no Arabic letters, so Arabic text uses Baloo Bhaijaan 2 throughout. */
+const arabicFont = {
+  body: 'BalooBhaijaan2_500Medium',
+  bold: 'BalooBhaijaan2_700Bold',
+  title: 'BalooBhaijaan2_800ExtraBold',
+} as const;
+
+/** The fonts for text in a language: the app's own, or a lesson's. */
+export const fontFor = (lang: string): { body: string; bold: string; title: string } => (lang === 'ar' ? arabicFont : font);
+
 export const MAX_WIDTH = 560;
