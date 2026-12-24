@@ -56,8 +56,8 @@ Search engines are told to stay away, in the page and in `robots.txt`.
 
 `.github/workflows/web-version.yml` builds the site and hands it to GitHub's free web hosting, which shows it at `https://<owner>.github.io/<repository>/`. The built files are in no branch of this repository.
 
-- It runs when something is merged into `main`. So what is merged is what people with the code see.
-- It also runs by hand (Actions, Web version, Run workflow), and from a work branch when the last commit of a push has `[web]` in its message. GitHub decides which branches may publish. `main` always may.
+- It publishes when something is merged into `main`, and only then. So what is merged is what people with the code see. GitHub refuses to publish from any other branch (tried on 24 December 2026).
+- On a work branch it only checks that the site still builds: by hand (Actions, Web version, Run workflow), or when the last commit of a push has `[web]` in its message.
 - The owner switches the hosting on once: Settings, Pages, Source, GitHub Actions. Until then the run builds the site, says so, and puts nothing on the web.
 - `version.txt` on the site says which commit is live.
 

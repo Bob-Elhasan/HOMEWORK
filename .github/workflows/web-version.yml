@@ -4,10 +4,11 @@ name: Web version
 # free web hosting. How it works and how to change the code:
 # docs/design/web-version.md.
 #
-# It runs when something is merged into main, when the last commit of a push
-# to a work branch has [web] in its message, and by hand (Actions, Web
-# version, Run workflow). GitHub decides which branches may publish: main
-# always may.
+# Only the main code is published: GitHub refuses every other branch. So the
+# site goes live, and is updated, when something is merged into main. On a
+# work branch this only checks that the site still builds: when the last
+# commit of a push has [web] in its message, or by hand (Actions, Web
+# version, Run workflow).
 on:
   workflow_dispatch:
   push:
@@ -25,7 +26,7 @@ jobs:
       contents: read
       pages: read
     outputs:
-      hosting: ${{ steps.hosting.outputs.on }}
+      publish: ${{ steps.hosting.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,25 +39,30 @@ jobs:
           npm run build:site -- dist/site --base "/${{ github.event.repository.name }}" --door scripts/site/door.json
           # Says which version is live.
           printf '%s\n' "$GITHUB_SHA" > dist/site/version.txt
-      - name: Is the hosting switched on?
+      - name: Will this be published?
         id: hosting
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::notice::The site built fine. Only the main code is published, so this goes on the web when it is merged."
+            exit 0
+          fi
           kind=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || true)
           if [ "$kind" = "workflow" ]; then
-            echo "on=true" >> "$GITHUB_OUTPUT"
+            echo "publish=true" >> "$GITHUB_OUTPUT"
           else
             echo "::notice::The site built fine and is not on the web. The owner switches the hosting on once: Settings, Pages, Source, GitHub Actions."
           fi
       - name: Hand the site over
-        if: steps.hosting.outputs.on == 'true'
+        if: steps.hosting.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist/site
 
   publish:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -68,8 +74,4 @@ jobs:
     steps:
       - name: Put it on the web
         id: live
-        if: needs.build.outputs.hosting == 'true'
         uses: actions/deploy-pages@v4
-      - name: Not switched on yet
-        if: needs.build.outputs.hosting != 'true'
-        run: echo "::notice::Nothing was put on the web. The hosting is not switched on yet."
