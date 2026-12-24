@@ -36,7 +36,7 @@ test('spoken fractions', () => {
 });
 
 test('spoken numbers', () => {
-  for (const [text, want] of [['twelve', '12'], ['12 bows', '12'], ['4 times 3 is 12', '12'], ['point five five', '0.55'], ['zero point five five', '0.55'], ['point fifty five', '0.55'], ['0.55', '0.55'], ['fifty five hundredths', '55/100'], ['for', '4']] as const) {
+  for (const [text, want] of [['twelve', '12'], ['12 bows', '12'], ['4 times 3 is 12', '12'], ['point five five', '0.55'], ['zero point five five', '0.55'], ['point fifty five', '0.55'], ['0.55', '0.55'], ['fifty five hundredths', '55/100'], ['for', '4'], ['Mine.', '9']] as const) {
     assert.deepEqual(hear(text, { type: 'number' }), { type: 'number', text: want }, text);
   }
   assert.equal(hear('6 no 7', { type: 'number' }).type, 'unsure');

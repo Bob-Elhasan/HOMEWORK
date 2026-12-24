@@ -6,23 +6,34 @@
 //    ears follow it and nothing else.
 //  - No sound is kept. Words go to whoever asked, once, and are not stored here.
 
-/** ready: can be opened. off: a parent has not allowed it. unavailable: this phone can't do it privately. */
+/** ready: can be opened. off: a parent has not allowed it. unavailable: this phone can't do it privately. opening: busy, with the microphone closed. */
 export type MicStatus = 'off' | 'unavailable' | 'ready' | 'opening' | 'listening';
 
 export type Support = 'yes' | 'needs_download' | 'no';
 export type EndReason = 'done' | 'denied' | 'failed';
 
-/** Turns speech into words. One for phones, one for the web preview. */
+/**
+ * Where the voice is turned into words, so people can be told the truth.
+ * phone: by the phone itself. claude: by Claude's dictation, on a preview page
+ * inside Claude, where the sound leaves the device. page: by the web page
+ * itself, on the device, at the app's own web address.
+ */
+export type Where = 'phone' | 'claude' | 'page';
+
+/** Turns speech into words. One for phones, two for the web. */
 export interface Recognizer {
   /** True if it may open by itself once Eko stops talking. */
   handsFree: boolean;
-  /** Where the words are worked out, so the parent can be told the truth. */
-  where: 'phone' | 'claude';
+  where: Where;
   support(): Promise<Support>;
-  /** Fetches the phone's own speech pack, where it has to be fetched. */
-  download(): Promise<void>;
-  /** `onEnd` is called exactly once. `text` is empty if nothing was said. */
-  start(hints: string[], on: { onOpen: () => void; onEnd: (text: string, why: EndReason) => void }): void;
+  /** Fetches the speech pack, where it has to be fetched. `onProgress` gets 0 to 100, where that is known. */
+  download(onProgress?: (percent: number) => void): Promise<void>;
+  /**
+   * `onEnd` is called exactly once. `text` is empty if nothing was said.
+   * `onClose`: the microphone is closed again while the words are still being
+   * worked out. Only a recognizer with that gap calls it.
+   */
+  start(hints: string[], on: { onOpen: () => void; onClose: () => void; onEnd: (text: string, why: EndReason) => void }): void;
   /** Stop and use what was said. */
   finish(): void;
   /** Stop and throw it away. */
@@ -91,8 +102,8 @@ export function createMic(recognizer: Recognizer) {
       if (!allowed) cancel();
       publish({ allowed });
     },
-    async download() {
-      await recognizer.download().catch(() => {});
+    async download(onProgress?: (percent: number) => void) {
+      await recognizer.download(onProgress).catch(() => {});
       await checkSupport();
     },
     /** Opens the microphone. Returns false if it may not or cannot open. */
@@ -105,6 +116,12 @@ export function createMic(recognizer: Recognizer) {
         onOpen: () => {
           if (mine !== session) return;
           live = 'listening';
+          publish();
+        },
+        // Closed, with the words still on their way: no longer listening.
+        onClose: () => {
+          if (mine !== session || live !== 'listening') return;
+          live = 'opening';
           publish();
         },
         onEnd: (text, why) => {

@@ -35,7 +35,7 @@ export function VoiceCheck({ child }: { child: Child }) {
     setHeard(`Listening in ${NAMES[child.lang]}. Say a few words.`);
     const opened = mic.listen({
       onHeard: (text) => setHeard(`Heard: ${text}`),
-      onNothing: () => setHeard(`Heard nothing${mic.problem() ? `. The phone said: ${mic.problem()}` : ''}.`),
+      onNothing: () => setHeard(`Heard nothing${mic.problem() ? `. The ${mic.where === 'phone' ? 'phone' : 'page'} said: ${mic.problem()}` : ''}.`),
     });
     if (!opened) setHeard('The microphone did not open.');
   };

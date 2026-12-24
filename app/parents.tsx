@@ -16,7 +16,7 @@ import { QUICK_CHECK, religionWaits } from '../src/lib/build';
 import { ideasForParent, capital } from '../src/path/ideas';
 import { startingPoint } from '../src/path/check';
 import { Button } from '../src/ui/Button';
-import { ArabicOnly, DraftsNote, DraftTag, ON_WEB } from '../src/ui/Drafts';
+import { ArabicOnly, DraftsNote, DraftTag, ON_WEB, said } from '../src/ui/Drafts';
 import { Ideas } from '../src/ui/Ideas';
 import { Reading, Text } from '../src/ui/Text';
 import { VoiceChoice } from '../src/ui/VoiceChoice';
@@ -99,7 +99,7 @@ export default function ParentsScreen() {
           <VoiceChoice allowed={child.voice} onChoose={(voice) => updateChild((c) => ({ ...c, voice }))} />
         </View>
         <ClassTopic child={child} chosen={progress.classLesson} />
-        <Text style={styles.note}>{t(ON_WEB ? 'parents.privacyPreview' : 'parents.privacy')}</Text>
+        <Text style={styles.note}>{t(said('parents.privacy'))}</Text>
         <Button kind="primary" label={t('recap.home')} onPress={home} />
         <Button kind="quiet" label={t('parents.settings')} onPress={() => router.push('/setup')} />
         {!erasing && <Button kind="quiet" label={t('parents.erase')} onPress={() => setErasing(true)} />}

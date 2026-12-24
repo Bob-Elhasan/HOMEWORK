@@ -7,6 +7,7 @@ Current status (2026-12-24): **a test build for grown-ups. No child may use it y
 - How lessons and Today work: [`docs/design/lesson-screen.md`](docs/design/lesson-screen.md). Setup, meeting Eko and the quick math check: [`docs/design/meeting-eko.md`](docs/design/meeting-eko.md).
 - What must be true before a child uses the app: [the gates in the council's minutes](docs/school/council/2026-12-24-full-mvp-test-build.md#9-the-gates).
 - What comes next: [`docs/roadmap.md`](docs/roadmap.md).
+- The web version people open with a code, and how Eko listens there: [`docs/design/web-version.md`](docs/design/web-version.md).
 - The server part (accounts, backup, lesson sign-off) is built and tested, and not switched on: [`docs/backend/README.md`](docs/backend/README.md).
 
 The team is thirty-one Claude Code agents across product, design, learning, wellbeing, AI, engineering, safety, and partnerships. See [`docs/team/README.md`](docs/team/README.md) for the roster, ownership, and how work flows between them.
@@ -32,6 +33,7 @@ npm run validate:content   # Checks every lesson under content/ (docs/content/le
 npm run test:lesson    # Tests of the app's rules
 npm run check:release  # Fails while anything meant only for testing is still in the app
 npm run build:preview -- preview.html   # The whole app as one web page, for grown-ups
+npm run build:site -- site             # The web version for its own address, where Eko listens inside the page
 ```
 
 ## Test build or children's build

@@ -19,7 +19,7 @@ function fake() {
     problem: () => undefined,
   };
   const mic = createMic(recognizer);
-  return { mic, calls, open: () => on.onOpen(), end: (text: string, why: EndReason = 'done') => on.onEnd(text, why) };
+  return { mic, calls, open: () => on.onOpen(), close: () => on.onClose(), end: (text: string, why: EndReason = 'done') => on.onEnd(text, why) };
 }
 const quiet = { onHeard: () => assert.fail('heard'), onNothing: () => assert.fail('nothing') };
 
@@ -48,6 +48,26 @@ test('listening shows only while the microphone is really open', async () => {
   end(' eight ');
   assert.equal(mic.get().status, 'ready');
   assert.deepEqual(heard, ['eight']);
+});
+
+test('once the microphone is closed it stops showing as listening, even with the words still coming', async () => {
+  const { mic, open, close, end } = fake();
+  await mic.checkSupport();
+  mic.setAllowed(true);
+  const heard: string[] = [];
+  mic.listen({ onHeard: (t) => heard.push(t), onNothing: quiet.onNothing });
+  // Closing before it ever opened changes nothing.
+  close();
+  assert.equal(mic.get().status, 'opening');
+  open();
+  assert.equal(mic.get().status, 'listening');
+  close();
+  assert.equal(mic.get().status, 'opening');
+  // Still busy, so a second listener has to wait.
+  assert.equal(mic.listen(quiet), false);
+  end('three quarters');
+  assert.equal(mic.get().status, 'ready');
+  assert.deepEqual(heard, ['three quarters']);
 });
 
 test('switching it off mid-sentence closes it and drops the words', async () => {

@@ -50,6 +50,7 @@ How to sign, hold and lift: [lesson-format.md](../content/lesson-format.md#11-si
 - A phone that has Arabic or French from another country, and not from Egypt or France, listens in the one it has.
 - **The voice check.** At the bottom of Today, in a test build only, a grown-up can switch voice on, tap "Check this phone" and see what the phone says it can hear, then say a few words and read what it heard. It is in English on purpose: a tester sends a screenshot of it to the people building the app, who cannot hold every phone. It goes with `TEST_BUILD`.
 - In the web preview, which is for grown-ups only, the voice leaves the device: Claude's dictation turns speech into words. The preview says so, and asks that no child speaks to it.
+- The web version at its own address is different again: there the page itself turns speech into words, on the device, and nothing is sent. See [`web-version.md`](web-version.md).
 - Every spoken sentence goes through the same safety check as typed ones, before anything else.
 
 ## Today and the review

@@ -17,6 +17,15 @@ export const TEST_BUILD: boolean = true;
  */
 export const RELIGION_DRAFTS: boolean = process.env.EXPO_PUBLIC_RELIGION_DRAFTS === '1';
 
+/**
+ * Where the web version lives. Inside Claude, as a preview page, it borrows
+ * Claude's dictation and Claude's voice, so sound and words leave the device.
+ * At its own web address (built with EXPO_PUBLIC_WEB_HOME=own, see
+ * scripts/build-site.mjs) the page listens by itself on the device and speaks
+ * with the device's own voice. Means nothing on a phone.
+ */
+export const OWN_ADDRESS: boolean = process.env.EXPO_PUBLIC_WEB_HOME === 'own';
+
 /** The quick math check asks questions no teacher has read. Once one has, this can stand on its own. */
 export const QUICK_CHECK: boolean = TEST_BUILD;
 

@@ -83,7 +83,7 @@ const FILLER_AR = /^[وف]?(ام+|مم+|هم+|اه+|ايوه|يعني|اعتقد
 const filler = (w: string) => FILLER.test(w) || FILLER_FR.test(w) || FILLER_AR.test(w);
 /** How phones often write a number a child said on its own. */
 const SOUNDS_LIKE: Record<string, string> = {
-  won: '1', to: '2', too: '2', tree: '3', free: '3', for: '4', fore: '4', ate: '8', tan: '10',
+  won: '1', to: '2', too: '2', tree: '3', free: '3', for: '4', fore: '4', ate: '8', mine: '9', tan: '10',
   // French: deux, cinq, six, sept, vingt.
   eux: '2', sain: '5', saint: '5', scie: '6', cis: '6', cet: '7', cette: '7', vin: '20', vins: '20',
   // Arabic: number words written a little off.

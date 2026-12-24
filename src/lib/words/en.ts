@@ -117,7 +117,7 @@ export const en = {
     lookAround: 'For grown-ups testing: skip setup',
     lookAroundWhy: 'Opens the app with a made-up Grade 5 child. Not for children.',
     sampleName: 'Nour',
-    name: { title: "What's your child's name?", body: 'A first name or nickname is enough. It stays on this phone.', bodyPreview: "A nickname or a made-up name is enough. This preview keeps it in this browser, but it also goes to the voice service that reads Eko's lines aloud.", label: 'First name or nickname' },
+    name: { title: "What's your child's name?", body: 'A first name or nickname is enough. It stays on this phone.', bodyPreview: "A nickname or a made-up name is enough. This preview keeps it in this browser, but it also goes to the voice service that reads Eko's lines aloud.", bodyPage: "A nickname or a made-up name is enough. It is kept in this browser, and Eko says it with this device's own voice.", label: 'First name or nickname' },
     system: { title: 'Which school system is {{name}} in?', body: "This sets which topics and lessons you see. Most topics have no lesson yet." },
     grade: { title: 'Which grade is {{name}} in?', body: 'This sets the topics and lessons {{name}} sees first.' },
     subjects: {
@@ -241,9 +241,14 @@ export const en = {
     allow: 'Allow voice',
     tapOnly: 'Tap and type only',
     cannotPhone: "This phone can't turn speech into words by itself, so your child taps and types instead. Nothing else changes.",
-    cannotPreview: 'Talking needs Chrome on a computer or the Claude desktop app. Here, tap and type instead.',
+    cannotPreview: "Eko can't listen on this page here, so tap and type instead. Nothing else changes.",
     needsDownload: 'This phone needs its free speech pack first. Wi-Fi is best.',
     download: 'Get the speech pack',
+    /** At the app's own web address the page itself turns the voice into words, on the device. */
+    page: 'Eko is built for talking. You can also tap and type, and the lessons are the same. Here your voice is turned into words inside this page, on your own device. The sound never leaves it and no recording is kept. You can change this any time.',
+    cannotPage: "Eko can't listen here yet: either not in this language, or this browser won't let a page use the microphone. Tap and type instead. Nothing else changes.",
+    needsDownloadPage: "Eko's ears are a free speech pack of about 60 MB, fetched once. Wi-Fi is best.",
+    downloading: 'Getting the speech pack: {{percent}}%',
   },
   recap: {
     title: 'You got there',
@@ -297,6 +302,7 @@ export const en = {
     review_other: 'Asked again on later days: {{count}} times, and {{alone}} done alone.',
     privacy: 'You see how the learning went, not the conversation. It is kept on this phone only. What your child says or types is not saved, except how to say their name, if they correct it.',
     privacyPreview: "You see how the learning went, not the conversation. It is kept in this browser only. What is said or typed is not saved, except how to say the name, if it was corrected. In this preview, speech goes to Claude to be turned into words, and Eko's lines go to a voice service that reads them aloud.",
+    privacyPage: "You see how the learning went, not the conversation. It is kept in this browser only. What is said or typed is not saved, except how to say the name, if it was corrected. Speech is turned into words inside this page, and Eko speaks with this device's own voice.",
     erase: 'Erase everything',
     eraseSure: "Yes, erase it. This can't be undone.",
     keep: 'Keep it',

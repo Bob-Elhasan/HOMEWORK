@@ -42,6 +42,21 @@ test('where the phone app says something stays on the phone, the web preview has
   for (const words of [EN, AR, FR]) for (const [k, text] of words) if (k.endsWith('Preview')) assert.doesNotMatch(text, /this phone|هذا الهاتف|ce téléphone/, k);
 });
 
+test("the web version at its own address has words of its own, about neither the phone nor Claude", () => {
+  // Shown where the page itself turns the voice into words (src/ui/Drafts.tsx, `said`).
+  const pages = [...EN.keys()].filter((k) => k.endsWith('Page')).sort();
+  assert.deepEqual(pages, ['parents.privacyPage', 'setup.name.bodyPage', 'voice.cannotPage', 'voice.needsDownloadPage']);
+  for (const words of [EN, AR, FR]) {
+    for (const k of [...pages, 'voice.page']) {
+      const text = words.get(k);
+      assert.ok(text, k);
+      assert.doesNotMatch(text, /this phone|هذا الهاتف|ce téléphone|Claude|preview|aperçu|المعاينة/i, k);
+    }
+    // Every line the Claude preview says about the voice or the name has an own-address twin.
+    for (const k of ['parents.privacy', 'setup.name.body']) assert.ok(words.get(`${k}Page`) && words.get(`${k}Preview`), k);
+  }
+});
+
 test('Arabic never writes to the child as a boy or a girl', () => {
   // The usual slips: "you" verbs and pronouns with a gender, and common commands.
   const child = [...AR].filter(([k]) => /^(home|meet|check|lesson|talk|recap|topics)\./.test(k));

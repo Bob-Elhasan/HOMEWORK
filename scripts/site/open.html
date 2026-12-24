@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HomeWork: test version for grown-ups</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{height:100%}body{margin:0;overflow:hidden;background:#fff;color-scheme:light}#root{display:flex;height:100%;flex:1}</style>
+</head>
+<body>
+<script>
+// The address is written with capital letters where the site lives. Typed in
+// small letters it still lands here, and is put right before the app starts.
+(function () {
+  var base = '{{BASE}}';
+  var mine = location.pathname.slice(0, base.length);
+  if (base && mine !== base && mine.toLowerCase() === base.toLowerCase()) location.replace(base + location.pathname.slice(base.length) + location.search + location.hash);
+})();
+</script>
+<div id="root"></div>
+<script src="{{APP}}"></script>
+</body>
+</html>

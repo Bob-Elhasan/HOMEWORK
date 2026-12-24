@@ -1,6 +1,6 @@
 import { Platform, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { TEST_BUILD } from '../lib/build';
+import { OWN_ADDRESS, TEST_BUILD } from '../lib/build';
 import { isSigned, needsReligionTeacher } from '../lesson/tracks';
 import { languageOf, type GuidedLesson, type System } from '../lesson/types';
 import { useAppLanguage } from '../lib/i18n';
@@ -8,8 +8,16 @@ import { startAlign } from '../lib/rtl';
 import { Reading, Text } from './Text';
 import { color, font } from './theme';
 
-/** The web version is only ever the preview page for grown-ups. What it says about privacy differs from the phone app. */
+/** The web version is only ever for grown-ups. What it says about privacy differs from the phone app. */
 export const ON_WEB = Platform.OS === 'web';
+
+/**
+ * The words that are true here, for a line about where things are kept or
+ * where a voice goes. `key` is the phone app's line. The preview page inside
+ * Claude has its own (`...Preview`), and so does the app's own web address
+ * (`...Page`), where nothing leaves the device.
+ */
+export const said = (key: string) => (!ON_WEB ? key : `${key}${OWN_ADDRESS ? 'Page' : 'Preview'}`);
 
 /** What this build is, before anything else. Gone from a build for children. */
 export function TestNotice() {

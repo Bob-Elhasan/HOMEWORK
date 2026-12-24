@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HomeWork: test version for grown-ups</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{height:100%}body{margin:0;overflow:hidden;background:#fff;color-scheme:light}#root{display:flex;height:100%;flex:1}
+#door{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#9DEBE0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#12343B;padding:24px;box-sizing:border-box}
+#door form{width:100%;max-width:360px;background:#fff;border-radius:20px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
+#door h1{margin:0;font-size:24px}
+#door p{margin:0;font-size:16px;line-height:1.45}
+#door label{font-size:14px;font-weight:600}
+#door input{font:inherit;font-size:18px;padding:12px;border:2px solid #12343B;border-radius:12px}
+#door button{font:inherit;font-size:18px;font-weight:700;padding:12px;border:0;border-bottom:5px solid #C9720F;border-radius:14px;background:#FFA62B;color:#12343B}
+#door [role=alert]{min-height:1.45em;font-weight:600}
+</style>
+</head>
+<body>
+<script>
+// The address is written with capital letters where the site lives. Typed in
+// small letters it still lands here, and is put right before the app starts.
+(function () {
+  var base = '{{BASE}}';
+  var mine = location.pathname.slice(0, base.length);
+  if (base && mine !== base && mine.toLowerCase() === base.toLowerCase()) location.replace(base + location.pathname.slice(base.length) + location.search + location.hash);
+})();
+</script>
+<div id="root"></div>
+<div id="door">
+<form>
+<h1>HomeWork</h1>
+<p>This is a test version for grown-ups. AI wrote the lessons and no teacher has checked them, so it is not for children yet.</p>
+<label for="code">The code you were given</label>
+<input id="code" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+<button type="submit">Open</button>
+<p role="alert" id="said"></p>
+</form>
+</div>
+<script>
+// A lock on the front door, not a vault. It keeps out people who were not
+// given the code, children first of all. The page only knows a fingerprint of
+// the code, never the code.
+(function () {
+  var door = {{DOOR}};
+  var KEPT = 'homework-door';
+  var box = document.getElementById('door');
+  var said = document.getElementById('said');
+
+  function open() {
+    box.remove();
+    var app = document.createElement('script');
+    app.src = '{{APP}}';
+    document.body.appendChild(app);
+  }
+  function hex(bytes) {
+    return Array.prototype.map.call(new Uint8Array(bytes), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  function unhex(text) {
+    return new Uint8Array(text.match(/../g).map(function (h) { return parseInt(h, 16); }));
+  }
+  // Slow on purpose, so that guessing codes one by one takes a long time.
+  function tidy(code) {
+    return code.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+  }
+  function fingerprint(code) {
+    var words = new TextEncoder().encode(tidy(code));
+    return crypto.subtle.importKey('raw', words, 'PBKDF2', false, ['deriveBits']).then(function (key) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: unhex(door.salt), iterations: door.rounds }, key, 256);
+    }).then(hex);
+  }
+  function remembered() {
+    try { return localStorage.getItem(KEPT); } catch (e) { return null; }
+  }
+
+  function check(code) {
+    said.textContent = 'Checking.';
+    if (!window.crypto || !crypto.subtle) { said.textContent = 'This browser cannot check the code. Try a newer one.'; return; }
+    fingerprint(code).then(function (mine) {
+      if (mine !== door.hash) { said.textContent = 'That code did not open it. Check it and try again.'; return; }
+      try { localStorage.setItem(KEPT, mine); } catch (e) {}
+      open();
+    }).catch(function () { said.textContent = 'The code could not be checked here.'; });
+  }
+
+  // A link can carry the code after a # sign, so it opens in one tap. That
+  // part of an address is never sent to the web host. It is taken out of the
+  // address bar at once, so it does not end up in a screenshot.
+  var carried = /[#&]code=([^&]+)/.exec(location.hash);
+  if (carried) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  // Someone who typed the right code on this device before is not asked again.
+  if (remembered() === door.hash) return open();
+  box.style.display = 'flex';
+  box.querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    check(document.getElementById('code').value);
+  });
+  if (carried) {
+    var code = carried[1];
+    try { code = decodeURIComponent(code); } catch (e) {}
+    document.getElementById('code').value = code;
+    check(code);
+  }
+})();
+</script>
+</body>
+</html>
