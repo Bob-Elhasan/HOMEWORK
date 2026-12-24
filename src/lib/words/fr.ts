@@ -5,7 +5,7 @@
 
 const words = {
   app: {
-    name: 'HomeWork',
+    name: 'StudyBuddy',
     tagline: "C'est toi qui réfléchis. Eko t'aide à y arriver.",
     testBuild: "Version d'essai pour les adultes. Pas encore prête pour les enfants.",
     testNotice: "Ceci est une version d'essai pour les adultes. Une IA a écrit les leçons, et aucun enseignant ne les a relues. Elle n'est pas prête pour les enfants : merci de ne pas encore la donner à un enfant.",

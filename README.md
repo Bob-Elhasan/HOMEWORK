@@ -1,4 +1,6 @@
-# HomeWork
+# StudyBuddy
+
+The name people see is StudyBuddy (the founder's choice, 24 December 2026). HomeWork is the working name: it stays in this repository's name and in the web address.
 
 An immersive AI tutor for students in grades 2-8. The tutor talks with the child, listens, interrupts when needed, and shows ideas on a whiteboard, with real images and interactive demos. It never hands over answers. It asks, hints, and checks reasoning.
 

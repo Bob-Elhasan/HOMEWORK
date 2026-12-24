@@ -3,7 +3,7 @@
 
 export const en = {
   app: {
-    name: 'HomeWork',
+    name: 'StudyBuddy',
     tagline: 'You do the thinking. Eko helps you get there.',
     testBuild: 'Test version for grown-ups. Not ready for children yet.',
     testNotice: 'This is a test build for grown-ups. AI wrote the lessons, and no teacher has checked them. It is not ready for children, so please do not give it to a child yet.',
