@@ -32,8 +32,8 @@ export const SUBJECT_CODES: Record<string, string> = {
   discover: 'di',
 };
 export const CURRICULA = ['alsson-us-ccss-ngss', 'alsson-uk-national', 'moe-eg', 'international', 'french'];
-/** The longest `scope_note`: it stands beside the draft label on a small phone. */
-const SCOPE_NOTE = 90;
+/** The longest `scope_note`: it stands under the draft label on a small phone, two lines at most. Arabic marks count as letters. */
+const SCOPE_NOTE = 120;
 const STATUSES = ['draft', 'in-review', 'published'];
 const ID = /^[a-z]{2}\.g[2-8]\.[a-z0-9.-]+$/;
 

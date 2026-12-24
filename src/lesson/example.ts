@@ -29,9 +29,11 @@ export function namesAnswer(lesson: GuidedLesson, step: GuidedStep, example: Bea
 export function exampleFor(lesson: GuidedLesson, step: GuidedStep): Beat[] | undefined {
   if (step.no_example) return undefined;
   if (step.worked_example) return step.worked_example;
+  // The council's ruling: no shared example at any step of a religion lesson,
+  // typed answers included, until a qualified teacher of that religion has read it.
+  if (lesson.review_needed === 'religion_specialist') return undefined;
   const shared = lesson.guided.worked_example;
   // It was written for this one.
   if (step.answer.type !== 'choice') return shared;
-  if (lesson.review_needed === 'religion_specialist') return undefined;
   return namesAnswer(lesson, step, shared) === undefined ? shared : undefined;
 }

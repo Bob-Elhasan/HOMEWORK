@@ -62,6 +62,8 @@ export function readingCopy(file: string): { key: string; text: string } {
   const lines = [
     `## Grade ${l.grade}: ${g.topic}`,
     '',
+    // On every lesson, not only at the top: a single lesson can be printed or passed on by itself.
+    ...(l.review_needed === 'religion_specialist' ? ['**Written by an AI. Not checked by a religion teacher. Do not share.**', ''] : []),
     `- File: \`${file.replace(/^.*content\//, 'content/')}\`  (id \`${l.id}\`)`,
     `- For: ${systems.join(', ')} schools. Language: ${l.language ?? 'en'}. Status: ${l.status}${l.review_needed ? `, waiting for: ${l.review_needed.replace('_', ' ')}` : ''}.`,
     ...(l.covers ?? []).map((c: any) => `- Covers ${c.system} \`${c.code}\`: ${topicTitle(c.system, l.subject, c.code)}`),

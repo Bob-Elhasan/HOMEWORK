@@ -76,7 +76,7 @@ For the international track, list in `systems` only the systems that really stud
   "covers": [                               // the catalog topics this lesson teaches, at least one
     { "system": "british", "code": "SC-Y3-PL-2" }
   ],
-  "scope_note": "Covers dates and order only.",  // optional, 90 letters at most, see below
+  "scope_note": "Covers dates and order only.",  // optional, 120 letters at most, see below
   "order": 10,                              // place among lessons of the same subject and grade: 10, 20, 30
   "learning_objectives": [{ "text": "...", "source_outcomes": ["the catalog heading or standard"] }],
   "skills": ["sc.g2.plants.needs"],        // one skill id, shaped like a lesson id
@@ -91,7 +91,7 @@ For the international track, list in `systems` only the systems that really stud
 
 Religion lessons also need `"review_needed": "religion_specialist"` (section 9).
 
-**`scope_note`** is shown to families beside the label "Draft lesson". Add it when the topic's heading promises more than the lesson teaches: say what is covered and what is not. Write it in the lesson's language, 90 letters at most.
+**`scope_note`** is shown to families beside the label "Draft lesson". Add it when the topic's heading promises more than the lesson teaches: say what is covered and what is not. Write it in the lesson's language, 120 letters at most (marks on Arabic letters count).
 
 ### The question
 

@@ -86,7 +86,8 @@ test('"no_example" and religion lessons play none at a step', () => {
   doesNotPlay(marked);
   doesNotPlay({ ...lessonWith(fits), review_needed: 'religion_specialist' });
   const real = load('national/religion-islamic/g3/adl');
-  for (const step of real.guided.steps) if (!step.worked_example) assert.equal(exampleFor(real, step) !== undefined, step.answer.type !== 'choice' && !step.no_example, step.id);
+  // Typed answers too: the minutes of 24 December 2026 say "off at every step of a religion lesson".
+  for (const step of real.guided.steps) if (!step.worked_example) assert.equal(exampleFor(real, step), undefined, step.id);
 });
 
 test('a step\'s own example is played, whatever the shared one says', () => {
@@ -96,7 +97,7 @@ test('a step\'s own example is played, whatever the shared one says', () => {
 });
 
 test('the question the lesson works towards plays the shared example as before', () => {
-  for (const file of [HOW_OFTEN, 'national/religion-islamic/g3/adl', 'international/math/g8/pythagoras-longest-side']) {
+  for (const file of [HOW_OFTEN, 'international/math/g8/pythagoras-longest-side']) {
     const l = load(file);
     const main = l.guided.steps.find((s) => s.answer.type !== 'choice')!;
     if (!main.no_example && !main.worked_example) assert.equal(exampleFor(l, main), l.guided.worked_example, file);

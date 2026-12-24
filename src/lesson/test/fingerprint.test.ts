@@ -69,7 +69,7 @@ test('the lesson check passes a signed lesson and fails one changed since', () =
 
 test('a scope note is short', () => {
   assert.deepEqual(checkLesson({ ...copy(first), scope_note: 'Covers dates and order only.' }, { codes: CODES }), []);
-  for (const scope_note of ['x'.repeat(91), '', 4]) assert.match(checkLesson({ ...copy(first), scope_note }, { codes: CODES }).join(), /scope_note/);
+  for (const scope_note of ['x'.repeat(121), '', 4]) assert.match(checkLesson({ ...copy(first), scope_note }, { codes: CODES }).join(), /scope_note/);
 });
 
 test('--fingerprint prints one line for each file and checks nothing', () => {

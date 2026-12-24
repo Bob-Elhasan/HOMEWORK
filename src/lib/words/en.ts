@@ -118,7 +118,7 @@ export const en = {
     lookAroundWhy: 'Opens the app with a made-up Grade 5 child. Not for children.',
     sampleName: 'Nour',
     name: { title: "What's your child's name?", body: 'A first name or nickname is enough. It stays on this phone.', bodyPreview: "A nickname or a made-up name is enough. This preview keeps it in this browser, but it also goes to the voice service that reads Eko's lines aloud.", label: 'First name or nickname' },
-    system: { title: 'Which school system is {{name}} in?', body: "Eko follows that system's own topics, year by year." },
+    system: { title: 'Which school system is {{name}} in?', body: "This sets which topics and lessons you see. Most topics have no lesson yet." },
     grade: { title: 'Which grade is {{name}} in?', body: 'This sets the topics and lessons {{name}} sees first.' },
     subjects: {
       title: 'Which subjects?',
@@ -218,7 +218,7 @@ export const en = {
     backToLesson: 'Back to the lesson',
     stopToday: 'Stop for today',
     helplines: 'Numbers to call for help',
-    helplinesUnchecked: 'We have not called these numbers ourselves yet.',
+    helplinesUnchecked: 'We found these numbers on public web pages. We have not called them ourselves yet.',
     notFound: "That lesson isn't here.",
     helpline: { 16000: 'Child Helpline', 122: 'Police', 123: 'Ambulance' },
   },
@@ -232,8 +232,10 @@ export const en = {
   },
   voice: {
     title: 'Can {{name}} talk to Eko?',
-    phone: "Eko works best out loud. Your child's voice is turned into words on this phone. It is not sent anywhere and no recording is kept. You can change this any time.",
-    preview: "Eko works best out loud. In this preview the sound leaves this device: Claude's dictation turns the voice into words, and Eko keeps no recording. In the phone app it happens on the phone itself.",
+    /** On the web preview a grown-up is the one talking. */
+    titlePreview: 'Do you want to talk to Eko yourself?',
+    phone: "Eko is built for talking. Your child can also tap and type, and the lessons are the same. Your child's voice is turned into words on this phone. It is not sent anywhere and no recording is kept. You can change this any time.",
+    preview: "Eko is built for talking. You can also tap and type, and the lessons are the same. In this preview the sound leaves this device: Claude's dictation turns the voice into words, and Eko keeps no recording. In the phone app it happens on the phone itself.",
     /** Only where the voice leaves the device: the web preview, never the phone app. */
     noChild: 'Please do not let a child speak to this preview.',
     allow: 'Allow voice',
@@ -265,7 +267,7 @@ export const en = {
     help: 'Could use a grown-up',
     helpWhy: "More of the same isn't helping yet, so Eko is giving this a rest. A few minutes with you or a teacher could help.",
     next: 'What comes next',
-    nextNone: 'Every lesson we have for this grade so far is done. Most of the year has no lesson yet.',
+    nextNone: 'Every lesson we have so far for this subject in this grade is done. Most of the year has no lesson yet.',
     why: {
       carry_on: 'It was left part way, so Eko picks it up from there.',
       class_topic: 'You said the class is on this.',

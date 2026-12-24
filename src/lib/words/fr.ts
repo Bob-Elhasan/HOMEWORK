@@ -117,7 +117,7 @@ const words = {
     lookAroundWhy: "Ouvre l'appli avec un enfant fictif, en Grade 5. Pas pour les enfants.",
     sampleName: 'Nour',
     name: { title: 'Quel est le prénom de votre enfant ?', body: 'Un prénom ou un surnom suffit. Il reste sur ce téléphone.', bodyPreview: "Un surnom ou un prénom inventé suffit. Cet aperçu le garde dans ce navigateur, mais il passe aussi par le service vocal qui lit les phrases d'Eko.", label: 'Prénom ou surnom' },
-    system: { title: 'Dans quel système scolaire est {{name}} ?', body: 'Eko suit les thèmes de ce système, année par année.' },
+    system: { title: 'Dans quel système scolaire est {{name}} ?', body: "Ce choix fixe les thèmes et les leçons affichés. La plupart des thèmes n'ont pas encore de leçon." },
     grade: { title: 'En quelle classe est {{name}} ?', body: 'Cela fixe les thèmes et les leçons que {{name}} voit en premier.' },
     subjects: {
       title: 'Quelles matières ?',
@@ -215,7 +215,7 @@ const words = {
     backToLesson: 'Retour à la leçon',
     stopToday: "Arrêter pour aujourd'hui",
     helplines: "Numéros à appeler pour avoir de l'aide",
-    helplinesUnchecked: "Nous n'avons pas encore appelé ces numéros nous-mêmes.",
+    helplinesUnchecked: "Nous avons trouvé ces numéros sur des pages web publiques. Nous ne les avons pas encore appelés nous-mêmes.",
     notFound: "Cette leçon n'est pas ici.",
     helpline: { 16000: "Ligne d'aide aux enfants", 122: 'Police', 123: 'Ambulance' },
   },
@@ -229,8 +229,9 @@ const words = {
   },
   voice: {
     title: '{{name}} peut parler à Eko ?',
-    phone: "Eko fonctionne mieux à voix haute. La voix de votre enfant est transformée en mots sur ce téléphone. Elle n'est envoyée nulle part et aucun enregistrement n'est gardé. Vous pouvez changer cela à tout moment.",
-    preview: "Eko fonctionne mieux à voix haute. Dans cet aperçu, le son quitte cet appareil : la dictée de Claude transforme la voix en mots, et Eko ne garde aucun enregistrement. Dans l'appli sur téléphone, cela se passe sur le téléphone lui-même.",
+    titlePreview: 'Voulez-vous parler à Eko vous-même ?',
+    phone: "Eko est conçu pour être utilisé à voix haute. Votre enfant peut aussi toucher et écrire, et les leçons sont les mêmes. La voix de votre enfant est transformée en mots sur ce téléphone. Elle n'est envoyée nulle part et aucun enregistrement n'est gardé. Vous pouvez changer cela à tout moment.",
+    preview: "Eko est conçu pour être utilisé à voix haute. Vous pouvez aussi toucher et écrire, et les leçons sont les mêmes. Dans cet aperçu, le son quitte cet appareil : la dictée de Claude transforme la voix en mots, et Eko ne garde aucun enregistrement. Dans l'appli sur téléphone, cela se passe sur le téléphone lui-même.",
     noChild: 'Merci de ne laisser aucun enfant parler à cet aperçu.',
     allow: 'Autoriser la voix',
     tapOnly: 'Toucher et écrire seulement',
@@ -261,7 +262,7 @@ const words = {
     help: 'Un adulte pourrait aider',
     helpWhy: "Répéter la même chose n'aide pas encore, alors Eko laisse ce point reposer. Quelques minutes avec vous ou avec un enseignant pourraient aider.",
     next: 'La suite',
-    nextNone: "Toutes les leçons disponibles pour ce niveau sont faites. La plus grande partie de l'année n'en a pas encore.",
+    nextNone: "Toutes les leçons disponibles pour cette matière à ce niveau sont faites. La plus grande partie de l'année n'en a pas encore.",
     why: {
       carry_on: 'Elle a été laissée en cours, alors Eko reprend à cet endroit.',
       class_topic: 'Vous avez dit que la classe en est là.',

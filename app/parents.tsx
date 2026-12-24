@@ -95,7 +95,7 @@ export default function ParentsScreen() {
 
         {QUICK_CHECK && takesCheck(child) && <Start child={child} />}
         <View style={styles.section}>
-          <Text style={styles.heading} accessibilityRole="header">{t('voice.title', { name: child.name })}</Text>
+          <Text style={styles.heading} accessibilityRole="header">{t(ON_WEB ? 'voice.titlePreview' : 'voice.title', { name: child.name })}</Text>
           <VoiceChoice allowed={child.voice} onChoose={(voice) => updateChild((c) => ({ ...c, voice }))} />
         </View>
         <ClassTopic child={child} chosen={progress.classLesson} />

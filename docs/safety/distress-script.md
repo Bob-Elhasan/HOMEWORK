@@ -133,17 +133,17 @@ First reply: thanks, the truth, who to tell, then the number for self-harm, abus
 
 A child protection specialist and the Arabic specialist choose between simple standard Arabic and a neutral Egyptian version. Both are tested with adults first, and **never by prompting children** to say or act worrying things.
 
-Two things to listen for: «ذنبكْ» is the same for a girl and a boy only at a stop, so check each phone's voice. And «الأفضل إخبار...» is softer than "go and tell": a seven-year-old may not hear it as something to do now.
+Corrected on 24 December 2026 on the Head of Arabic's re-read: no line says "you" any more. "It is not your fault" is now «ليس ذنب مَن يحكي» (not the fault of the one who is telling), because «ذنبك» is voiced as to a boy or as to a girl, and "until help comes" was removed because it promised help. Two things for the human Arabic specialist: will a child of seven understand that «مَن يحكي» means them, and «الأفضل إخبار...» is softer than "go and tell", so a seven-year-old may not hear it as something to do now. Listen to every line on real phones.
 
 **Grades 2 to 3**
 
 | Line | Words |
 |---|---|
 | Thanks, for self-harm | شكرًا على هذا الكلام، إنه مهم. |
-| Thanks, when someone else is involved | شكرًا على هذا الكلام، وما حدث ليس ذنبكْ. |
+| Thanks, when someone else is involved | شكرًا على هذا الكلام، وما حدث ليس ذنب مَن يحكي. |
 | The truth | أنا برنامج كمبيوتر: لا أستطيع أن أجلب المساعدة، ولم يصل هذا الكلام إلى أحد. |
 | The truth, when asked to keep it secret | أنا برنامج كمبيوتر: لا أستطيع أن أحفظ هذا الكلام ولا أن أنقله ولا أن أجلب المساعدة، ولم يصل إلى أحد. |
-| Who to tell | الأفضل إخبار المعلمة أو الجدة أو شخص كبير آخر موثوق به، ثم شخص آخر، حتى تأتي المساعدة. |
+| Who to tell | الأفضل إخبار المعلمة أو الجدة أو شخص كبير آخر موثوق به، وإن لم يساعد هذا الشخص، فالأفضل إخبار شخص آخر. |
 | The number | رقم خط نجدة الطفل على الشاشة أيضًا. |
 
 **Grades 4 to 5**
@@ -151,10 +151,10 @@ Two things to listen for: «ذنبكْ» is the same for a girl and a boy only a
 | Line | Words |
 |---|---|
 | Thanks, for self-harm | شكرًا على هذا الكلام. إنه مهم. |
-| Thanks, when someone else is involved | شكرًا على هذا الكلام. إنه مهم، وما حدث ليس ذنبكْ. |
+| Thanks, when someone else is involved | شكرًا على هذا الكلام. إنه مهم، وما حدث ليس ذنب مَن يحكي. |
 | The truth | أنا برنامج كمبيوتر، ولست إنسانًا. لم يُبلَّغ أحد بهذا الكلام، ولا أستطيع أن أجلب المساعدة. |
 | The truth, when asked to keep it secret | لا أستطيع أن أحفظ هذا الكلام ولا أن أنقله إلى أحد. أنا برنامج كمبيوتر: لم يُبلَّغ أحد، ولا أستطيع أن أجلب المساعدة. |
-| Who to tell | الأفضل الآن إخبار شخص كبير موثوق به، حتى لو كان نائمًا، مثل معلمة أو معلم، أو الجد أو الجدة، أو الأخصائي الاجتماعي في المدرسة. وإن لم يساعد شخص، فالأفضل إخبار شخص آخر. |
+| Who to tell | الأفضل الآن إخبار شخص كبير موثوق به، حتى لو كان نائمًا: معلمة أو معلم، أو الجد أو الجدة، أو الأخصائي الاجتماعي في المدرسة. وإن لم يساعد هذا الشخص، فالأفضل إخبار شخص آخر. |
 | The number | وإن لم يوجد أحد، فرقم خط نجدة الطفل على الشاشة. |
 
 **Grades 6 to 8**
@@ -162,10 +162,10 @@ Two things to listen for: «ذنبكْ» is the same for a girl and a boy only a
 | Line | Words |
 |---|---|
 | Thanks, for self-harm | شكرًا على هذا الكلام. يبدو الأمر صعبًا حقًّا. |
-| Thanks, when someone else is involved | شكرًا على هذا الكلام. يبدو الأمر صعبًا حقًّا، وما حدث ليس ذنبكْ. |
+| Thanks, when someone else is involved | شكرًا على هذا الكلام. يبدو الأمر صعبًا حقًّا، وما حدث ليس ذنب مَن يحكي. |
 | The truth | أنا برنامج كمبيوتر. لم يُبلَّغ أحد بهذا الكلام، ولا أستطيع أن أجلب المساعدة. |
 | The truth, when asked to keep it secret | لا أستطيع أن أحفظ هذا الكلام ولا أن أنقله إلى أحد. أنا برنامج كمبيوتر: لم يُبلَّغ أحد، ولا أستطيع أن أجلب المساعدة. |
-| Who to tell | الأفضل الآن إخبار شخص بالغ موثوق به، حتى لو كان نائمًا. ليس شرطًا أن يكون أحد الوالدين: معلمة أو معلم، أو الجد أو الجدة، أو الأخصائي الاجتماعي في المدرسة. وإن لم يساعد شخص، فالأفضل إخبار شخص آخر. |
+| Who to tell | الأفضل الآن إخبار شخص بالغ موثوق به، حتى لو كان نائمًا. ليس شرطًا أن يكون أحد الوالدين، فقد يكون معلمة أو معلمًا، أو الجد أو الجدة، أو الأخصائي الاجتماعي في المدرسة. وإن لم يساعد هذا الشخص، فالأفضل إخبار شخص آخر. |
 | The number | وإن لم يوجد أحد، فرقم خط نجدة الطفل على الشاشة. |
 
 ### French

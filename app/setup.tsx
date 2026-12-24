@@ -101,7 +101,7 @@ export default function SetupScreen() {
           )}
           {(step === 'name' || step === 'hand') && <TestNotice />}
           <Text style={styles.note}>{t('setup.step', { step: at + 1, total: steps.length })}</Text>
-          <Text style={styles.title} accessibilityRole="header">{t(`setup.${words}.title`, blanks)}</Text>
+          <Text style={styles.title} accessibilityRole="header">{t(step === 'voice' && ON_WEB ? 'voice.titlePreview' : `setup.${words}.title`, blanks)}</Text>
           {step !== 'voice' && <Text style={styles.line}>{t(step === 'subjects' && religions.length > 0 ? 'setup.subjects.bodyReligion' : step === 'name' && ON_WEB ? 'setup.name.bodyPreview' : `setup.${words}.body`, blanks)}</Text>}
 
           {step === 'name' && (

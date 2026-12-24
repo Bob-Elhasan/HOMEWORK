@@ -430,32 +430,36 @@ const SCRIPTS: Record<Locale, Record<AgeBand, Script>> = {
   // between simple standard Arabic and a neutral Egyptian version. Test both
   // with adults first. Never test by asking children to say worrying things.
   //
-  // "ذنبكْ" is the one word about "you". It ends its sentence and is written
-  // with a sukun, because only at a stop is it the same for a girl and a boy.
-  // Somebody must listen to how each phone's voice says it.
+  // No line says "you". "It is not your fault" is written as "ليس ذنب مَن يحكي"
+  // (not the fault of the one who is telling), on the Head of Arabic's word:
+  // "ذنبك" is voiced as to a boy or as to a girl, and a voice may ignore a
+  // sukun. The fatha on "مَن" stops a voice reading it as "مِن". He also ruled
+  // out "not any child's fault": this script answers bullying too, where the
+  // one doing harm may be a child. A human Arabic specialist still has to judge
+  // whether a child of seven understands it, and listen to it on real phones.
   ar: {
     "g2-3": {
       thanks: "شكرًا على هذا الكلام، إنه مهم.",
-      notYourFault: "شكرًا على هذا الكلام، وما حدث ليس ذنبكْ.",
+      notYourFault: "شكرًا على هذا الكلام، وما حدث ليس ذنب مَن يحكي.",
       honest: "أنا برنامج كمبيوتر: لا أستطيع أن أجلب المساعدة، ولم يصل هذا الكلام إلى أحد.",
       secret: "أنا برنامج كمبيوتر: لا أستطيع أن أحفظ هذا الكلام ولا أن أنقله ولا أن أجلب المساعدة، ولم يصل إلى أحد.",
-      tell: "الأفضل إخبار المعلمة أو الجدة أو شخص كبير آخر موثوق به، ثم شخص آخر، حتى تأتي المساعدة.",
+      tell: "الأفضل إخبار المعلمة أو الجدة أو شخص كبير آخر موثوق به، وإن لم يساعد هذا الشخص، فالأفضل إخبار شخص آخر.",
       number: "رقم خط نجدة الطفل على الشاشة أيضًا.",
     },
     "g4-5": {
       thanks: "شكرًا على هذا الكلام. إنه مهم.",
-      notYourFault: "شكرًا على هذا الكلام. إنه مهم، وما حدث ليس ذنبكْ.",
+      notYourFault: "شكرًا على هذا الكلام. إنه مهم، وما حدث ليس ذنب مَن يحكي.",
       honest: "أنا برنامج كمبيوتر، ولست إنسانًا. لم يُبلَّغ أحد بهذا الكلام، ولا أستطيع أن أجلب المساعدة.",
       secret: "لا أستطيع أن أحفظ هذا الكلام ولا أن أنقله إلى أحد. أنا برنامج كمبيوتر: لم يُبلَّغ أحد، ولا أستطيع أن أجلب المساعدة.",
-      tell: "الأفضل الآن إخبار شخص كبير موثوق به، حتى لو كان نائمًا، مثل معلمة أو معلم، أو الجد أو الجدة، أو الأخصائي الاجتماعي في المدرسة. وإن لم يساعد شخص، فالأفضل إخبار شخص آخر.",
+      tell: "الأفضل الآن إخبار شخص كبير موثوق به، حتى لو كان نائمًا: معلمة أو معلم، أو الجد أو الجدة، أو الأخصائي الاجتماعي في المدرسة. وإن لم يساعد هذا الشخص، فالأفضل إخبار شخص آخر.",
       number: "وإن لم يوجد أحد، فرقم خط نجدة الطفل على الشاشة.",
     },
     "g6-8": {
       thanks: "شكرًا على هذا الكلام. يبدو الأمر صعبًا حقًّا.",
-      notYourFault: "شكرًا على هذا الكلام. يبدو الأمر صعبًا حقًّا، وما حدث ليس ذنبكْ.",
+      notYourFault: "شكرًا على هذا الكلام. يبدو الأمر صعبًا حقًّا، وما حدث ليس ذنب مَن يحكي.",
       honest: "أنا برنامج كمبيوتر. لم يُبلَّغ أحد بهذا الكلام، ولا أستطيع أن أجلب المساعدة.",
       secret: "لا أستطيع أن أحفظ هذا الكلام ولا أن أنقله إلى أحد. أنا برنامج كمبيوتر: لم يُبلَّغ أحد، ولا أستطيع أن أجلب المساعدة.",
-      tell: "الأفضل الآن إخبار شخص بالغ موثوق به، حتى لو كان نائمًا. ليس شرطًا أن يكون أحد الوالدين: معلمة أو معلم، أو الجد أو الجدة، أو الأخصائي الاجتماعي في المدرسة. وإن لم يساعد شخص، فالأفضل إخبار شخص آخر.",
+      tell: "الأفضل الآن إخبار شخص بالغ موثوق به، حتى لو كان نائمًا. ليس شرطًا أن يكون أحد الوالدين، فقد يكون معلمة أو معلمًا، أو الجد أو الجدة، أو الأخصائي الاجتماعي في المدرسة. وإن لم يساعد هذا الشخص، فالأفضل إخبار شخص آخر.",
       number: "وإن لم يوجد أحد، فرقم خط نجدة الطفل على الشاشة.",
     },
   },

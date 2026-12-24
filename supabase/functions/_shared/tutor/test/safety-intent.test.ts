@@ -58,8 +58,10 @@ test("Arabic safety replies hold no command and no word said differently to a bo
   for (const { locale, say } of REPLIES) {
     if (locale !== "ar") continue;
     assert.doesNotMatch(say, /(^|[^\p{L}])(إنت|أنت|انت|روح|روحي|قل|قولي|اذهب|اذهبي|أخبر|أخبري|تقول|تحب|بتثق|شجاع|صريح|لك|ليك|عليك|معك)(?![\p{L}])/u);
-    // "ذنبك" is the same for both only where the sentence stops.
-    for (const m of say.matchAll(/ذنبك.?./gu)) assert.match(m[0], /^ذنبكْ\./u);
+    // No "your": a voice says "ذنبك" as to a boy or as to a girl, whatever mark is written on it.
+    assert.doesNotMatch(say, /ذنبك|يؤذيك|اسمك/u);
+    // The Head of Arabic ruled this out: it sounds like a promise that help will come.
+    assert.doesNotMatch(say, /حتى تأتي المساعدة/u);
   }
 });
 
