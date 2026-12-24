@@ -46,6 +46,9 @@ How to sign, hold and lift: [lesson-format.md](../content/lesson-format.md#11-si
 ## The microphone and privacy
 - Off until a parent says yes, during setup or on the parent page. Both choices look equal, and it can be switched off again.
 - The phone app only uses speech recognition that runs **on the phone itself**. If the phone can't do that, Eko doesn't listen, and tapping and typing take over. Nothing is recorded and the words are not saved.
+- **Which phones may listen is stricter for children than for testers.** A build for children only listens through Android System Intelligence, the part of Android that Google documents as having no way to the internet of its own. Most makers' phones do not carry it, so they tap and type. The test build for grown-ups listens through whatever on-device recognizer the phone has, so that a grown-up can try talking on any recent Android. There, "on the phone" is the phone maker's word and nobody here has checked it. Letting children use it is a privacy decision for the founder and a lawyer (`src/voice/recognizer.ts`).
+- A phone that has Arabic or French from another country, and not from Egypt or France, listens in the one it has.
+- **The voice check.** At the bottom of Today, in a test build only, a grown-up can switch voice on, tap "Check this phone" and see what the phone says it can hear, then say a few words and read what it heard. It is in English on purpose: a tester sends a screenshot of it to the people building the app, who cannot hold every phone. It goes with `TEST_BUILD`.
 - In the web preview, which is for grown-ups only, the voice leaves the device: Claude's dictation turns speech into words. The preview says so, and asks that no child speaks to it.
 - Every spoken sentence goes through the same safety check as typed ones, before anything else.
 
@@ -81,7 +84,7 @@ How to sign, hold and lift: [lesson-format.md](../content/lesson-format.md#11-si
 - **Older Android phones, roughly before Android 13, can't recognise speech on the phone itself.** On those Eko talks but the child taps and types.
 - The child can't talk over Eko. A tap on the microphone stops Eko first.
 - How well phones understand children in Egypt is untested, and it decides whether talking first works.
-- Checked in a browser at phone size, and the Android version builds. Talking was tested with a pretend microphone. Not yet run on a real phone.
+- Checked in a browser at phone size. The Android app was built and opened in an emulator on 24 December 2026: it starts, and setup and Today show. Talking was tested with a pretend microphone only. Not yet run on a real phone, and the emulator has no speech service, so listening has never been tried for real.
 
 ## Commands
 ```

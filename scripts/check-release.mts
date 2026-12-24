@@ -18,6 +18,7 @@ if (TEST_BUILD) {
     '  - the button on the first setup screen that skips setup with a made-up child',
     '  - the class switch at the bottom of Today, which opens any grade, school system and religion choice',
     '  - the button that jumps 2 days ahead',
+    '  - the voice check at the bottom of Today, which shows what the phone heard on the screen',
     '  - the quick math check, whose questions no teacher has read',
     '  - the gallery of whiteboards at /boards, which shows lessons with their answers',
     '  - the notices saying this is a test build',

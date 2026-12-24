@@ -27,6 +27,8 @@ export interface Recognizer {
   finish(): void;
   /** Stop and throw it away. */
   cancel(): void;
+  /** Why the last try went wrong, in the phone's own word. Only for the voice check in a test build. */
+  problem(): string | undefined;
 }
 
 export interface MicSnapshot {
@@ -121,6 +123,8 @@ export function createMic(recognizer: Recognizer) {
       if (live !== 'idle') recognizer.finish();
     },
     cancel,
+    /** Why the last try went wrong, in the phone's own word. Only the voice check shows it. */
+    problem: () => recognizer.problem(),
   };
 }
 

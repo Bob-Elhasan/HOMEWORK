@@ -16,6 +16,7 @@ function fake() {
     },
     finish: () => calls.push('finish'),
     cancel: () => calls.push('cancel'),
+    problem: () => undefined,
   };
   const mic = createMic(recognizer);
   return { mic, calls, open: () => on.onOpen(), end: (text: string, why: EndReason = 'done') => on.onEnd(text, why) };

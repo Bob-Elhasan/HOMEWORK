@@ -11,6 +11,7 @@ let dictation: PageDictation | null = null;
 let text = '';
 let timer: ReturnType<typeof setTimeout> | undefined;
 let session: { onOpen: () => void; onEnd: (text: string, why: EndReason) => void } | null = null;
+let problem: string | undefined;
 
 const close = (why: EndReason) => {
   clearTimeout(timer);
@@ -46,17 +47,26 @@ export const recognizer: Recognizer = {
         session.onOpen();
         stopIn(SILENCE_MS);
       }
-      if (state === 'idle') close(reason === 'not_granted' || reason === 'unavailable' ? 'denied' : 'done');
+      if (state === 'idle') {
+        if (reason) problem = reason;
+        close(reason === 'not_granted' || reason === 'unavailable' ? 'denied' : 'done');
+      }
     });
     return 'yes';
   },
+
+  problem: () => problem,
 
   async download() {},
 
   start(_hints, on) {
     text = '';
+    problem = undefined;
     session = on;
-    dictation!.start({ language: voiceLang() }).catch((e: { code?: string }) => close(e?.code === 'not_granted' || e?.code === 'unavailable' ? 'denied' : 'failed'));
+    dictation!.start({ language: voiceLang() }).catch((e: { code?: string }) => {
+      problem = e?.code ?? 'failed';
+      close(e?.code === 'not_granted' || e?.code === 'unavailable' ? 'denied' : 'failed');
+    });
   },
 
   finish() {

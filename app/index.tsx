@@ -18,6 +18,7 @@ import { Button } from '../src/ui/Button';
 import { Chevron } from '../src/ui/Chevron';
 import { ArabicOnly, DraftLabel, DraftsNote } from '../src/ui/Drafts';
 import { TestBench } from '../src/ui/TestBench';
+import { VoiceCheck } from '../src/ui/VoiceCheck';
 import { Reading, Text } from '../src/ui/Text';
 import { color, font, MAX_WIDTH } from '../src/ui/theme';
 import { useNames } from '../src/ui/words';
@@ -79,6 +80,7 @@ export default function TodayScreen() {
             />
           ))}
           <Button kind="quiet" label={t('home.parents')} onPress={() => router.push('/parents')} />
+          {TEST_BUILD && <VoiceCheck child={child} />}
           {TEST_BUILD && <TestBench child={child} scroll={scroll} />}
         </View>
       </ScrollView>
