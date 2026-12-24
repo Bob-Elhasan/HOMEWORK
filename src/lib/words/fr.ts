@@ -5,7 +5,8 @@
 
 const words = {
   app: {
-    name: 'HomeWork',
+    name: 'StudyBuddy',
+    nameAloud: 'Study Buddy',
     tagline: "C'est toi qui réfléchis. Eko t'aide à y arriver.",
     testBuild: "Version d'essai pour les adultes. Pas encore prête pour les enfants.",
     testNotice: "Ceci est une version d'essai pour les adultes. Une IA a écrit les leçons, et aucun enseignant ne les a relues. Elle n'est pas prête pour les enfants : merci de ne pas encore la donner à un enfant.",
@@ -145,6 +146,27 @@ const words = {
     /** The last step of the test build, where nobody should hand anything over. */
     handTest: { title: 'Ici, ce serait au tour de {{name}}', body: "Dans l'appli finale, vous donnez le téléphone ici. Pour l'instant, continuez vous-même.", done: 'Continuer' },
   },
+  // The introduction is for whoever opens the app, most often a parent: "vous",
+  // or "on" where that reads better.
+  welcome: {
+    meet: 'Rencontrer Eko',
+    skip: 'Passer',
+    next: 'Suivant',
+    setUp: 'Faire les réglages',
+    done: 'Terminé',
+    say: {
+      ready: 'Bonjour ! Touchez le bouton et je me présente.',
+      hello: 'Bonjour ! Je suis Eko. Bienvenue dans {{app}}.',
+      what: "Je suis un compagnon d'étude pour les enfants de 7 à 14 ans environ. On travaille ce qu'ils voient en classe.",
+      how: "Je ne donne pas les réponses. Je pose des questions, j'écoute, et j'aide à les trouver, un petit pas après l'autre.",
+      talk: "On peut me parler à voix haute là où l'appareil le permet. On peut toujours toucher ou écrire.",
+      draw: 'Et quand un dessin aide, je le fais.',
+      honest: 'Une chose, en toute honnêteté. Je suis un programme informatique, pas une personne.',
+      honestTest: "Une chose, en toute honnêteté. Je suis un programme informatique, et ceci est une version d'essai pour les adultes. Une IA a écrit mes leçons, et aucun enseignant ne les a encore relues. Merci de ne pas encore me confier à un enfant.",
+      setup: "D'abord, un parent fait les réglages. Cela prend deux minutes environ.",
+      done: "Voilà, c'est moi. Les leçons sont là où elles étaient.",
+    },
+  },
   meet: {
     start: 'Commencer',
     thatsMe: "Oui, c'est moi",
@@ -240,7 +262,7 @@ const words = {
     needsDownload: "Ce téléphone a d'abord besoin de son pack vocal gratuit. Le Wi-Fi est préférable.",
     download: 'Obtenir le pack vocal',
     page: "Eko est conçu pour être utilisé à voix haute. Vous pouvez aussi toucher et écrire, et les leçons sont les mêmes. Ici, votre voix est transformée en mots dans cette page, sur votre propre appareil. Le son ne quitte pas l'appareil et aucun enregistrement n'est gardé. Vous pouvez changer cela à tout moment.",
-    cannotPage: "Eko ne peut pas encore écouter ici : soit pas dans cette langue, soit ce navigateur ne laisse pas une page utiliser le micro. Touchez et écrivez à la place. Rien d'autre ne change.",
+    cannotPage: "Eko ne peut pas encore écouter ici : soit pas dans cette langue, soit ce navigateur ou cet appareil ne le permet pas. Touchez et écrivez à la place. Rien d'autre ne change.",
     needsDownloadPage: "Les oreilles d'Eko sont un pack vocal gratuit d'environ 60 Mo, téléchargé une seule fois. Le Wi-Fi est préférable.",
     downloading: 'Téléchargement du pack vocal : {{percent}} %',
   },
@@ -300,6 +322,7 @@ const words = {
     erase: 'Tout effacer',
     eraseSure: 'Oui, tout effacer. Impossible de revenir en arrière.',
     keep: 'Garder',
+    intro: "Réécouter la présentation d'Eko",
   },
 } as const;
 

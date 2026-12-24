@@ -2,18 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>HomeWork: test version for grown-ups</title>
+<title>StudyBuddy: test version for grown-ups</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- A phone turns long numbers into phone links. In a sum that is wrong. -->
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<!-- The picture and the name a phone uses when the page is put on its home screen. -->
+<meta name="apple-mobile-web-app-title" content="StudyBuddy">
+<link rel="icon" href="{{BASE}}/icon.png">
+<link rel="apple-touch-icon" href="{{BASE}}/icon.png">
 <style>
-html,body{height:100%}body{margin:0;overflow:hidden;background:#fff;color-scheme:light}#root{display:flex;height:100%;flex:1}
-#door{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#9DEBE0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#12343B;padding:24px;box-sizing:border-box}
-#door form{width:100%;max-width:360px;background:#fff;border-radius:20px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
+html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;overflow:hidden;background:#fff;color-scheme:light}#root{display:flex;height:100%;flex:1}
+#door{position:fixed;top:0;right:0;bottom:0;left:0;display:none;overflow:auto;-webkit-overflow-scrolling:touch;background:#9DEBE0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#12343B;padding:24px;box-sizing:border-box}
+#door form{margin:auto;width:100%;max-width:360px;background:#fff;border-radius:20px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
 #door h1{margin:0;font-size:24px}
 #door p{margin:0;font-size:16px;line-height:1.45}
 #door label{font-size:14px;font-weight:600}
-#door input{font:inherit;font-size:18px;padding:12px;border:2px solid #12343B;border-radius:12px}
-#door button{font:inherit;font-size:18px;font-weight:700;padding:12px;border:0;border-bottom:5px solid #C9720F;border-radius:14px;background:#FFA62B;color:#12343B}
+#door input{font:inherit;font-size:18px;padding:12px;border:2px solid #12343B;border-radius:12px;background:#fff;color:#12343B;-webkit-appearance:none;appearance:none}
+#door button{font:inherit;font-size:18px;font-weight:700;padding:12px;border:0;border-bottom:5px solid #C9720F;border-radius:14px;background:#FFA62B;color:#12343B;-webkit-appearance:none;appearance:none}
 #door [role=alert]{min-height:1.45em;font-weight:600}
 </style>
 </head>
@@ -26,14 +32,22 @@ html,body{height:100%}body{margin:0;overflow:hidden;background:#fff;color-scheme
   var mine = location.pathname.slice(0, base.length);
   if (base && mine !== base && mine.toLowerCase() === base.toLowerCase()) location.replace(base + location.pathname.slice(base.length) + location.search + location.hash);
 })();
+// An iPhone slides the page up to make room for its keyboard, and does not
+// always slide it back. The page never scrolls, so the top is where it belongs.
+document.addEventListener('focusout', function () {
+  setTimeout(function () {
+    var on = document.activeElement && document.activeElement.tagName;
+    if (on !== 'INPUT' && on !== 'TEXTAREA' && on !== 'SELECT') window.scrollTo(0, 0);
+  }, 60);
+});
 </script>
 <div id="root"></div>
 <div id="door">
 <form>
-<h1>HomeWork</h1>
+<h1>StudyBuddy</h1>
 <p>This is a test version for grown-ups. AI wrote the lessons and no teacher has checked them, so it is not for children yet.</p>
 <label for="code">The code you were given</label>
-<input id="code" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+<input id="code" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required>
 <button type="submit">Open</button>
 <p role="alert" id="said"></p>
 </form>

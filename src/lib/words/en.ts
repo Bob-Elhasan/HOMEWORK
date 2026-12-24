@@ -3,7 +3,9 @@
 
 export const en = {
   app: {
-    name: 'HomeWork',
+    name: 'StudyBuddy',
+    /** The name written the way a voice reads it best. */
+    nameAloud: 'Study Buddy',
     tagline: 'You do the thinking. Eko helps you get there.',
     testBuild: 'Test version for grown-ups. Not ready for children yet.',
     testNotice: 'This is a test build for grown-ups. AI wrote the lessons, and no teacher has checked them. It is not ready for children, so please do not give it to a child yet.',
@@ -146,6 +148,28 @@ export const en = {
     /** The last step of the test build, where nobody should hand anything over. */
     handTest: { title: 'This is where {{name}} would take over', body: 'In the finished app, you hand over the phone here. For now, please carry on yourself.', done: 'Carry on' },
   },
+  // Eko's introduction, before anything is set up. Whoever opens the app hears
+  // it, so it promises nothing about where things are kept: those words differ
+  // between the phone, the preview and the web version (src/ui/Drafts.tsx, `said`).
+  welcome: {
+    meet: 'Meet Eko',
+    skip: 'Skip',
+    next: 'Next',
+    setUp: 'Set up',
+    done: 'Done',
+    say: {
+      ready: "Hi! Tap the button and I'll say hello.",
+      hello: "Hi! I'm Eko. Welcome to {{app}}.",
+      what: "I'm a study buddy for kids from about 7 to 14. We work on what their class is on.",
+      how: "I won't hand over answers. I ask, I listen, and I help work them out, one small step at a time.",
+      talk: 'You can talk to me out loud where your device allows it. You can always tap or type.',
+      draw: 'And when a picture helps, I draw it.',
+      honest: "One honest thing. I'm a computer program, not a person.",
+      honestTest: "One honest thing. I'm a computer program, and this is a test version for grown-ups. AI wrote my lessons, and no teacher has checked them yet. So please don't hand me to a child yet.",
+      setup: 'First, a parent sets things up. It takes a couple of minutes.',
+      done: "That's me. The lessons are right where they were.",
+    },
+  },
   meet: {
     start: 'Start',
     thatsMe: "Yes, that's me",
@@ -246,7 +270,7 @@ export const en = {
     download: 'Get the speech pack',
     /** At the app's own web address the page itself turns the voice into words, on the device. */
     page: 'Eko is built for talking. You can also tap and type, and the lessons are the same. Here your voice is turned into words inside this page, on your own device. The sound never leaves it and no recording is kept. You can change this any time.',
-    cannotPage: "Eko can't listen here yet: either not in this language, or this browser won't let a page use the microphone. Tap and type instead. Nothing else changes.",
+    cannotPage: "Eko can't listen here yet: either not in this language, or this browser or device can't do it. Tap and type instead. Nothing else changes.",
     needsDownloadPage: "Eko's ears are a free speech pack of about 60 MB, fetched once. Wi-Fi is best.",
     downloading: 'Getting the speech pack: {{percent}}%',
   },
@@ -306,5 +330,6 @@ export const en = {
     erase: 'Erase everything',
     eraseSure: "Yes, erase it. This can't be undone.",
     keep: 'Keep it',
+    intro: "Hear Eko's introduction again",
   },
 } as const;

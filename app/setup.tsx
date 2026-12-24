@@ -4,8 +4,8 @@ import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { defaultSubjects, isReligion, RELIGIONS, subjectsFor, type Subject } from '../src/catalog/catalog';
-import { carrySubjects, GRADES, MAX_NAME, notInApp, setUp, type Grade } from '../src/child/child';
+import { isReligion, RELIGIONS, subjectsFor, type Subject } from '../src/catalog/catalog';
+import { carrySubjects, GRADES, MAX_NAME, notInApp, sampleChild, setUp, type Grade } from '../src/child/child';
 import { saveChild, useChild } from '../src/child/child-store';
 import { LESSONS } from '../src/lesson/lessons';
 import { lessonsInGrade } from '../src/lesson/tracks';
@@ -73,7 +73,7 @@ export default function SetupScreen() {
   };
   /** Test build only: a made-up child, so a grown-up can browse without setting anything up. */
   const lookAround = () => {
-    saveChild({ name: t('setup.sampleName'), system: 'american', grade: 5, subjects: defaultSubjects('american', 5), lang, voice: false, met: true });
+    saveChild(sampleChild(t('setup.sampleName'), lang));
     router.replace('/');
   };
 

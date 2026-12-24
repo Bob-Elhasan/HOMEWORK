@@ -2,7 +2,7 @@
 
 Status: **built and tested on 2026-12-24. Not switched on. No family's data is on any server.**
 
-The "backend" is the part of HomeWork that would run on a server instead of on the phone. Today the app does not need it: lessons are inside the app and progress stays on the phone. This part is for later, when parents can have an account, a backup, and lessons that update without a new app version.
+The "backend" is the part of StudyBuddy that would run on a server instead of on the phone. Today the app does not need it: lessons are inside the app and progress stays on the phone. This part is for later, when parents can have an account, a backup, and lessons that update without a new app version.
 
 We plan to rent the server from a company called **Supabase**. It gives us a database (organised storage, like a set of locked filing cabinets), sign-in for parents, and backups.
 

@@ -88,6 +88,9 @@ export function setUp(old: Child | null, input: Pick<Child, 'name' | 'system' | 
   };
 }
 
+/** Test build only: a made-up child, so a grown-up can look around without setting anything up. The microphone stays off. */
+export const sampleChild = (name: string, lang: Lang): Child => ({ name, system: 'american', grade: 5, subjects: defaultSubjects('american', 5), lang, voice: false, met: true });
+
 /** For looking around the test build: another class without a new setup. */
 export const moveTo = (child: Child, system: System, grade: Grade): Child =>
   setUp(child, { ...child, system, grade, subjects: carrySubjects(child, system, grade) });

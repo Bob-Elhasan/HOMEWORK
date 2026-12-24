@@ -19,13 +19,16 @@ export const ON_WEB = Platform.OS === 'web';
  */
 export const said = (key: string) => (!ON_WEB ? key : `${key}${OWN_ADDRESS ? 'Page' : 'Preview'}`);
 
-/** What this build is, before anything else. Gone from a build for children. */
-export function TestNotice() {
+/**
+ * What this build is, before anything else. Gone from a build for children.
+ * `short` is one line, for a screen where Eko says the rest out loud.
+ */
+export function TestNotice({ short }: { short?: boolean }) {
   const { t } = useTranslation();
   if (!TEST_BUILD) return null;
   return (
     <View style={styles.box}>
-      <Text style={styles.strong}>{ON_WEB ? `${t('app.testNotice')} ${t('voice.noChild')}` : t('app.testNotice')}</Text>
+      <Text style={short ? styles.line : styles.strong}>{short ? t('app.testBuild') : ON_WEB ? `${t('app.testNotice')} ${t('voice.noChild')}` : t('app.testNotice')}</Text>
     </View>
   );
 }

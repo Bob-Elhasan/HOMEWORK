@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { isReligion } from '../src/catalog/catalog';
 import { planFor, takesCheck, type Child } from '../src/child/child';
 import { useChild } from '../src/child/child-store';
+import { useWelcomed } from '../src/child/welcome-store';
 import { ageForGrade, Eko } from '../src/eko/Eko';
 import { LESSONS } from '../src/lesson/lessons';
 import { openRun, type Progress } from '../src/lesson/progress';
@@ -30,8 +31,11 @@ export default function TodayScreen() {
   const progress = useProgress();
   const day = useToday();
   const child = useChild();
+  const welcomed = useWelcomed();
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  if (!child) return <Redirect href="/setup" />;
+  // Eko's introduction comes first: for a new visitor every time, and once on a
+  // device that was set up before there was one.
+  if (!child || !welcomed) return <Redirect href="/welcome" />;
   if (!child.met) return <Redirect href="/meet" />;
 
   const plans = planDay(LESSONS, progress, day, planFor(child));

@@ -56,6 +56,8 @@ const page = readFileSync(join(here, 'site', door ? 'door.html' : 'open.html'), 
   .replaceAll('{{BASE}}', base)
   .replaceAll('{{DOOR}}', door ? JSON.stringify({ salt: door.salt, hash: door.hash, rounds: door.rounds }) : 'null');
 for (const name of ['index.html', '404.html']) writeFileSync(join(out, name), page);
+// Eko's face, for the browser's tab and for a phone's home screen.
+copyFileSync(join(here, '..', 'assets', 'icon.png'), join(out, 'icon.png'));
 // Search engines are asked to stay away. The page says so too, because this file only counts at the top of an address.
 writeFileSync(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 
@@ -100,7 +102,16 @@ if (withEars) {
     total += bytes;
   }
   copyFileSync(join(here, 'site', 'ears-worker.js'), join(out, 'asr', 'worker.js'));
-  writeFileSync(join(out, 'asr', 'ears.json'), JSON.stringify({ version: assets.version, models }));
+  // The room the engine asks a browser for when it starts, read out of the
+  // engine itself. The page asks for the same before it fetches anything, so
+  // a phone that would refuse it never fetches the pack (ears-worker.js).
+  const asks = assets.engine
+    .filter((asset) => asset.to.endsWith('.mjs'))
+    .flatMap((asset) => [...readFileSync(join(out, 'asr', asset.to), 'utf8').matchAll(/WebAssembly\.Memory\(\{initial:(\d+),maximum:(\d+),shared:!0\}\)/g)])
+    .map(([, initial, maximum]) => ({ initial: Number(initial), maximum: Number(maximum), shared: true }))
+    .filter((ask) => ask.maximum > 0);
+  const room = asks.length === 1 ? asks[0] : undefined;
+  writeFileSync(join(out, 'asr', 'ears.json'), JSON.stringify({ version: assets.version, models, ...(room ? { room } : {}) }));
   writeFileSync(
     join(out, 'asr', 'NOTICE.txt'),
     `Eko's ears are made of other people's work, used under their licences:\n\n${[
@@ -109,7 +120,9 @@ if (withEars) {
       ...Object.values(assets.packs).map((p) => `models/${p.dir}/: ${p.source} at ${p.revision}, ${p.licence}. https://huggingface.co/${p.source}`),
     ].join('\n')}\n`,
   );
-  ears = `${Object.keys(models).join(', ')}. ${(total / 1e6).toFixed(0)} MB, fetched by a visitor only after they allow voice.`;
+  ears = `${Object.keys(models).join(', ')}. ${(total / 1e6).toFixed(0)} MB, fetched by a visitor only after they allow voice. ${
+    room ? `The engine asks a browser for room up to ${(room.maximum * 65536) / 2 ** 30} GB, and the page checks for that first.` : 'How much room the engine asks for could not be read, so the page does not check for it first.'
+  }`;
 } else {
   // The page asks which languages it can listen in. None.
   mkdirSync(join(out, 'asr'), { recursive: true });
